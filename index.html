@@ -240,7 +240,7 @@ window.__resources = {
                 <button onClick="{{ dr.pick }}" aria-expanded="{{ dr.open }}" style="width:100%;background:none;border:none;text-align:left;padding:16px 18px;display:flex;gap:14px;align-items:center;">
                   <span style="flex:none;width:40px;height:40px;background:#121212;color:#f3f0e8;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;">{{ dr.n }}</span>
                   <span style="flex:1;font-weight:900;font-stretch:80%;font-size:clamp(20px,2.6vw,28px);line-height:1.05;text-transform:uppercase;">{{ dr.q }}</span>
-                  <span title="{{ dr.iconLabel }}" style="font-weight:900;font-size:26px;">{{ dr.icon }}</span>
+                  <span title="{{ dr.iconLabel }}" class="zhc-icon">{{ dr.icon }}</span>
                 </button>
                 <sc-if value="{{ dr.open }}" hint-placeholder-val="{{ false }}">
                   <div style="border-top:3px solid #121212;background:#fff;padding:18px;">
@@ -424,16 +424,29 @@ window.__resources = {
             <h2 style="font-weight:900;font-stretch:70%;text-transform:uppercase;font-size:clamp(40px,6vw,76px);line-height:0.9;">Who are you?</h2>
             <p style="font-family:'Space Mono',monospace;font-size:14px;max-width:360px;">Pick yours. See what you're up against and where we can help.</p>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:24px;">
+          <div class="zhc-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:24px;align-items:start;">
             <sc-for list="{{ homeCats }}" as="c" hint-placeholder-count="6">
-              <button onClick="{{ c.toggle }}" style="background:{{ c.bg }};color:{{ c.color }};border:3px solid #121212;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:110px;" style-hover="transform:translate(-2px,-2px);box-shadow:4px 4px 0 #121212">
-                <span style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;"><span style="font-weight:900;font-stretch:76%;font-size:22px;text-transform:uppercase;line-height:1;">{{ c.label }}</span><span style="font-weight:900;font-size:20px;">{{ c.icon }}</span></span>
+              <div id="hc-{{ c.k }}" class="zhc"><button onClick="{{ c.toggle }}" aria-expanded="{{ c.on }}" style="width:100%;background:{{ c.bg }};color:{{ c.color }};border:3px solid #121212;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:110px;" style-hover="transform:translate(-2px,-2px);box-shadow:4px 4px 0 #121212">
+                <span style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span style="font-weight:900;font-stretch:76%;font-size:22px;text-transform:uppercase;line-height:1;">{{ c.label }}</span><span class="zhc-icon">{{ c.icon }}</span></span>
                 <span style="font-size:14px;">{{ c.sub }}</span>
+                <span class="zhc-hint">{{ c.hint }}</span>
               </button>
+              <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><div class="zhc-inline"><div style="margin-top:8px;border:3px solid #121212;background:#f3f0e8;padding:16px 16px 16px 22px;position:relative;">
+              <span style="position:absolute;left:10px;top:16px;bottom:16px;border-left:3px dashed #121212;"></span>
+              <div style="font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;text-transform:uppercase;margin-bottom:10px;">{{ c.label }} ↓</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <sc-for list="{{ c.items }}" as="p" hint-placeholder-count="3">
+                  <button onClick="{{ p.go }}" style="background:#fff;border:2.5px solid #121212;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;margin-left:12px;" style-hover="background:oklch(0.9 0.19 118)">
+                    <span style="display:flex;flex-direction:column;"><span style="font-weight:900;font-stretch:80%;font-size:18px;text-transform:uppercase;">└ {{ p.label }}</span><span style="font-size:13.5px;">{{ p.who }}</span></span><span style="font-weight:900;">→</span>
+                  </button>
+                </sc-for>
+                <button onClick="{{ c.go }}" style="align-self:flex-start;margin-left:12px;background:#121212;color:#f3f0e8;border:none;padding:10px 16px;font-weight:900;font-size:14px;text-transform:uppercase;">{{ c.cta }} →</button>
+              </div>
+            </div></div></sc-if></div>
             </sc-for>
           </div>
           <sc-if value="{{ homeCat.open }}" hint-placeholder-val="{{ false }}">
-            <div style="margin-top:12px;border:3px solid #121212;background:#f3f0e8;padding:16px 16px 16px 22px;position:relative;">
+            <div class="zhc-wide" style="margin-top:12px;border:3px solid #121212;background:#f3f0e8;padding:16px 16px 16px 22px;position:relative;">
               <span style="position:absolute;left:10px;top:16px;bottom:16px;border-left:3px dashed #121212;"></span>
               <div style="font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;text-transform:uppercase;margin-bottom:10px;">{{ homeCat.label }} ↓</div>
               <div style="display:flex;flex-direction:column;gap:8px;">
@@ -476,13 +489,20 @@ window.__resources = {
             <h2 style="font-weight:900;font-stretch:70%;text-transform:uppercase;font-size:clamp(36px,5vw,60px);line-height:0.9;">In the news</h2>
             <button onClick="{{ go.news }}" style="background:none;border:none;border-bottom:3px solid #121212;padding:0;font-weight:900;font-size:16px;text-transform:uppercase;">All headlines + trends →</button>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px;">
-            <sc-for list="{{ news.home }}" as="it" hint-placeholder-count="3">
-              <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" style="display:block;border:3px solid #121212;padding:14px;text-decoration:none;background:#f3f0e8;" style-hover="background:oklch(0.9 0.19 118)">
-                <div style="font-family:'Space Mono',monospace;font-size:12px;font-weight:700;text-transform:uppercase;">{{ it.s }} · {{ it.when }}</div>
-                <div style="font-weight:900;font-stretch:85%;font-size:19px;line-height:1.15;margin-top:8px;">{{ it.t }}</div>
-              </a>
-            </sc-for>
+          <div class="ztl" role="region" aria-roledescription="carousel" aria-label="News timeline">
+            
+            <div class="ztl-wrap"><div class="ztl-track" tabindex="0">
+              <sc-for list="{{ news.homeTimeline }}" as="it" hint-placeholder-count="4">
+                <article class="ztl-item"><div class="ztl-date"><span class="ztl-dot"></span><span>{{ it.dateLabel }}</span><sc-if value="{{ it.pinned }}" hint-placeholder-val="{{ false }}"><b class="ztl-pick">★ Staff pick</b></sc-if></div>
+                  <div class="ztl-card"><div class="ztl-meta">{{ it.s }} · {{ it.when }}</div>
+                    <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" class="ztl-title">{{ it.t }}</a>
+                    <p class="znews-x ztl-x">{{ it.x }}</p>
+                    <div class="ztl-tags"><sc-for list="{{ it.tags }}" as="tg" hint-placeholder-count="2"><button onClick="{{ tg.pick }}" class="ztl-tag">{{ tg.l }}</button></sc-for></div>
+                    <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" class="ztl-orig">Read the original ↗</a>
+                  </div></article>
+              </sc-for>
+            </div>
+            <div class="ztl-ctrl"><button type="button" class="zcar-btn" data-ztl-step="-1" aria-label="Newer stories">←</button><button type="button" class="zcar-btn" data-ztl-step="1" aria-label="Older stories">→</button><span class="ztl-hint">Newest first. Swipe or use the arrows to go back in time.</span></div></div>
           </div>
         </div>
       </section>
@@ -754,7 +774,7 @@ window.__resources = {
                 <span style="font-weight:900;font-stretch:65%;font-size:64px;line-height:0.85;width:74px;">{{ w.day }}</span>
                 <span style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;width:90px;">{{ w.mon }} · Fri<br>No. {{ w.n }}</span>
                 <span style="flex:1 1 260px;font-weight:900;font-stretch:76%;font-size:clamp(24px,3vw,36px);line-height:0.95;text-transform:uppercase;">{{ w.title }}</span>
-                <span style="font-weight:900;font-size:30px;width:30px;text-align:center;">{{ w.icon }}</span>
+                <span class="zhc-icon">{{ w.icon }}</span>
               </button>
               <sc-if value="{{ w.open }}" hint-placeholder-val="{{ false }}">
                 <div style="border-top:3px solid #121212;padding:22px 20px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;background:#fff;">
@@ -939,7 +959,7 @@ window.__resources = {
                     <span style="display:flex;gap:6px;flex-wrap:wrap;">
                       <sc-for list="{{ f.tags }}" as="tg" hint-placeholder-count="2"><span style="font-family:'Space Mono',monospace;font-size:11.5px;border:1.5px {{ tg.bs }} #121212;background:{{ tg.bg }};padding:1px 6px;">{{ tg.l }}</span></sc-for>
                     </span>
-                    <span style="font-weight:900;font-size:26px;width:26px;text-align:center;">{{ f.icon }}</span>
+                    <span class="zhc-icon">{{ f.icon }}</span>
                   </button>
                   <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
                     <div style="border-top:3px solid #121212;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;">
@@ -2750,6 +2770,21 @@ window.__resources = {
               </select>
               <sc-if value="{{ news.filtered }}" hint-placeholder-val="{{ false }}"><button onClick="{{ news.clear }}" style="background:oklch(0.9 0.19 118);border:3px solid #121212;padding:9px 14px;font-weight:900;font-size:14px;text-transform:uppercase;">Clear filters ✕</button></sc-if>
             </div>
+<sc-if value="{{ news.hasTimeline }}" hint-placeholder-val="{{ true }}"><div class="ztl" role="region" aria-roledescription="carousel" aria-label="News timeline">
+            <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;margin-top:22px;">Timeline · follows your filters</div>
+            <div class="ztl-wrap"><div class="ztl-track" tabindex="0">
+              <sc-for list="{{ news.timeline }}" as="it" hint-placeholder-count="4">
+                <article class="ztl-item"><div class="ztl-date"><span class="ztl-dot"></span><span>{{ it.dateLabel }}</span><sc-if value="{{ it.pinned }}" hint-placeholder-val="{{ false }}"><b class="ztl-pick">★ Staff pick</b></sc-if></div>
+                  <div class="ztl-card"><div class="ztl-meta">{{ it.s }} · {{ it.when }}</div>
+                    <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" class="ztl-title">{{ it.t }}</a>
+                    <p class="znews-x ztl-x">{{ it.x }}</p>
+                    <div class="ztl-tags"><sc-for list="{{ it.tags }}" as="tg" hint-placeholder-count="2"><button onClick="{{ tg.pick }}" class="ztl-tag">{{ tg.l }}</button></sc-for></div>
+                    <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" class="ztl-orig">Read the original ↗</a>
+                  </div></article>
+              </sc-for>
+            </div>
+            <div class="ztl-ctrl"><button type="button" class="zcar-btn" data-ztl-step="-1" aria-label="Newer stories">←</button><button type="button" class="zcar-btn" data-ztl-step="1" aria-label="Older stories">→</button><span class="ztl-hint">Newest first. Swipe or use the arrows to go back in time.</span></div></div>
+          </div></sc-if>
             <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;margin-top:16px;">{{ news.countLabel }}</div>
             <div class="znews-grid" style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px;">
               <sc-for list="{{ news.items }}" as="it" hint-placeholder-count="6">
@@ -3691,7 +3726,9 @@ class Component extends DCLogic {
       const maxT = Math.max(1, ...tCounts.map(t => t.n));
       const topics = tCounts.map(t => { const sel = s.nTopic === t.l; return { label: t.l, n: t.n, pct: Math.round(t.n / maxT * 100), bg: sel ? PINK : s.nTopic ? "#bdb8ac" : INK, rowBg: sel ? ACID : "transparent", title: t.n + " stories about " + t.l, pick: () => this.setState({ nTopic: sel ? "" : t.l, nShow: 40 }) }; });
       const topicOf = l => NEWS_TOPICS.find(x => x[0] === l);
-      const item = i => { const lead = i.k.map(topicOf).find(Boolean); return { t: i.t, u: i.u, s: i.s, x: i.x, when: newsAgo(i.d, now), tags: i.k.map(l => ({ l, pick: () => { this.setState({ nTopic: l, nShow: 40 }); window.scrollTo({ top: 0, behavior: "smooth" }); } })), hasLearn: !!lead, learnLabel: lead ? lead[2] : "", learn: lead ? () => this.goto(lead[1]) : () => {} }; };
+      const item = i => { const lead = i.k.map(topicOf).find(Boolean); return { t: i.t, u: i.u, s: i.s, x: i.x, when: newsAgo(i.d, now), dateLabel: new Date(i.d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: new Date(i.d).getFullYear() === new Date(now).getFullYear() ? undefined : "numeric" }), pinned: !!i.pinned, tags: i.k.map(l => ({ l, pick: () => { this.setState({ nTopic: l, nShow: 40 }); window.scrollTo({ top: 0, behavior: "smooth" }); } })), hasLearn: !!lead, learnLabel: lead ? lead[2] : "", learn: lead ? () => this.goto(lead[1]) : () => {} }; };
+      const itemHome = i => ({ ...item(i), tags: i.k.map(l => ({ l, pick: () => { this.setState({ nTopic: l, nShow: 40 }); this.goto("news"); } })) });
+      const tlList = list.filter((x, idx) => idx < 24 || x.pinned).slice(0, 40), tlHome = all.filter((x, idx) => idx < 10 || x.pinned);
       const okN = srcs.filter(x => x.ok).length, top = tCounts[0];
       return { ...base,
         updated: "updated " + newsAgo(N.generated, now), srcCount: srcs.length,
@@ -3707,7 +3744,7 @@ class Component extends DCLogic {
         countLabel: list.length + (list.length === 1 ? " story" : " stories") + (s.nTopic ? " · " + s.nTopic : "") + (s.nDay ? " · " + fmt(new Date(dayRows.find(d => d.key === s.nDay).t)) : "") + (s.nSrc ? " · " + s.nSrc : ""),
         items: list.slice(0, s.nShow).map(item), hasMore: list.length > s.nShow, moreLabel: "Show " + Math.min(40, list.length - s.nShow) + " more", more: () => this.setState({ nShow: s.nShow + 40 }), empty: !list.length,
         srcList: srcs.map(x => x.name).join(", "),
-        hasHome: all.length > 0, home: all.slice(0, 3).map(item) };
+        hasHome: all.length > 0, home: all.slice(0, 3).map(item), timeline: tlList.map(item), hasTimeline: tlList.length > 0, homeTimeline: tlHome.map(itemHome) };
     })();
     // Workflow board: every step of an engagement by stage and owner, with progress for the project shown in the tracker.
     const wf = (() => {
@@ -4051,7 +4088,10 @@ class Component extends DCLogic {
       ].map(([t, dd, status, today], i) => ({ n: String(i + 1).padStart(2, "0"), t, d: dd, status, today, bg: status === "Piloting" ? ACID : status === "Researching" ? "#fff" : PINK })),
       drawer, lib, orgs, stack, calm, ai, social, phone, related, quiz, search,
       email, hand, form, needs,
-      homeCats: [...GUIDE_LIST, ["quiz", "Just me"]].map(([k, l]) => { const on = s.homeCat === k, n = PERSONAS.filter(x => GUIDE_OF[x.k] === k); return { label: l, sub: n.map(x => x.label).join(" \u00b7 "), icon: on ? "\u2212" : "+", bg: on ? INK : "#f3f0e8", color: on ? PAPER : INK, toggle: () => this.setState({ homeCat: on ? null : k }) }; }),
+      homeCats: [...GUIDE_LIST, ["quiz", "Just me"]].map(([k, l]) => { const on = s.homeCat === k, n = PERSONAS.filter(x => GUIDE_OF[x.k] === k); return { k, on, label: l, sub: n.map(x => x.label).join(" \u00b7 "), icon: on ? "\u2212" : "+", hint: on ? "Tap to close" : "Tap to open", bg: on ? INK : "#f3f0e8", color: on ? PAPER : INK,
+        toggle: () => { this.setState({ homeCat: on ? null : k }); if (!on && window.innerWidth <= 700) setTimeout(() => { const el = document.getElementById("hc-" + k); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 84, behavior: "smooth" }); }, 80); },
+        cta: k === "quiz" ? "Take the 5-minute quiz" : "Open the full guide", go: k === "calm" || k === "quiz" ? () => this.goto(k) : () => this.goto("guide", { guide: k, gSel: 0, gQuad: -1, gFlags: {} }),
+        items: PERSONAS.filter(x => GUIDE_OF[x.k] === k).map(x => ({ label: x.label, who: x.who, go: () => this.goto("needs", { persona: x.k, tech: x.techs[0] }) })) }; }),
       homeCat: (() => { const k = s.homeCat; if (!k) return { open: false, items: [] }; const l = ([...GUIDE_LIST, ["quiz", "Just me"]].find(g => g[0] === k) || [])[1]; return { open: true, label: l, cta: k === "quiz" ? "Take the 5-minute quiz" : "Open the full guide", go: k === "calm" || k === "quiz" ? () => this.goto(k) : () => this.goto("guide", { guide: k, gSel: 0, gQuad: -1, gFlags: {} }), items: PERSONAS.filter(x => GUIDE_OF[x.k] === k).map(x => ({ label: x.label, who: x.who, go: () => this.goto("needs", { persona: x.k, tech: x.techs[0] }) })) }; })(),
       homePersonas: PERSONAS.map(x => ({ label: x.label, go: () => this.goto("needs", { persona: x.k, tech: x.techs[0] }) })),
       explore: [

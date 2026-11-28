@@ -23,6 +23,12 @@
     if (t.hasAttribute("data-zcar-step")) go(car, current(car) + Number(t.getAttribute("data-zcar-step")));
     else { var k = Number(t.getAttribute("data-zcar-go")); go(car, k); car.querySelectorAll(".zcar-chip").forEach(function (c, j) { c.setAttribute("aria-pressed", j === k ? "true" : "false"); }); }
   });
+  // News timeline arrows: scroll the nearest .ztl track by most of its width.
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest("[data-ztl-step]"); if (!t) return;
+    var tr = t.closest(".ztl").querySelector(".ztl-track");
+    tr.scrollBy({ left: Number(t.getAttribute("data-ztl-step")) * tr.clientWidth * 0.85, behavior: "smooth" });
+  });
   var timer;
   document.addEventListener("scroll", function (e) {
     var tr = e.target; if (!tr.classList || !tr.classList.contains("zcar-track")) return;

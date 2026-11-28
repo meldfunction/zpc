@@ -49,8 +49,9 @@ jobs:
       - run: rm -rf design registration
       - name: Start from the published news.json
         # Keeps the tracker's history across deploys. Falls back to the committed copy.
+        # The cache-buster matters: without it the Pages CDN can hand back a stale copy and a push would undo the last refresh.
         run: |
-          if curl -fsSL "${{ steps.pages.outputs.base_url }}/news.json" -o /tmp/news.json \
+          if curl -fsSL -H "Cache-Control: no-cache" "${{ steps.pages.outputs.base_url }}/news.json?cb=$(date +%s)" -o /tmp/news.json \
              && python3 -c "import json,sys; json.load(open('/tmp/news.json'))['items']"; then
             mv /tmp/news.json news.json
           else
