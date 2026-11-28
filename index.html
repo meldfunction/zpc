@@ -3778,7 +3778,7 @@ class Component extends DCLogic {
     })();
     // Two doors: "simple" (five questions, three steps each) or "full" (everything). Chosen on first visit, remembered per device.
     const setMode = (m, stay) => { this.setState({ mode: m, simDoor: "" }); try { localStorage.setItem("zpc-mode", m); } catch (e) {} if (!stay && s.page !== "home") this.goto("home"); else if (!stay) window.scrollTo(0, 0); };
-    is.homeDoors = s.page === "home" && !s.mode; is.homeSimple = s.page === "home" && s.mode === "simple"; is.homeFull = s.page === "home" && s.mode === "full"; is.homeAbout = s.page === "home" && !!s.mode;
+    is.homeDoors = s.page === "home" && !s.mode; is.homeSimple = s.page === "home" && s.mode === "simple"; is.homeFull = s.page === "home" && s.mode === "full"; is.homeAbout = s.page === "home";
     const modeV = { pickSimple: () => setMode("simple"), pickFull: () => setMode("full"), stayFull: () => setMode("full", true), toggle: () => s.mode === "simple" ? setMode("full", true) : setMode("simple"),
       simpleBg: s.mode === "simple" ? ACID : "transparent", fullBg: s.mode === "full" ? ACID : "transparent",
       aria: s.mode === "simple" ? "Simple mode is on. Switch to the full site" : "Switch to simple mode",
