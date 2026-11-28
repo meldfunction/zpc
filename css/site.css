@@ -462,3 +462,25 @@ body { -webkit-tap-highlight-color: transparent; }
 .zcar-btn { width: 46px; height: 46px; border: 3px solid #121212; background: #fff; font-weight: 900; font-size: 20px; cursor: pointer; font-family: inherit; }
 .zcar-btn:hover { background: oklch(0.9 0.19 118); }
 @media (prefers-reduced-motion: reduce) { .zcar-track { scroll-behavior: auto; } }
+
+/* News timeline: a horizontal scroller, newest first. Cards link to the original story; tags filter the News page. */
+.ztl { margin-top: 18px; }
+.ztl-track { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x proximity; scroll-behavior: smooth; padding: 0 0 12px; scrollbar-width: thin; outline-offset: 3px; }
+.ztl-item { flex: 0 0 min(86%, 320px); scroll-snap-align: start; padding-right: 14px; display: flex; flex-direction: column; }
+.ztl-date { display: flex; align-items: center; gap: 8px; font-family: "Space Mono", monospace; font-size: 12.5px; font-weight: 700; text-transform: uppercase; position: relative; height: 32px; }
+.ztl-date::before { content: ""; position: absolute; left: 0; right: -14px; top: 50%; border-top: 3px solid #121212; z-index: 0; }
+.ztl-date > * { position: relative; z-index: 1; background: #f3f0e8; }
+.ztl-dot { width: 14px; height: 14px; border-radius: 50%; background: oklch(0.72 0.2 350); border: 3px solid #121212; padding: 0; }
+.ztl-pick { background: oklch(0.9 0.19 118) !important; border: 2px solid #121212; padding: 0 6px; font-size: 11px; }
+.ztl-card { border: 3px solid #121212; background: #fff; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; box-shadow: 4px 4px 0 #121212; margin-top: 6px; }
+.ztl-meta { font-family: "Space Mono", monospace; font-size: 11.5px; font-weight: 700; text-transform: uppercase; }
+.ztl-title { font-weight: 900; font-stretch: 85%; font-size: 18px; line-height: 1.15; color: #121212; }
+.ztl-x { font-size: 14px; line-height: 1.4; color: #3a3a3a; margin: 0; }
+.ztl-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 4px; }
+.ztl-tag { background: #fff; border: 1.5px dashed #121212; padding: 0 8px; font-family: "Space Mono", monospace; font-size: 11px; cursor: pointer; min-height: 28px; }
+.ztl-orig { align-self: flex-start; font-weight: 900; font-size: 13px; text-transform: uppercase; border-bottom: 2px solid #121212; color: #121212; text-decoration: none; padding: 6px 0 2px; }
+.ztl-ctrl { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.ztl-hint { font-size: 13px; }
+@media (hover: hover) and (pointer: fine) { .ztl-tag:hover { background: oklch(0.9 0.19 118); } .ztl-orig:hover { background: oklch(0.9 0.19 118); } }
+@media (prefers-reduced-motion: reduce) { .ztl-track { scroll-behavior: auto; } }
+@media (pointer: coarse) { .ztl-tag { min-height: 44px; padding: 0 12px; } .ztl-orig { padding: 12px 0 4px; } }
