@@ -502,3 +502,15 @@ button, [role="button"], a { touch-action: manipulation; }
   .zcar-chips::-webkit-scrollbar { display: none; }
   .zcar-chip { flex: none; white-space: nowrap; }
 }
+
+/* "Who are you?" cards: the +/- is a visible button, and on phones the details open right under the tapped card
+   (not below the whole stack, where they were off-screen and a tap looked like nothing happened). */
+.zhc-icon { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 2.5px solid currentColor; font-weight: 900; font-size: 22px; line-height: 1; }
+.zhc-hint { font-family: "Space Mono", monospace; font-size: 11.5px; font-weight: 700; text-transform: uppercase; opacity: 0.75; }
+.zhc-inline { display: none; }
+@media (max-width: 700px) {
+  .zhc-grid { grid-template-columns: 1fr !important; }
+  .zhc-wide { display: none !important; }
+  .zhc-inline { display: block; }
+  .zhc { scroll-margin-top: 84px; }
+}

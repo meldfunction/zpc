@@ -240,7 +240,7 @@ window.__resources = {
                 <button onClick="{{ dr.pick }}" aria-expanded="{{ dr.open }}" style="width:100%;background:none;border:none;text-align:left;padding:16px 18px;display:flex;gap:14px;align-items:center;">
                   <span style="flex:none;width:40px;height:40px;background:#121212;color:#f3f0e8;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;">{{ dr.n }}</span>
                   <span style="flex:1;font-weight:900;font-stretch:80%;font-size:clamp(20px,2.6vw,28px);line-height:1.05;text-transform:uppercase;">{{ dr.q }}</span>
-                  <span title="{{ dr.iconLabel }}" style="font-weight:900;font-size:26px;">{{ dr.icon }}</span>
+                  <span title="{{ dr.iconLabel }}" class="zhc-icon">{{ dr.icon }}</span>
                 </button>
                 <sc-if value="{{ dr.open }}" hint-placeholder-val="{{ false }}">
                   <div style="border-top:3px solid #121212;background:#fff;padding:18px;">
@@ -424,16 +424,29 @@ window.__resources = {
             <h2 style="font-weight:900;font-stretch:70%;text-transform:uppercase;font-size:clamp(40px,6vw,76px);line-height:0.9;">Who are you?</h2>
             <p style="font-family:'Space Mono',monospace;font-size:14px;max-width:360px;">Pick yours. See what you're up against and where we can help.</p>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:24px;">
+          <div class="zhc-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:24px;align-items:start;">
             <sc-for list="{{ homeCats }}" as="c" hint-placeholder-count="6">
-              <button onClick="{{ c.toggle }}" style="background:{{ c.bg }};color:{{ c.color }};border:3px solid #121212;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:110px;" style-hover="transform:translate(-2px,-2px);box-shadow:4px 4px 0 #121212">
-                <span style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;"><span style="font-weight:900;font-stretch:76%;font-size:22px;text-transform:uppercase;line-height:1;">{{ c.label }}</span><span style="font-weight:900;font-size:20px;">{{ c.icon }}</span></span>
+              <div id="hc-{{ c.k }}" class="zhc"><button onClick="{{ c.toggle }}" aria-expanded="{{ c.on }}" style="width:100%;background:{{ c.bg }};color:{{ c.color }};border:3px solid #121212;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:110px;" style-hover="transform:translate(-2px,-2px);box-shadow:4px 4px 0 #121212">
+                <span style="display:flex;justify-content:space-between;gap:8px;align-items:center;"><span style="font-weight:900;font-stretch:76%;font-size:22px;text-transform:uppercase;line-height:1;">{{ c.label }}</span><span class="zhc-icon">{{ c.icon }}</span></span>
                 <span style="font-size:14px;">{{ c.sub }}</span>
+                <span class="zhc-hint">{{ c.hint }}</span>
               </button>
+              <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><div class="zhc-inline"><div style="margin-top:8px;border:3px solid #121212;background:#f3f0e8;padding:16px 16px 16px 22px;position:relative;">
+              <span style="position:absolute;left:10px;top:16px;bottom:16px;border-left:3px dashed #121212;"></span>
+              <div style="font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;text-transform:uppercase;margin-bottom:10px;">{{ c.label }} ↓</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <sc-for list="{{ c.items }}" as="p" hint-placeholder-count="3">
+                  <button onClick="{{ p.go }}" style="background:#fff;border:2.5px solid #121212;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;margin-left:12px;" style-hover="background:oklch(0.9 0.19 118)">
+                    <span style="display:flex;flex-direction:column;"><span style="font-weight:900;font-stretch:80%;font-size:18px;text-transform:uppercase;">└ {{ p.label }}</span><span style="font-size:13.5px;">{{ p.who }}</span></span><span style="font-weight:900;">→</span>
+                  </button>
+                </sc-for>
+                <button onClick="{{ c.go }}" style="align-self:flex-start;margin-left:12px;background:#121212;color:#f3f0e8;border:none;padding:10px 16px;font-weight:900;font-size:14px;text-transform:uppercase;">{{ c.cta }} →</button>
+              </div>
+            </div></div></sc-if></div>
             </sc-for>
           </div>
           <sc-if value="{{ homeCat.open }}" hint-placeholder-val="{{ false }}">
-            <div style="margin-top:12px;border:3px solid #121212;background:#f3f0e8;padding:16px 16px 16px 22px;position:relative;">
+            <div class="zhc-wide" style="margin-top:12px;border:3px solid #121212;background:#f3f0e8;padding:16px 16px 16px 22px;position:relative;">
               <span style="position:absolute;left:10px;top:16px;bottom:16px;border-left:3px dashed #121212;"></span>
               <div style="font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;text-transform:uppercase;margin-bottom:10px;">{{ homeCat.label }} ↓</div>
               <div style="display:flex;flex-direction:column;gap:8px;">
@@ -761,7 +774,7 @@ window.__resources = {
                 <span style="font-weight:900;font-stretch:65%;font-size:64px;line-height:0.85;width:74px;">{{ w.day }}</span>
                 <span style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;width:90px;">{{ w.mon }} · Fri<br>No. {{ w.n }}</span>
                 <span style="flex:1 1 260px;font-weight:900;font-stretch:76%;font-size:clamp(24px,3vw,36px);line-height:0.95;text-transform:uppercase;">{{ w.title }}</span>
-                <span style="font-weight:900;font-size:30px;width:30px;text-align:center;">{{ w.icon }}</span>
+                <span class="zhc-icon">{{ w.icon }}</span>
               </button>
               <sc-if value="{{ w.open }}" hint-placeholder-val="{{ false }}">
                 <div style="border-top:3px solid #121212;padding:22px 20px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;background:#fff;">
@@ -946,7 +959,7 @@ window.__resources = {
                     <span style="display:flex;gap:6px;flex-wrap:wrap;">
                       <sc-for list="{{ f.tags }}" as="tg" hint-placeholder-count="2"><span style="font-family:'Space Mono',monospace;font-size:11.5px;border:1.5px {{ tg.bs }} #121212;background:{{ tg.bg }};padding:1px 6px;">{{ tg.l }}</span></sc-for>
                     </span>
-                    <span style="font-weight:900;font-size:26px;width:26px;text-align:center;">{{ f.icon }}</span>
+                    <span class="zhc-icon">{{ f.icon }}</span>
                   </button>
                   <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
                     <div style="border-top:3px solid #121212;padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;">
@@ -4075,7 +4088,10 @@ class Component extends DCLogic {
       ].map(([t, dd, status, today], i) => ({ n: String(i + 1).padStart(2, "0"), t, d: dd, status, today, bg: status === "Piloting" ? ACID : status === "Researching" ? "#fff" : PINK })),
       drawer, lib, orgs, stack, calm, ai, social, phone, related, quiz, search,
       email, hand, form, needs,
-      homeCats: [...GUIDE_LIST, ["quiz", "Just me"]].map(([k, l]) => { const on = s.homeCat === k, n = PERSONAS.filter(x => GUIDE_OF[x.k] === k); return { label: l, sub: n.map(x => x.label).join(" \u00b7 "), icon: on ? "\u2212" : "+", bg: on ? INK : "#f3f0e8", color: on ? PAPER : INK, toggle: () => this.setState({ homeCat: on ? null : k }) }; }),
+      homeCats: [...GUIDE_LIST, ["quiz", "Just me"]].map(([k, l]) => { const on = s.homeCat === k, n = PERSONAS.filter(x => GUIDE_OF[x.k] === k); return { k, on, label: l, sub: n.map(x => x.label).join(" \u00b7 "), icon: on ? "\u2212" : "+", hint: on ? "Tap to close" : "Tap to open", bg: on ? INK : "#f3f0e8", color: on ? PAPER : INK,
+        toggle: () => { this.setState({ homeCat: on ? null : k }); if (!on && window.innerWidth <= 700) setTimeout(() => { const el = document.getElementById("hc-" + k); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 84, behavior: "smooth" }); }, 80); },
+        cta: k === "quiz" ? "Take the 5-minute quiz" : "Open the full guide", go: k === "calm" || k === "quiz" ? () => this.goto(k) : () => this.goto("guide", { guide: k, gSel: 0, gQuad: -1, gFlags: {} }),
+        items: PERSONAS.filter(x => GUIDE_OF[x.k] === k).map(x => ({ label: x.label, who: x.who, go: () => this.goto("needs", { persona: x.k, tech: x.techs[0] }) })) }; }),
       homeCat: (() => { const k = s.homeCat; if (!k) return { open: false, items: [] }; const l = ([...GUIDE_LIST, ["quiz", "Just me"]].find(g => g[0] === k) || [])[1]; return { open: true, label: l, cta: k === "quiz" ? "Take the 5-minute quiz" : "Open the full guide", go: k === "calm" || k === "quiz" ? () => this.goto(k) : () => this.goto("guide", { guide: k, gSel: 0, gQuad: -1, gFlags: {} }), items: PERSONAS.filter(x => GUIDE_OF[x.k] === k).map(x => ({ label: x.label, who: x.who, go: () => this.goto("needs", { persona: x.k, tech: x.techs[0] }) })) }; })(),
       homePersonas: PERSONAS.map(x => ({ label: x.label, go: () => this.goto("needs", { persona: x.k, tech: x.techs[0] }) })),
       explore: [
