@@ -1579,8 +1579,11 @@
       const cls = "scp" + (n++).toString(36);
       const isPseudoElement = pseudo === "before" || pseudo === "after";
       const sel = isPseudoElement ? "." + cls + "::" + pseudo : "." + cls + ":" + pseudo;
+      // :hover only on devices that can really hover. On phones a tap fires :hover first, and iOS then swallows
+      // the click whenever hover restyles the button, so buttons looked dead until a second tap.
+      const rule = sel + "{" + (isPseudoElement ? css : importantify(css)) + "}";
       el.sheet.insertRule(
-        sel + "{" + (isPseudoElement ? css : importantify(css)) + "}",
+        pseudo === "hover" ? "@media (hover: hover) and (pointer: fine){" + rule + "}" : rule,
         el.sheet.cssRules.length
       );
       cache.set(k, cls);

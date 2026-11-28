@@ -462,3 +462,22 @@ body { -webkit-tap-highlight-color: transparent; }
 .zcar-btn { width: 46px; height: 46px; border: 3px solid #121212; background: #fff; font-weight: 900; font-size: 20px; cursor: pointer; font-family: inherit; }
 .zcar-btn:hover { background: oklch(0.9 0.19 118); }
 @media (prefers-reduced-motion: reduce) { .zcar-track { scroll-behavior: auto; } }
+
+/* Touch screens: taps fire instantly (no double-tap-to-zoom delay), and every control is a comfortable target. */
+button, [role="button"], a { touch-action: manipulation; }
+@media (pointer: coarse) {
+  main button, .zh button, .zb button { min-height: 44px; }
+  .zh-mode { min-height: 36px !important; }
+  .zcar-chip { min-height: 44px; }
+  .zc-p, .zcar-slide { max-width: 100%; }
+}
+@media (max-width: 480px) {
+  .zwhat { padding: 16px; box-shadow: 4px 4px 0 #121212; } .zwhat p { font-size: 16.5px; }
+  .zcar-slide { flex-basis: 88%; } .zcar-body { padding: 14px 14px 16px; }
+  .zc-p { box-shadow: 3px 3px 0 #121212; }
+}
+@media (max-width: 640px) {
+  .zcar-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .zcar-chips::-webkit-scrollbar { display: none; }
+  .zcar-chip { flex: none; white-space: nowrap; }
+}
