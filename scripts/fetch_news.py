@@ -153,11 +153,11 @@ def main():
         if i.get("s") in names and d and d >= cutoff:
             items.append({**i, "k": topics_for(i["t"], i.get("x", ""))})
     seen, uniq = set(), []
-    try:  # hand-picked stories from outlets without a feed (news-pinned.json); same DAYS window as everything else
+    try:  # hand-picked stories (news-pinned.json); exempt from the DAYS window
         with open(os.path.join(ROOT, "news-pinned.json"), encoding="utf-8") as f:
             for i in json.load(f).get("items", []):
                 d = parse_date(i.get("d", ""))
-                if d and d >= cutoff:
+                if d:  # pinned stories are hand-picked, so they stay however old they are
                     items.append({**i, "k": i.get("k") or topics_for(i["t"], i.get("x", ""))})
     except FileNotFoundError:
         pass
