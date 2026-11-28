@@ -36,7 +36,9 @@ The old page files (`education.html`, `about.html`, `tech-stack.html`, `security
 ├── index.html        # The site (template + page logic)
 ├── zpc-data.js       # Content: workshops, tools, fails, commons, library entries, guides
 ├── support.js        # Claude Design runtime (generated, do not edit)
-├── vendor/           # React 18.3.1, ReactDOM, Babel (same files and hashes as the unpkg versions)
+├── vendor/           # React 18.3.1, ReactDOM, Babel (same files and hashes as the unpkg versions), anime.js 3.2.2 (MIT, drives the About comic)
+├── comic.js          # Plays the before/after comic when it scrolls into view; off with reduced motion
+├── carousel.js       # Arrows + chips for the "Who we're here for" persona carousel (CSS scroll-snap does the swiping)
 ├── fonts/, css/fonts.css  # Archivo + Space Mono, self-hosted (SIL OFL)
 ├── img/              # Photos (see "Image credits")
 ├── news.json         # News tracker data (rebuilt daily by the Pages workflow)
