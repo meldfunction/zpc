@@ -185,6 +185,8 @@ window.__resources = {
         <div style="max-width:1240px;margin:0 auto;padding:48px 24px 56px;">
           <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;">Welcome to Zen Privacy Collective</div>
           <h1 style="font-weight:900;font-stretch:66%;text-transform:uppercase;font-size:clamp(54px,10vw,140px);line-height:0.86;margin-top:12px;">Pick a door.</h1>
+          <p style="font-size:21px;font-weight:700;max-width:680px;margin-top:16px;line-height:1.35;">Zen Privacy Collective teaches families, worker co-ops, organizers and anyone with people to protect how to stay safe from AI-powered scams, phishing, voice cloning, stalking and data harvesting. Pay-what-you-can workshops and plain-language guides. No panic, no jargon.</p>
+          <p style="font-size:18px;max-width:680px;margin-top:12px;line-height:1.4;">The hard part isn't one big hack. It's the everyday stuff: a scammer cloning a grandparent's voice, a kid's phone and apps that strangers can reach, photos and locations shared without a thought, accounts reused everywhere, and an ex or stalker who still has your passwords. Personal and family security is a pile of small gaps, and we help you close them one at a time.</p>
           <p style="font-size:19px;max-width:640px;margin-top:16px;">We have a lot here. You don't need all of it. Choose how much you want to see; you can switch any time from the top of the page.</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:30px;">
             <button onClick="{{ mode.pickSimple }}" style="text-align:left;background:oklch(0.9 0.19 118);border:3px solid #121212;box-shadow:8px 8px 0 #121212;padding:26px;display:flex;flex-direction:column;gap:12px;min-height:280px;" style-hover="transform:translate(-2px,-2px);box-shadow:10px 10px 0 #121212">
@@ -287,7 +289,7 @@ window.__resources = {
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;margin-top:44px;align-items:start;">
             <div>
               <p style="font-size:20px;line-height:1.45;max-width:560px;text-wrap:pretty;">AI can now write the perfect phishing email, clone a voice from a voicemail, and run a hacking campaign mostly by itself. We teach worker co-ops, mutual aid crews, organizers — and anyone with people to protect — how to keep each other safe.</p>
-              <p style="font-family:'Space Mono',monospace;font-size:14px;margin-top:16px;">No panic. No gatekeeping. Just practice.</p>
+              <p style="font-family:'Space Mono',monospace;font-size:14px;margin-top:16px;">No panic. No gatekeeping. Just practice. <button onClick="{{ go.mission }}" style="background:none;border:none;border-bottom:2px solid #121212;padding:0;font-family:inherit;font-weight:700;font-size:inherit;">What we believe →</button></p>
               <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;">
                 <button onClick="{{ go.book }}" style="background:#121212;color:#f3f0e8;border:3px solid #121212;padding:14px 22px;font-weight:900;font-stretch:85%;font-size:17px;text-transform:uppercase;box-shadow:5px 5px 0 oklch(0.72 0.2 350);" style-hover="transform:translate(-2px,-2px);box-shadow:7px 7px 0 oklch(0.72 0.2 350)">Book a workshop seat</button>
                 <button onClick="{{ go.quiz }}" style="background:#fff;border:3px solid #121212;padding:14px 22px;font-weight:900;font-stretch:85%;font-size:17px;text-transform:uppercase;" style-hover="background:oklch(0.9 0.19 118)">Take the 5-minute quiz →</button>
@@ -498,6 +500,30 @@ window.__resources = {
             <p style="font-size:17px;margin-top:10px;max-width:620px;">Ask a local nonprofit to sponsor a session with our ready-made email. They fund it, we show up, your neighbors pay what they can.</p>
           </div>
           <button onClick="{{ go.bring }}" style="background:#121212;color:#f3f0e8;border:3px solid #121212;padding:14px 22px;font-weight:900;font-stretch:85%;font-size:17px;text-transform:uppercase;box-shadow:5px 5px 0 oklch(0.72 0.2 350);" style-hover="transform:translate(-2px,-2px);box-shadow:7px 7px 0 oklch(0.72 0.2 350)">Get the email →</button>
+        </div>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{ is.homeAbout }}" hint-placeholder-val="{{ true }}">
+      <section id="about-us" data-screen-label="About us" style="border-bottom:3px solid #121212;background:#fff;scroll-margin-top:70px;">
+        <div style="max-width:1240px;margin:0 auto;padding:64px 24px;">
+          <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;margin-bottom:10px;">About us · Our mission</div>
+          <h2 style="font-weight:900;font-stretch:66%;text-transform:uppercase;font-size:clamp(44px,7vw,96px);line-height:0.86;max-width:1000px;">Make privacy a shared practice, <span style="background:oklch(0.9 0.19 118);padding:0 0.06em;">not a private luxury.</span></h2>
+          <p style="font-size:20px;max-width:780px;margin-top:20px;line-height:1.45;">Zen Privacy Collective is a worker-self-directed, pay-what-you-can collective. We exist to protect human dignity in a world built to watch. Families, worker co-ops, organizers and anyone with people to protect face the same pile of small gaps: scams that sound like someone you love, kids' devices strangers can reach, accounts reused everywhere. We close those gaps together, one practical step at a time.</p>
+          <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;margin-top:40px;">We believe</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:14px;">
+            <div style="border-left:5px solid #121212;padding-left:14px;"><strong style="font-size:18px;">Privacy is normal.</strong><p style="font-size:15.5px;margin-top:4px;">Envelopes, not masks. You wouldn't send all your mail on a postcard, and you shouldn't have to justify wanting an envelope.</p></div>
+            <div style="border-left:5px solid #121212;padding-left:14px;"><strong style="font-size:18px;">Safety is something we do together.</strong><p style="font-size:15.5px;margin-top:4px;">Your gap is your family's gap and your group's gap. Privacy is mutual aid.</p></div>
+            <div style="border-left:5px solid #121212;padding-left:14px;"><strong style="font-size:18px;">Appropriate paranoia beats panic.</strong><p style="font-size:15.5px;margin-top:4px;">Match protection to real risk. Panic helps attackers, not you.</p></div>
+            <div style="border-left:5px solid #121212;padding-left:14px;"><strong style="font-size:18px;">The best habit is the one you'll keep.</strong><p style="font-size:15.5px;margin-top:4px;">Small, low-friction steps people actually repeat beat perfect setups nobody uses.</p></div>
+            <div style="border-left:5px solid #121212;padding-left:14px;"><strong style="font-size:18px;">Nobody gets turned away.</strong><p style="font-size:15.5px;margin-top:4px;">Pay what you can, no gatekeeping, no jargon. Education should never depend on your budget.</p></div>
+            <div style="border-left:5px solid #121212;padding-left:14px;"><strong style="font-size:18px;">Tools should be held in common.</strong><p style="font-size:15.5px;margin-top:4px;">Open, community-governed tools and collective action make surveillance costly, so no one stands alone.</p></div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;">
+            <button onClick="{{ go.book }}" style="background:#121212;color:#f3f0e8;border:3px solid #121212;padding:14px 22px;font-weight:900;font-stretch:85%;font-size:17px;text-transform:uppercase;box-shadow:5px 5px 0 oklch(0.72 0.2 350);">Book a workshop seat</button>
+            <button onClick="{{ go.about }}" style="background:#fff;border:3px solid #121212;padding:14px 22px;font-weight:900;font-stretch:85%;font-size:17px;text-transform:uppercase;" style-hover="background:oklch(0.9 0.19 118)">How we think about risk →</button>
+            <button onClick="{{ go.future }}" style="background:#fff;border:3px solid #121212;padding:14px 22px;font-weight:900;font-stretch:85%;font-size:17px;text-transform:uppercase;" style-hover="background:oklch(0.9 0.19 118)">Where we're headed →</button>
+          </div>
         </div>
       </section>
     </sc-if>
@@ -2830,7 +2856,7 @@ const PAGES = [
   ["learn", "Learn", ["workshops", "calendar", "library", "stack", "phone", "fails", "ai", "social", "problem", "quiz", "news"]],
   ["guides", "Guides", ["needs", "guide", "calm"]],
   ["tools", "Tools", ["tools", "commons"]],
-  ["about", "About", ["about", "members", "services", "projects", "bring", "orgs", "future"]]
+  ["about", "Our work", ["about", "members", "services", "projects", "bring", "orgs", "future"]]
 ];
 const LAYERS = [
   { n: 7, name: "What the world can see", short: "Public", eg: ["People-search sites", "Social posts", "Photos", "Cameras"], q: "What can a stranger find about you in ten minutes?", osi: "Beyond OSI \u00b7 open-source intelligence (OSINT)", risks: ["Data-broker lookup", "Social & photo scraping", "License-plate readers", "Facial recognition"], protect: ["Opt out of people-search sites", "Strip photo metadata", "Lock down profiles"], tools: ["California DROP", "Permission Slip", "mat2 / ExifTool"], pri: "High", color: "oklch(0.72 0.2 350)" },
@@ -3034,7 +3060,7 @@ const RELATED = {
 };
 const PAGE_META = { projects: ["Project tracker", "Example projects in flight, stage by stage"], members: ["Member directory", "Chapters in Dorchester, Richmond, DC, LA, Portland, and Austin"], calendar: ["Calendar", "Workshops, clinics, and community nights, month by month"], news: ["News tracker", "Privacy & security headlines, sorted by topic"], future: ["Future vision", "What we\u2019re building toward"], problem: ["The problem", "Four angles, calmly explained"], guide: ["Guides", "Advice by who you are"], quiz: ["The 5-minute quiz", "Your privacy score + right-sized paranoia"], home: ["Home", "The short version"], needs: ["Who we help", "Profiles + the Open Doors Matrix"], stack: ["Your tech stack", "Seven layers, one bad Tuesday"], phone: ["Your phone", "iOS & Android settings, in ten minutes"], social: ["Social, face & voice", "Where's your invisibility cloak?"], about: ["About", "Your attack surface, rogue AI, and us"], workshops: ["Workshops", "Five Fridays, pay what you can"], library: ["Library", "Key concepts, wiki-style"], services: ["Hire us", "Accompaniment, audits, trainings"], tools: ["Tool shelf", "Software we actually trust"], fails: ["Common fails", "18 everyday mistakes and fixes"], commons: ["The Commons", "Kits, everyday carry, phones, gear"], orgs: ["Solidarity", "Orgs we learn from and back"], bring: ["Bring us to your city", "Email template + raise your hand"], calm: ["Families & calm tech", "Research, the family stack, warning signs"], ai: ["AI & Moloch", "Our stance on AI"], book: ["Book", "Seats, sessions, teaching, kits"] };
 const DRAWER = [
-  ["Start", [["home","Home","The short version"],["quiz","The 5-minute quiz","Your privacy score + right-sized paranoia"]]],
+  ["Start", [["home","Home","The short version"],["mission","About us","Our mission and what we believe"],["quiz","The 5-minute quiz","Your privacy score + right-sized paranoia"]]],
   ["Learn", [["workshops","Workshops","Five Fridays, pay what you can"],["calendar","Calendar","Every event, month by month"],["problem","The problem","Four angles, calmly explained"],["stack","Your tech stack","Seven layers, one bad Tuesday"],["phone","Your phone","iOS & Android settings, in ten minutes"],["social","Social, face & voice","Lock down accounts; mask your likeness"],["ai","AI & Moloch","Our stance, and how not to get eaten"],["news","News tracker","Privacy & security headlines, sorted by topic"],["fails","Common fails","18 everyday mistakes and fixes"],["library","Library","Key concepts, wiki-style"]]],
   ["Guides", [["needs","Who we help","Profiles + the Open Doors Matrix"],["calm","Families & caregivers","Kids, elders, students"],["g_orgs","Organizations","Co-ops, nonprofits, tech teams"],["g_networks","Networks & movements","Mutual aid, organizers, labor"],["g_pros","Professionals","Journalists, researchers, healthcare"],["g_atrisk","People being targeted","Survivors, immigrant communities"]]],
   ["Tools", [["tools","Tool shelf","Software we actually trust"],["commons","The Commons","Kits, everyday carry, phones, gear"]]],
@@ -3248,7 +3274,9 @@ class Component extends DCLogic {
     let p = hashPage();
     if (!p && !location.hash) { try { const saved = localStorage.getItem("zpc-page"); if (ZPC_PAGES.includes(saved) && saved !== "guide") p = { page: saved }; } catch (e) {} }
     this.setState(p || { page: this.props.startPage || "home" });
+    if (location.hash === "#about-us") setTimeout(() => this.goAnchor("about-us"), 400);
     this.onHash = () => {
+      if (location.hash === "#about-us") { this.goAnchor("about-us"); return; }
       const h = hashPage() || { page: "home" };
       if (h.page !== this.state.page || (h.guide && h.guide !== this.state.guide)) {
         this.setState({ ...h, ...(h.guide ? { gSel: 0, gQuad: -1, gFlags: {} } : {}), drawer: false, searchOpen: false });
@@ -3277,6 +3305,11 @@ class Component extends DCLogic {
     const target = page === "guide" ? "guide/" + ((extra && extra.guide) || this.state.guide) : page;
     if (decodeURIComponent(location.hash.slice(1)) !== target) { try { history.pushState(null, "", page === "home" ? location.pathname + location.search : "#" + target); } catch (e) {} }
     window.scrollTo(0, 0);
+  }
+  goAnchor(id) {
+    const run = () => { const el = document.getElementById(id); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: "smooth" }); };
+    if (this.state.page !== "home") { this.goto("home"); setTimeout(run, 80); } else run();
+    try { history.replaceState(null, "", location.pathname + location.search + "#" + id); } catch (e) {}
   }
   book(type, session) { this.goto("book", { form: { ...this.state.form, type, session: session || this.state.form.session, sent: false } }); }
   setForm(patch) { this.setState(s => ({ form: { ...s.form, ...patch } })); }
@@ -3309,6 +3342,7 @@ class Component extends DCLogic {
     const s = this.state, d = s.data || {};
     const go = {};
     ["home","book","services","about","fails","workshops","commons","tools","bring","needs","library","orgs","stack","calm","ai","social","phone","quiz","problem","future","news","calendar","members","projects"].forEach(p => go[p] = () => this.goto(p));
+    go.mission = () => this.goAnchor("about-us");
     const openGuide = k => k === "calm" || k === "quiz" ? this.goto(k) : this.goto("guide", { guide: k, gSel: 0, gQuad: -1, gFlags: {} });
     GUIDE_LIST.forEach(([k]) => go["g_" + k] = () => openGuide(k));
     go.bringTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3487,7 +3521,7 @@ class Component extends DCLogic {
 
     const sec = { home: s.page === "home" ? "page" : undefined, book: s.page === "book" ? "page" : undefined };
     PAGES.forEach(([k, , pages]) => { sec[k] = pages.includes(s.page) ? "page" : undefined; });
-    const nav = PAGES.map(([k, label, pages]) => ({ label, go: go[pages[0]], cur: sec[k] }));
+    const nav = [...PAGES.map(([k, label, pages]) => ({ label, go: go[pages[0]], cur: sec[k] })), { label: "About us", go: go.mission, cur: undefined }];
 
     const w = WORRIES[s.worry];
     const worries = Object.entries(WORRIES).map(([k, v]) => ({ label: v.label, pick: () => this.setState({ worry: k }), bg: s.worry === k ? INK : "#fff", color: s.worry === k ? PAPER : INK }));
@@ -3744,12 +3778,12 @@ class Component extends DCLogic {
     })();
     // Two doors: "simple" (five questions, three steps each) or "full" (everything). Chosen on first visit, remembered per device.
     const setMode = (m, stay) => { this.setState({ mode: m, simDoor: "" }); try { localStorage.setItem("zpc-mode", m); } catch (e) {} if (!stay && s.page !== "home") this.goto("home"); else if (!stay) window.scrollTo(0, 0); };
-    is.homeDoors = s.page === "home" && !s.mode; is.homeSimple = s.page === "home" && s.mode === "simple"; is.homeFull = s.page === "home" && s.mode === "full";
+    is.homeDoors = s.page === "home" && !s.mode; is.homeSimple = s.page === "home" && s.mode === "simple"; is.homeFull = s.page === "home" && s.mode === "full"; is.homeAbout = s.page === "home" && !!s.mode;
     const modeV = { pickSimple: () => setMode("simple"), pickFull: () => setMode("full"), stayFull: () => setMode("full", true), toggle: () => s.mode === "simple" ? setMode("full", true) : setMode("simple"),
       simpleBg: s.mode === "simple" ? ACID : "transparent", fullBg: s.mode === "full" ? ACID : "transparent",
       aria: s.mode === "simple" ? "Simple mode is on. Switch to the full site" : "Switch to simple mode",
       banner: s.mode === "simple" && s.page !== "home" };
-    const navV = s.mode === "simple" ? [["Workshops", "workshops"], ["Calendar", "calendar"], ["Get help", "book"]].map(([label, k]) => ({ label, go: go[k], cur: s.page === k ? "page" : undefined })) : nav;
+    const navV = s.mode === "simple" ? [["Workshops", "workshops"], ["Calendar", "calendar"], ["About us", "mission"], ["Get help", "book"]].map(([label, k]) => ({ label, go: go[k], cur: s.page === k ? "page" : undefined })) : nav;
     const simple = (() => {
       const today = new Date(); today.setHours(0, 0, 0, 0);
       const EV = d.events || [];
