@@ -434,3 +434,31 @@ body { -webkit-tap-highlight-color: transparent; }
 .zc text { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 14px; fill: #121212; }
 .zc text.mono { font-family: "Space Mono", monospace; font-size: 11px; font-weight: 700; }
 .zc .zc-b, .zc .zc-ring, .zc .zc-tick { transform-box: fill-box; transform-origin: center; }
+
+/* Persona carousel (About us) and the "What is ZPC / Our approach" call-outs. Swipeable with plain CSS scroll-snap; carousel.js adds the arrows and chips. */
+.zwhat { margin-top: 28px; border: 3px solid #121212; background: oklch(0.9 0.19 118); padding: 20px 22px; max-width: 980px; box-shadow: 6px 6px 0 #121212; }
+.zwhat-h { font-family: "Space Mono", monospace; font-size: 13px; font-weight: 700; text-transform: uppercase; margin-bottom: 8px; }
+.zwhat p { font-size: 18px; line-height: 1.45; margin: 0; } .zwhat .zwhat-s { font-size: 16px; margin-top: 8px; }
+.zapp { margin-top: 36px; } .zapp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0; border: 3px solid #121212; margin-top: 10px; background: #fff; }
+.zapp-grid > div { padding: 18px 20px; border-right: 3px solid #121212; margin-right: -3px; border-bottom: 3px solid #121212; margin-bottom: -3px; } .zapp-grid b { font-size: 17px; } .zapp-grid p { font-size: 15.5px; line-height: 1.4; margin: 6px 0 0; }
+.zcar { margin-top: 44px; }
+.zcar-title { font-weight: 900; font-stretch: 66%; text-transform: uppercase; font-size: clamp(34px, 5vw, 60px); line-height: 0.9; margin: 8px 0 0; }
+.zcar-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.zcar-chip { background: #fff; border: 2px solid #121212; padding: 6px 12px; font-weight: 800; font-size: 14px; cursor: pointer; font-family: inherit; }
+.zcar-chip[aria-pressed="true"] { background: #121212; color: #f3f0e8; }
+.zcar-wrap { position: relative; margin-top: 16px; }
+.zcar-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 0 6px 12px 0; outline-offset: 3px; scrollbar-width: thin; }
+.zcar-slide { flex: 0 0 min(92%, 640px); scroll-snap-align: start; border: 3px solid #121212; background: #fff; box-shadow: 6px 6px 0 #121212; display: flex; flex-direction: column; }
+.zcar-top { border-bottom: 3px solid #121212; padding: 8px 16px; font-family: "Space Mono", monospace; font-size: 12.5px; font-weight: 700; text-transform: uppercase; }
+.zcar-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.zcar-body h3 { font-weight: 900; font-stretch: 72%; text-transform: uppercase; font-size: clamp(28px, 3.6vw, 40px); line-height: 0.95; margin: 0; }
+.zcar-who { font-size: 16.5px; margin: 8px 0 0; line-height: 1.4; }
+.zcar-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 18px; margin-top: 16px; }
+.zcar-h { font-family: "Space Mono", monospace; font-size: 12px; font-weight: 700; text-transform: uppercase; border-bottom: 2px solid #121212; padding-bottom: 4px; }
+.zcar-cols ul { margin: 8px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.35; } .zcar-cols li { margin-bottom: 5px; }
+.zcar-cta { margin-top: auto; align-self: flex-start; background: #121212; color: #f3f0e8; border: 3px solid #121212; padding: 10px 16px; font-weight: 900; font-size: 14px; text-transform: uppercase; cursor: pointer; margin-top: 18px; font-family: inherit; }
+.zcar-cta:hover { background: oklch(0.72 0.2 350); color: #121212; }
+.zcar-ctrl { display: flex; gap: 8px; margin-top: 10px; }
+.zcar-btn { width: 46px; height: 46px; border: 3px solid #121212; background: #fff; font-weight: 900; font-size: 20px; cursor: pointer; font-family: inherit; }
+.zcar-btn:hover { background: oklch(0.9 0.19 118); }
+@media (prefers-reduced-motion: reduce) { .zcar-track { scroll-behavior: auto; } }
