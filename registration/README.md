@@ -22,7 +22,8 @@ ZPC's own booking service. No Pretix and no server to maintain: one Cloudflare W
 ```
 src/index.js                     the Worker (API, cancel pages, organizer page, daily cleanup)
 migrations/0001_init.sql         tables
-migrations/0002_fall_2026.sql    the five fall sessions (ws-1 … ws-5, matching zpc-data.js)
+migrations/0002_fall_2026.sql    the five fall sessions (ws-1 … ws-5)
+migrations/0003_winter_2027.sql the five winter sessions (ws-w27-1 … ws-w27-5, the `sid` values in zpc-data.js)
 test/run.mjs                     20 end-to-end tests against a local Worker + local database
 wrangler.toml                    config (allowed sites, retention, cron)
 ```
@@ -75,7 +76,7 @@ Then:
 ## Running it
 
 - **Who's coming:** open `https://<worker>/admin` and log in with any username and the `ADMIN_PASSWORD`.
-- **New session:** add a migration, for example `migrations/0003_winter_2027.sql` with `INSERT INTO sessions …`, then run `npx wrangler d1 migrations apply zpc-registration --remote`. Use ids `ws-<n>` that match the workshop numbers in `zpc-data.js`.
+- **New session:** add a migration, for example `migrations/0003_winter_2027.sql` with `INSERT INTO sessions …`, then run `npx wrangler d1 migrations apply zpc-registration --remote`. Give each workshop in `zpc-data.js` a matching `sid` (the winter series uses `ws-w27-<n>`); without one the site falls back to `ws-<n>`.
 - **Change capacity or close a session:**
   `npx wrangler d1 execute zpc-registration --remote --command "UPDATE sessions SET room_capacity = 25 WHERE id = 'ws-3'"`
   Use `SET open = 0` to close a session.
