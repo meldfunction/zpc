@@ -709,7 +709,7 @@ window.__resources = {
     <sc-if value="{{ is.workshops }}" hint-placeholder-val="{{ false }}">
       <section data-screen-label="Workshops" style="border-bottom:3px solid #121212;">
         <div style="max-width:1240px;margin:0 auto;padding:56px 24px 48px;">
-          <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;">Learn with us · Fall series 2026</div>
+          <div style="font-family:'Space Mono',monospace;font-size:13px;font-weight:700;text-transform:uppercase;">Learn with us · Winter series 2027</div>
           <h1 style="font-weight:900;font-stretch:68%;text-transform:uppercase;font-size:clamp(56px,10vw,140px);line-height:0.86;margin-top:12px;">Five Fridays.<br><span style="background:oklch(0.9 0.19 118);padding:0 0.06em;">Zero panic.</span></h1>
           <p style="font-size:19px;max-width:640px;margin-top:22px;">Hands-on workshops that turn privacy knowledge into practice. Each stands alone; together they take your group from personal hygiene to shared governance. Everyone leaves with a take-home playbook.</p>
           <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;">
@@ -3566,7 +3566,7 @@ class Component extends DCLogic {
       notSent: !f.sent, sent: f.sent, isWorkshop: f.type === "workshop",
       types: TYPES.map(([k, l]) => ({ label: l, pick: () => this.setForm({ type: k }), bg: f.type === k ? INK : "#fff", color: f.type === k ? PAPER : INK })),
       sessions: ws.map(x => {
-        const z = (s.seats || {})["ws-" + x.n];
+        const z = (s.seats || {})[x.sid || "ws-" + x.n];
         const seats = !z ? "" : !z.open ? "Closed" : f.mode === "online" ? (z.online_left == null || z.online_left > 0 ? "Online: open" : "Online: full, waitlist")
           : z.room_left > 0 ? z.room_left + " left in the room" : "Room full: waitlist";
         return { label: x.title, d: x.mon + " " + x.day, seats, pick: () => this.setForm({ session: x.n }), bg: f.session === x.n ? ACID : "#fff" };
@@ -3586,7 +3586,7 @@ class Component extends DCLogic {
           if (!f.name.trim() || !f.contact.trim()) { this.setForm({ err: "Add a name and a way to reach you (email or Signal), then try again." }); return; }
           this.setForm({ busy: true, err: "" });
           fetch(ZPC_REG_API + "/api/register", { method: "POST", headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ session: "ws-" + x.n, mode: f.mode === "online" ? "online" : "room", name: f.name, contact: f.contact, needs, note: f.note }) })  // pay amount deliberately not sent: privacy.html promises it is never recorded against a name
+            body: JSON.stringify({ session: x.sid || "ws-" + x.n, mode: f.mode === "online" ? "online" : "room", name: f.name, contact: f.contact, needs, note: f.note }) })  // pay amount deliberately not sent: privacy.html promises it is never recorded against a name
             .then(r => r.json().then(j => ({ r, j })))
             .then(({ r, j }) => {
               if (r.ok) { this.setForm({ busy: false, sent: true, res: j }); this.loadSeats(); return; }
