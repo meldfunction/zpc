@@ -2863,6 +2863,7 @@ window.__resources = {
               <div style="font-weight:900;font-stretch:66%;font-size:80px;line-height:0.85;text-transform:uppercase;">{{ form.head }}</div>
               <p style="font-size:18px;margin-top:16px;">{{ form.confirm }}</p>
               <sc-if value="{{ form.cancelUrl }}" hint-placeholder-val="{{ false }}"><p style="font-size:15px;margin-top:12px;background:#fff;border:2px solid #121212;padding:10px 12px;">Can't make it? <a href="{{ form.cancelUrl }}" rel="noopener">Cancel your seat with this private link</a>. Save or bookmark it now: it only works for you, and we can't show it again.</p></sc-if>
+              <sc-if value="{{ form.payUrl }}" hint-placeholder-val="{{ false }}"><p style="font-size:15px;margin-top:12px;">Want to chip in? Pay what you can, now or any time, on <a href="{{ form.payUrl }}" rel="noopener">our Givebutter page</a>. It is optional and Givebutter handles the payment.</p></sc-if>
               <p style="font-size:15px;margin-top:12px;">While you wait: turn on MFA for your email. It resets everything else.</p>
               <button onClick="{{ form.reset }}" style="margin-top:20px;background:#121212;color:#f3f0e8;border:none;padding:12px 18px;font-weight:900;font-size:14px;text-transform:uppercase;">Book something else</button>
             </div>
@@ -2908,6 +2909,9 @@ const ZPC_INBOX = "hello@zenxyprivacy.org";
 // Workshop booking service (registration/ in this repo, a Cloudflare Worker). Empty = bookings go by email instead.
 // After deploying, set this to the Worker's address, e.g. "https://zpc-registration.<account>.workers.dev".
 const ZPC_REG_API = "https://zpc-registration.bk-c5b.workers.dev";
+// Optional "pay what you can" link shown after a booking. TEMPORARY: this is the Reclaim Work Givebutter campaign;
+// replace it with a ZPC campaign when there is one. Empty string hides the link.
+const ZPC_PAY_URL = "https://givebutter.com/untitled-campaign-spqjxo";
 const zpcMail = (subject, lines) => { try { window.location.href = "mailto:" + ZPC_INBOX + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.filter(Boolean).join("\n")); } catch (e) {} };
 // News tracker: news.json is built from RSS feeds by scripts/fetch_news.py in the Pages workflow.
 // Topic names must match TOPICS in that script; each points at the ZPC page that helps.
@@ -3665,6 +3669,7 @@ class Component extends DCLogic {
       reset: () => this.setForm({ sent: false, res: null, err: "" }),
       head: f.res ? (f.res.status === "waitlist" ? "On the waitlist." : "You're in.") : "Almost in.",
       cancelUrl: f.res && f.res.cancel_url ? f.res.cancel_url : "",
+      payUrl: f.res ? ZPC_PAY_URL : "",
       confirm: (() => {
         const x = ws.find(y => y.n === f.session), r = f.res, where = f.mode === "online" ? "online" : "in the room";
         if (r && x && r.status === "waitlist") return `That session is full ${where}, so you're number ${r.position || "?"} on the waitlist for ${x.title} on ${x.date}. If a seat opens, it's yours automatically and a real human will tell you at ${f.contact}. Booking reference: ${r.ref}.`;
