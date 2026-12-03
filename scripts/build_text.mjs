@@ -35,7 +35,7 @@ h(`<p class="eyebrow">Text version · no JavaScript needed</p>
 <nav class="box" aria-label="On this page"><strong>On this page:</strong> <a href="#workshops">Workshops</a> · <a href="#calendar">Calendar</a> · <a href="#members">Chapters</a> · <a href="#projects">Projects</a> · <a href="#book">How to book</a> · <a href="#news">Headlines</a> · <a href="#fails">Common fails</a> · <a href="#tools">Tools</a> · <a href="#commons">Gear</a> · <a href="#library">Library</a></nav>`);
 
 h(`<h2 id="workshops">Workshops: five Fridays, zero panic</h2>
-<p>Fridays, 6:30–8 PM ET, in person and online. 20 seats per room. Pay what you can; no one turned away. ASL interpretation and childcare on request.</p>`);
+<p>Fridays, 6:30–8 PM ET, in person and online. 20 seats per room. Pay what you can; no one turned away. ASL interpretation on request.</p>`);
 for (const w of ws) {
   h(`<h3>${esc(w.date)}: Workshop ${w.n}, ${esc(w.title)}${w.tag ? " (" + esc(w.tag) + ")" : ""}</h3>
 <p>${esc(w.blurb)}</p>
@@ -81,7 +81,7 @@ h(`<h3>How a project works, step by step</h3>`);
 });
 
 h(`<h2 id="book">How to book</h2>
-<p>Email <a href="mailto:hello@zenxyprivacy.org?subject=Workshop%20seat">hello@zenxyprivacy.org</a> with the session you want, in person or online, a name (a nickname is fine), and any access needs (ASL, captions, childcare, anything else). Pay what you can: suggested $10, $25, or $50, or nothing. Nobody checks.</p>
+<p>Email <a href="mailto:hello@zenxyprivacy.org?subject=Workshop%20seat">hello@zenxyprivacy.org</a> with the session you want, in person or online, a name (a nickname is fine), and any access needs (ASL, captions, anything else). Pay what you can: suggested $10, $25, or $50, or nothing. Nobody checks.</p>
 <p>Want a session for your group, or to bring us to your city? <a href="mailto:hello@zenxyprivacy.org?subject=Session%20for%20my%20group">Email us</a> with your city and group.</p>`);
 
 const items = (news.items || []).slice(0, 30);

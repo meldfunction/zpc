@@ -6,7 +6,7 @@ ZPC's own booking service. No Pretix and no server to maintain: one Cloudflare W
 - Seat limits per session: 20 in the room, online unlimited by default (both adjustable per session).
 - Waitlist: when the room is full, people join a waitlist. When someone cancels, the next person moves up automatically.
 - Private cancel link for each person. It opens a confirm page, so link previews in chat apps can't cancel by accident.
-- Organizer page (`/admin`, password protected): who's coming, access needs (ASL, childcare), pay-what-you-can pledges, CSV export, delete. People who moved up from the waitlist are flagged "moved up: tell them" until someone clicks **Told them**.
+- Organizer page (`/admin`, password protected): who's coming, access needs (ASL), pay-what-you-can pledges, CSV export, delete. People who moved up from the waitlist are flagged "moved up: tell them" until someone clicks **Told them**.
 - Deletes every booking **90 days after its session**, daily, to match the privacy policy.
 - Abuse limit: 10 bookings per connection per day, counted with a salted daily hash. **No IP addresses are stored.** Cancel tokens are stored only as hashes.
 - Nothing is sent to any third party.

@@ -728,7 +728,7 @@ window.__resources = {
           </div>
           <div style="border:3px solid #121212;padding:24px;background:oklch(0.9 0.19 118);">
             <h3 style="font-weight:900;font-stretch:75%;font-size:32px;text-transform:uppercase;line-height:1;">Access is the point</h3>
-            <p style="font-size:16px;margin-top:12px;">Pay what you can — no one turned away for lack of funds. Childcare and ASL interpretation on request. Tell us what else you need when you book.</p>
+            <p style="font-size:16px;margin-top:12px;">Pay what you can — no one turned away for lack of funds. ASL interpretation on request. Tell us what else you need when you book.</p>
           </div>
           <div style="border:3px solid #121212;padding:24px;background:#fff;">
             <h3 style="font-weight:900;font-stretch:75%;font-size:32px;text-transform:uppercase;line-height:1;">Know this stuff?</h3>
@@ -3515,7 +3515,7 @@ class Component extends DCLogic {
     const f = s.form;
     const TYPES = [["workshop","Workshop seat"],["group","Bring you to my group"],["teach","Teach with you"],["kit","Request a kit"]];
     const PAY = ["Can't right now", "$10", "$25", "$50", "$100+ \u00b7 sponsor a seat"];
-    const ACCESS = ["ASL interpretation", "Childcare", "Other (in the note)"];
+    const ACCESS = ["ASL interpretation", "Other (in the note)"];
     const ws = d.workshops || [];
     // Email fallback: used when the booking service isn't set up or can't be reached, and for non-workshop requests.
     const mailBooking = (typeLabel, x, needs) => {
