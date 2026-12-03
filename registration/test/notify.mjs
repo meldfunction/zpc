@@ -40,4 +40,11 @@ await new Promise((r) => setTimeout(r, 10));
 assert.equal(waited, 1); assert.equal(sent.length, 1);
 ok("uses waitUntil when available");
 
+// 6. Several recipients, comma separated, go out as one message to all of them; stray spaces and empties are ignored.
+sent = [];
+await notify({ ...env, NOTIFY_TO: " a@example.org, b@example.org ,," }, null, "s", ["a"]);
+assert.equal(sent.length, 1);
+assert.deepEqual(sent[0].to, ["a@example.org", "b@example.org"]);
+ok("several recipients are sent together");
+
 console.log(`notify ok (${n} checks)`);

@@ -14,7 +14,8 @@ RATE_PER_DAY = "10"
 NOTIFY_FROM = "bookings@mail.limicelia.org"
 
 # Booking notices to the organizer by email (Cloudflare Email Sending, domain mail.limicelia.org).
-# Set the recipient as a secret so no address lives in this public repo: npx wrangler secret put NOTIFY_TO
+# Set the recipients as a secret so no address lives in this public repo (one address, or several separated by commas):
+#   npx wrangler secret put NOTIFY_TO
 [[send_email]]
 name = "EMAIL"
 

@@ -26,7 +26,7 @@ export default {
     try {
       if (url.pathname.startsWith("/api/")) return await api(request, env, url, ctx);
       if (url.pathname === "/cancel") return await cancelPage(request, env, url, ctx);
-      if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return await admin(request, env, url);
+      if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return await admin(request, env, url, ctx);
       if (url.pathname === "/") return html("<p>ZPC registration service. Book at the main site.</p>", 200);
       return html("<p>Not found.</p>", 404);
     } catch (e) {
@@ -191,13 +191,15 @@ async function promote(env, sessionId, mode) {
 // One short email to the organizer when a booking or cancellation happens. It never contains names,
 // contact details, access needs or pledges: those stay on the organizer page. If email isn't set up
 // (no EMAIL binding or no NOTIFY_TO secret), or sending fails, the booking still goes through.
+// NOTIFY_TO is one address or several separated by commas.
 export async function notify(env, ctx, subject, lines) {
-  if (!env.EMAIL || !env.NOTIFY_TO) return;
+  const recipients = String(env.NOTIFY_TO || "").split(",").map(s => s.trim()).filter(Boolean);
+  if (!env.EMAIL || !recipients.length) return;
   const send = (async () => {
     try {
       await env.EMAIL.send({
         from: { email: env.NOTIFY_FROM || "bookings@mail.limicelia.org", name: "ZPC bookings" },
-        to: env.NOTIFY_TO,
+        to: recipients.length === 1 ? recipients[0] : recipients,
         subject,
         text: lines.join("\n")
       });
@@ -210,7 +212,7 @@ export async function notify(env, ctx, subject, lines) {
 
 /* ---------------- organizers ---------------- */
 
-async function admin(request, env, url) {
+async function admin(request, env, url, ctx) {
   if (!env.ADMIN_PASSWORD) return html(page("Not set up", "<p>Set the ADMIN_PASSWORD secret to use this page.</p>"), 503);
   if (!(await authorized(request, env))) {
     return new Response("Organizer login required.", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="ZPC organizers", charset="UTF-8"', ...SECURITY_HEADERS } });
@@ -224,7 +226,19 @@ async function admin(request, env, url) {
     const reg = await env.DB.prepare("SELECT * FROM registrations WHERE id = ?").bind(id).first();
     if (reg && act === "delete") {
       await env.DB.prepare("DELETE FROM registrations WHERE id = ?").bind(id).run();
-      if (reg.status === "confirmed") await promote(env, reg.session_id, reg.mode);
+      const moved = reg.status === "confirmed" ? await promote(env, reg.session_id, reg.mode) : false;
+      const ds = await env.DB.prepare("SELECT title, starts_at FROM sessions WHERE id = ?").bind(reg.session_id).first();
+      await notify(env, ctx, `ZPC booking removed: ${ds ? ds.title : reg.session_id}${moved ? " (someone moved up)" : ""}`, [
+        "An organizer removed a booking on the organizer page.",
+        `Session: ${ds ? ds.title : reg.session_id}`,
+        ds ? `When: ${fmtDate(ds.starts_at)}` : "",
+        `Where: ${reg.mode === "room" ? "in person" : "online"}`,
+        `Reference: ${reg.id}`,
+        moved ? "Someone moved up from the waitlist. They are not emailed by this service, so tell them. See the organizer page." : "",
+        "",
+        `Organizer page: ${url.origin}/admin`,
+        "This message has no names or contact details on purpose."
+      ].filter((l, i, a) => l !== "" || (i > 0 && a[i - 1] !== "")));
     } else if (reg && act === "told") {
       await env.DB.prepare("UPDATE registrations SET contacted_at = ? WHERE id = ?").bind(new Date().toISOString(), id).run();
     }
