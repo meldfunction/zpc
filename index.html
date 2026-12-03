@@ -2710,11 +2710,88 @@ window.__resources = {
       </sc-if>
 
       <sc-if value="{{ news.ready }}" hint-placeholder-val="{{ true }}">
+        <section style="border-bottom:3px solid var(--ink);">
+          <div style="max-width:1240px;margin:0 auto;padding:36px 24px 56px;">
+            <sc-if value="{{ news.stale }}" hint-placeholder-val="{{ false }}"><div role="status" style="background:oklch(0.72 0.2 350);border:3px solid var(--ink);padding:12px 16px;font-weight:700;font-size:16px;margin-bottom:20px;">{{ news.staleNote }}</div></sc-if>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;">
+              <div role="group" aria-label="How to view the news" style="display:flex;border:3px solid var(--ink);">
+                <sc-for list="{{ news.views }}" as="v" hint-placeholder-count="2"><button onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="background:{{ v.bg }};color:{{ v.color }};border:none;padding:10px 18px;font-weight:900;font-size:16px;">{{ v.label }}</button></sc-for>
+              </div>
+              <input value="{{ news.q }}" onChange="{{ news.setQ }}" placeholder="Search, e.g. ransomware -windows" aria-label="Search headlines. Put a minus in front of a word to leave it out." style="flex:1 1 260px;min-width:0;border:3px solid var(--ink);padding:10px 12px;font-size:16px;background:var(--surface);">
+              <button onClick="{{ news.togglePanel }}" aria-expanded="{{ news.panelOpen }}" style="background:var(--surface);border:3px solid var(--ink);padding:10px 16px;font-weight:900;font-size:16px;box-shadow:4px 4px 0 var(--ink);">Filters{{ news.filterBadge }} {{ news.panelArrow }}</button>
+            </div>
+            <sc-if value="{{ news.panelOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="border:3px solid var(--ink);background:var(--surface);padding:18px;margin-top:14px;display:flex;flex-direction:column;gap:20px;">
+                <div>
+                  <div style="font-weight:900;font-size:16px;">Themes <span style="font-weight:400;">Pick any. A story can match more than one.</span></div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><sc-for list="{{ news.themeChips }}" as="c" hint-placeholder-count="11"><button onClick="{{ c.toggle }}" aria-pressed="{{ c.on }}" style="background:{{ c.bg }};color:{{ c.color }};border:2px solid var(--ink);padding:6px 12px;font-size:15px;font-weight:700;">{{ c.mark }}{{ c.label }} <span style="font-family:'Space Mono',monospace;font-weight:400;">{{ c.n }}</span></button></sc-for></div>
+                </div>
+                <div>
+                  <div style="font-weight:900;font-size:16px;">Sources</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><sc-for list="{{ news.srcChips }}" as="c" hint-placeholder-count="12"><button onClick="{{ c.toggle }}" aria-pressed="{{ c.on }}" style="background:{{ c.bg }};color:{{ c.color }};border:2px solid var(--ink);padding:6px 12px;font-size:15px;font-weight:700;">{{ c.mark }}{{ c.label }} <span style="font-family:'Space Mono',monospace;font-weight:400;">{{ c.n }}</span></button></sc-for></div>
+                </div>
+                <div>
+                  <div style="font-weight:900;font-size:16px;">How far back</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><sc-for list="{{ news.ranges }}" as="r" hint-placeholder-count="2"><button onClick="{{ r.pick }}" style="background:{{ r.bg }};color:{{ r.color }};border:2px solid var(--ink);padding:6px 12px;font-size:15px;font-weight:700;">{{ r.label }}</button></sc-for></div>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ news.hasActive }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;"><span style="font-weight:700;font-size:15px;">Showing</span><sc-for list="{{ news.active }}" as="a" hint-placeholder-count="2"><button onClick="{{ a.remove }}" aria-label="{{ a.aria }}" style="background:oklch(0.9 0.19 118);border:2px solid var(--ink);padding:4px 10px;font-weight:800;font-size:15px;">{{ a.label }} &#10005;</button></sc-for><button onClick="{{ news.clear }}" style="background:none;border:none;border-bottom:2px solid var(--ink);padding:0;font-weight:900;font-size:15px;">Clear all</button></div></sc-if>
+            <div aria-live="polite" style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;margin-top:18px;">{{ news.countLabel }}</div>
+            <sc-if value="{{ news.hasNew }}" hint-placeholder-val="{{ false }}"><p style="font-size:16px;margin-top:8px;"><b style="background:oklch(0.9 0.19 118);padding:1px 6px;">New</b> {{ news.newNote }}</p></sc-if>
+
+            <sc-if value="{{ news.isLatest }}" hint-placeholder-val="{{ true }}"><div>
+              <sc-for list="{{ news.groups }}" as="g" hint-placeholder-count="3">
+                <div style="margin-top:26px;">
+                  <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:6px;"><h2 style="font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:28px;line-height:1;">{{ g.label }}</h2><span style="font-family:'Space Mono',monospace;font-size:14px;">{{ g.count }}</span></div>
+                  <div class="znews-grid" style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px;">
+                    <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
+                      <article style="border:2px solid var(--ink);background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:6px;">
+                        <div style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><span>{{ it.s }}<sc-if value="{{ it.isNew }}" hint-placeholder-val="{{ false }}"> <b style="background:oklch(0.9 0.19 118);padding:0 6px;">New</b></sc-if><sc-if value="{{ it.pinned }}" hint-placeholder-val="{{ false }}"> <b style="background:oklch(0.72 0.2 350);padding:0 6px;">Staff pick</b></sc-if></span><span style="font-weight:400;">{{ it.when }}</span></div>
+                        <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" style="font-weight:900;font-stretch:85%;font-size:18px;line-height:1.15;">{{ it.t }}</a>
+                        <p class="znews-x" style="font-size:14px;line-height:1.4;color:var(--ink-soft);">{{ it.x }}</p>
+                        <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:auto;padding-top:4px;">
+                          <sc-for list="{{ it.tags }}" as="tg" hint-placeholder-count="2"><button onClick="{{ tg.pick }}" style="background:var(--surface);border:1.5px dashed var(--ink);padding:0 6px;font-family:'Space Mono',monospace;font-size:14px;" style-hover="background:oklch(0.9 0.19 118)">{{ tg.l }}</button></sc-for>
+                          <sc-if value="{{ it.hasLearn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ it.learn }}" style="margin-left:auto;background:var(--block);color:var(--paper);border:none;padding:2px 8px;font-weight:800;font-size:14px;" style-hover="background:oklch(0.72 0.2 350);color:var(--ink)">{{ it.learnLabel }} &rarr;</button></sc-if>
+                        </div>
+                      </article>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+              <sc-if value="{{ news.hasMore }}" hint-placeholder-val="{{ false }}"><button onClick="{{ news.more }}" style="margin-top:22px;background:var(--surface);border:3px solid var(--ink);padding:12px 18px;font-weight:900;font-size:15px;box-shadow:4px 4px 0 var(--ink);">{{ news.moreLabel }}</button></sc-if>
+            </div></sc-if>
+
+            <sc-if value="{{ news.isThemes }}" hint-placeholder-val="{{ false }}"><div>
+              <p style="font-size:15px;margin-top:10px;">Each story is shown under its main theme.</p>
+              <sc-for list="{{ news.themeGroups }}" as="th" hint-placeholder-count="4">
+                <div style="margin-top:26px;">
+                  <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:6px;"><h2 style="font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:28px;line-height:1;">{{ th.label }}</h2><span style="font-family:'Space Mono',monospace;font-size:14px;">{{ th.n }}</span><sc-if value="{{ th.hasAll }}" hint-placeholder-val="{{ false }}"><button onClick="{{ th.pickAll }}" style="margin-left:auto;background:var(--surface);border:2px solid var(--ink);padding:4px 12px;font-weight:900;font-size:15px;box-shadow:3px 3px 0 var(--ink);">{{ th.seeAll }} &rarr;</button></sc-if></div>
+                  <div class="znews-grid" style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px;">
+                    <sc-for list="{{ th.items }}" as="it" hint-placeholder-count="4">
+                      <article style="border:2px solid var(--ink);background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:6px;">
+                        <div style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><span>{{ it.s }}<sc-if value="{{ it.isNew }}" hint-placeholder-val="{{ false }}"> <b style="background:oklch(0.9 0.19 118);padding:0 6px;">New</b></sc-if><sc-if value="{{ it.pinned }}" hint-placeholder-val="{{ false }}"> <b style="background:oklch(0.72 0.2 350);padding:0 6px;">Staff pick</b></sc-if></span><span style="font-weight:400;">{{ it.when }}</span></div>
+                        <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" style="font-weight:900;font-stretch:85%;font-size:18px;line-height:1.15;">{{ it.t }}</a>
+                        <p class="znews-x" style="font-size:14px;line-height:1.4;color:var(--ink-soft);">{{ it.x }}</p>
+                        <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:auto;padding-top:4px;">
+                          <sc-for list="{{ it.tags }}" as="tg" hint-placeholder-count="2"><button onClick="{{ tg.pick }}" style="background:var(--surface);border:1.5px dashed var(--ink);padding:0 6px;font-family:'Space Mono',monospace;font-size:14px;" style-hover="background:oklch(0.9 0.19 118)">{{ tg.l }}</button></sc-for>
+                          <sc-if value="{{ it.hasLearn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ it.learn }}" style="margin-left:auto;background:var(--block);color:var(--paper);border:none;padding:2px 8px;font-weight:800;font-size:14px;" style-hover="background:oklch(0.72 0.2 350);color:var(--ink)">{{ it.learnLabel }} &rarr;</button></sc-if>
+                        </div>
+                      </article>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div></sc-if>
+
+            <sc-if value="{{ news.empty }}" hint-placeholder-val="{{ false }}"><p style="font-size:17px;margin-top:18px;">No stories match. Remove a filter above, or open Filters and pick a longer range.</p></sc-if>
+            <p style="font-size:14px;margin-top:28px;max-width:760px;">Headlines and summaries belong to each publisher; we link straight to them. Topics are tagged automatically by keyword, so the occasional story lands in an odd bucket. Sources: {{ news.srcList }}.</p>
+          </div>
+        </section>
+
         <section style="border-bottom:3px solid var(--ink);background:var(--surface);">
           <div style="max-width:1240px;margin:0 auto;padding:40px 24px;">
-            <div style="display:flex;flex-wrap:wrap;gap:12px;">
-              <sc-for list="{{ news.ranges }}" as="r" hint-placeholder-count="2"><button onClick="{{ r.pick }}" style="background:{{ r.bg }};color:{{ r.color }};border:2px solid var(--ink);padding:6px 12px;font-family:'Space Mono',monospace;font-size:14px;font-weight:700;">{{ r.label }}</button></sc-for>
-            </div>
+            <h2 style="font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:34px;line-height:1;">Trends</h2>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px;">
               <sc-for list="{{ news.stats }}" as="st" hint-placeholder-count="3">
                 <div style="border:3px solid var(--ink);padding:16px;background:var(--paper);">
@@ -2723,85 +2800,24 @@ window.__resources = {
                 </div>
               </sc-for>
             </div>
-
-            <div style="display:flex;flex-wrap:wrap;gap:28px;margin-top:28px;">
-              <div style="flex:1 1 420px;min-width:0;border:3px solid var(--ink);padding:18px;">
-                <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;">
-                  <h2 style="font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:30px;line-height:1;">Stories per day</h2>
-                  <span style="font-family:'Space Mono',monospace;font-size:14px;">{{ news.dayNote }}</span>
-                </div>
-                <div role="img" aria-label="{{ news.dayAria }}" style="display:flex;align-items:flex-end;gap:2px;height:170px;margin-top:16px;border-bottom:2px solid var(--ink);">
-                  <sc-for list="{{ news.days }}" as="d" hint-placeholder-count="14">
-                    <button onClick="{{ d.pick }}" title="{{ d.title }}" aria-label="{{ d.title }}" style="flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;background:none;border:none;padding:0;" style-hover="background:var(--paper)">
-                      <span style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;text-align:center;min-height:16px;">{{ d.lab }}</span>
-                      <span style="display:block;height:{{ d.h }}%;min-height:2px;background:{{ d.bg }};border-radius:4px 4px 0 0;"></span>
-                    </button>
-                  </sc-for>
-                </div>
-                <div style="display:flex;gap:2px;margin-top:6px;">
-                  <sc-for list="{{ news.days }}" as="d" hint-placeholder-count="14"><span style="flex:1 1 0;min-width:0;text-align:center;font-family:'Space Mono',monospace;font-size:14px;overflow:hidden;">{{ d.tick }}</span></sc-for>
-                </div>
-                <p style="font-size:14px;margin-top:10px;">Tap a day to see only its stories. Tap it again to clear.</p>
+            <div style="border:3px solid var(--ink);padding:18px;margin-top:22px;">
+              <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;">
+                <h3 style="font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:26px;line-height:1;">Stories per day</h3>
+                <span style="font-family:'Space Mono',monospace;font-size:14px;">{{ news.dayNote }}</span>
               </div>
-
-              <div style="flex:1 1 420px;min-width:0;border:3px solid var(--ink);padding:18px;">
-                <h2 style="font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:30px;line-height:1;">What it's about</h2>
-                <div style="margin-top:14px;display:flex;flex-direction:column;gap:6px;">
-                  <sc-for list="{{ news.topics }}" as="tp" hint-placeholder-count="8">
-                    <button onClick="{{ tp.pick }}" title="{{ tp.title }}" style="display:grid;grid-template-columns:minmax(120px,190px) 1fr 34px;gap:10px;align-items:center;background:{{ tp.rowBg }};border:none;padding:3px 4px;text-align:left;" style-hover="background:var(--paper)">
-                      <span style="font-weight:800;font-size:14px;line-height:1.15;">{{ tp.label }}</span>
-                      <span style="display:block;height:14px;background:var(--surface-2);"><span style="display:block;height:100%;width:{{ tp.pct }}%;background:{{ tp.bg }};border-radius:0 4px 4px 0;"></span></span>
-                      <span style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;text-align:right;">{{ tp.n }}</span>
-                    </button>
-                  </sc-for>
-                </div>
-                <p style="font-size:14px;margin-top:10px;">Stories can count toward more than one topic. Tap one to filter.</p>
+              <div role="img" aria-label="{{ news.dayAria }}" style="display:flex;align-items:flex-end;gap:2px;height:170px;margin-top:16px;border-bottom:2px solid var(--ink);">
+                <sc-for list="{{ news.days }}" as="d" hint-placeholder-count="14">
+                  <button onClick="{{ d.pick }}" title="{{ d.title }}" aria-label="{{ d.title }}" style="flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;background:none;border:none;padding:0;" style-hover="background:var(--paper)">
+                    <span style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;text-align:center;min-height:16px;">{{ d.lab }}</span>
+                    <span style="display:block;height:{{ d.h }}%;min-height:2px;background:{{ d.bg }};border-radius:4px 4px 0 0;"></span>
+                  </button>
+                </sc-for>
               </div>
+              <div style="display:flex;gap:2px;margin-top:6px;">
+                <sc-for list="{{ news.days }}" as="d" hint-placeholder-count="14"><span style="flex:1 1 0;min-width:0;text-align:center;font-family:'Space Mono',monospace;font-size:14px;overflow:hidden;">{{ d.tick }}</span></sc-for>
+              </div>
+              <p style="font-size:14px;margin-top:10px;">Tap a day to see only its stories in the list above. Tap it again to clear.</p>
             </div>
-          </div>
-        </section>
-
-        <section style="border-bottom:3px solid var(--ink);">
-          <div style="max-width:1240px;margin:0 auto;padding:40px 24px 56px;">
-            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-              <input value="{{ news.q }}" onChange="{{ news.setQ }}" placeholder="Search headlines…" aria-label="Search headlines" style="flex:1 1 260px;min-width:0;border:3px solid var(--ink);padding:10px 12px;font-size:16px;background:var(--surface);">
-              <select value="{{ news.src }}" onChange="{{ news.setSrc }}" aria-label="Source" style="border:3px solid var(--ink);padding:10px 12px;font-size:15px;background:var(--surface);font-weight:700;">
-                <sc-for list="{{ news.srcOpts }}" as="o" hint-placeholder-count="5"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
-              </select>
-              <sc-if value="{{ news.filtered }}" hint-placeholder-val="{{ false }}"><button onClick="{{ news.clear }}" style="background:oklch(0.9 0.19 118);border:3px solid var(--ink);padding:9px 14px;font-weight:900;font-size:14px;">Clear filters ✕</button></sc-if>
-            </div>
-<sc-if value="{{ news.hasTimeline }}" hint-placeholder-val="{{ true }}"><div class="ztl" role="region" aria-roledescription="carousel" aria-label="News timeline">
-            <div style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;margin-top:22px;">Timeline · follows your filters</div>
-            <div class="ztl-wrap"><div class="ztl-track" tabindex="0">
-              <sc-for list="{{ news.timeline }}" as="it" hint-placeholder-count="4">
-                <article class="ztl-item"><div class="ztl-date"><span class="ztl-dot"></span><span>{{ it.dateLabel }}</span><sc-if value="{{ it.pinned }}" hint-placeholder-val="{{ false }}"><b class="ztl-pick">★ Staff pick</b></sc-if></div>
-                  <div class="ztl-card"><div class="ztl-meta">{{ it.s }} · {{ it.when }}</div>
-                    <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" class="ztl-title">{{ it.t }}</a>
-                    <p class="znews-x ztl-x">{{ it.x }}</p>
-                    <div class="ztl-tags"><sc-for list="{{ it.tags }}" as="tg" hint-placeholder-count="2"><button onClick="{{ tg.pick }}" class="ztl-tag">{{ tg.l }}</button></sc-for></div>
-                    <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" class="ztl-orig">Read the original ↗</a>
-                  </div></article>
-              </sc-for>
-            </div>
-            <div class="ztl-ctrl"><button type="button" class="zcar-btn" data-ztl-step="-1" aria-label="Newer stories">←</button><button type="button" class="zcar-btn" data-ztl-step="1" aria-label="Older stories">→</button><span class="ztl-hint">Newest first. Swipe or use the arrows to go back in time.</span></div></div>
-          </div></sc-if>
-            <div style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;margin-top:16px;">{{ news.countLabel }}</div>
-            <div class="znews-grid" style="margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px;">
-              <sc-for list="{{ news.items }}" as="it" hint-placeholder-count="6">
-                <article style="border:2px solid var(--ink);background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:6px;">
-                  <div style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;"><span>{{ it.s }}</span><span style="font-weight:400;">{{ it.when }}</span></div>
-                  <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" style="font-weight:900;font-stretch:85%;font-size:18px;line-height:1.15;">{{ it.t }}</a>
-                  <p class="znews-x" style="font-size:14px;line-height:1.4;color:var(--ink-soft);">{{ it.x }}</p>
-                  <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:auto;padding-top:4px;">
-                    <sc-for list="{{ it.tags }}" as="tg" hint-placeholder-count="2"><button onClick="{{ tg.pick }}" style="background:var(--surface);border:1.5px dashed var(--ink);padding:0 6px;font-family:'Space Mono',monospace;font-size:14px;" style-hover="background:oklch(0.9 0.19 118)">{{ tg.l }}</button></sc-for>
-                    <sc-if value="{{ it.hasLearn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ it.learn }}" style="margin-left:auto;background:var(--block);color:var(--paper);border:none;padding:2px 8px;font-weight:800;font-size:14px;" style-hover="background:oklch(0.72 0.2 350);color:var(--ink)">{{ it.learnLabel }} →</button></sc-if>
-                  </div>
-                </article>
-              </sc-for>
-            </div>
-            <sc-if value="{{ news.hasMore }}" hint-placeholder-val="{{ false }}"><button onClick="{{ news.more }}" style="margin-top:18px;background:var(--surface);border:3px solid var(--ink);padding:12px 18px;font-weight:900;font-size:15px;box-shadow:4px 4px 0 var(--ink);">{{ news.moreLabel }}</button></sc-if>
-            <sc-if value="{{ news.empty }}" hint-placeholder-val="{{ false }}"><p style="font-size:17px;margin-top:18px;">No stories match. Try clearing a filter or picking a longer range.</p></sc-if>
-            <p style="font-size:14px;margin-top:28px;max-width:760px;">Headlines and summaries belong to each publisher; we link straight to them. Topics are tagged automatically by keyword, so the occasional story lands in an odd bucket. Sources: {{ news.srcList }}.</p>
           </div>
         </section>
       </sc-if>
@@ -3317,7 +3333,7 @@ class Component extends DCLogic {
     em: { you: "", city: "", org: "", link: "", tone: "friendly" }, copied: false,
     hd: { city: "", contact: "", org: "", roles: {}, sent: false },
     calM: -1, calTopic: "", calSel: -1, memCity: "", memTopic: "", memLang: "", trkSel: "ZPC-RVA-014", trkQ: "", trkF: "", trkH: "", wkOff: 0, mode: "", simDoor: "", simDone: {}, wfTab: "overview", wfLegend: false,
-    news: null, newsErr: false, newsLoading: false, nTopic: "", nSrc: "", nQ: "", nRange: 7, nDay: "", nShow: 40 };
+    news: null, newsErr: false, newsLoading: false, nTopics: [], nSrcs: [], nQ: "", nRange: 7, nDay: "", nShow: 40, nView: "latest", nPanel: false, nPrev: 0 };
   pathsRef = React.createRef();
 
   loadNews() {
@@ -3347,6 +3363,7 @@ class Component extends DCLogic {
       const h = hashPage() || { page: "home" };
       if (h.page !== this.state.page || (h.guide && h.guide !== this.state.guide)) {
         this.setState({ ...h, ...(h.guide ? { gSel: 0, gQuad: -1, gFlags: {} } : {}), drawer: false, searchOpen: false });
+        if (h.page === "news") this.markNewsSeen();
         window.scrollTo(0, 0);
       }
     };
@@ -3362,12 +3379,16 @@ class Component extends DCLogic {
     // Simple-mode checklist ticks: kept on this device only.
     try { const done = JSON.parse(localStorage.getItem("zpc-done") || "{}"); if (done && typeof done === "object") this.setState({ simDone: done }); } catch (e) {}
     if (m0 === "simple" || m0 === "full") this.setState({ mode: m0 });
+    try { this.setState({ nPrev: Number(localStorage.getItem("zpc-news-seen") || 0) }); } catch (e) {}
+    if (p && p.page === "news") this.markNewsSeen();
     this.loadNews();
     import(new URL("zpc-data.js", location.href).href).then(d => this.setState({ data: d })).catch(e => console.error(e));
     this.loadSeats();
   }
+  markNewsSeen() { try { localStorage.setItem("zpc-news-seen", String(Date.now())); } catch (e) {} }
   goto(page, extra) {
     this.setState({ page, drawer: false, ...(extra || {}) });
+    if (page === "news") this.markNewsSeen();
     try { localStorage.setItem("zpc-page", page); } catch (e) {}
     const target = page === "guide" ? "guide/" + ((extra && extra.guide) || this.state.guide) : page;
     if (decodeURIComponent(location.hash.slice(1)) !== target) { try { history.pushState(null, "", page === "home" ? location.pathname + location.search : "#" + target); } catch (e) {} }
@@ -3717,37 +3738,63 @@ class Component extends DCLogic {
       if (!N) return { ...base, updated: s.newsErr ? "offline" : "loading", srcCount: 17, okNote: "" };
       const all = N.items || [], srcs = N.sources || [];
       const inRange = all.filter(i => now - new Date(i.d) <= s.nRange * DAY);
-      const bySrcQ = inRange.filter(i => (!s.nSrc || i.s === s.nSrc) && (!s.nQ || (i.t + " " + i.x).toLowerCase().includes(s.nQ.toLowerCase())));
-      const byTopic = bySrcQ.filter(i => !s.nTopic || i.k.includes(s.nTopic));
+      const selT = s.nTopics || [], selS = s.nSrcs || [];
+      // keyword search: every word must appear; "quoted phrases" stay together; a leading minus excludes a word
+      const terms = ((s.nQ || "").toLowerCase().match(/"[^"]+"|\S+/g) || []).map(w => w.replace(/"/g, ""));
+      const inc = terms.filter(w => w && !w.startsWith("-")), exc = terms.filter(w => w.length > 1 && w.startsWith("-")).map(w => w.slice(1));
+      const matchQ = i => { if (!terms.length) return true; const h = (i.t + " " + i.x + " " + i.s).toLowerCase(); return inc.every(w => h.includes(w)) && !exc.some(w => h.includes(w)); };
+      const matchS = i => !selS.length || selS.includes(i.s);
+      const matchT = i => !selT.length || i.k.some(k => selT.includes(k));
+      const bySrcQ = inRange.filter(i => matchS(i) && matchQ(i));
+      const byTopic = bySrcQ.filter(matchT);
       const list = byTopic.filter(i => !s.nDay || dayKey(i.d) === s.nDay);
       // stories per day, last 14 days (or 30), local time
       const nDays = s.nRange === 7 ? 14 : 30, dayRows = [];
-      const topicAll = all.filter(i => (!s.nSrc || i.s === s.nSrc) && (!s.nTopic || i.k.includes(s.nTopic)) && (!s.nQ || (i.t + " " + i.x).toLowerCase().includes(s.nQ.toLowerCase())));
+      const topicAll = all.filter(i => matchS(i) && matchT(i) && matchQ(i));
       for (let k = nDays - 1; k >= 0; k--) { const t = new Date(now - k * DAY), key = dayKey(t); dayRows.push({ key, t, n: topicAll.filter(i => dayKey(i.d) === key).length }); }
       const maxD = Math.max(1, ...dayRows.map(d => d.n)), peak = dayRows.reduce((a, b) => b.n > a.n ? b : a, dayRows[0]);
       const fmt = t => t.toLocaleDateString("en-US", { month: "short", day: "numeric" });
       const days = dayRows.map((d, i) => { const sel = s.nDay === d.key; return { h: Math.round(d.n / maxD * 100), n: d.n, lab: sel || (!s.nDay && d === peak) ? String(d.n) : "", tick: (i % (nDays > 14 ? 5 : 2) === (nDays - 1) % (nDays > 14 ? 5 : 2)) ? String(d.t.getDate()) : "", bg: sel ? PINK : s.nDay ? "#bdb8ac" : INK, title: fmt(d.t) + ": " + d.n + (d.n === 1 ? " story" : " stories"), pick: () => this.setState({ nDay: sel ? "" : d.key, nShow: 40 }) }; });
       const tCounts = NEWS_TOPICS.map(([l, pg, lab]) => ({ l, pg, lab, n: bySrcQ.filter(i => (!s.nDay || dayKey(i.d) === s.nDay) && i.k.includes(l)).length })).sort((a, b) => b.n - a.n);
       const maxT = Math.max(1, ...tCounts.map(t => t.n));
-      const topics = tCounts.map(t => { const sel = s.nTopic === t.l; return { label: t.l, n: t.n, pct: Math.round(t.n / maxT * 100), bg: sel ? PINK : s.nTopic ? "#bdb8ac" : INK, rowBg: sel ? ACID : "transparent", title: t.n + " stories about " + t.l, pick: () => this.setState({ nTopic: sel ? "" : t.l, nShow: 40 }) }; });
+      const themeChips = tCounts.map(x => { const on = selT.includes(x.l); return { label: x.l, n: x.n, on, mark: on ? "\u2713 " : "", bg: on ? ACID : "var(--surface)", color: INK, toggle: () => this.setState({ nTopics: on ? selT.filter(y => y !== x.l) : [...selT, x.l], nShow: 40 }) }; });
+      const srcN = {}; inRange.forEach(i => { srcN[i.s] = (srcN[i.s] || 0) + 1; });
+      const srcChips = srcs.filter(x => srcN[x.name] || selS.includes(x.name)).sort((a, b) => (srcN[b.name] || 0) - (srcN[a.name] || 0)).map(x => { const on = selS.includes(x.name); return { label: x.name, n: srcN[x.name] || 0, on, mark: on ? "\u2713 " : "", bg: on ? ACID : "var(--surface)", color: INK, toggle: () => this.setState({ nSrcs: on ? selS.filter(y => y !== x.name) : [...selS, x.name], nShow: 40 }) }; });
       const topicOf = l => NEWS_TOPICS.find(x => x[0] === l);
-      const item = i => { const lead = i.k.map(topicOf).find(Boolean); return { t: i.t, u: i.u, s: i.s, x: i.x, when: newsAgo(i.d, now), dateLabel: new Date(i.d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: new Date(i.d).getFullYear() === new Date(now).getFullYear() ? undefined : "numeric" }), pinned: !!i.pinned, tags: i.k.map(l => ({ l, pick: () => { this.setState({ nTopic: l, nShow: 40 }); window.scrollTo({ top: 0, behavior: "smooth" }); } })), hasLearn: !!lead, learnLabel: lead ? lead[2] : "", learn: lead ? () => this.goto(lead[1]) : () => {} }; };
-      const itemHome = i => ({ ...item(i), tags: i.k.map(l => ({ l, pick: () => { this.setState({ nTopic: l, nShow: 40 }); this.goto("news"); } })) });
+      const item = i => { const lead = i.k.map(topicOf).find(Boolean); return { t: i.t, u: i.u, s: i.s, x: i.x, when: newsAgo(i.d, now), dateLabel: new Date(i.d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: new Date(i.d).getFullYear() === new Date(now).getFullYear() ? undefined : "numeric" }), pinned: !!i.pinned, tags: i.k.map(l => ({ l, pick: () => { this.setState({ nTopics: [l], nView: "latest", nPanel: false, nShow: 40 }); } })), isNew: !!s.nPrev && new Date(i.d).getTime() > s.nPrev, hasLearn: !!lead, learnLabel: lead ? lead[2] : "", learn: lead ? () => this.goto(lead[1]) : () => {} }; };
+      const itemHome = i => ({ ...item(i), tags: i.k.map(l => ({ l, pick: () => { this.setState({ nTopics: [l], nView: "latest", nShow: 40 }); this.goto("news"); } })) });
       const tlList = list.filter((x, idx) => idx < 24 || x.pinned).slice(0, 40), tlHome = all.filter((x, idx) => idx < 10 || x.pinned);
       const okN = srcs.filter(x => x.ok).length, top = tCounts[0];
+      const ageDays = (now - new Date(N.generated)) / DAY;
+      const prevT = s.nPrev || 0, newCount = prevT ? inRange.filter(i => new Date(i.d).getTime() > prevT).length : 0;
+      const dayLab = d => { const k = dayKey(d); return k === dayKey(now) ? "Today" : k === dayKey(now - DAY) ? "Yesterday" : new Date(d).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" }); };
+      const groups = []; list.slice(0, s.nShow).forEach(i => { const lab = dayLab(i.d); let g = groups[groups.length - 1]; if (!g || g.label !== lab) { g = { label: lab, items: [] }; groups.push(g); } g.items.push(item(i)); });
+      groups.forEach(g => { g.count = g.items.length + (g.items.length === 1 ? " story" : " stories"); });
+      const leadTopic = i => (selT.length ? i.k.find(k => selT.includes(k)) : i.k.find(k => NEWS_TOPICS.some(x => x[0] === k))) || i.k[0] || "Other";
+      const buckets = new Map(); list.forEach(i => { const k = leadTopic(i); if (!buckets.has(k)) buckets.set(k, []); buckets.get(k).push(i); });
+      const themeGroups = [...buckets.entries()].sort((a, b) => (a[0] === "Other") - (b[0] === "Other") || b[1].length - a[1].length).map(([label, arr]) => ({ label: label === "Other" ? "Everything else" : label, n: arr.length + (arr.length === 1 ? " story" : " stories"), items: arr.slice(0, 4).map(item), hasAll: label !== "Other" && arr.length > 4, seeAll: "See all " + arr.length, pickAll: () => this.setState({ nTopics: [label], nView: "latest", nShow: 40 }) }));
+      const dayRow = s.nDay ? dayRows.find(d => d.key === s.nDay) : null;
+      const active = [...selT.map(l => ({ label: l, aria: "Remove theme " + l, remove: () => this.setState({ nTopics: selT.filter(y => y !== l), nShow: 40 }) })),
+        ...selS.map(l => ({ label: l, aria: "Remove source " + l, remove: () => this.setState({ nSrcs: selS.filter(y => y !== l), nShow: 40 }) })),
+        ...(s.nQ ? [{ label: "Search: " + s.nQ, aria: "Clear the search", remove: () => this.setState({ nQ: "", nShow: 40 }) }] : []),
+        ...(dayRow ? [{ label: fmt(new Date(dayRow.t)), aria: "Clear the day filter", remove: () => this.setState({ nDay: "", nShow: 40 }) }] : [])];
       return { ...base,
         updated: "updated " + newsAgo(N.generated, now), srcCount: srcs.length,
         okNote: okN < srcs.length ? okN + " of " + srcs.length + " feeds answered on the last run; the rest show their last good stories." : "All " + srcs.length + " feeds answered on the last run.",
         ranges: [[7, "Last 7 days"], [30, "Last 30 days"]].map(([v, l]) => ({ label: l, pick: () => this.setState({ nRange: v, nDay: "", nShow: 40 }), bg: s.nRange === v ? INK : "var(--surface)", color: s.nRange === v ? PAPER : INK })),
         stats: [{ n: String(inRange.length), l: "stories, last " + s.nRange + " days" }, { n: String(new Set(inRange.map(i => i.s)).size), l: "sources reporting" }, { n: top && top.n ? String(top.n) : "0", l: "top topic: " + (top && top.n ? top.l : "none") }],
         days, dayNote: "Peak: " + peak.n + " on " + fmt(peak.t), dayAria: "Bar chart of stories per day over the last " + nDays + " days. " + days.map(d => d.title).join("; "),
-        topics,
         q: s.nQ, setQ: e => this.setState({ nQ: e.target.value, nShow: 40 }),
-        src: s.nSrc, setSrc: e => this.setState({ nSrc: e.target.value, nShow: 40 }),
-        srcOpts: [{ v: "", l: "All sources" }, ...srcs.map(x => ({ v: x.name, l: x.name + " (" + x.n + ")" }))],
-        filtered: !!(s.nTopic || s.nSrc || s.nQ || s.nDay), clear: () => this.setState({ nTopic: "", nSrc: "", nQ: "", nDay: "", nShow: 40 }),
-        countLabel: list.length + (list.length === 1 ? " story" : " stories") + (s.nTopic ? " · " + s.nTopic : "") + (s.nDay ? " · " + fmt(new Date(dayRows.find(d => d.key === s.nDay).t)) : "") + (s.nSrc ? " · " + s.nSrc : ""),
-        items: list.slice(0, s.nShow).map(item), hasMore: list.length > s.nShow, moreLabel: "Show " + Math.min(40, list.length - s.nShow) + " more", more: () => this.setState({ nShow: s.nShow + 40 }), empty: !list.length,
+        views: [["latest", "Latest"], ["themes", "By theme"]].map(([k, l]) => ({ label: l, on: s.nView === k, bg: s.nView === k ? INK : "var(--surface)", color: s.nView === k ? PAPER : INK, pick: () => this.setState({ nView: k }) })),
+        isLatest: s.nView !== "themes", isThemes: s.nView === "themes",
+        panelOpen: !!s.nPanel, togglePanel: () => this.setState({ nPanel: !s.nPanel }), panelArrow: s.nPanel ? "\u25b4" : "\u25be",
+        filterBadge: (selT.length + selS.length + (s.nRange !== 7 ? 1 : 0)) ? " (" + (selT.length + selS.length + (s.nRange !== 7 ? 1 : 0)) + ")" : "",
+        themeChips, srcChips, active, hasActive: active.length > 0,
+        filtered: active.length > 0, clear: () => this.setState({ nTopics: [], nSrcs: [], nQ: "", nDay: "", nShow: 40 }),
+        stale: ageDays > 3, staleNote: "The news was last refreshed " + Math.floor(ageDays) + " days ago, so newer stories may be missing. Try Load latest below.",
+        newCount, hasNew: newCount > 0, newNote: newCount + (newCount === 1 ? " story is" : " stories are") + " new since you last looked on " + (s.nPrev ? new Date(s.nPrev).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "") + ".",
+        countLabel: list.length + (list.length === 1 ? " story" : " stories") + (selT.length ? " \u00b7 " + selT.join(", ") : "") + (s.nDay && dayRows.find(d => d.key === s.nDay) ? " \u00b7 " + fmt(new Date(dayRows.find(d => d.key === s.nDay).t)) : "") + (selS.length ? " \u00b7 " + selS.join(", ") : ""),
+        groups, themeGroups, hasMore: list.length > s.nShow, moreLabel: "Show " + Math.min(40, list.length - s.nShow) + " more", more: () => this.setState({ nShow: s.nShow + 40 }), empty: !list.length,
         srcList: srcs.map(x => x.name).join(", "),
         hasHome: all.length > 0, home: all.slice(0, 3).map(item), timeline: tlList.map(item), hasTimeline: tlList.length > 0, homeTimeline: tlHome.map(itemHome) };
     })();

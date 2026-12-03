@@ -29,7 +29,7 @@ The whole site is one page, `index.html`, rendered in the browser by a small run
 
 The old page files (`education.html`, `about.html`, `tech-stack.html`, `security-fails.html`, `shop.html`) now redirect to the matching page, so old links keep working.
 
-**Nothing loads from a third party.** React and fonts are served from this repo (`vendor/`, `fonts/`), not unpkg or Google Fonts. There are no trackers or cookies. The browser's local storage only remembers the last page you viewed.
+**Nothing loads from a third party.** React and fonts are served from this repo (`vendor/`, `fonts/`), not unpkg or Google Fonts. There are no trackers or cookies. The browser's local storage only remembers a few things on that device: the last page you viewed, the simple or full site choice, ticked checklist items, the kids' guide plan, and when you last opened the News page (to mark new stories). The privacy page lists them.
 
 ```
 .
