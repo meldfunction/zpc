@@ -17,6 +17,12 @@ ZPC's own booking service. No Pretix and no server to maintain: one Cloudflare W
 
 **Live since 2026-10-01** at **https://zpc-registration.bk-c5b.workers.dev** (organizer page: `/admin`). It runs on the Cloudflare account `c5bc5a59…`, logged in as bk@presentofwork.org. `ZPC_REG_API` in `index.html` points at it. Clear that setting and the booking form goes back to email.
 
+## Organizer login: plan
+
+For now the organizer page (`/admin`) uses one shared password (the `ADMIN_PASSWORD` secret), given only to the people who run bookings. There are no individual accounts.
+
+**When ZPC starts collecting money, move `/admin` behind Cloudflare Access** with a list of allowed emails, so each organizer signs in with a one-time code and anyone can be removed on their own. Change the password at any time with `npx wrangler secret put ADMIN_PASSWORD`.
+
 ## Files
 
 ```
