@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f3f0e8">
+<link rel="alternate" type="application/rss+xml" title="ZPC privacy and security news" href="news.xml">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="manifest" href="site.webmanifest">
@@ -2699,6 +2700,7 @@ window.__resources = {
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center;">
             <button onClick="{{ news.refresh }}" style="background:var(--block);color:var(--paper);border:3px solid var(--ink);padding:10px 16px;font-weight:900;font-size:14px;" style-hover="background:oklch(0.72 0.2 350);color:var(--ink)">{{ news.refreshLabel }}</button>
             <span style="font-family:'Space Mono',monospace;font-size:14px;">{{ news.okNote }}</span>
+            <a href="news.xml" style="font-weight:900;font-size:15px;border-bottom:2px solid var(--ink);" title="Open this link in a feed reader to follow the news">Follow with RSS</a>
           </div>
         </div>
       </section>

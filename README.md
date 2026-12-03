@@ -41,7 +41,8 @@ The old page files (`education.html`, `about.html`, `tech-stack.html`, `security
 ├── carousel.js       # Arrows + chips for the "Who we're here for" persona carousel (CSS scroll-snap does the swiping)
 ├── fonts/, css/fonts.css  # Archivo + Space Mono, self-hosted (SIL OFL)
 ├── img/              # Photos (see "Image credits")
-├── news.json         # News tracker data (rebuilt daily by the Pages workflow)
+├── news.json         # News tracker data (rebuilt daily by the "Refresh news" workflow)
+├── news.xml          # The same stories as an RSS feed (built by scripts/build_feed.py in that workflow)
 ├── news-pinned.json  # Stories added by hand (outlets without a feed, e.g. WSJ); merged into news.json on every run
 ├── scripts/fetch_news.py  # RSS feeds + news-pinned.json -> news.json
 ├── scripts/build_text.mjs # zpc-data.js + news.json -> text.html (the no-JavaScript version)
