@@ -21,11 +21,11 @@ const LIMITS = { name: 80, contact: 120, pay: 40, needs: 200, note: 1000 };
 const MODES = { room: "room", online: "online", "in person": "room" };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     try {
-      if (url.pathname.startsWith("/api/")) return await api(request, env, url);
-      if (url.pathname === "/cancel") return await cancelPage(request, env, url);
+      if (url.pathname.startsWith("/api/")) return await api(request, env, url, ctx);
+      if (url.pathname === "/cancel") return await cancelPage(request, env, url, ctx);
       if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return await admin(request, env, url);
       if (url.pathname === "/") return html("<p>ZPC registration service. Book at the main site.</p>", 200);
       return html("<p>Not found.</p>", 404);
@@ -42,7 +42,7 @@ export default {
 
 /* ---------------- public API ---------------- */
 
-async function api(request, env, url) {
+async function api(request, env, url, ctx) {
   const headers = cors(request, env);
   if (request.method === "OPTIONS") return new Response(null, { status: headers ? 204 : 403, headers: headers || {} });
 
@@ -106,6 +106,17 @@ async function api(request, env, url) {
     const row = await env.DB.prepare("SELECT status FROM registrations WHERE id = ?").bind(ref).first();
     const out = { status: row.status, ref, session: s.id, mode, cancel_url: `${url.origin}/cancel?ref=${ref}&t=${token}` };
     if (row.status === "waitlist") out.position = await position(env, ref);
+    await notify(env, ctx, `ZPC booking: ${s.title} (${mode === "room" ? "in person" : "online"}, ${row.status})`, [
+      row.status === "waitlist" ? "Someone joined a waitlist." : "A new seat was booked.",
+      `Session: ${s.title}`,
+      `When: ${fmtDate(s.starts_at)}`,
+      `Where: ${mode === "room" ? "in person" : "online"}`,
+      `Status: ${row.status}${row.status === "waitlist" ? ` (position ${out.position})` : ""}`,
+      `Reference: ${ref}`,
+      "",
+      `Details are on the organizer page: ${url.origin}/admin`,
+      "This message has no names or contact details on purpose."
+    ]);
     return json(out, 201, headers);
   }
 
@@ -121,7 +132,7 @@ async function position(env, ref) {
 
 /* ---------------- cancel ---------------- */
 
-async function cancelPage(request, env, url) {
+async function cancelPage(request, env, url, ctx) {
   if (request.method === "GET") {
     const ref = url.searchParams.get("ref") || "", t = url.searchParams.get("t") || "";
     const reg = await findByToken(env, ref, t);
@@ -138,7 +149,19 @@ async function cancelPage(request, env, url) {
     const reg = await findByToken(env, String(form.get("ref") || ""), String(form.get("t") || ""));
     if (!reg) return html(page("Link not valid", "<p>This cancel link isn't valid, or the seat was already cancelled.</p>"), 404);
     await env.DB.prepare("UPDATE registrations SET status = 'cancelled' WHERE id = ?").bind(reg.id).run();
-    if (reg.status === "confirmed") await promote(env, reg.session_id, reg.mode);
+    const moved = reg.status === "confirmed" ? await promote(env, reg.session_id, reg.mode) : false;
+    const cs = await env.DB.prepare("SELECT title, starts_at FROM sessions WHERE id = ?").bind(reg.session_id).first();
+    await notify(env, ctx, `ZPC cancellation: ${cs ? cs.title : reg.session_id}${moved ? " (someone moved up)" : ""}`, [
+      reg.status === "waitlist" ? "A waitlist spot was cancelled." : "A seat was cancelled.",
+      `Session: ${cs ? cs.title : reg.session_id}`,
+      cs ? `When: ${fmtDate(cs.starts_at)}` : "",
+      `Where: ${reg.mode === "room" ? "in person" : "online"}`,
+      `Reference: ${reg.id}`,
+      moved ? "Someone moved up from the waitlist. They are not emailed by this service, so tell them. See the organizer page." : "",
+      "",
+      `Organizer page: ${url.origin}/admin`,
+      "This message has no names or contact details on purpose."
+    ].filter((l, i, a) => l !== "" || (i > 0 && a[i - 1] !== "")));
     return html(page("Cancelled", "<p>Done. Your spot has gone to the next person on the waitlist. Thanks for letting us know.</p>"));
   }
   return html("<p>Method not allowed.</p>", 405);
@@ -152,14 +175,37 @@ async function findByToken(env, ref, token) {
 }
 
 // Move the earliest waitlisted person up, if a seat is free. Single statement, so it can't over-fill.
+// Returns true when someone moved up.
 async function promote(env, sessionId, mode) {
-  await env.DB.prepare(`
+  return await env.DB.prepare(`
     UPDATE registrations SET status = 'confirmed', promoted_at = ?3
     WHERE id = (SELECT id FROM registrations WHERE session_id = ?1 AND mode = ?2 AND status = 'waitlist' ORDER BY created_at LIMIT 1)
       AND (SELECT CASE WHEN ?2 = 'room' THEN room_capacity ELSE online_capacity END FROM sessions WHERE id = ?1) IS NOT NULL
       AND (SELECT COUNT(*) FROM registrations WHERE session_id = ?1 AND mode = ?2 AND status = 'confirmed')
           < (SELECT CASE WHEN ?2 = 'room' THEN room_capacity ELSE online_capacity END FROM sessions WHERE id = ?1)`)
-    .bind(sessionId, mode, new Date().toISOString()).run();
+    .bind(sessionId, mode, new Date().toISOString()).run().then(r => !!(r && r.meta && r.meta.changes > 0));
+}
+
+/* ---------------- notices to the organizer ---------------- */
+
+// One short email to the organizer when a booking or cancellation happens. It never contains names,
+// contact details, access needs or pledges: those stay on the organizer page. If email isn't set up
+// (no EMAIL binding or no NOTIFY_TO secret), or sending fails, the booking still goes through.
+export async function notify(env, ctx, subject, lines) {
+  if (!env.EMAIL || !env.NOTIFY_TO) return;
+  const send = (async () => {
+    try {
+      await env.EMAIL.send({
+        from: { email: env.NOTIFY_FROM || "bookings@mail.limicelia.org", name: "ZPC bookings" },
+        to: env.NOTIFY_TO,
+        subject,
+        text: lines.join("\n")
+      });
+    } catch (e) {
+      console.error("notify failed", e && e.message || e);
+    }
+  })();
+  if (ctx && ctx.waitUntil) ctx.waitUntil(send); else await send;
 }
 
 /* ---------------- organizers ---------------- */

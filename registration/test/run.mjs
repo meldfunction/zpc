@@ -16,7 +16,8 @@ wr("d1", "execute", "zpc-registration", "--local", "--command", `
     ('t-small', 'Two-seat test', '2099-01-01T18:30:00-05:00', 2, 1),
     ('t-closed', 'Closed test', '2099-01-02T18:30:00-05:00', 20, NULL),
     ('t-past', 'Past test', '2020-01-01T18:30:00-05:00', 20, NULL),
-    ('t-race', 'Race', '2099-02-01T18:30:00-05:00', 2, NULL);
+    ('t-race', 'Race', '2099-02-01T18:30:00-05:00', 2, NULL),
+    ('t-online', 'Online test', '2099-03-01T18:30:00-05:00', 20, NULL);
   UPDATE sessions SET open = 0 WHERE id = 't-closed';
   INSERT INTO registrations (id, session_id, mode, status, name, contact, cancel_hash, created_at)
     VALUES ('OLDROW01', 't-past', 'room', 'confirmed', 'Old', 'old@example.org', 'x', '2019-12-01T00:00:00Z');`);
@@ -38,9 +39,10 @@ const sessions = async () => (await (await fetch(BASE + "/api/sessions", { heade
 const seat = (n, extra = {}) => ({ session: "t-small", mode: "room", name: "Person " + n, contact: `p${n}@example.org`, ...extra });
 
 console.log("API");
-await t("lists the five fall sessions plus test sessions", async () => {
+await t("lists the five fall and five winter 2027 sessions plus test sessions", async () => {
   const s = await sessions();
-  eq(s.filter(x => x.id.startsWith("ws-")).length, 5);
+  eq(s.filter(x => /^ws-\d$/.test(x.id)).length, 5);
+  eq(s.filter(x => /^ws-w27-\d$/.test(x.id)).length, 5);
   eq(s.find(x => x.id === "ws-1").room_left, 20);
   eq(s.find(x => x.id === "ws-1").online_left, null, "online unlimited ->");
 });
@@ -123,12 +125,12 @@ await t("admin page lists people, needs, and flags the promoted person", async (
   ok(h.includes("Room 2/2"), "room count wrong");
 });
 await t("names are HTML-escaped on the admin page", async () => {
-  await reg({ session: "ws-2", mode: "online", name: "<script>alert(1)</script>", contact: "x@example.org" });
+  await reg({ session: "t-online", mode: "online", name: "<script>alert(1)</script>", contact: "x@example.org" });
   const h = await (await fetch(BASE + "/admin", { headers: { Authorization: ADMIN } })).text();
   ok(!h.includes("<script>alert(1)") && h.includes("&lt;script&gt;"), "not escaped");
 });
 await t("CSV export works and defuses spreadsheet formulas", async () => {
-  await reg({ session: "ws-3", mode: "online", name: "=HYPERLINK(\"http://x\")", contact: "f@example.org" });
+  await reg({ session: "t-online", mode: "online", name: "=HYPERLINK(\"http://x\")", contact: "f@example.org" });
   const r = await fetch(BASE + "/admin/export.csv", { headers: { Authorization: ADMIN } });
   const csv = await r.text();
   ok(r.headers.get("content-type").includes("text/csv"), "not csv");
@@ -145,7 +147,7 @@ await t("admin delete frees the seat and promotes the next person", async () => 
 
 await t("abuse limit kicks in (40/day in tests, 10 by default)", async () => {
   let last = 0;
-  for (let i = 0; i < 45 && last !== 429; i++) last = (await reg({ session: "ws-4", mode: "online", name: "L" + i, contact: `l${i}@example.org` })).status;
+  for (let i = 0; i < 45 && last !== 429; i++) last = (await reg({ session: "t-online", mode: "online", name: "L" + i, contact: `l${i}@example.org` })).status;
   eq(last, 429);
 });
 
