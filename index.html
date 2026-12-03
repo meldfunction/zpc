@@ -2727,6 +2727,10 @@ window.__resources = {
             <sc-if value="{{ news.panelOpen }}" hint-placeholder-val="{{ false }}">
               <div style="border:3px solid var(--ink);background:var(--surface);padding:18px;margin-top:14px;display:flex;flex-direction:column;gap:20px;">
                 <div>
+                  <div style="font-weight:900;font-size:16px;">Who is this for? <span style="font-weight:400;">Pick any. Stories with no clear audience show under Everyone.</span></div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><sc-for list="{{ news.audChips }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.toggle }}" aria-pressed="{{ c.on }}" style="background:{{ c.bg }};color:{{ c.color }};border:2px solid var(--ink);padding:6px 12px;font-size:15px;font-weight:700;">{{ c.mark }}{{ c.label }} <span style="font-family:'Space Mono',monospace;font-weight:400;">{{ c.n }}</span></button></sc-for></div>
+                </div>
+                <div>
                   <div style="font-weight:900;font-size:16px;">Themes <span style="font-weight:400;">Pick any. A story can match more than one.</span></div>
                   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;"><sc-for list="{{ news.themeChips }}" as="c" hint-placeholder-count="11"><button onClick="{{ c.toggle }}" aria-pressed="{{ c.on }}" style="background:{{ c.bg }};color:{{ c.color }};border:2px solid var(--ink);padding:6px 12px;font-size:15px;font-weight:700;">{{ c.mark }}{{ c.label }} <span style="font-family:'Space Mono',monospace;font-weight:400;">{{ c.n }}</span></button></sc-for></div>
                 </div>
@@ -2755,7 +2759,7 @@ window.__resources = {
                         <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" style="font-weight:900;font-stretch:85%;font-size:18px;line-height:1.15;">{{ it.t }}</a>
                         <p class="znews-x" style="font-size:14px;line-height:1.4;color:var(--ink-soft);">{{ it.x }}</p>
                         <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:auto;padding-top:4px;">
-                      <button onClick="{{ it.toggleSave }}" aria-pressed="{{ it.saved }}" aria-label="{{ it.saveAria }}" style="background:{{ it.saveBg }};border:1.5px solid var(--ink);padding:0 8px;font-weight:800;font-size:14px;">{{ it.saveLabel }}</button>
+                      <button onClick="{{ it.toggleSave }}" aria-pressed="{{ it.saved }}" aria-label="{{ it.saveAria }}" style="background:{{ it.saveBg }};border:1.5px solid var(--ink);padding:0 8px;font-weight:800;font-size:14px;">{{ it.saveLabel }}</button><sc-if value="{{ it.hasFor }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;color:var(--ink-soft);">For: {{ it.forLine }}</span></sc-if>
                           <sc-for list="{{ it.tags }}" as="tg" hint-placeholder-count="2"><button onClick="{{ tg.pick }}" style="background:var(--surface);border:1.5px dashed var(--ink);padding:0 6px;font-family:'Space Mono',monospace;font-size:14px;" style-hover="background:oklch(0.9 0.19 118)">{{ tg.l }}</button></sc-for>
                           <sc-if value="{{ it.hasLearn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ it.learn }}" style="margin-left:auto;background:var(--block);color:var(--paper);border:none;padding:2px 8px;font-weight:800;font-size:14px;" style-hover="background:oklch(0.72 0.2 350);color:var(--ink)">{{ it.learnLabel }} &rarr;</button></sc-if>
                         </div>
@@ -2779,7 +2783,7 @@ window.__resources = {
                         <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" style="font-weight:900;font-stretch:85%;font-size:18px;line-height:1.15;">{{ it.t }}</a>
                         <p class="znews-x" style="font-size:14px;line-height:1.4;color:var(--ink-soft);">{{ it.x }}</p>
                         <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:auto;padding-top:4px;">
-                      <button onClick="{{ it.toggleSave }}" aria-pressed="{{ it.saved }}" aria-label="{{ it.saveAria }}" style="background:{{ it.saveBg }};border:1.5px solid var(--ink);padding:0 8px;font-weight:800;font-size:14px;">{{ it.saveLabel }}</button>
+                      <button onClick="{{ it.toggleSave }}" aria-pressed="{{ it.saved }}" aria-label="{{ it.saveAria }}" style="background:{{ it.saveBg }};border:1.5px solid var(--ink);padding:0 8px;font-weight:800;font-size:14px;">{{ it.saveLabel }}</button><sc-if value="{{ it.hasFor }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;color:var(--ink-soft);">For: {{ it.forLine }}</span></sc-if>
                           <sc-for list="{{ it.tags }}" as="tg" hint-placeholder-count="2"><button onClick="{{ tg.pick }}" style="background:var(--surface);border:1.5px dashed var(--ink);padding:0 6px;font-family:'Space Mono',monospace;font-size:14px;" style-hover="background:oklch(0.9 0.19 118)">{{ tg.l }}</button></sc-for>
                           <sc-if value="{{ it.hasLearn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ it.learn }}" style="margin-left:auto;background:var(--block);color:var(--paper);border:none;padding:2px 8px;font-weight:800;font-size:14px;" style-hover="background:oklch(0.72 0.2 350);color:var(--ink)">{{ it.learnLabel }} &rarr;</button></sc-if>
                         </div>
@@ -2799,7 +2803,7 @@ window.__resources = {
                         <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" style="font-weight:900;font-stretch:85%;font-size:18px;line-height:1.15;">{{ it.t }}</a>
                         <p class="znews-x" style="font-size:14px;line-height:1.4;color:var(--ink-soft);">{{ it.x }}</p>
                         <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:auto;padding-top:4px;">
-                      <button onClick="{{ it.toggleSave }}" aria-pressed="{{ it.saved }}" aria-label="{{ it.saveAria }}" style="background:{{ it.saveBg }};border:1.5px solid var(--ink);padding:0 8px;font-weight:800;font-size:14px;">{{ it.saveLabel }}</button>
+                      <button onClick="{{ it.toggleSave }}" aria-pressed="{{ it.saved }}" aria-label="{{ it.saveAria }}" style="background:{{ it.saveBg }};border:1.5px solid var(--ink);padding:0 8px;font-weight:800;font-size:14px;">{{ it.saveLabel }}</button><sc-if value="{{ it.hasFor }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;color:var(--ink-soft);">For: {{ it.forLine }}</span></sc-if>
                           <sc-for list="{{ it.tags }}" as="tg" hint-placeholder-count="2"><button onClick="{{ tg.pick }}" style="background:var(--surface);border:1.5px dashed var(--ink);padding:0 6px;font-family:'Space Mono',monospace;font-size:14px;" style-hover="background:oklch(0.9 0.19 118)">{{ tg.l }}</button></sc-for>
                           <sc-if value="{{ it.hasLearn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ it.learn }}" style="margin-left:auto;background:var(--block);color:var(--paper);border:none;padding:2px 8px;font-weight:800;font-size:14px;" style-hover="background:oklch(0.72 0.2 350);color:var(--ink)">{{ it.learnLabel }} &rarr;</button></sc-if>
                         </div>
@@ -2955,6 +2959,12 @@ const ZPC_PAY_URL = "https://givebutter.com/untitled-campaign-spqjxo";
 const zpcMail = (subject, lines) => { try { window.location.href = "mailto:" + ZPC_INBOX + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.filter(Boolean).join("\n")); } catch (e) {} };
 // News tracker: news.json is built from RSS feeds by scripts/fetch_news.py in the Pages workflow.
 // Topic names must match TOPICS in that script; each points at the ZPC page that helps.
+const NEWS_AUDIENCES = [
+  ["parents", "Parents & caregivers", [], /\b(kids?|child|children|teens?|teenagers?|students?|teachers?|in schools?|school (records|children|kids|pupils)|at school|parents?|caregivers?|minors?)\b/i],
+  ["groups", "Organizers & groups", ["Workers & organizing"], /\b(unions?|organi[sz]ers?|activists?|protesters?|journalists?|nonprofits?|civil society|advocates?|migrants?|immigrants?|immigration|human rights)\b/i],
+  ["teams", "Teams & organizations", [], /\b(companies|company|businesses|employers?|enterprises?|hospitals?|health systems?|school districts?|city governments?|municipal|supply chain|customers' data)\b/i],
+  ["people", "Individuals", ["Scams & phishing", "Encryption & accounts", "Spyware & stalkerware", "Data brokers & tracking"], /\b(your (phone|account|accounts|password|passwords|data|email|device)|passkeys?|vpn|two-factor|2fa|password manager)\b/i]
+];
 const NEWS_TOPICS = [["AI & agents","ai","Our AI stance"],["Scams & phishing","fails","Common fails"],["Breaches & leaks","fails","Common fails"],["Malware & ransomware","stack","Your stack"],["Spyware & stalkerware","phone","Lock down your phone"],["Surveillance","problem","The problem"],["Data brokers & tracking","stack","Get off data brokers"],["Kids & families","calm","Families guide"],["Law & policy","problem","The problem"],["Encryption & accounts","stack","Your stack"],["Workers & organizing","orgs","Solidarity"]];
 const newsAgo = (iso, now) => { const m = Math.max(0, Math.round((now - new Date(iso)) / 60000)); if (m < 60) return m + " min ago"; const h = Math.round(m / 60); if (h < 24) return h + (h === 1 ? " hour ago" : " hours ago"); const d = Math.round(h / 24); return d === 1 ? "yesterday" : d + " days ago"; };
 const ZPC_PAGES = ["home","book","services","about","fails","workshops","commons","tools","bring","needs","library","orgs","stack","calm","ai","social","phone","quiz","problem","future","guide","news","calendar","members","projects"];
@@ -3357,7 +3367,7 @@ class Component extends DCLogic {
     em: { you: "", city: "", org: "", link: "", tone: "friendly" }, copied: false,
     hd: { city: "", contact: "", org: "", roles: {}, sent: false },
     calM: -1, calTopic: "", calSel: -1, memCity: "", memTopic: "", memLang: "", trkSel: "ZPC-RVA-014", trkQ: "", trkF: "", trkH: "", wkOff: 0, mode: "", simDoor: "", simDone: {}, wfTab: "overview", wfLegend: false,
-    news: null, newsErr: false, newsLoading: false, nTopics: [], nSrcs: [], nQ: "", nRange: 7, nDay: "", nShow: 40, nView: "latest", nPanel: false, nPrev: 0, nSaved: [], nWatch: [] };
+    news: null, newsErr: false, newsLoading: false, nTopics: [], nSrcs: [], nQ: "", nRange: 7, nDay: "", nShow: 40, nView: "latest", nPanel: false, nPrev: 0, nSaved: [], nWatch: [], nAud: [] };
   pathsRef = React.createRef();
 
   loadNews() {
@@ -3415,10 +3425,11 @@ class Component extends DCLogic {
   newsFromHash() {
     const raw = (location.hash || "").slice(1), i = raw.indexOf("?");
     if (i < 0) return {};
-    const q = new URLSearchParams(raw.slice(i + 1)), out = { nQ: "", nTopics: [], nSrcs: [], nView: "latest", nRange: 7, nDay: "", nShow: 40 }, list = k => (q.get(k) || "").split("|").map(x => x.trim()).filter(Boolean);
+    const q = new URLSearchParams(raw.slice(i + 1)), out = { nQ: "", nTopics: [], nSrcs: [], nAud: [], nView: "latest", nRange: 7, nDay: "", nShow: 40 }, list = k => (q.get(k) || "").split("|").map(x => x.trim()).filter(Boolean);
     if (q.get("q")) out.nQ = q.get("q").slice(0, 120);
     if (list("t").length) out.nTopics = list("t").slice(0, 11);
     if (list("s").length) out.nSrcs = list("s").slice(0, 17);
+    if (list("f").length) out.nAud = list("f").filter(x => NEWS_AUDIENCES.some(a => a[0] === x));
     if (q.get("v") === "themes") out.nView = "themes";
     if (q.get("r") === "30") out.nRange = 30;
     if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(q.get("d") || "")) out.nDay = q.get("d");
@@ -3430,6 +3441,7 @@ class Component extends DCLogic {
     if (s.nQ) q.set("q", s.nQ);
     if ((s.nTopics || []).length) q.set("t", s.nTopics.join("|"));
     if ((s.nSrcs || []).length) q.set("s", s.nSrcs.join("|"));
+    if ((s.nAud || []).length) q.set("f", s.nAud.join("|"));
     if (s.nView === "themes") q.set("v", "themes");
     if (s.nRange !== 7) q.set("r", String(s.nRange));
     if (s.nDay) q.set("d", s.nDay);
@@ -3797,14 +3809,17 @@ class Component extends DCLogic {
       const terms = ((s.nQ || "").toLowerCase().match(/"[^"]+"|\S+/g) || []).map(w => w.replace(/"/g, ""));
       const inc = terms.filter(w => w && !w.startsWith("-")), exc = terms.filter(w => w.length > 1 && w.startsWith("-")).map(w => w.slice(1));
       const matchQ = i => { if (!terms.length) return true; const h = (i.t + " " + i.x + " " + i.s).toLowerCase(); return inc.every(w => h.includes(w)) && !exc.some(w => h.includes(w)); };
+      const selA = s.nAud || [];
+      const audOf = i => NEWS_AUDIENCES.filter(a => i.k.some(k => a[2].includes(k)) || a[3].test(i.t + " " + (i.x || ""))).map(a => a[0]);
+      const matchA = i => !selA.length || audOf(i).some(a => selA.includes(a));
       const matchS = i => !selS.length || selS.includes(i.s);
       const matchT = i => !selT.length || i.k.some(k => selT.includes(k));
-      const bySrcQ = inRange.filter(i => matchS(i) && matchQ(i));
+      const bySrcQ = inRange.filter(i => matchS(i) && matchQ(i) && matchA(i));
       const byTopic = bySrcQ.filter(matchT);
       const list = byTopic.filter(i => !s.nDay || dayKey(i.d) === s.nDay);
       // stories per day, last 14 days (or 30), local time
       const nDays = s.nRange === 7 ? 14 : 30, dayRows = [];
-      const topicAll = all.filter(i => matchS(i) && matchT(i) && matchQ(i));
+      const topicAll = all.filter(i => matchS(i) && matchT(i) && matchQ(i) && matchA(i));
       for (let k = nDays - 1; k >= 0; k--) { const t = new Date(now - k * DAY), key = dayKey(t); dayRows.push({ key, t, n: topicAll.filter(i => dayKey(i.d) === key).length }); }
       const maxD = Math.max(1, ...dayRows.map(d => d.n)), peak = dayRows.reduce((a, b) => b.n > a.n ? b : a, dayRows[0]);
       const fmt = t => t.toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -3812,10 +3827,13 @@ class Component extends DCLogic {
       const tCounts = NEWS_TOPICS.map(([l, pg, lab]) => ({ l, pg, lab, n: bySrcQ.filter(i => (!s.nDay || dayKey(i.d) === s.nDay) && i.k.includes(l)).length })).sort((a, b) => b.n - a.n);
       const maxT = Math.max(1, ...tCounts.map(t => t.n));
       const themeChips = tCounts.map(x => { const on = selT.includes(x.l); return { label: x.l, n: x.n, on, mark: on ? "\u2713 " : "", bg: on ? ACID : "var(--surface)", color: INK, toggle: () => this.setState({ nTopics: on ? selT.filter(y => y !== x.l) : [...selT, x.l], nShow: 40 }) }; });
+      const audN = {}; inRange.filter(i => matchS(i) && matchQ(i)).forEach(i => audOf(i).forEach(a => { audN[a] = (audN[a] || 0) + 1; }));
+      const audChips = [{ label: "Everyone", on: !selA.length, mark: !selA.length ? "\u2713 " : "", n: "", bg: !selA.length ? ACID : "var(--surface)", color: INK, toggle: () => this.setState({ nAud: [], nShow: 40 }) },
+        ...NEWS_AUDIENCES.map(([id, label]) => { const on = selA.includes(id); return { label, on, mark: on ? "\u2713 " : "", n: audN[id] || 0, bg: on ? ACID : "var(--surface)", color: INK, toggle: () => this.setState({ nAud: on ? selA.filter(y => y !== id) : [...selA, id], nShow: 40 }) }; })];
       const srcN = {}; inRange.forEach(i => { srcN[i.s] = (srcN[i.s] || 0) + 1; });
       const srcChips = srcs.filter(x => srcN[x.name] || selS.includes(x.name)).sort((a, b) => (srcN[b.name] || 0) - (srcN[a.name] || 0)).map(x => { const on = selS.includes(x.name); return { label: x.name, n: srcN[x.name] || 0, on, mark: on ? "\u2713 " : "", bg: on ? ACID : "var(--surface)", color: INK, toggle: () => this.setState({ nSrcs: on ? selS.filter(y => y !== x.name) : [...selS, x.name], nShow: 40 }) }; });
       const topicOf = l => NEWS_TOPICS.find(x => x[0] === l);
-      const item = i => { const lead = i.k.map(topicOf).find(Boolean); return { t: i.t, u: i.u, s: i.s, x: i.x, when: newsAgo(i.d, now), dateLabel: new Date(i.d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: new Date(i.d).getFullYear() === new Date(now).getFullYear() ? undefined : "numeric" }), pinned: !!i.pinned, tags: i.k.map(l => ({ l, pick: () => { this.setState({ nTopics: [l], nView: "latest", nPanel: false, nShow: 40 }); } })), isNew: !!s.nPrev && new Date(i.d).getTime() > s.nPrev, saved: savedSet.has(i.u), saveLabel: savedSet.has(i.u) ? "\u2605 Saved" : "\u2606 Save", saveBg: savedSet.has(i.u) ? ACID : "var(--surface)", saveAria: (savedSet.has(i.u) ? "Remove from saved: " : "Save for later: ") + i.t, toggleSave: () => { const next = savedSet.has(i.u) ? svd.filter(x => x.u !== i.u) : [{ u: i.u, t: i.t, s: i.s, d: i.d, x: (i.x || "").slice(0, 220), k: i.k || [] }, ...svd].slice(0, 200); this.keepNews("zpc-news-saved", next); this.setState({ nSaved: next }); }, hasLearn: !!lead, learnLabel: lead ? lead[2] : "", learn: lead ? () => this.goto(lead[1]) : () => {} }; };
+      const item = i => { const lead = i.k.map(topicOf).find(Boolean); return { t: i.t, u: i.u, s: i.s, x: i.x, when: newsAgo(i.d, now), dateLabel: new Date(i.d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: new Date(i.d).getFullYear() === new Date(now).getFullYear() ? undefined : "numeric" }), pinned: !!i.pinned, forLine: audOf(i).map(id => NEWS_AUDIENCES.find(a => a[0] === id)[1]).join(", "), hasFor: audOf(i).length > 0, tags: i.k.map(l => ({ l, pick: () => { this.setState({ nTopics: [l], nView: "latest", nPanel: false, nShow: 40 }); } })), isNew: !!s.nPrev && new Date(i.d).getTime() > s.nPrev, saved: savedSet.has(i.u), saveLabel: savedSet.has(i.u) ? "\u2605 Saved" : "\u2606 Save", saveBg: savedSet.has(i.u) ? ACID : "var(--surface)", saveAria: (savedSet.has(i.u) ? "Remove from saved: " : "Save for later: ") + i.t, toggleSave: () => { const next = savedSet.has(i.u) ? svd.filter(x => x.u !== i.u) : [{ u: i.u, t: i.t, s: i.s, d: i.d, x: (i.x || "").slice(0, 220), k: i.k || [] }, ...svd].slice(0, 200); this.keepNews("zpc-news-saved", next); this.setState({ nSaved: next }); }, hasLearn: !!lead, learnLabel: lead ? lead[2] : "", learn: lead ? () => this.goto(lead[1]) : () => {} }; };
       const itemHome = i => ({ ...item(i), tags: i.k.map(l => ({ l, pick: () => { this.setState({ nTopics: [l], nView: "latest", nShow: 40 }); this.goto("news"); } })) });
       const tlList = list.filter((x, idx) => idx < 24 || x.pinned).slice(0, 40), tlHome = all.filter((x, idx) => idx < 10 || x.pinned);
       const okN = srcs.filter(x => x.ok).length, top = tCounts[0];
@@ -3831,7 +3849,8 @@ class Component extends DCLogic {
       const buckets = new Map(); list.forEach(i => { const k = leadTopic(i); if (!buckets.has(k)) buckets.set(k, []); buckets.get(k).push(i); });
       const themeGroups = [...buckets.entries()].sort((a, b) => (a[0] === "Other") - (b[0] === "Other") || b[1].length - a[1].length).map(([label, arr]) => ({ label: label === "Other" ? "Everything else" : label, n: arr.length + (arr.length === 1 ? " story" : " stories"), items: arr.slice(0, 4).map(item), hasAll: label !== "Other" && arr.length > 4, seeAll: "See all " + arr.length, pickAll: () => this.setState({ nTopics: [label], nView: "latest", nShow: 40 }) }));
       const dayRow = s.nDay ? dayRows.find(d => d.key === s.nDay) : null;
-      const active = [...selT.map(l => ({ label: l, aria: "Remove theme " + l, remove: () => this.setState({ nTopics: selT.filter(y => y !== l), nShow: 40 }) })),
+      const active = [...selA.map(id => { const a = NEWS_AUDIENCES.find(x => x[0] === id); return { label: "For: " + a[1], aria: "Remove audience " + a[1], remove: () => this.setState({ nAud: selA.filter(y => y !== id), nShow: 40 }) }; }),
+        ...selT.map(l => ({ label: l, aria: "Remove theme " + l, remove: () => this.setState({ nTopics: selT.filter(y => y !== l), nShow: 40 }) })),
         ...selS.map(l => ({ label: l, aria: "Remove source " + l, remove: () => this.setState({ nSrcs: selS.filter(y => y !== l), nShow: 40 }) })),
         ...(s.nQ ? [{ label: "Search: " + s.nQ, aria: "Clear the search", remove: () => this.setState({ nQ: "", nShow: 40 }) }] : []),
         ...(dayRow ? [{ label: fmt(new Date(dayRow.t)), aria: "Clear the day filter", remove: () => this.setState({ nDay: "", nShow: 40 }) }] : [])];
@@ -3845,9 +3864,9 @@ class Component extends DCLogic {
         views: [["latest", "Latest"], ["themes", "By theme"], ["saved", "Saved (" + svd.length + ")"]].map(([k, l]) => ({ label: l, on: s.nView === k, bg: s.nView === k ? INK : "var(--surface)", color: s.nView === k ? PAPER : INK, pick: () => this.setState({ nView: k }) })),
         isLatest: s.nView !== "themes" && s.nView !== "saved", isThemes: s.nView === "themes", isSaved: s.nView === "saved", savedItems, savedEmpty: !svd.length, watches, hasWatch: watches.length > 0, canWatch, watchThis: () => { const next = [...wch, qNow].slice(0, 10); this.keepNews("zpc-news-watch", next); this.setState({ nWatch: next }); },
         panelOpen: !!s.nPanel, togglePanel: () => this.setState({ nPanel: !s.nPanel }), panelArrow: s.nPanel ? "\u25b4" : "\u25be",
-        filterBadge: (selT.length + selS.length + (s.nRange !== 7 ? 1 : 0)) ? " (" + (selT.length + selS.length + (s.nRange !== 7 ? 1 : 0)) + ")" : "",
-        themeChips, srcChips, active, hasActive: active.length > 0,
-        filtered: active.length > 0, clear: () => this.setState({ nTopics: [], nSrcs: [], nQ: "", nDay: "", nShow: 40 }), copyLabel: s.nCopied ? "Link copied" : "Copy link to this view", copyLink: () => { try { navigator.clipboard.writeText(location.href); } catch (e) {} this.setState({ nCopied: true }); setTimeout(() => this.setState({ nCopied: false }), 2200); },
+        filterBadge: (selT.length + selS.length + selA.length + (s.nRange !== 7 ? 1 : 0)) ? " (" + (selT.length + selS.length + selA.length + (s.nRange !== 7 ? 1 : 0)) + ")" : "",
+        themeChips, srcChips, audChips, active, hasActive: active.length > 0,
+        filtered: active.length > 0, clear: () => this.setState({ nTopics: [], nSrcs: [], nAud: [], nQ: "", nDay: "", nShow: 40 }), copyLabel: s.nCopied ? "Link copied" : "Copy link to this view", copyLink: () => { try { navigator.clipboard.writeText(location.href); } catch (e) {} this.setState({ nCopied: true }); setTimeout(() => this.setState({ nCopied: false }), 2200); },
         stale: ageDays > 3, staleNote: "The news was last refreshed " + Math.floor(ageDays) + " days ago, so newer stories may be missing. Try Load latest below.",
         newCount, hasNew: newCount > 0, newNote: newCount + (newCount === 1 ? " story is" : " stories are") + " new since you last looked on " + (s.nPrev ? new Date(s.nPrev).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "") + ".",
         countLabel: s.nView === "saved" ? svd.length + (svd.length === 1 ? " saved story" : " saved stories") + ", kept on this device only" : list.length + (list.length === 1 ? " story" : " stories") + (selT.length ? " \u00b7 " + selT.join(", ") : "") + (s.nDay && dayRows.find(d => d.key === s.nDay) ? " \u00b7 " + fmt(new Date(dayRows.find(d => d.key === s.nDay).t)) : "") + (selS.length ? " \u00b7 " + selS.join(", ") : ""),
