@@ -2719,7 +2719,9 @@ window.__resources = {
               </div>
               <input value="{{ news.q }}" onChange="{{ news.setQ }}" placeholder="Search, e.g. ransomware -windows" aria-label="Search headlines. Put a minus in front of a word to leave it out." style="flex:1 1 260px;min-width:0;border:3px solid var(--ink);padding:10px 12px;font-size:16px;background:var(--surface);">
               <button onClick="{{ news.togglePanel }}" aria-expanded="{{ news.panelOpen }}" style="background:var(--surface);border:3px solid var(--ink);padding:10px 16px;font-weight:900;font-size:16px;box-shadow:4px 4px 0 var(--ink);">Filters{{ news.filterBadge }} {{ news.panelArrow }}</button>
+              <sc-if value="{{ news.canWatch }}" hint-placeholder-val="{{ false }}"><button onClick="{{ news.watchThis }}" style="background:oklch(0.9 0.19 118);border:3px solid var(--ink);padding:10px 14px;font-weight:900;font-size:16px;">Watch this search</button></sc-if>
             </div>
+            <sc-if value="{{ news.hasWatch }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;"><span style="font-weight:700;font-size:15px;">Watching</span><sc-for list="{{ news.watches }}" as="w" hint-placeholder-count="2"><span style="display:inline-flex;border:2px solid var(--ink);background:var(--surface);"><button onClick="{{ w.apply }}" style="background:none;border:none;padding:4px 10px;font-weight:800;font-size:15px;">{{ w.label }} <span style="font-family:'Space Mono',monospace;font-weight:400;">{{ w.note }}</span></button><button onClick="{{ w.remove }}" aria-label="{{ w.aria }}" style="background:none;border:none;border-left:2px solid var(--ink);padding:4px 8px;font-size:15px;">&#10005;</button></span></sc-for></div></sc-if>
             <sc-if value="{{ news.panelOpen }}" hint-placeholder-val="{{ false }}">
               <div style="border:3px solid var(--ink);background:var(--surface);padding:18px;margin-top:14px;display:flex;flex-direction:column;gap:20px;">
                 <div>
@@ -2751,6 +2753,7 @@ window.__resources = {
                         <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" style="font-weight:900;font-stretch:85%;font-size:18px;line-height:1.15;">{{ it.t }}</a>
                         <p class="znews-x" style="font-size:14px;line-height:1.4;color:var(--ink-soft);">{{ it.x }}</p>
                         <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:auto;padding-top:4px;">
+                      <button onClick="{{ it.toggleSave }}" aria-pressed="{{ it.saved }}" aria-label="{{ it.saveAria }}" style="background:{{ it.saveBg }};border:1.5px solid var(--ink);padding:0 8px;font-weight:800;font-size:14px;">{{ it.saveLabel }}</button>
                           <sc-for list="{{ it.tags }}" as="tg" hint-placeholder-count="2"><button onClick="{{ tg.pick }}" style="background:var(--surface);border:1.5px dashed var(--ink);padding:0 6px;font-family:'Space Mono',monospace;font-size:14px;" style-hover="background:oklch(0.9 0.19 118)">{{ tg.l }}</button></sc-for>
                           <sc-if value="{{ it.hasLearn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ it.learn }}" style="margin-left:auto;background:var(--block);color:var(--paper);border:none;padding:2px 8px;font-weight:800;font-size:14px;" style-hover="background:oklch(0.72 0.2 350);color:var(--ink)">{{ it.learnLabel }} &rarr;</button></sc-if>
                         </div>
@@ -2774,6 +2777,7 @@ window.__resources = {
                         <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" style="font-weight:900;font-stretch:85%;font-size:18px;line-height:1.15;">{{ it.t }}</a>
                         <p class="znews-x" style="font-size:14px;line-height:1.4;color:var(--ink-soft);">{{ it.x }}</p>
                         <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:auto;padding-top:4px;">
+                      <button onClick="{{ it.toggleSave }}" aria-pressed="{{ it.saved }}" aria-label="{{ it.saveAria }}" style="background:{{ it.saveBg }};border:1.5px solid var(--ink);padding:0 8px;font-weight:800;font-size:14px;">{{ it.saveLabel }}</button>
                           <sc-for list="{{ it.tags }}" as="tg" hint-placeholder-count="2"><button onClick="{{ tg.pick }}" style="background:var(--surface);border:1.5px dashed var(--ink);padding:0 6px;font-family:'Space Mono',monospace;font-size:14px;" style-hover="background:oklch(0.9 0.19 118)">{{ tg.l }}</button></sc-for>
                           <sc-if value="{{ it.hasLearn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ it.learn }}" style="margin-left:auto;background:var(--block);color:var(--paper);border:none;padding:2px 8px;font-weight:800;font-size:14px;" style-hover="background:oklch(0.72 0.2 350);color:var(--ink)">{{ it.learnLabel }} &rarr;</button></sc-if>
                         </div>
@@ -2784,7 +2788,25 @@ window.__resources = {
               </sc-for>
             </div></sc-if>
 
-            <sc-if value="{{ news.empty }}" hint-placeholder-val="{{ false }}"><p style="font-size:17px;margin-top:18px;">No stories match. Remove a filter above, or open Filters and pick a longer range.</p></sc-if>
+            <sc-if value="{{ news.isSaved }}" hint-placeholder-val="{{ false }}"><div>
+              <sc-if value="{{ news.savedEmpty }}" hint-placeholder-val="{{ true }}"><p style="font-size:17px;margin-top:22px;max-width:640px;">Nothing saved yet. Tap Save on a story and it waits here. Saved stories stay in this browser only, and they stay even after the story drops out of the feed.</p></sc-if>
+              <div class="znews-grid" style="margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px;">
+                <sc-for list="{{ news.savedItems }}" as="it" hint-placeholder-count="4">
+                      <article style="border:2px solid var(--ink);background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:6px;">
+                        <div style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;"><span>{{ it.s }}<sc-if value="{{ it.isNew }}" hint-placeholder-val="{{ false }}"> <b style="background:oklch(0.9 0.19 118);padding:0 6px;">New</b></sc-if><sc-if value="{{ it.pinned }}" hint-placeholder-val="{{ false }}"> <b style="background:oklch(0.72 0.2 350);padding:0 6px;">Staff pick</b></sc-if></span><span style="font-weight:400;">{{ it.when }}</span></div>
+                        <a href="{{ it.u }}" target="_blank" rel="noopener noreferrer" style="font-weight:900;font-stretch:85%;font-size:18px;line-height:1.15;">{{ it.t }}</a>
+                        <p class="znews-x" style="font-size:14px;line-height:1.4;color:var(--ink-soft);">{{ it.x }}</p>
+                        <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:auto;padding-top:4px;">
+                      <button onClick="{{ it.toggleSave }}" aria-pressed="{{ it.saved }}" aria-label="{{ it.saveAria }}" style="background:{{ it.saveBg }};border:1.5px solid var(--ink);padding:0 8px;font-weight:800;font-size:14px;">{{ it.saveLabel }}</button>
+                          <sc-for list="{{ it.tags }}" as="tg" hint-placeholder-count="2"><button onClick="{{ tg.pick }}" style="background:var(--surface);border:1.5px dashed var(--ink);padding:0 6px;font-family:'Space Mono',monospace;font-size:14px;" style-hover="background:oklch(0.9 0.19 118)">{{ tg.l }}</button></sc-for>
+                          <sc-if value="{{ it.hasLearn }}" hint-placeholder-val="{{ true }}"><button onClick="{{ it.learn }}" style="margin-left:auto;background:var(--block);color:var(--paper);border:none;padding:2px 8px;font-weight:800;font-size:14px;" style-hover="background:oklch(0.72 0.2 350);color:var(--ink)">{{ it.learnLabel }} &rarr;</button></sc-if>
+                        </div>
+                      </article>
+                </sc-for>
+              </div>
+            </div></sc-if>
+
+            <sc-if value="{{ news.emptyFeed }}" hint-placeholder-val="{{ false }}"><p style="font-size:17px;margin-top:18px;">No stories match. Remove a filter above, or open Filters and pick a longer range.</p></sc-if>
             <p style="font-size:14px;margin-top:28px;max-width:760px;">Headlines and summaries belong to each publisher; we link straight to them. Topics are tagged automatically by keyword, so the occasional story lands in an odd bucket. Sources: {{ news.srcList }}.</p>
           </div>
         </section>
@@ -3333,7 +3355,7 @@ class Component extends DCLogic {
     em: { you: "", city: "", org: "", link: "", tone: "friendly" }, copied: false,
     hd: { city: "", contact: "", org: "", roles: {}, sent: false },
     calM: -1, calTopic: "", calSel: -1, memCity: "", memTopic: "", memLang: "", trkSel: "ZPC-RVA-014", trkQ: "", trkF: "", trkH: "", wkOff: 0, mode: "", simDoor: "", simDone: {}, wfTab: "overview", wfLegend: false,
-    news: null, newsErr: false, newsLoading: false, nTopics: [], nSrcs: [], nQ: "", nRange: 7, nDay: "", nShow: 40, nView: "latest", nPanel: false, nPrev: 0 };
+    news: null, newsErr: false, newsLoading: false, nTopics: [], nSrcs: [], nQ: "", nRange: 7, nDay: "", nShow: 40, nView: "latest", nPanel: false, nPrev: 0, nSaved: [], nWatch: [] };
   pathsRef = React.createRef();
 
   loadNews() {
@@ -3380,11 +3402,13 @@ class Component extends DCLogic {
     try { const done = JSON.parse(localStorage.getItem("zpc-done") || "{}"); if (done && typeof done === "object") this.setState({ simDone: done }); } catch (e) {}
     if (m0 === "simple" || m0 === "full") this.setState({ mode: m0 });
     try { this.setState({ nPrev: Number(localStorage.getItem("zpc-news-seen") || 0) }); } catch (e) {}
+    try { const sv = JSON.parse(localStorage.getItem("zpc-news-saved") || "[]"), wt = JSON.parse(localStorage.getItem("zpc-news-watch") || "[]"); this.setState({ nSaved: Array.isArray(sv) ? sv.slice(0, 200) : [], nWatch: Array.isArray(wt) ? wt.slice(0, 10) : [] }); } catch (e) {}
     if (p && p.page === "news") this.markNewsSeen();
     this.loadNews();
     import(new URL("zpc-data.js", location.href).href).then(d => this.setState({ data: d })).catch(e => console.error(e));
     this.loadSeats();
   }
+  keepNews(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
   markNewsSeen() { try { localStorage.setItem("zpc-news-seen", String(Date.now())); } catch (e) {} }
   goto(page, extra) {
     this.setState({ page, drawer: false, ...(extra || {}) });
@@ -3739,6 +3763,8 @@ class Component extends DCLogic {
       const all = N.items || [], srcs = N.sources || [];
       const inRange = all.filter(i => now - new Date(i.d) <= s.nRange * DAY);
       const selT = s.nTopics || [], selS = s.nSrcs || [];
+      const svd = s.nSaved || [], savedSet = new Set(svd.map(x => x.u)), wch = s.nWatch || [];
+      const qMatcher = qs => { const tm = ((qs || "").toLowerCase().match(/"[^"]+"|\S+/g) || []).map(w => w.replace(/"/g, "")); const yes = tm.filter(w => w && !w.startsWith("-")), no = tm.filter(w => w.length > 1 && w.startsWith("-")).map(w => w.slice(1)); return i => { if (!tm.length) return true; const h = (i.t + " " + i.x + " " + i.s).toLowerCase(); return yes.every(w => h.includes(w)) && !no.some(w => h.includes(w)); }; };
       // keyword search: every word must appear; "quoted phrases" stay together; a leading minus excludes a word
       const terms = ((s.nQ || "").toLowerCase().match(/"[^"]+"|\S+/g) || []).map(w => w.replace(/"/g, ""));
       const inc = terms.filter(w => w && !w.startsWith("-")), exc = terms.filter(w => w.length > 1 && w.startsWith("-")).map(w => w.slice(1));
@@ -3761,11 +3787,14 @@ class Component extends DCLogic {
       const srcN = {}; inRange.forEach(i => { srcN[i.s] = (srcN[i.s] || 0) + 1; });
       const srcChips = srcs.filter(x => srcN[x.name] || selS.includes(x.name)).sort((a, b) => (srcN[b.name] || 0) - (srcN[a.name] || 0)).map(x => { const on = selS.includes(x.name); return { label: x.name, n: srcN[x.name] || 0, on, mark: on ? "\u2713 " : "", bg: on ? ACID : "var(--surface)", color: INK, toggle: () => this.setState({ nSrcs: on ? selS.filter(y => y !== x.name) : [...selS, x.name], nShow: 40 }) }; });
       const topicOf = l => NEWS_TOPICS.find(x => x[0] === l);
-      const item = i => { const lead = i.k.map(topicOf).find(Boolean); return { t: i.t, u: i.u, s: i.s, x: i.x, when: newsAgo(i.d, now), dateLabel: new Date(i.d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: new Date(i.d).getFullYear() === new Date(now).getFullYear() ? undefined : "numeric" }), pinned: !!i.pinned, tags: i.k.map(l => ({ l, pick: () => { this.setState({ nTopics: [l], nView: "latest", nPanel: false, nShow: 40 }); } })), isNew: !!s.nPrev && new Date(i.d).getTime() > s.nPrev, hasLearn: !!lead, learnLabel: lead ? lead[2] : "", learn: lead ? () => this.goto(lead[1]) : () => {} }; };
+      const item = i => { const lead = i.k.map(topicOf).find(Boolean); return { t: i.t, u: i.u, s: i.s, x: i.x, when: newsAgo(i.d, now), dateLabel: new Date(i.d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: new Date(i.d).getFullYear() === new Date(now).getFullYear() ? undefined : "numeric" }), pinned: !!i.pinned, tags: i.k.map(l => ({ l, pick: () => { this.setState({ nTopics: [l], nView: "latest", nPanel: false, nShow: 40 }); } })), isNew: !!s.nPrev && new Date(i.d).getTime() > s.nPrev, saved: savedSet.has(i.u), saveLabel: savedSet.has(i.u) ? "\u2605 Saved" : "\u2606 Save", saveBg: savedSet.has(i.u) ? ACID : "var(--surface)", saveAria: (savedSet.has(i.u) ? "Remove from saved: " : "Save for later: ") + i.t, toggleSave: () => { const next = savedSet.has(i.u) ? svd.filter(x => x.u !== i.u) : [{ u: i.u, t: i.t, s: i.s, d: i.d, x: (i.x || "").slice(0, 220), k: i.k || [] }, ...svd].slice(0, 200); this.keepNews("zpc-news-saved", next); this.setState({ nSaved: next }); }, hasLearn: !!lead, learnLabel: lead ? lead[2] : "", learn: lead ? () => this.goto(lead[1]) : () => {} }; };
       const itemHome = i => ({ ...item(i), tags: i.k.map(l => ({ l, pick: () => { this.setState({ nTopics: [l], nView: "latest", nShow: 40 }); this.goto("news"); } })) });
       const tlList = list.filter((x, idx) => idx < 24 || x.pinned).slice(0, 40), tlHome = all.filter((x, idx) => idx < 10 || x.pinned);
       const okN = srcs.filter(x => x.ok).length, top = tCounts[0];
       const ageDays = (now - new Date(N.generated)) / DAY;
+      const watches = wch.map(w => { const mt = qMatcher(w), hits = all.filter(mt), fresh = (s.nPrev || 0) ? hits.filter(i => new Date(i.d).getTime() > s.nPrev).length : 0; return { label: w, note: fresh ? fresh + " new" : hits.length + " total", aria: "Remove watched search " + w, apply: () => this.setState({ nQ: w, nView: "latest", nShow: 40 }), remove: () => { const next = wch.filter(x => x !== w); this.keepNews("zpc-news-watch", next); this.setState({ nWatch: next }); } }; });
+      const qNow = (s.nQ || "").trim(), canWatch = !!qNow && !wch.includes(qNow) && wch.length < 10;
+      const savedItems = svd.map(x => item(x));
       const prevT = s.nPrev || 0, newCount = prevT ? inRange.filter(i => new Date(i.d).getTime() > prevT).length : 0;
       const dayLab = d => { const k = dayKey(d); return k === dayKey(now) ? "Today" : k === dayKey(now - DAY) ? "Yesterday" : new Date(d).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" }); };
       const groups = []; list.slice(0, s.nShow).forEach(i => { const lab = dayLab(i.d); let g = groups[groups.length - 1]; if (!g || g.label !== lab) { g = { label: lab, items: [] }; groups.push(g); } g.items.push(item(i)); });
@@ -3785,16 +3814,16 @@ class Component extends DCLogic {
         stats: [{ n: String(inRange.length), l: "stories, last " + s.nRange + " days" }, { n: String(new Set(inRange.map(i => i.s)).size), l: "sources reporting" }, { n: top && top.n ? String(top.n) : "0", l: "top topic: " + (top && top.n ? top.l : "none") }],
         days, dayNote: "Peak: " + peak.n + " on " + fmt(peak.t), dayAria: "Bar chart of stories per day over the last " + nDays + " days. " + days.map(d => d.title).join("; "),
         q: s.nQ, setQ: e => this.setState({ nQ: e.target.value, nShow: 40 }),
-        views: [["latest", "Latest"], ["themes", "By theme"]].map(([k, l]) => ({ label: l, on: s.nView === k, bg: s.nView === k ? INK : "var(--surface)", color: s.nView === k ? PAPER : INK, pick: () => this.setState({ nView: k }) })),
-        isLatest: s.nView !== "themes", isThemes: s.nView === "themes",
+        views: [["latest", "Latest"], ["themes", "By theme"], ["saved", "Saved (" + svd.length + ")"]].map(([k, l]) => ({ label: l, on: s.nView === k, bg: s.nView === k ? INK : "var(--surface)", color: s.nView === k ? PAPER : INK, pick: () => this.setState({ nView: k }) })),
+        isLatest: s.nView !== "themes" && s.nView !== "saved", isThemes: s.nView === "themes", isSaved: s.nView === "saved", savedItems, savedEmpty: !svd.length, watches, hasWatch: watches.length > 0, canWatch, watchThis: () => { const next = [...wch, qNow].slice(0, 10); this.keepNews("zpc-news-watch", next); this.setState({ nWatch: next }); },
         panelOpen: !!s.nPanel, togglePanel: () => this.setState({ nPanel: !s.nPanel }), panelArrow: s.nPanel ? "\u25b4" : "\u25be",
         filterBadge: (selT.length + selS.length + (s.nRange !== 7 ? 1 : 0)) ? " (" + (selT.length + selS.length + (s.nRange !== 7 ? 1 : 0)) + ")" : "",
         themeChips, srcChips, active, hasActive: active.length > 0,
         filtered: active.length > 0, clear: () => this.setState({ nTopics: [], nSrcs: [], nQ: "", nDay: "", nShow: 40 }),
         stale: ageDays > 3, staleNote: "The news was last refreshed " + Math.floor(ageDays) + " days ago, so newer stories may be missing. Try Load latest below.",
         newCount, hasNew: newCount > 0, newNote: newCount + (newCount === 1 ? " story is" : " stories are") + " new since you last looked on " + (s.nPrev ? new Date(s.nPrev).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "") + ".",
-        countLabel: list.length + (list.length === 1 ? " story" : " stories") + (selT.length ? " \u00b7 " + selT.join(", ") : "") + (s.nDay && dayRows.find(d => d.key === s.nDay) ? " \u00b7 " + fmt(new Date(dayRows.find(d => d.key === s.nDay).t)) : "") + (selS.length ? " \u00b7 " + selS.join(", ") : ""),
-        groups, themeGroups, hasMore: list.length > s.nShow, moreLabel: "Show " + Math.min(40, list.length - s.nShow) + " more", more: () => this.setState({ nShow: s.nShow + 40 }), empty: !list.length,
+        countLabel: s.nView === "saved" ? svd.length + (svd.length === 1 ? " saved story" : " saved stories") + ", kept on this device only" : list.length + (list.length === 1 ? " story" : " stories") + (selT.length ? " \u00b7 " + selT.join(", ") : "") + (s.nDay && dayRows.find(d => d.key === s.nDay) ? " \u00b7 " + fmt(new Date(dayRows.find(d => d.key === s.nDay).t)) : "") + (selS.length ? " \u00b7 " + selS.join(", ") : ""),
+        groups, themeGroups, hasMore: list.length > s.nShow, moreLabel: "Show " + Math.min(40, list.length - s.nShow) + " more", more: () => this.setState({ nShow: s.nShow + 40 }), empty: !list.length, emptyFeed: !list.length && s.nView !== "saved",
         srcList: srcs.map(x => x.name).join(", "),
         hasHome: all.length > 0, home: all.slice(0, 3).map(item), timeline: tlList.map(item), hasTimeline: tlList.length > 0, homeTimeline: tlHome.map(itemHome) };
     })();
