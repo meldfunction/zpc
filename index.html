@@ -2740,7 +2740,7 @@ window.__resources = {
                 </div>
               </div>
             </sc-if>
-            <sc-if value="{{ news.hasActive }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;"><span style="font-weight:700;font-size:15px;">Showing</span><sc-for list="{{ news.active }}" as="a" hint-placeholder-count="2"><button onClick="{{ a.remove }}" aria-label="{{ a.aria }}" style="background:oklch(0.9 0.19 118);border:2px solid var(--ink);padding:4px 10px;font-weight:800;font-size:15px;">{{ a.label }} &#10005;</button></sc-for><button onClick="{{ news.clear }}" style="background:none;border:none;border-bottom:2px solid var(--ink);padding:0;font-weight:900;font-size:15px;">Clear all</button></div></sc-if>
+            <sc-if value="{{ news.hasActive }}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;"><span style="font-weight:700;font-size:15px;">Showing</span><sc-for list="{{ news.active }}" as="a" hint-placeholder-count="2"><button onClick="{{ a.remove }}" aria-label="{{ a.aria }}" style="background:oklch(0.9 0.19 118);border:2px solid var(--ink);padding:4px 10px;font-weight:800;font-size:15px;">{{ a.label }} &#10005;</button></sc-for><button onClick="{{ news.clear }}" style="background:none;border:none;border-bottom:2px solid var(--ink);padding:0;font-weight:900;font-size:15px;">Clear all</button><button onClick="{{ news.copyLink }}" style="margin-left:auto;background:var(--surface);border:2px solid var(--ink);padding:4px 10px;font-weight:800;font-size:15px;">{{ news.copyLabel }}</button></div></sc-if>
             <div aria-live="polite" style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;margin-top:18px;">{{ news.countLabel }}</div>
             <sc-if value="{{ news.hasNew }}" hint-placeholder-val="{{ false }}"><p style="font-size:16px;margin-top:8px;"><b style="background:oklch(0.9 0.19 118);padding:1px 6px;">New</b> {{ news.newNote }}</p></sc-if>
 
@@ -3373,18 +3373,20 @@ class Component extends DCLogic {
     // Guides get their own address too (#guide/orgs), so each one can be shared and bookmarked.
     const GUIDE_KEYS = GUIDE_LIST.map(([k]) => k).filter(k => k !== "calm");
     const hashPage = () => {
-      const h = decodeURIComponent((location.hash || "").slice(1));
+      const h = decodeURIComponent((location.hash || "").slice(1).split("?")[0]);
       const m = /^guide\/(.+)$/.exec(h);
       if (m && GUIDE_KEYS.includes(m[1])) return { page: "guide", guide: m[1] };
       return ZPC_PAGES.includes(h) ? { page: h } : null;
     };
     let p = hashPage();
     if (!p && !location.hash) { try { const saved = localStorage.getItem("zpc-page"); if (ZPC_PAGES.includes(saved) && saved !== "guide") p = { page: saved }; } catch (e) {} }
+    if (p && p.page === "news") p = { ...p, ...this.newsFromHash() };
     this.setState(p || { page: this.props.startPage || "home" });
     if (location.hash === "#about-us") setTimeout(() => this.goAnchor("about-us"), 400);
     this.onHash = () => {
       if (location.hash === "#about-us") { this.goAnchor("about-us"); return; }
       const h = hashPage() || { page: "home" };
+      if (h.page === "news") Object.assign(h, this.newsFromHash());
       if (h.page !== this.state.page || (h.guide && h.guide !== this.state.guide)) {
         this.setState({ ...h, ...(h.guide ? { gSel: 0, gQuad: -1, gFlags: {} } : {}), drawer: false, searchOpen: false });
         if (h.page === "news") this.markNewsSeen();
@@ -3410,6 +3412,30 @@ class Component extends DCLogic {
     import(new URL("zpc-data.js", location.href).href).then(d => this.setState({ data: d })).catch(e => console.error(e));
     this.loadSeats();
   }
+  newsFromHash() {
+    const raw = (location.hash || "").slice(1), i = raw.indexOf("?");
+    if (i < 0) return {};
+    const q = new URLSearchParams(raw.slice(i + 1)), out = { nQ: "", nTopics: [], nSrcs: [], nView: "latest", nRange: 7, nDay: "", nShow: 40 }, list = k => (q.get(k) || "").split("|").map(x => x.trim()).filter(Boolean);
+    if (q.get("q")) out.nQ = q.get("q").slice(0, 120);
+    if (list("t").length) out.nTopics = list("t").slice(0, 11);
+    if (list("s").length) out.nSrcs = list("s").slice(0, 17);
+    if (q.get("v") === "themes") out.nView = "themes";
+    if (q.get("r") === "30") out.nRange = 30;
+    if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(q.get("d") || "")) out.nDay = q.get("d");
+    return out;
+  }
+  componentDidUpdate() {
+    if (this.state.page !== "news") return;
+    const s = this.state, q = new URLSearchParams();
+    if (s.nQ) q.set("q", s.nQ);
+    if ((s.nTopics || []).length) q.set("t", s.nTopics.join("|"));
+    if ((s.nSrcs || []).length) q.set("s", s.nSrcs.join("|"));
+    if (s.nView === "themes") q.set("v", "themes");
+    if (s.nRange !== 7) q.set("r", String(s.nRange));
+    if (s.nDay) q.set("d", s.nDay);
+    const qs = q.toString(), target = "#news" + (qs ? "?" + qs : "");
+    if (location.hash !== target) { try { history.replaceState(null, "", target); } catch (e) {} }
+  }
   keepNews(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
   markNewsSeen() { try { localStorage.setItem("zpc-news-seen", String(Date.now())); } catch (e) {} }
   goto(page, extra) {
@@ -3417,7 +3443,7 @@ class Component extends DCLogic {
     if (page === "news") this.markNewsSeen();
     try { localStorage.setItem("zpc-page", page); } catch (e) {}
     const target = page === "guide" ? "guide/" + ((extra && extra.guide) || this.state.guide) : page;
-    if (decodeURIComponent(location.hash.slice(1)) !== target) { try { history.pushState(null, "", page === "home" ? location.pathname + location.search : "#" + target); } catch (e) {} }
+    if (decodeURIComponent(location.hash.slice(1).split("?")[0]) !== target) { try { history.pushState(null, "", page === "home" ? location.pathname + location.search : "#" + target); } catch (e) {} }
     window.scrollTo(0, 0);
   }
   goAnchor(id) {
@@ -3821,7 +3847,7 @@ class Component extends DCLogic {
         panelOpen: !!s.nPanel, togglePanel: () => this.setState({ nPanel: !s.nPanel }), panelArrow: s.nPanel ? "\u25b4" : "\u25be",
         filterBadge: (selT.length + selS.length + (s.nRange !== 7 ? 1 : 0)) ? " (" + (selT.length + selS.length + (s.nRange !== 7 ? 1 : 0)) + ")" : "",
         themeChips, srcChips, active, hasActive: active.length > 0,
-        filtered: active.length > 0, clear: () => this.setState({ nTopics: [], nSrcs: [], nQ: "", nDay: "", nShow: 40 }),
+        filtered: active.length > 0, clear: () => this.setState({ nTopics: [], nSrcs: [], nQ: "", nDay: "", nShow: 40 }), copyLabel: s.nCopied ? "Link copied" : "Copy link to this view", copyLink: () => { try { navigator.clipboard.writeText(location.href); } catch (e) {} this.setState({ nCopied: true }); setTimeout(() => this.setState({ nCopied: false }), 2200); },
         stale: ageDays > 3, staleNote: "The news was last refreshed " + Math.floor(ageDays) + " days ago, so newer stories may be missing. Try Load latest below.",
         newCount, hasNew: newCount > 0, newNote: newCount + (newCount === 1 ? " story is" : " stories are") + " new since you last looked on " + (s.nPrev ? new Date(s.nPrev).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "") + ".",
         countLabel: s.nView === "saved" ? svd.length + (svd.length === 1 ? " saved story" : " saved stories") + ", kept on this device only" : list.length + (list.length === 1 ? " story" : " stories") + (selT.length ? " \u00b7 " + selT.join(", ") : "") + (s.nDay && dayRows.find(d => d.key === s.nDay) ? " \u00b7 " + fmt(new Date(dayRows.find(d => d.key === s.nDay).t)) : "") + (selS.length ? " \u00b7 " + selS.join(", ") : ""),
