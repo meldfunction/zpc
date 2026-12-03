@@ -1,13 +1,11 @@
 name: Deploy to GitHub Pages
 
-# Deploys the site on every push to main. Once a day it also refreshes the News
-# tracker: scripts/fetch_news.py pulls the RSS feeds into news.json, so visitors'
-# browsers only ever load news.json from this site.
+# Deploys the site on every push to main. The daily News refresh is switched off; run
+# this workflow by hand (Run workflow) to pull fresh RSS feeds into news.json via
+# scripts/fetch_news.py. Visitors' browsers only ever load news.json from this site.
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "17 11 * * *"   # daily, 11:17 UTC (~7 AM US Eastern)
   workflow_dispatch:         # "Run workflow" button: redeploy with fresh feeds now
 
 permissions:
@@ -51,8 +49,9 @@ jobs:
       - run: rm -rf design registration
       - name: Start from the published news.json
         # Keeps the tracker's history across deploys. Falls back to the committed copy.
+        # The cache-buster matters: without it the Pages CDN can hand back a stale copy and a push would undo the last refresh.
         run: |
-          if curl -fsSL "${{ steps.pages.outputs.base_url }}/news.json" -o /tmp/news.json \
+          if curl -fsSL -H "Cache-Control: no-cache" "${{ steps.pages.outputs.base_url }}/news.json?cb=$(date +%s)" -o /tmp/news.json \
              && python3 -c "import json,sys; json.load(open('/tmp/news.json'))['items']"; then
             mv /tmp/news.json news.json
           else
