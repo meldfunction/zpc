@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../css/fonts.css">
+<link rel="stylesheet" href="../css/plain.css">
+<style>
+.btn{font:inherit;font-weight:700;padding:.7rem 1.1rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;text-decoration:none;display:inline-block;margin:.2rem .4rem .2rem 0}
+.exit{position:fixed;right:12px;bottom:12px;z-index:50;background:#c8102e;color:#fff;border:3px solid #111;border-radius:8px;font:700 1rem inherit;padding:.8rem 1.1rem;cursor:pointer}
+.exit:focus-visible{outline:4px solid #111;outline-offset:3px}
+.card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.9rem;margin:.8rem 0}
+.card h3{margin:.1rem 0 .3rem}
+</style>
+</head>
+<body>
+<main id="content" style="max-width:40rem;margin:0 auto;padding:1.2rem 1rem 5rem">
+<h1>Si alguien vigila tu teléfono</h1>
+<p class="lede">Lee esto una vez. Toma un minuto. El botón rojo de abajo a la derecha cierra esta página y abre un buscador. Si presionas Escape dos veces, también.</p>
+
+<h2>Qué saber primero</h2>
+<ul>
+<li>Esta página no guarda nada en tu dispositivo. Tu historial del navegador sí muestra que estuviste aquí. Una ventana privada, o una computadora de la biblioteca, es más seguro.</li>
+<li>Todavía no cambies ni borres nada en el teléfono. Quitar una aplicación de rastreo puede avisar a quien la puso.</li>
+<li>Haz primero un plan con una persona defensora de víctimas. Puede ayudarte gratis y en privado.</li>
+</ul>
+
+<h2>Pide ayuda ahora</h2>
+<div class="card"><h3>Línea Nacional contra la Violencia Doméstica</h3>
+<p>Llama al 1-800-799-7233<br>Envía START al 88788<br>Chat en thehotline.org<br>Gratis, privada, a cualquier hora. Hay atención en español.</p></div>
+<div class="card"><h3>Si estás en peligro ahora</h3><p>Llama al 911.</p></div>
+
+<h2>Señales de que alguien podría estar vigilando</h2>
+<p>Son señales, no pruebas. Muchas tienen causas comunes.</p>
+<ul>
+<li>La batería se gasta rápido o el teléfono se calienta cuando no lo usas.</li>
+<li>Alguien sabe cosas que no le contaste, como dónde estuviste o con quién hablaste.</li>
+<li>Tus mensajes o cuentas muestran actividad que no hiciste.</li>
+<li>Hay una aplicación que no recuerdas haber instalado, o ajustes que cambiaron solos.</li>
+</ul>
+
+<h2>Primeros pasos más seguros</h2>
+<ul>
+<li>Busca ayuda en otro dispositivo al que esa persona no tenga acceso.</li>
+<li>Anota lo que notes y guarda las notas en un lugar donde no las encuentre.</li>
+<li>Sigue usando el teléfono como siempre hasta que tengas un plan.</li>
+<li>Pregunta a una persona defensora antes de restablecer, actualizar o borrar algo.</li>
+</ul>
+
+<h2>Escríbenos</h2>
+<p>Enseñamos privacidad y seguridad en salas de bibliotecas. No somos un servicio de emergencia. Si es seguro escribir, usa un dispositivo al que esa persona no tenga acceso: <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a>.</p>
+<p><a href="open">In English</a></p>
+
+</main>
+<button class="exit" type="button" id="exit">Salir de este sitio</button>
+<script>
+/* Leave quickly: replace this page in history and go to a plain search page. Escape twice does the same. Nothing is stored. */
+function out(){location.replace("https://www.google.com/")}
+document.getElementById("exit").addEventListener("click",out);
+var last=0;addEventListener("keydown",function(e){if(e.key==="Escape"){var n=Date.now();if(n-last<800)out();last=n}});
+</script>
+</body>
+</html>
