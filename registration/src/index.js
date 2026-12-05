@@ -3,21 +3,28 @@
 // Public API (called from the website):
 //   GET  /api/sessions          seats left per session
 //   POST /api/register          save a seat, or join the waitlist when the room is full
+//   GET  /api/interest          how many neighbors have asked (a number only, and only while below the threshold)
+//   POST /api/interest          forms before dates exist: kind = seat (nights, access needs), volunteer (roles), city (which city, roles)
+//   POST /api/interview         "be interviewed": multipart video upload to private storage, with consent boxes
 //   GET  /cancel?ref=&t=        confirm page for cancelling (a button, so link previews can't cancel)
 //   POST /cancel                cancel, and move the next waitlisted person up
 //
 // Organizers (password: the ADMIN_PASSWORD secret, any username):
 //   GET  /admin                 sessions, who's coming, access needs
 //   GET  /admin/export.csv      everything, as CSV
+//   GET  /admin/interest.csv    everyone who asked for a seat, as CSV
 //   POST /admin/action          delete a registration, or mark a promoted person as told
 //
-// Daily cron: deletes registrations RETENTION_DAYS after their session, and old rate-limit rows.
+// Daily cron: deletes registrations RETENTION_DAYS after their session, forms after INTEREST_RETENTION_DAYS, unapproved interview videos after INTERVIEW_RETENTION_DAYS, and old rate-limit rows.
 //
 // Privacy: no IP addresses are stored (only a salted hash per day, for the abuse limit),
 // cancel tokens are stored hashed, and nothing is sent to any third party.
 
 const MAX_BODY = 4096;
 const LIMITS = { name: 80, contact: 120, pay: 40, needs: 200, note: 1000 };
+const KINDS = ["seat", "volunteer", "city"];
+const ROLES = ["host", "teach", "interpret", "childcare", "web", "partner", "other"];
+const CITIES = ["Richmond", "Washington DC", "Dorchester", "Los Angeles", "Portland", "Austin", "Dallas", "Mexico City"];
 const MODES = { room: "room", online: "online", "in person": "room" };
 
 export default {
@@ -118,6 +125,69 @@ async function api(request, env, url, ctx) {
       "This message has no names or contact details on purpose."
     ]);
     return json(out, 201, headers);
+  }
+
+  if (url.pathname === "/api/interest" && request.method === "GET") {
+    // Only the seat count is public, and only while it is below the threshold.
+    const n = (await env.DB.prepare("SELECT COUNT(*) AS n FROM interest WHERE kind = 'seat'").first()).n;
+    const threshold = parseInt(env.INTEREST_THRESHOLD || "10", 10);
+    return json(n >= threshold ? { reached: true, threshold } : { count: n, threshold, reached: false }, 200, { ...(headers || {}), "Cache-Control": "no-store" });
+  }
+
+  if (url.pathname === "/api/interest" && request.method === "POST") {
+    if (!headers) return json({ error: "origin_not_allowed" }, 403);
+    if (!(request.headers.get("content-type") || "").includes("application/json")) return json({ error: "bad_request" }, 415, headers);
+    const raw = await request.text();
+    if (raw.length > MAX_BODY) return json({ error: "too_large" }, 413, headers);
+    let b; try { b = JSON.parse(raw); } catch { return json({ error: "bad_request" }, 400, headers); }
+    if (b.website) return json({ status: "ok" }, 200, headers);
+    const kind = String(b.kind || "");
+    if (!KINDS.includes(kind)) return json({ error: "bad_kind" }, 400, headers);
+    const clean = k => String(b[k] == null ? "" : b[k]).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, LIMITS[k]);
+    const name = clean("name"), contact = clean("contact"), note = clean("note");
+    const needs = (Array.isArray(b.needs) ? b.needs.join(", ") : String(b.needs || "")).slice(0, LIMITS.needs);
+    const nights = [...new Set((Array.isArray(b.nights) ? b.nights : []).map(Number).filter(n => n >= 1 && n <= 5))].sort().join(",");
+    const roles = [...new Set((Array.isArray(b.roles) ? b.roles : []).map(String).filter(r => ROLES.includes(r)))].join(",");
+    const cityRaw = clean("city");
+    const city = CITIES.includes(cityRaw) ? cityRaw : (cityRaw ? "other" : "");
+    if (!name || !contact) return json({ error: "missing_fields" }, 400, headers);
+    if (kind === "volunteer" && !roles) return json({ error: "missing_fields" }, 400, headers);
+    if (kind === "city" && !city) return json({ error: "missing_fields" }, 400, headers);
+    if (!(await rateOk(request, env))) return json({ error: "rate_limited" }, 429, headers);
+    const dup = await env.DB.prepare("SELECT id FROM interest WHERE kind = ? AND lower(contact) = lower(?)").bind(kind, contact).first();
+    if (!dup) {
+      await env.DB.prepare("INSERT INTO interest (id, kind, name, contact, city, nights, roles, needs, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+        .bind(randomRef(), kind, name, contact, city || null, nights || null, roles || null, needs || null, note || null, new Date().toISOString()).run();
+      const n = (await env.DB.prepare("SELECT COUNT(*) AS n FROM interest WHERE kind = ?").bind(kind).first()).n;
+      await notify(env, ctx, `ZPC: new ${kind} form`, [`Total ${kind} forms so far: ${n}.`, `Details are on the organizer page: ${url.origin}/admin`, "This message has no names or contact details on purpose."]);
+    }
+    return json({ status: "ok", duplicate: !!dup }, dup ? 200 : 201, headers);
+  }
+
+  if (url.pathname === "/api/interview" && request.method === "POST") {
+    if (!headers) return json({ error: "origin_not_allowed" }, 403);
+    if (!env.VIDEOS) return json({ error: "not_set_up" }, 503, headers);
+    const max = parseInt(env.MAX_VIDEO_MB || "100", 10) * 1048576;
+    const len = parseInt(request.headers.get("content-length") || "0", 10);
+    if (len > max + 65536) return json({ error: "too_large" }, 413, headers);
+    if (!(request.headers.get("content-type") || "").includes("multipart/form-data")) return json({ error: "bad_request" }, 415, headers);
+    if (!(await rateOk(request, env))) return json({ error: "rate_limited" }, 429, headers);
+    let f; try { f = await request.formData(); } catch { return json({ error: "bad_request" }, 400, headers); }
+    if (f.get("website")) return json({ status: "ok" }, 200, headers);
+    const txt = (k, n) => String(f.get(k) || "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, n);
+    const contact = txt("contact", LIMITS.contact), name = txt("name", LIMITS.name), city = txt("city", 80);
+    const video = f.get("video");
+    // Required: a way to reach them, the video, and both confirmations (18 or older; understands nothing is published without their yes).
+    if (!contact || !video || typeof video === "string" || f.get("adult") !== "yes" || f.get("consent") !== "yes") return json({ error: "missing_fields" }, 400, headers);
+    if (!/^(video|audio)\//.test(video.type || "")) return json({ error: "not_a_video" }, 415, headers);
+    if (video.size > max || video.size === 0) return json({ error: "too_large" }, 413, headers);
+    const questions = String(f.get("questions") || "").split(",").map(Number).filter(n => n >= 1 && n <= 5).join(",");
+    const id = randomRef(), key = `interviews/${id}`;
+    await env.VIDEOS.put(key, video.stream(), { httpMetadata: { contentType: video.type } });
+    await env.DB.prepare("INSERT INTO interview (id, name, contact, city, questions, show_face, show_name, show_city, r2_key, bytes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(id, name || null, contact, city || null, questions || null, f.get("show_face") === "yes" ? 1 : 0, f.get("show_name") === "yes" ? 1 : 0, f.get("show_city") === "yes" ? 1 : 0, key, video.size, new Date().toISOString()).run();
+    await notify(env, ctx, "ZPC: a new interview video", ["Someone sent an interview video.", `Details and the file are on the organizer page: ${url.origin}/admin`, "This message has no names or contact details on purpose."]);
+    return json({ status: "ok" }, 201, headers);
   }
 
   return json({ error: "not_found" }, 404, headers || {});
@@ -223,6 +293,12 @@ async function admin(request, env, url, ctx) {
     const origin = request.headers.get("origin");
     if (origin && origin !== url.origin) return html("<p>Forbidden.</p>", 403);
     const f = await request.formData(), id = String(f.get("id") || ""), act = String(f.get("act") || "");
+    if (act.startsWith("video_")) {
+      const v = await env.DB.prepare("SELECT * FROM interview WHERE id = ?").bind(id).first();
+      if (v && act === "video_delete") { if (env.VIDEOS) await env.VIDEOS.delete(v.r2_key); await env.DB.prepare("DELETE FROM interview WHERE id = ?").bind(id).run(); }
+      if (v && (act === "video_keep" || act === "video_unkeep")) await env.DB.prepare("UPDATE interview SET keep = ? WHERE id = ?").bind(act === "video_keep" ? 1 : 0, id).run();
+      return new Response(null, { status: 303, headers: { Location: url.origin + "/admin#interviews", ...SECURITY_HEADERS } });
+    }
     const reg = await env.DB.prepare("SELECT * FROM registrations WHERE id = ?").bind(id).first();
     if (reg && act === "delete") {
       await env.DB.prepare("DELETE FROM registrations WHERE id = ?").bind(id).run();
@@ -245,6 +321,20 @@ async function admin(request, env, url, ctx) {
     return Response.redirect(`${url.origin}/admin#${reg ? reg.session_id : ""}`, 303);
   }
 
+  const { results: asks } = await env.DB.prepare("SELECT * FROM interest ORDER BY kind, created_at").all();
+  const { results: videos } = await env.DB.prepare("SELECT * FROM interview ORDER BY created_at").all();
+  if (url.pathname === "/admin/interest.csv") {
+    const cols = ["kind", "name", "contact", "city", "nights", "roles", "needs", "note", "created_at", "id"];
+    const csv = [cols.join(",")].concat(asks.map(r => cols.map(c => csvCell(r[c])).join(","))).join("\r\n");
+    return new Response(csv, { headers: { "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": 'attachment; filename="zpc-forms.csv"', "Cache-Control": "no-store", ...SECURITY_HEADERS } });
+  }
+  const vid = url.pathname.match(/^\/admin\/video\/([A-Z0-9]+)$/);
+  if (vid && env.VIDEOS) {
+    const row = videos.find(v => v.id === vid[1]);
+    const obj = row && await env.VIDEOS.get(row.r2_key);
+    if (!obj) return html(page("Not found", "<p>No such video.</p>"), 404);
+    return new Response(obj.body, { headers: { "Content-Type": (obj.httpMetadata && obj.httpMetadata.contentType) || "video/mp4", "Cache-Control": "no-store", ...SECURITY_HEADERS } });
+  }
   const { results: sessions } = await env.DB.prepare("SELECT * FROM sessions ORDER BY starts_at").all();
   const { results: regs } = await env.DB.prepare("SELECT * FROM registrations WHERE status != 'cancelled' ORDER BY session_id, mode, status, created_at").all();
 
@@ -270,7 +360,12 @@ async function admin(request, env, url, ctx) {
     </section>`;
   }).join("");
 
-  return html(page("Registrations", `<p><a href="/admin/export.csv">Download everything as CSV</a> · Bookings are deleted automatically ${esc(env.RETENTION_DAYS || "90")} days after each session.</p>${blocks}`, true));
+  const seatN = asks.filter(r => r.kind === "seat").length;
+  const askRows = asks.map(r => `<tr><td>${esc(r.kind)}</td><td>${esc(r.name)}</td><td>${esc(r.contact)}</td><td>${esc(r.city || "")}</td><td>${esc(r.nights || "")}</td><td>${esc(r.roles || "")}</td><td>${esc(r.needs || "")}</td><td>${esc(r.note || "")}</td><td class="small">${esc(r.created_at.slice(0, 10))}</td></tr>`).join("");
+  const askBlock = `<section id="forms"><h2>Forms (seat asks: ${seatN} of ${esc(env.INTEREST_THRESHOLD || "10")} needed)</h2>${asks.length ? `<div class="scroll"><table><thead><tr><th>Kind</th><th>Name</th><th>Contact</th><th>City</th><th>Nights</th><th>Roles</th><th>Needs</th><th>Note</th><th>Asked</th></tr></thead><tbody>${askRows}</tbody></table></div><p><a href="/admin/interest.csv">Download as CSV</a></p>` : "<p>No one yet.</p>"}</section>`;
+  const vidRows = videos.map(v => `<tr><td>${esc(v.name || "(no name)")}</td><td>${esc(v.contact)}</td><td>${esc(v.city || "")}</td><td>${esc(v.questions || "")}</td><td>${v.show_face ? "face ok" : "voice only"}, ${v.show_name ? "name ok" : "no name"}, ${v.show_city ? "city ok" : "no city"}</td><td>${Math.round(v.bytes / 1048576)} MB</td><td class="small">${esc(v.created_at.slice(0, 10))}</td><td><a href="/admin/video/${esc(v.id)}">Watch</a><form method="post" action="/admin/action">${`<input type="hidden" name="id" value="${esc(v.id)}">`}<button name="act" value="video_${v.keep ? "unkeep" : "keep"}">${v.keep ? "Approved: keep (undo)" : "Approve to keep"}</button><button name="act" value="video_delete" onclick="return confirm('Delete this video? This cannot be undone.')">Delete</button></form></td></tr>`).join("");
+  const vidBlock = `<section id="interviews"><h2>Interview videos (${videos.length})</h2>${videos.length ? `<div class="scroll"><table><thead><tr><th>Name</th><th>Contact</th><th>City</th><th>Questions</th><th>May show</th><th>Size</th><th>Sent</th><th></th></tr></thead><tbody>${vidRows}</tbody></table></div>` : "<p>None yet.</p>"}<p class="small">Videos are deleted automatically ${esc(env.INTERVIEW_RETENTION_DAYS || "365")} days after they arrive, unless you press "Approve to keep" after the person has seen the final cut and said yes.</p></section>`;
+  return html(page("Registrations", `<p><a href="/admin/export.csv">Download everything as CSV</a> · Bookings are deleted automatically ${esc(env.RETENTION_DAYS || "90")} days after each session.</p>${askBlock}${vidBlock}${blocks}`, true));
 }
 
 async function authorized(request, env) {
@@ -288,6 +383,11 @@ async function purge(env) {
   const cutoff = new Date(Date.now() - days * 864e5).toISOString();
   // starts_at carries an offset, so compare as instants via julianday.
   await env.DB.prepare("DELETE FROM registrations WHERE session_id IN (SELECT id FROM sessions WHERE julianday(starts_at) < julianday(?))").bind(cutoff).run();
+  const idays = parseInt(env.INTEREST_RETENTION_DAYS || "180", 10);
+  await env.DB.prepare("DELETE FROM interest WHERE created_at < ?").bind(new Date(Date.now() - idays * 864e5).toISOString()).run();
+  const vdays = parseInt(env.INTERVIEW_RETENTION_DAYS || "365", 10);
+  const { results: old } = await env.DB.prepare("SELECT id, r2_key FROM interview WHERE keep = 0 AND created_at < ?").bind(new Date(Date.now() - vdays * 864e5).toISOString()).all();
+  for (const v of old) { if (env.VIDEOS) await env.VIDEOS.delete(v.r2_key); await env.DB.prepare("DELETE FROM interview WHERE id = ?").bind(v.id).run(); }
   await env.DB.prepare("DELETE FROM rate WHERE day < ?").bind(today()).run();
 }
 

@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler d1 migrations apply zpc-registration --local && wrangler dev --local",
+    "dev": "wrangler d1 migrations apply zpc-registration --local --config wrangler.toml && wrangler dev --local --config wrangler.toml",
     "test": "node test/notify.mjs && node test/run.mjs",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy --config wrangler.toml"
   },
   "devDependencies": {
     "wrangler": "4.145.0"

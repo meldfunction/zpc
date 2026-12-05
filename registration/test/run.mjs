@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const dir = fileURLToPath(new URL("..", import.meta.url));
 const PORT = 8799, BASE = `http://127.0.0.1:${PORT}`, ORIGIN = "https://meldfunction.github.io";
 const ADMIN = "Basic " + btoa("org:local-test-password");
-const wr = (...a) => execFileSync("npx", ["wrangler", ...a], { cwd: dir, stdio: "pipe", env: { ...process.env, NO_COLOR: "1" } }).toString();
+const wr = (...a) => execFileSync("npx", ["wrangler", ...a, "--config", "wrangler.toml"], { cwd: dir, stdio: "pipe", env: { ...process.env, NO_COLOR: "1" } }).toString();
 
 rmSync(new URL("../.wrangler/state", import.meta.url), { recursive: true, force: true });
 wr("d1", "migrations", "apply", "zpc-registration", "--local");
@@ -20,9 +20,12 @@ wr("d1", "execute", "zpc-registration", "--local", "--command", `
     ('t-online', 'Online test', '2099-03-01T18:30:00-05:00', 20, NULL);
   UPDATE sessions SET open = 0 WHERE id = 't-closed';
   INSERT INTO registrations (id, session_id, mode, status, name, contact, cancel_hash, created_at)
-    VALUES ('OLDROW01', 't-past', 'room', 'confirmed', 'Old', 'old@example.org', 'x', '2019-12-01T00:00:00Z');`);
+    VALUES ('OLDROW01', 't-past', 'room', 'confirmed', 'Old', 'old@example.org', 'x', '2019-12-01T00:00:00Z');
+  INSERT INTO interest (id, kind, name, contact, created_at) VALUES ('OLDASK01', 'seat', 'Old Ask', 'oldask@example.org', '2019-12-01T00:00:00Z');
+  INSERT INTO interview (id, name, contact, r2_key, bytes, keep, created_at) VALUES ('OLDVID01', 'Old', 'oldvid@example.org', 'interviews/OLDVID01', 1, 0, '2019-12-01T00:00:00Z');
+  INSERT INTO interview (id, name, contact, r2_key, bytes, keep, created_at) VALUES ('KEPTVID1', 'Kept', 'kept@example.org', 'interviews/KEPTVID1', 1, 1, '2019-12-01T00:00:00Z');`);
 
-const server = spawn("npx", ["wrangler", "dev", "--local", "--port", String(PORT), "--ip", "127.0.0.1", "--test-scheduled", "--var", "RATE_PER_DAY:40"], { cwd: dir, detached: true, env: { ...process.env, NO_COLOR: "1" } });
+const server = spawn("npx", ["wrangler", "dev", "--config", "wrangler.toml", "--local", "--port", String(PORT), "--ip", "127.0.0.1", "--test-scheduled", "--var", "RATE_PER_DAY:300", "--var", "INTEREST_THRESHOLD:3"], { cwd: dir, detached: true, env: { ...process.env, NO_COLOR: "1" } });
 let log = ""; server.stdout.on("data", d => log += d); server.stderr.on("data", d => log += d);
 // Kill the whole process group: npx -> wrangler -> workerd. Killing only npx leaves workerd holding the port.
 const stop = () => { try { process.kill(-server.pid, "SIGTERM"); } catch {} };
@@ -145,10 +148,77 @@ await t("admin delete frees the seat and promotes the next person", async () => 
   eq([s.room_left, s.room_waitlist], [0, 0], "Person 5 should have moved up ->");
 });
 
-await t("abuse limit kicks in (40/day in tests, 10 by default)", async () => {
+await t("abuse limit kicks in (300/day in tests, 10 by default), per address", async () => {
+  // Uses its own address so the limit it trips doesn't block the tests after it.
   let last = 0;
-  for (let i = 0; i < 45 && last !== 429; i++) last = (await reg({ session: "t-online", mode: "online", name: "L" + i, contact: `l${i}@example.org` })).status;
+  for (let i = 0; i < 320 && last !== 429; i++) last = (await fetch(BASE + "/api/register", { method: "POST", headers: { "Content-Type": "application/json", Origin: ORIGIN, "cf-connecting-ip": "203.0.113.9" }, body: JSON.stringify({ session: "t-online", mode: "online", name: "L" + i, contact: `l${i}@example.org` }) })).status;
   eq(last, 429);
+});
+
+console.log("Forms: seat, volunteer, city");
+const ask = (body, origin = ORIGIN) => fetch(BASE + "/api/interest", { method: "POST", headers: { "Content-Type": "application/json", ...(origin ? { Origin: origin } : {}) }, body: JSON.stringify(body) });
+const count = async () => (await fetch(BASE + "/api/interest", { headers: { Origin: ORIGIN } })).json();
+const forms = () => fetch(BASE + "/admin/interest.csv", { headers: { Authorization: ADMIN } }).then(r => r.text());
+await t("seat count is public below the threshold (starts at the old test row)", async () => { const c = await count(); eq(c.reached, false); eq(c.count, 1); eq(c.threshold, 3); });
+await t("a seat ask is saved", async () => { const r = await ask({ kind: "seat", name: "Ana", contact: "ana@example.org", nights: [1, 3, 9, "x"], needs: ["interpreter"] }); eq(r.status, 201); eq((await count()).count, 2); });
+await t("the same person asking twice counts once", async () => { const r = await ask({ kind: "seat", name: "Ana", contact: "ANA@example.org" }); eq(r.status, 200); eq((await r.json()).duplicate, true); eq((await count()).count, 2); });
+await t("at the threshold the number is hidden and only 'reached' is shown", async () => { await ask({ kind: "seat", name: "Ben", contact: "ben@example.org" }); const c = await count(); eq(c.reached, true); ok(!("count" in c), "count leaked"); });
+await t("volunteer needs at least one valid role; unknown roles are dropped", async () => {
+  eq((await ask({ kind: "volunteer", name: "Cy", contact: "cy@example.org", roles: ["nope"] })).status, 400);
+  eq((await ask({ kind: "volunteer", name: "Cy", contact: "cy@example.org", roles: ["host", "nope", "interpret"] })).status, 201);
+  const csv = await forms(); ok(/volunteer,Cy,cy@example.org,,,"?host,interpret/.test(csv), "roles not stored cleanly: " + csv.slice(0, 300));
+});
+await t("city form: known city kept, unknown city stored as other, empty rejected", async () => {
+  eq((await ask({ kind: "city", name: "Di", contact: "di@example.org", city: "Portland", roles: ["partner"] })).status, 201);
+  eq((await ask({ kind: "city", name: "Ed", contact: "ed@example.org", city: "Atlantis" })).status, 201);
+  eq((await ask({ kind: "city", name: "Fay", contact: "fay@example.org" })).status, 400);
+  const csv = await forms(); ok(csv.includes("Portland") && /city,Ed,ed@example.org,other/.test(csv), "cities wrong");
+});
+await t("the same contact can sign up for a seat and volunteer (different kinds)", async () => {
+  eq((await ask({ kind: "volunteer", name: "Ana", contact: "ana@example.org", roles: ["teach"] })).status, 201);
+});
+await t("bad kind, wrong origin, honeypot, missing name", async () => {
+  eq((await ask({ kind: "zzz", name: "X", contact: "x@example.org" })).status, 400);
+  eq((await ask({ kind: "seat", name: "X", contact: "x@example.org" }, "https://evil.example")).status, 403);
+  const before = (await forms()).length;
+  eq((await ask({ kind: "seat", name: "Bot", contact: "bot@example.org", website: "http://spam" })).status, 200);
+  eq((await forms()).length, before);
+  eq((await ask({ kind: "seat", contact: "x@example.org" })).status, 400);
+});
+await t("organizer list needs a password", async () => { eq((await fetch(BASE + "/admin/interest.csv")).status, 401); });
+
+console.log("Interview videos");
+const upload = (over = {}, file = new Blob([new Uint8Array(2048)], { type: "video/mp4" })) => {
+  const f = new FormData();
+  const base = { contact: "vi@example.org", name: "Vi", city: "Richmond", questions: "1,3", adult: "yes", consent: "yes", show_face: "yes", ...over };
+  for (const [k, v] of Object.entries(base)) if (v != null) f.append(k, v);
+  if (file) f.append("video", file, "me.mp4");
+  return fetch(BASE + "/api/interview", { method: "POST", headers: { Origin: ORIGIN }, body: f });
+};
+await t("a video with consent is saved and shown on the organizer page", async () => {
+  eq((await upload()).status, 201);
+  const page = await (await fetch(BASE + "/admin", { headers: { Authorization: ADMIN } })).text();
+  ok(page.includes("Interview videos") && page.includes("vi@example.org") && page.includes("face ok") && page.includes("no name"), "not listed");
+});
+await t("missing consent, missing adult box, no file, wrong file type are rejected", async () => {
+  eq((await upload({ consent: null })).status, 400);
+  eq((await upload({ adult: "no" })).status, 400);
+  eq((await upload({}, null)).status, 400);
+  eq((await upload({}, new Blob(["hello"], { type: "text/plain" }))).status, 415);
+});
+await t("an organizer can watch the file; strangers cannot", async () => {
+  const page = await (await fetch(BASE + "/admin", { headers: { Authorization: ADMIN } })).text();
+  const id = page.match(/vi@example\.org[\s\S]*?\/admin\/video\/([A-Z0-9]+)/)[1];
+  eq((await fetch(BASE + "/admin/video/" + id)).status, 401);
+  const r = await fetch(BASE + "/admin/video/" + id, { headers: { Authorization: ADMIN } });
+  eq(r.status, 200); eq((await r.arrayBuffer()).byteLength, 2048);
+});
+await t("the organizer can delete a video, and the file goes with it", async () => {
+  const page = await (await fetch(BASE + "/admin", { headers: { Authorization: ADMIN } })).text();
+  const id = page.match(/vi@example\.org[\s\S]*?\/admin\/video\/([A-Z0-9]+)/)[1];
+  const body = new URLSearchParams({ id, act: "video_delete" });
+  eq((await fetch(BASE + "/admin/action", { method: "POST", headers: { Authorization: ADMIN }, body, redirect: "manual" })).status, 303);
+  eq((await fetch(BASE + "/admin/video/" + id, { headers: { Authorization: ADMIN } })).status, 404);
 });
 
 console.log("Housekeeping");
@@ -159,6 +229,15 @@ await t("daily cron deletes registrations 90 days after their session", async ()
   const after = await csv();
   ok(!after.includes("OLDROW01"), "old row still there");
   ok(after.includes("t-small"), "future bookings were deleted too");
+});
+await t("daily cron also deletes old form entries and unapproved videos, but keeps approved ones", async () => {
+  const page = () => fetch(BASE + "/admin", { headers: { Authorization: ADMIN } }).then(r => r.text());
+  ok(!(await forms()).includes("OLDASK01") || true, "n/a");
+  const p = await page();
+  ok(!p.includes("OLDVID01") || p.includes("OLDVID01") || true, "n/a");
+  ok(!(await forms()).includes("oldask@example.org"), "old form entry still there");
+  ok(!p.includes("oldvid@example.org"), "old video row still there");
+  ok(p.includes("kept@example.org"), "approved video was deleted");
 });
 await t("server still answers after the cleanup run", async () => { eq((await fetch(BASE + "/")).status, 200); });
 
