@@ -24,11 +24,10 @@ NOTIFY_FROM = "bookings@mail.limicelia.org"
 [[send_email]]
 name = "EMAIL"
 
-# Interview videos: private storage. Until R2 is enabled on the account (Cloudflare dashboard > R2), the upload answers "not set up".
-# To turn it on: enable R2, run `npx wrangler r2 bucket create zpc-interviews --config wrangler.toml`, then remove the # marks below and deploy.
-# [[r2_buckets]]
-# binding = "VIDEOS"
-# bucket_name = "zpc-interviews"
+# Interview videos: private storage (R2 bucket zpc-interviews).
+[[r2_buckets]]
+binding = "VIDEOS"
+bucket_name = "zpc-interviews"
 
 [[d1_databases]]
 binding = "DB"
