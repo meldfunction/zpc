@@ -51,6 +51,9 @@ RATE_SALT=local-test-salt
 
 ## Deploy (one time, about 10 minutes)
 
+> **Careful in this folder.** The repo root has its own `wrangler.jsonc` (the website Worker, `zpc-site`), and Wrangler can pick that up instead of this folder's `wrangler.toml`. Always add `-c wrangler.toml` (for example `wrangler secret put ADMIN_PASSWORD -c wrangler.toml`, `wrangler deploy -c wrangler.toml`) and check the Worker name it prints says `zpc-registration`. Running the plain command here once put the admin password on the wrong Worker.
+
+
 You need a Cloudflare account. If a `CLOUDFLARE_ACCOUNT_ID` from another project is set in your shell (check with `env | grep -i cloudflare`), every command goes to that account instead and fails with "Authentication error [code: 10000]". Export the right one first: `export CLOUDFLARE_ACCOUNT_ID=<your account id>` (run `npx wrangler whoami` to see it). Either run `npx wrangler login`, or create an API token (**My Profile → API Tokens → "Edit Cloudflare Workers"** template, plus **D1 Edit**) and `export CLOUDFLARE_API_TOKEN=…`.
 
 ```bash
