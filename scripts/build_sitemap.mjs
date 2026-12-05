@@ -16,7 +16,7 @@ const files = [];
   }
 })(root);
 const pages = files.filter(f => !LEFT_OUT.has(f))
-  .map(f => f === "index.html" ? "" : f.replace(/(^|\/)index\.html$/, "$1"))
+  .map(f => f === "index.html" ? "" : f.replace(/(^|\/)index\.html$/, "$1").replace(/\.html$/, ""))
   .sort((a, b) => a === "" ? -1 : b === "" ? 1 : a.localeCompare(b));
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(root + "sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` + pages.map(p => `  <url><loc>${base}${p}</loc><lastmod>${today}</lastmod></url>`).join("\n") + `\n</urlset>\n`);
