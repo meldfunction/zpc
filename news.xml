@@ -4,8 +4,63 @@
 <link>https://zenprivacycollective.org/#news</link>
 <description>Privacy and security headlines from newsrooms and watchdogs, sorted by what they mean for you. Each item links to the original story.</description>
 <language>en-us</language>
-<lastBuildDate>Sat, 05 Dec 2026 01:24:51 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 01:32:32 +0000</lastBuildDate>
 <atom:link href="https://zenprivacycollective.org/news.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Congress Could Put Encrypted Messaging at Risk in Next Week’s Defense Vote</title>
+<link>https://www.eff.org/deeplinks/2026/12/congress-could-put-encrypted-messaging-risk-next-weeks-defense-vote</link>
+<guid isPermaLink="true">https://www.eff.org/deeplinks/2026/12/congress-could-put-encrypted-messaging-risk-next-weeks-defense-vote</guid>
+<pubDate>Sat, 05 Dec 2026 00:04:57 +0000</pubDate>
+<dc:creator>EFF</dc:creator>
+<description>Congress is likely to vote next week on “must-pass” legislation that could include the STOP CSAM Act , a bill that threatens the privacy and security of anyone who uses encrypted messaging. In July, Senator Josh Hawley (R-MO) announced he…</description>
+<category>Kids &amp; families</category>
+<category>Law &amp; policy</category>
+<category>Encryption &amp; accounts</category>
+</item>
+<item>
+<title>How EFF and Certbot Are Working to Protect Websites</title>
+<link>https://www.eff.org/deeplinks/2026/12/how-eff-and-certbot-are-working-protect-websites</link>
+<guid isPermaLink="true">https://www.eff.org/deeplinks/2026/12/how-eff-and-certbot-are-working-protect-websites</guid>
+<pubDate>Fri, 04 Dec 2026 23:38:28 +0000</pubDate>
+<dc:creator>EFF</dc:creator>
+<description>Earlier this week, news broke about encryption algorithms that will require an urgent push from industry to remedy. Right now, there’s a lot of work to do to protect people’s privacy, but we’re hard at work getting software like Certbot…</description>
+<category>Encryption &amp; accounts</category>
+</item>
+<item>
+<title>Friday Squid Blogging: Giant Squid in Newfoundland</title>
+<link>https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-in-newfoundland-2.html</link>
+<guid isPermaLink="true">https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-in-newfoundland-2.html</guid>
+<pubDate>Fri, 04 Dec 2026 22:03:25 +0000</pubDate>
+<dc:creator>Schneier on Security</dc:creator>
+<description>The two have an interesting history . As usual, you can also use this squid post to talk about the security stories in the news that I haven’t covered. Blog moderation policy.</description>
+</item>
+<item>
+<title>G.SKILL website hacked to distribute malware in software downloads</title>
+<link>https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/</guid>
+<pubDate>Fri, 04 Dec 2026 21:56:42 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices.</description>
+<category>Breaches &amp; leaks</category>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>American Bar Association: ‘AI-powered malicious activity’ has kept website down for 10 days</title>
+<link>https://therecord.media/american-bar-extended-website-outage-ai-attacks</link>
+<guid isPermaLink="true">https://therecord.media/american-bar-extended-website-outage-ai-attacks</guid>
+<pubDate>Fri, 04 Dec 2026 21:00:00 +0000</pubDate>
+<dc:creator>The Record</dc:creator>
+<description>The ABA said its website has been subject to 'a high volume of AI-powered malicious activity" since November 24, and has no time frame for restoration.</description>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>Chrome will stop trusting popular HTTPS certificates in March</title>
+<link>https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/</link>
+<guid isPermaLink="true">https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/</guid>
+<pubDate>Fri, 04 Dec 2026 20:09:20 +0000</pubDate>
+<dc:creator>Ars Technica Security</dc:creator>
+<description>Google is suddenly hitting the gas on post-quantum HTTPS.</description>
+</item>
 <item>
 <title>Critical JetBrains TeamCity flaw exploited to hijack build agents</title>
 <link>https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/</link>
@@ -487,58 +542,5 @@
 <guid isPermaLink="true">https://www.wired.com/story/the-us-government-waged-a-campaign-of-terror-in-minnesota/</guid>
 <pubDate>Wed, 02 Dec 2026 21:48:35 +0000</pubDate>
 <dc:creator>Wired Security</dc:creator>
-</item>
-<item>
-<title>Flock announces major staff reduction amid ongoing backlash</title>
-<link>https://therecord.media/flock-safety-cameras-layoffs</link>
-<guid isPermaLink="true">https://therecord.media/flock-safety-cameras-layoffs</guid>
-<pubDate>Wed, 02 Dec 2026 21:30:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>Flock Safety on Wednesday said it is dismissing about 28% of its staff as it fights to stay afloat amid mounting public backlash against its automated license plate reader (ALPR) cameras.</description>
-<category>Surveillance</category>
-</item>
-<item>
-<title>Autonomous AI attack targeted Perplexity to steal cloud credentials</title>
-<link>https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/</guid>
-<pubDate>Wed, 02 Dec 2026 21:06:22 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Perplexity was targeted by an autonomous AI hacking agent in an unsuccessful attempt to steal cloud credentials that would provide access to advanced AI models through Amazon Bedrock.</description>
-<category>AI &amp; agents</category>
-</item>
-<item>
-<title>New TZRat Android malware silently livestreams victims’ screens</title>
-<link>https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/</guid>
-<pubDate>Wed, 02 Dec 2026 20:57:23 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>A newly discovered Android remote access trojan (RAT) called TZRat can livestream everything displayed on a device without triggering a sharing prompt or showing an indicator in the status bar.</description>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>Chinese Police Contacted Members of WeChat Group Discussing Melbourne Vigil</title>
-<link>https://citizenlab.ca/chinese-police-contacted-members-of-wechat-group-discussing-melbourne-vigil/</link>
-<guid isPermaLink="true">https://citizenlab.ca/chinese-police-contacted-members-of-wechat-group-discussing-melbourne-vigil/</guid>
-<pubDate>Wed, 02 Dec 2026 20:55:32 +0000</pubDate>
-<dc:creator>Citizen Lab</dc:creator>
-<description>Senior research fellow Jeffrey Knockel spoke with The Guardian about automated flagging mechanisms in WeChat.</description>
-<category>Surveillance</category>
-</item>
-<item>
-<title>Flock to lay off 28% of its staff</title>
-<link>https://techcrunch.com/2026/12/02/flock-to-lay-off-28-percent-of-its-staff/</link>
-<guid isPermaLink="true">https://techcrunch.com/2026/12/02/flock-to-lay-off-28-percent-of-its-staff/</guid>
-<pubDate>Wed, 02 Dec 2026 19:39:10 +0000</pubDate>
-<dc:creator>TechCrunch Security</dc:creator>
-<description>The public safety company, which already underwent a staff reduction in October, is cutting another large portion of its workforce.</description>
-<category>Surveillance</category>
-</item>
-<item>
-<title>Flock Cuts Hundreds of Jobs as Cities Abandon Its License Plate Readers</title>
-<link>https://www.wired.com/story/flock-cuts-hundreds-of-jobs-as-cities-abandon-its-license-plate-readers/</link>
-<guid isPermaLink="true">https://www.wired.com/story/flock-cuts-hundreds-of-jobs-as-cities-abandon-its-license-plate-readers/</guid>
-<pubDate>Wed, 02 Dec 2026 19:33:33 +0000</pubDate>
-<dc:creator>Wired Security</dc:creator>
-<category>Surveillance</category>
 </item>
 </channel></rss>
