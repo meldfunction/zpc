@@ -23,6 +23,14 @@ For now the organizer page (`/admin`) uses one shared password (the `ADMIN_PASSW
 
 **When ZPC starts collecting money, move `/admin` behind Cloudflare Access** with a list of allowed emails, so each organizer signs in with a one-time code and anyone can be removed on their own. Change the password at any time with `npx wrangler secret put ADMIN_PASSWORD`.
 
+## Forms before dates exist
+
+`POST /api/interest` takes three kinds of form, with the same spam protection as booking: **seat** (which of the five nights, access needs), **volunteer** (host, teach, interpret, childcare, web, other) and **city** (which of the eight cities, or somewhere else). The same contact counts once per kind. `GET /api/interest` returns the number of seat asks only while it is below `INTEREST_THRESHOLD` (10); at the threshold it returns only `{"reached": true}`. Entries are deleted `INTEREST_RETENTION_DAYS` (180) after they arrive. The organizer page lists them and offers a CSV.
+
+`POST /api/interview` takes a video upload ("Be interviewed") as a multipart form with a contact, optional name and city, which questions were answered, what may be shown (face, name, city), and two required confirmations (18 or older; nothing is published without the person's written yes). The file goes to private storage (R2 bucket `zpc-interviews`, up to `MAX_VIDEO_MB`) and is deleted after `INTERVIEW_RETENTION_DAYS` (365) unless an organizer presses "Approve to keep". Organizers can watch or delete each video from the organizer page.
+
+Before deploying this version: `npx wrangler r2 bucket create zpc-interviews --config wrangler.toml`, then `npx wrangler d1 migrations apply zpc-registration --remote --config wrangler.toml` (adds migration 0004), then `npm run deploy`.
+
 ## Files
 
 ```
