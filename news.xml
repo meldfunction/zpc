@@ -4,8 +4,34 @@
 <link>https://zenprivacycollective.org/#news</link>
 <description>Privacy and security headlines from newsrooms and watchdogs, sorted by what they mean for you. Each item links to the original story.</description>
 <language>en-us</language>
-<lastBuildDate>Sat, 05 Dec 2026 07:22:57 +0000</lastBuildDate>
+<lastBuildDate>Sat, 05 Dec 2026 19:15:07 +0000</lastBuildDate>
 <atom:link href="https://zenprivacycollective.org/news.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>GL.iNet admits using reverse shells on routers during breach response</title>
+<link>https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/</guid>
+<pubDate>Sat, 05 Dec 2026 15:05:15 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious.</description>
+<category>Breaches &amp; leaks</category>
+</item>
+<item>
+<title>CTM360: Fake Google Play and App Store pages push casino scams</title>
+<link>https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/</guid>
+<pubDate>Sat, 05 Dec 2026 14:10:19 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<category>Scams &amp; phishing</category>
+</item>
+<item>
+<title>Vagueposting Is Fueling AI-Related Encryption Panic</title>
+<link>https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/</link>
+<guid isPermaLink="true">https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/</guid>
+<pubDate>Sat, 05 Dec 2026 13:00:00 +0000</pubDate>
+<dc:creator>Wired Security</dc:creator>
+<category>AI &amp; agents</category>
+<category>Encryption &amp; accounts</category>
+</item>
 <item>
 <title>Congress Could Put Encrypted Messaging at Risk in Next Week’s Defense Vote</title>
 <link>https://www.eff.org/deeplinks/2026/12/congress-could-put-encrypted-messaging-risk-next-weeks-defense-vote</link>
@@ -517,30 +543,5 @@
 <pubDate>Thu, 03 Dec 2026 07:25:58 +0000</pubDate>
 <dc:creator>BleepingComputer</dc:creator>
 <description>Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers.</description>
-</item>
-<item>
-<title>Osaic Wealth data breach impacts personal info of 3.3 million people</title>
-<link>https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/</guid>
-<pubDate>Wed, 02 Dec 2026 22:32:39 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Independent broker-dealer and investment adviser Osaic Wealth is notifying customers about a security breach that exposed sensitive personal information.</description>
-<category>Breaches &amp; leaks</category>
-</item>
-<item>
-<title>Coalition demands LAPD drop charges against L.A. Taco’s Lexis-Olivier Ray</title>
-<link>http://freedom.press/issues/coalition-demands-lapd-drop-charges-against-la-tacos-lexis-olivier-ray/</link>
-<guid isPermaLink="true">http://freedom.press/issues/coalition-demands-lapd-drop-charges-against-la-tacos-lexis-olivier-ray/</guid>
-<pubDate>Wed, 02 Dec 2026 21:50:00 +0000</pubDate>
-<dc:creator>Freedom of the Press</dc:creator>
-<description>FOR IMMEDIATE RELEASE: Los Angeles, Dec. 2, 2026 — Today, an open letter was sent to leaders of the Los Angeles Police Department and City Attorney’s office in the wake of recent charges against L.A. Taco reporter Lexis-Olivier Ray. The…</description>
-<category>Surveillance</category>
-</item>
-<item>
-<title>The US Government Waged a ‘Campaign of Terror’ in Minnesota</title>
-<link>https://www.wired.com/story/the-us-government-waged-a-campaign-of-terror-in-minnesota/</link>
-<guid isPermaLink="true">https://www.wired.com/story/the-us-government-waged-a-campaign-of-terror-in-minnesota/</guid>
-<pubDate>Wed, 02 Dec 2026 21:48:35 +0000</pubDate>
-<dc:creator>Wired Security</dc:creator>
 </item>
 </channel></rss>
