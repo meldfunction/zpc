@@ -43,6 +43,12 @@ The old page files (`education.html`, `about.html`, `tech-stack.html`, `security
 ├── img/              # Photos (see "Image credits")
 ├── news.json         # News tracker data (rebuilt daily by the "Refresh news" workflow)
 ├── news.xml          # The same stories as an RSS feed (built by scripts/build_feed.py in that workflow)
+├── news-es.json      # Spanish-language stories from 8 Spanish feeds (same workflow; stories stay in Spanish)
+├── news-archive/     # Worker + D1 database: every story kept for one year, with search (see "News archive")
+├── sitemap.xml       # Rebuilt by `node scripts/build_sitemap.mjs` (run it after adding pages; leaves out drafts folders, redirect stubs and thanks.html)
+├── scripts/archive_push.py  # Sends each day's stories to the archive
+├── donate.html, wishes.html, map.html, city-*.html  # Generated from private planning data that is not in this repo (drafts)
+├── data/, docs/      # Planning data and notes. Kept out of this public repo; not published (.assetsignore)
 ├── news-pinned.json  # Stories added by hand (outlets without a feed, e.g. WSJ); merged into news.json on every run
 ├── scripts/fetch_news.py  # RSS feeds + news-pinned.json -> news.json
 ├── scripts/build_text.mjs # zpc-data.js + news.json -> text.html (the no-JavaScript version)
@@ -125,7 +131,12 @@ See `DEPLOYMENT.md`. The review draft deploys to GitHub Pages from `main` via `.
 - `scripts/fetch_news.py` (Python standard library only) reads the feeds, tags each story with topics by keyword, keeps 30 days of history, and writes `news.json`. The feed list and topic keywords are at the top of the script. Topic names must match `NEWS_TOPICS` in `index.html`.
 - The Pages workflow runs it **once a day** (11:17 UTC). Scheduled runs are **paused until October 1, 2026**. Pushes to `main` deploy the site without re-fetching feeds (they reuse the published `news.json`). **Actions → Deploy to GitHub Pages → Run workflow** refreshes the feeds on demand.
 - The page loads `news.json` fresh on every visit and has a "Load latest" button. Visitors' browsers never contact the news sites until they click a story.
-- Run it locally: `python3 scripts/fetch_news.py`.
+- Spanish stories: `scripts/fetch_news.py` also reads the Spanish feeds in `FEEDS_ES` into `news-es.json`, with Spanish topic keywords that use the same topic names. The News page shows English by default; Filters has a Language choice (English, Español, Both). Stories are never machine-translated.
+- Run it locally: `python3 scripts/fetch_news.py` (add `--es` for only the Spanish file, `--en` for only English).
+
+### News archive
+
+`news-archive/` is a separate Cloudflare Worker (`zpc-news-archive`) with its own D1 database. The daily workflow runs `scripts/archive_push.py`, which sends the day's stories to it using the `INGEST_TOKEN` secret and the `ARCHIVE_URL` variable. It keeps each story's headline, link, source, date, language, topic tags and short excerpt for **one year**, deletes older ones daily, and answers full-text searches from the News page's **Archive (1 year)** tab. No cookies, no search logging. Tests: `cd news-archive && npm test` (local database only).
 
 GitHub turns off scheduled workflows after 60 days with no commits to the repo; re-enable it under Actions if that happens.
 
