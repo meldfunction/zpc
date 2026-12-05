@@ -39,6 +39,7 @@ fieldset label{display:block;margin:.3rem 0;font-weight:400}
 dialog{max-width:36rem;width:calc(100% - 2rem);border:3px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);padding:1.2rem}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 </style>
+<style>.hero{background:#d6f23a;color:#121212;border:3px solid var(--ink);border-radius:10px;padding:clamp(18px,4vw,36px);margin:.6rem 0 1rem;box-shadow:6px 6px 0 var(--ink)}.hero h1{text-transform:none;font-stretch:100%;font-size:clamp(38px,8.5vw,72px);line-height:1;letter-spacing:-.02em;margin:0 0 .25em}.hero .lede{margin:0;font-size:clamp(18px,3.2vw,24px);color:#121212}</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -51,10 +52,12 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 /* Old links like /#quiz or /#news?v=archive go to the Learn pages. */
 if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 </script>
-<h1>Privacy and security classes in library rooms, taught by paid neighbors.</h1>
-<p class="lede">We start in Richmond, Virginia. Classes are pay what you can, and no one is turned away.</p>
+<div class="hero">
+<h1>Privacy classes from your neighbors.</h1>
+<p class="lede">Pay what you can. Starting in Richmond, Virginia, February 2027.</p>
+</div>
 <p><a class="btn" href="ask.html">Ask for a seat</a> <a class="btn alt" href="donate.html">Give</a> <a class="btn alt" href="volunteer.html">Volunteer</a></p>
-<p class="small">Classes start in February 2027. <span data-seat-count hidden></span></p>
+<p class="small"><span data-seat-count hidden></span></p>
 
 <div class="band">
 <h2 style="margin-top:0">Find out what you need</h2>
