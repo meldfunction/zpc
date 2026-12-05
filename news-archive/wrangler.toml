@@ -1,0 +1,22 @@
+name = "zpc-news-archive"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+
+# Daily at 07:45 UTC: delete stories older than RETENTION_DAYS.
+[triggers]
+crons = ["45 7 * * *"]
+
+[vars]
+# Sites allowed to call the search API from a browser (comma separated, no trailing slash).
+ALLOWED_ORIGINS = "https://meldfunction.github.io,https://zenprivacycollective.org,https://www.zenprivacycollective.org"
+RETENTION_DAYS = "365"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zpc-news-archive"
+# Created 5 Dec 2026 in the ZPC Cloudflare account (team@presentofwork.org).
+database_id = "76840f6c-5423-44f1-9366-32259d16a17c"
+migrations_dir = "migrations"
+
+# Secrets (never in this file): set with `npx wrangler secret put NAME`
+#   INGEST_TOKEN  long random string; the daily news job sends it to add stories

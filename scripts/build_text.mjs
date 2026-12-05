@@ -128,7 +128,7 @@ ${ROBOTS}<meta name="referrer" content="no-referrer">
 <a class="skip" href="#content">Skip to content</a>
 <header class="pz"><div class="in">
   <a class="brand" href="./"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
-  <nav aria-label="Site"><a href="./">Full site</a><a href="#calendar">Calendar</a><a href="#book">Book</a><a href="#news">News</a></nav>
+  <nav aria-label="Site"><a href="./">Full site</a><a href="#calendar">Calendar</a><a href="#book">Book</a><a href="#news">News</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="map.html">Find groups</a></nav>
 </div></header>
 <main id="content">
 ${out.join("\n\n")}
@@ -136,7 +136,7 @@ ${out.join("\n\n")}
 </main>
 <footer class="pz"><div class="in">
   <span>Zen Privacy Collective · Protect each other.</span>
-  <span><a href="privacy.html">Privacy</a> · <a href="conduct.html">Code of conduct</a> · <a href="accessibility.html">Accessibility</a> · <a href="mailto:hello@zenprivacycollective.org">Contact</a></span>
+  <span><a href="donate.html">Support</a> · <a href="funders.html">For funders</a> · <a href="wishes.html">Our wishes</a> · <a href="map.html">Find groups</a> · <a href="privacy.html">Privacy</a> · <a href="conduct.html">Code of conduct</a> · <a href="accessibility.html">Accessibility</a> · <a href="mailto:hello@zenprivacycollective.org">Contact</a></span>
 </div></footer>
 </body>
 </html>

@@ -220,6 +220,10 @@ tar czf zpc-site-backup-$(date +%Y%m%d).tar.gz /var/www/zpc-site
 # Add to crontab: 0 2 * * 0 tar czf /backups/zpc-$(date +\%Y\%m\%d).tar.gz /var/www/zpc-site
 ```
 
+## News archive Worker
+
+`news-archive/` deploys on its own: `cd news-archive && npx wrangler deploy --config wrangler.toml`. It lives in the ZPC Cloudflare account. If your shell sets `CLOUDFLARE_ACCOUNT_ID` to another account, override it for these commands. Always pass `--config wrangler.toml`, because wrangler otherwise picks up the repo-root `wrangler.jsonc`. Secret: `npx wrangler secret put INGEST_TOKEN` (the same value is the GitHub secret `INGEST_TOKEN`; the GitHub variable `ARCHIVE_URL` holds the Worker address). Migrations: `npx wrangler d1 migrations apply zpc-news-archive --remote --config wrangler.toml`.
+
 ## Questions?
 
 Contact: hello@zenprivacycollective.org

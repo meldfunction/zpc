@@ -63,7 +63,7 @@ for (const f of htmlFiles) {
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${base}sitemap.xml\n`);
 
 // 3. sitemap.xml: pages a visitor can land on. Redirect stubs and the 404 page are left out.
-const REDIRECTS = new Set(["about.html", "education.html", "shop.html", "tech-stack.html", "security-fails.html"]);
+const REDIRECTS = new Set(["thanks.html", "about.html", "education.html", "shop.html", "tech-stack.html", "security-fails.html"]);
 const pages = htmlFiles
   .filter(f => f !== "404.html" && !REDIRECTS.has(f))
   .map(f => f === "index.html" ? "" : f.replace(/(^|\/)index\.html$/, "$1"))

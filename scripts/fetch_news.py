@@ -55,6 +55,38 @@ TOPICS = [
     ("Workers & organizing", r"union|worker|labor|labour|organiz|protest|activist|journalist|press freedom|civil society|human rights"),
 ]
 TOPIC_RE = [(name, re.compile(pat, re.I)) for name, pat in TOPICS]
+# Spanish-language feeds, tested 5 Dec 2026 (TEDIC, SocialTIC, Derechos Digitales /noticias/ and Artículo 19 added after a second round). Each story stays in Spanish (no machine translation) and links to the original.
+# Written to news-es.json so the English News page is unchanged. Tried and rejected: Derechos Digitales /feed/ (only 2 stale items,
+# July 2025; /noticias/feed/ works), Maldita and Amnistía (general news, not privacy-specific), Xataka seguridad (empty), EFF /es/ and Privacy International /es/ (they return English headlines),
+# Access Now /es/ and WeLiveSecurity /es/ (404).
+FEEDS_ES = [
+    ("R3D", "https://r3d.mx/feed/"),
+    ("Hiperderecho", "https://hiperderecho.org/feed/"),
+    ("Fundación Karisma", "https://web.karisma.org.co/feed/"),
+    ("WeLiveSecurity (ESET)", "https://www.welivesecurity.com/la-es/feed/"),
+    ("TEDIC", "https://www.tedic.org/feed/"),
+    ("SocialTIC", "https://socialtic.org/feed/"),
+    ("Derechos Digitales", "https://www.derechosdigitales.org/noticias/feed/"),
+    ("Art\u00edculo 19 M\u00e9xico", "https://articulo19.org/feed/"),
+]
+OUT_ES = os.path.join(ROOT, "news-es.json")
+
+# Same topic names as English, so the page's topic filters work in both languages.
+TOPICS_ES = [
+    ("AI & agents", r"inteligencia artificial|\bIA\b|chatbot|\bLLMs?\b|deepfake|openai|chatgpt|gemini|copilot|aprendizaje autom"),
+    ("Scams & phishing", r"estafa|fraude|phishing|smishing|suplantaci|extorsi|sextorsi|clonaci[oó]n de voz|falso (correo|empleo|sitio)"),
+    ("Breaches & leaks", r"filtraci[oó]n|brecha|datos expuestos|robo de datos|hackeo|hackearon|comprometid"),
+    ("Malware & ransomware", r"ransomware|malware|troyano|botnet|infostealer|backdoor|puerta trasera|exploit|vulnerabilidad|parche|d[ií]a cero"),
+    ("Spyware & stalkerware", r"spyware|stalkerware|pegasus|\bNSO\b|paragon|predator|programa esp[ií]a|espionaje"),
+    ("Surveillance", r"vigilancia|polic[ií]a|reconocimiento facial|biom[eé]tric|lectores? de placas|c[aá]maras|\bFBI\b|\bNSA\b|escuchas|orden judicial"),
+    ("Data brokers & tracking", r"corredores de datos|rastreo|rastreadores|cookies|publicidad|datos de ubicaci[oó]n|huella digital|telemetr[ií]a"),
+    ("Kids & families", r"ni[nñ][oa]s?|menores|adolescentes|escuelas?|padres|infancia|juventud|verificaci[oó]n de edad"),
+    ("Law & policy", r"\bley(es)?\b|proyecto de ley|legislaci|regulaci|tribunal|\bjuez|demanda|congreso|senado|corte suprema|sentencia|prohib"),
+    ("Encryption & accounts", r"cifrado|encripta|\bsignal\b|extremo a extremo|whatsapp|passkey|contrase[nñ]a|autenticaci|\bVPN\b|\b2FA\b"),
+    ("Workers & organizing", r"sindicat|trabajador|laboral|organizaci[oó]n|protesta|activista|periodista|libertad de prensa|sociedad civil|derechos humanos"),
+]
+TOPIC_RE_ES = [(name, re.compile(pat, re.I)) for name, pat in TOPICS_ES]
+
 UA = "Mozilla/5.0 (compatible; ZPC-news/1.0)"
 
 
@@ -122,45 +154,49 @@ def parse_feed(raw):
     return out
 
 
-def topics_for(title, summary):
+def topics_for(title, summary, topic_re=None):
     hay = title + " " + summary
-    return [name for name, rx in TOPIC_RE if rx.search(hay)]
+    return [name for name, rx in (topic_re or TOPIC_RE) if rx.search(hay)]
 
 
-def main():
+def run(feeds, topic_re, out_path, lang, use_pinned):
     now = datetime.now(timezone.utc)
     cutoff = now - timedelta(days=DAYS)
     try:
-        prev = json.load(open(OUT, encoding="utf-8"))
+        prev = json.load(open(out_path, encoding="utf-8"))
     except (OSError, ValueError):
         prev = {"items": []}
     items, sources = [], []
-    for name, url in FEEDS:
+    for name, url in feeds:
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml"})
             with urllib.request.urlopen(req, timeout=25) as r:
                 got = parse_feed(r.read())
             got = [g for g in got if g["d"] and cutoff <= g["d"] <= now + timedelta(hours=2)][:MAX_PER_FEED]  # skips future-dated event listings
             for g in got:
-                items.append({"t": g["t"], "u": g["u"], "s": name, "d": g["d"].strftime("%Y-%m-%dT%H:%M:%SZ"), "x": g["x"], "k": topics_for(g["t"], g["x"])})
+                item = {"t": g["t"], "u": g["u"], "s": name, "d": g["d"].strftime("%Y-%m-%dT%H:%M:%SZ"), "x": g["x"], "k": topics_for(g["t"], g["x"], topic_re)}
+                if lang != "en":
+                    item["l"] = lang  # English stories carry no language field, so the existing page is unchanged
+                items.append(item)
             sources.append({"name": name, "feed": url, "ok": True, "n": len(got)})
         except Exception as e:
             sources.append({"name": name, "feed": url, "ok": False, "n": 0, "error": type(e).__name__})
             print(f"warn: {name}: {e}", file=sys.stderr)
-    names = {n for n, _ in FEEDS}
+    names = {n for n, _ in feeds}
     for i in prev.get("items", []):  # history from earlier runs (fresh copies above win the dedupe)
         d = parse_date(i.get("d"))
         if i.get("s") in names and d and d >= cutoff:
-            items.append({**i, "k": topics_for(i["t"], i.get("x", ""))})
+            items.append({**i, "k": topics_for(i["t"], i.get("x", ""), topic_re)})
     seen, uniq = set(), []
-    try:  # hand-picked stories (news-pinned.json); exempt from the DAYS window
-        with open(os.path.join(ROOT, "news-pinned.json"), encoding="utf-8") as f:
-            for i in json.load(f).get("items", []):
-                d = parse_date(i.get("d", ""))
-                if d:  # pinned stories are hand-picked, so they stay however old they are
-                    items.append({**i, "k": i.get("k") or topics_for(i["t"], i.get("x", ""))})
-    except FileNotFoundError:
-        pass
+    if use_pinned:
+        try:  # hand-picked stories (news-pinned.json); exempt from the DAYS window
+            with open(os.path.join(ROOT, "news-pinned.json"), encoding="utf-8") as f:
+                for i in json.load(f).get("items", []):
+                    d = parse_date(i.get("d", ""))
+                    if d:  # pinned stories are hand-picked, so they stay however old they are
+                        items.append({**i, "k": i.get("k") or topics_for(i["t"], i.get("x", ""), topic_re)})
+        except FileNotFoundError:
+            pass
     for i in sorted(items, key=lambda i: i["d"], reverse=True):  # stable sort: fresh items first on ties
         key = re.sub(r"[?#].*$", "", i["u"]).rstrip("/").lower()
         tkey = i["t"].lower()
@@ -170,11 +206,19 @@ def main():
         uniq.append(i)
     for src in sources:
         src["n"] = sum(1 for i in uniq if i["s"] == src["name"])
-    data = {"generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "days": DAYS, "topics": [t for t, _ in TOPICS], "sources": sources, "items": uniq}
-    with open(OUT, "w", encoding="utf-8") as f:
+    data = {"generated": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "days": DAYS, "lang": lang, "topics": [t for t, _ in TOPICS], "sources": sources, "items": uniq}
+    with open(out_path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     ok = sum(s["ok"] for s in sources)
-    print(f"news.json: {len(uniq)} stories from {ok}/{len(sources)} feeds", file=sys.stderr)
+    print(f"{os.path.basename(out_path)}: {len(uniq)} stories from {ok}/{len(sources)} feeds", file=sys.stderr)
+
+
+def main():
+    only = sys.argv[1:]  # --es: refresh only the Spanish file; --en: only English; no flag: both
+    if "--es" not in only or "--en" in only:
+        run(FEEDS, TOPIC_RE, OUT, "en", True)
+    if "--en" not in only or "--es" in only:
+        run(FEEDS_ES, TOPIC_RE_ES, OUT_ES, "es", False)
 
 
 if __name__ == "__main__":
