@@ -16,7 +16,7 @@ let news = { items: [], sources: [] };
 try { news = JSON.parse(readFileSync(join(ROOT, "news.json"), "utf8")); } catch {}
 // Follow index.html: while the site is a review draft (noindex), so is this page; after
 // scripts/launch.mjs removes it there, rebuilds stop adding it here.
-const ROBOTS = readFileSync(join(ROOT, "index.html"), "utf8").includes('name="robots" content="noindex')
+const ROBOTS = readFileSync(join(ROOT, "learn.html"), "utf8").includes('name="robots" content="noindex')
   ? '<meta name="robots" content="noindex, nofollow">\n' : "";
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
