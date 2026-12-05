@@ -13,7 +13,7 @@ from email.utils import format_datetime
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://meldfunction.github.io/zpc/"
+SITE = "https://zenprivacycollective.org/"
 MAX_ITEMS = 60
 
 

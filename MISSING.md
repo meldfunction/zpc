@@ -7,7 +7,7 @@
 - ✅ Each page has its own URL (`#workshops`, `#library`, …) and the Back button works. The design only remembered the last page.
 - ✅ Old page URLs (`education.html`, `shop.html`, …) redirect to the matching new page.
 - ✅ **No third-party requests.** The design loaded React from unpkg.com and fonts from Google Fonts, which tells both companies about every visitor. Both are now served from this repo.
-- ✅ Forms no longer pretend: the design showed "You're in." but sent nothing anywhere. They now open a prefilled email to hello@zenxyprivacy.org and tell the visitor to press send.
+- ✅ Forms no longer pretend: the design showed "You're in." but sent nothing anywhere. They now open a prefilled email to hello@zenprivacycollective.org and tell the visitor to press send.
 - ✅ Home "Next up" card was hardcoded to "This Friday · Oct 02". It now shows the next future session from `zpc-data.js`.
 - ✅ Footer Newsletter/Contact were `#`; now `mailto:` links. Added page title, description, favicon, `404.html`, and a no-JavaScript message.
 - ✅ Tax-deductible / "501(c)(3)" claim is gone. The About page now says ZPC is hosted by Limicelia, a fiscally sponsored project of ISI, a 501(c)(3).
@@ -25,8 +25,8 @@
 - ✅ **Presence:** share-preview image for links sent in iMessage/Signal/Slack (`img/og-card.png`), home-screen icon, and a web manifest so "Add to Home Screen" shows ZPC properly.
 
 ## 🔴 Needs your input before launch (workshop 1 is Friday, Oct 2)
-- ✅ **Registration is live (Oct 1).** `registration/` is deployed on Cloudflare at https://zpc-registration.bk-c5b.workers.dev, and the booking form uses it: seats left per session, waitlist, private cancel links, organizer page at `/admin`, bookings deleted 90 days after each session. The live service was checked: all five sessions open, only this site allowed in, organizer page locked, and a test booking cancelled cleanly. The privacy page now describes it. Pay-what-you-can amounts aren't sent to it, keeping the promise that they're never recorded against a name. Still to do: confirmation emails (none sent; the screen shows the confirmation and cancel link). Database `38477d2f…` runs in eastern North America (ENAM).
-- ⬜ **Confirm hello@zenxyprivacy.org receives mail.** Every form and contact link depends on it.
+- ✅ **Registration is live (Oct 1).** `registration/` is deployed on Cloudflare at https://zpc-registration.presentofwork-team.workers.dev, and the booking form uses it: seats left per session, waitlist, private cancel links, organizer page at `/admin`, bookings deleted 90 days after each session. The live service was checked: all five sessions open, only this site allowed in, organizer page locked, and a test booking cancelled cleanly. The privacy page now describes it. Pay-what-you-can amounts aren't sent to it, keeping the promise that they're never recorded against a name. Still to do: confirmation emails (none sent; the screen shows the confirmation and cancel link). Database `38477d2f…` runs in eastern North America (ENAM).
+- ⬜ **Confirm hello@zenprivacycollective.org receives mail.** Every form and contact link depends on it.
 - ⬜ **Venue address and online join link** for Oct 2. The site says "in the room or online" and "6:30–8 PM ET" but never says where.
 - ⬜ **Check the fiscal-sponsor sentence** ("hosted by Limicelia, a fiscally sponsored project of ISI") with ISI, and confirm they're OK with it being public.
 - ⬜ **Newsletter.** The footer link just emails you. Needs a list tool, or remove the link.

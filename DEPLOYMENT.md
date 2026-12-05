@@ -9,7 +9,7 @@ Before launch (the full list with context is in `MISSING.md`):
 - [ ] Venue address and online join link
 - [ ] Team or board names in the About page (`index.html`)
 - [ ] Legal entity and fiscal-sponsor wording confirmed with ISI
-- [ ] Contact email works (`hello@zenxyprivacy.org`, set as `ZPC_INBOX` in `index.html` and used across the plain pages)
+- [ ] Contact email works (`hello@zenprivacycollective.org`, set as `ZPC_INBOX` in `index.html` and used across the plain pages)
 - [ ] GitHub org URL in the footer (currently `https://github.com/zenxyprivacy`)
 - [ ] Donation and newsletter links, or remove them
 - [ ] Policy drafts approved (`privacy.html`, `conduct.html`, `accessibility.html`)
@@ -76,20 +76,20 @@ rsync -avz zpc-site/ user@server:/var/www/zpc-site/
 ```
 
 ### Configure Nginx
-Create `/etc/nginx/sites-available/zenxyprivacy.org`. This redirects HTTP to HTTPS, hides the nginx version, and sends the security headers a privacy org should have:
+Create `/etc/nginx/sites-available/zenprivacycollective.org`. This redirects HTTP to HTTPS, hides the nginx version, and sends the security headers a privacy org should have:
 
 ```nginx
 server {
     listen 80;
     listen [::]:80;
-    server_name zenxyprivacy.org www.zenxyprivacy.org;
-    return 301 https://zenxyprivacy.org$request_uri;
+    server_name zenprivacycollective.org www.zenprivacycollective.org;
+    return 301 https://zenprivacycollective.org$request_uri;
 }
 
 server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
-    server_name zenxyprivacy.org;
+    server_name zenprivacycollective.org;
     root /var/www/zpc-site;
     index index.html;
     server_tokens off;
@@ -135,7 +135,7 @@ The News tracker needs the daily refresh too. On a server, run it from cron and 
 
 Enable and test:
 ```bash
-sudo ln -s /etc/nginx/sites-available/zenxyprivacy.org \
+sudo ln -s /etc/nginx/sites-available/zenprivacycollective.org \
     /etc/nginx/sites-enabled/
 
 sudo nginx -t
@@ -148,7 +148,7 @@ sudo systemctl reload nginx
 sudo apt install certbot python3-certbot-nginx
 
 # Generate certificate
-sudo certbot --nginx -d zenxyprivacy.org -d www.zenxyprivacy.org
+sudo certbot --nginx -d zenprivacycollective.org -d www.zenprivacycollective.org
 
 # Auto-renewal is configured automatically
 ```
@@ -158,7 +158,7 @@ sudo certbot --nginx -d zenxyprivacy.org -d www.zenxyprivacy.org
 ### Check site health
 ```bash
 # SSL certificate validity
-echo | openssl s_client -servername zenxyprivacy.org -connect zenxyprivacy.org:443 2>/dev/null | \
+echo | openssl s_client -servername zenprivacycollective.org -connect zenprivacycollective.org:443 2>/dev/null | \
   openssl x509 -noout -dates
 ```
 
@@ -187,7 +187,7 @@ Avoid third-party analytics scripts (Plausible cloud, Fathom, Google Analytics).
 ### Site is down
 1. Check server status: `systemctl status nginx`
 2. Check error logs: `journalctl -u nginx -n 50`
-3. Verify DNS is working: `nslookup zenxyprivacy.org`
+3. Verify DNS is working: `nslookup zenprivacycollective.org`
 4. Restart Nginx: `sudo systemctl restart nginx`
 
 ### Hacked/defaced
@@ -222,4 +222,4 @@ tar czf zpc-site-backup-$(date +%Y%m%d).tar.gz /var/www/zpc-site
 
 ## Questions?
 
-Contact: hello@zenxyprivacy.org
+Contact: hello@zenprivacycollective.org

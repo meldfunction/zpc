@@ -1,7 +1,7 @@
 name: Refresh news
 
-# GitHub Pages publishes straight from the main branch, so a feed refresh only reaches the site
-# if it is committed to main. This job does that every day. To run it now, open the Actions tab,
+# The site is deployed to Cloudflare. A commit made with the built-in token doesn't trigger other workflows,
+# so this job deploys itself after committing. It runs every day. To run it now, open the Actions tab,
 # pick "Refresh news" and press "Run workflow".
 #
 # It fetches the RSS/Atom feeds listed in scripts/fetch_news.py, rebuilds the plain-text page and the
@@ -40,3 +40,9 @@ jobs:
             git commit -m "Refresh news ($(date -u +%F))"
             git push
           fi
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

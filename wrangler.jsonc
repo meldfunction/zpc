@@ -1,0 +1,9 @@
+{
+  "name": "zpc-site",
+  "compatibility_date": "2026-09-01",
+  "assets": { "directory": "./", "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "zenprivacycollective.org", "custom_domain": true },
+    { "pattern": "www.zenprivacycollective.org", "custom_domain": true }
+  ]
+}

@@ -15,7 +15,7 @@ ZPC's own booking service. No Pretix and no server to maintain: one Cloudflare W
 - **Send email.** The confirmation and cancel link appear on screen after booking. Organizers send the online link and reminders. Email could be added later with any sending service.
 - **Take payments.** Pay-what-you-can is a pledge, shown to organizers.
 
-**Live since 2026-10-01** at **https://zpc-registration.bk-c5b.workers.dev** (organizer page: `/admin`). It runs on the Cloudflare account `c5bc5a59…`, logged in as bk@presentofwork.org. `ZPC_REG_API` in `index.html` points at it. Clear that setting and the booking form goes back to email.
+**Live since 2026-10-01** at **https://zpc-registration.presentofwork-team.workers.dev** (organizer page: `/admin`). It runs on the Cloudflare account `1b12614b…` (team@presentofwork.org). Moved from the old account 2026-12-05; bookings did not carry over. `ZPC_REG_API` in `index.html` points at it. Clear that setting and the booking form goes back to email.
 
 ## Organizer login: plan
 

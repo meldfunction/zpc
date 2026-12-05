@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Launch switch: turns the review draft into the public site.
 //
-//   node scripts/launch.mjs https://zenxyprivacy.org/            # apply
-//   node scripts/launch.mjs https://zenxyprivacy.org/ --dry-run  # show what would change
+//   node scripts/launch.mjs https://zenprivacycollective.org/            # apply
+//   node scripts/launch.mjs https://zenprivacycollective.org/ --dry-run  # show what would change
 //
 // What it does:
 //   1. Removes <meta name="robots" content="noindex, nofollow"> from every page.

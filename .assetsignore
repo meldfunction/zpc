@@ -1,0 +1,13 @@
+.git
+.github
+.claude
+.gitignore
+.assetsignore
+wrangler.jsonc
+design
+registration
+scripts
+node_modules
+DEPLOYMENT.md
+MISSING.md
+README.md

@@ -61,7 +61,7 @@ ${list.map(e => `<tr><td>${esc(e.day)}<br><span class="small">${esc(e.time)}</sp
 }
 
 h(`<h2 id="members">Chapters and members</h2>
-<p>We list each other by initials only. <strong>Sample directory:</strong> these chapters and members are placeholders while the collective sets up. To reach someone, email <a href="mailto:hello@zenxyprivacy.org">hello@zenxyprivacy.org</a> with their initials and city in the subject.</p>`);
+<p>We list each other by initials only. <strong>Sample directory:</strong> these chapters and members are placeholders while the collective sets up. To reach someone, email <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a> with their initials and city in the subject.</p>`);
 for (const c of D.chapters || []) {
   const ms = (D.members || []).filter(m => m.c === c.k);
   h(`<h3>${esc(c.name)}, ${esc(c.region)} (${esc(c.k)})</h3>
@@ -81,8 +81,8 @@ h(`<h3>How a project works, step by step</h3>`);
 });
 
 h(`<h2 id="book">How to book</h2>
-<p>Email <a href="mailto:hello@zenxyprivacy.org?subject=Workshop%20seat">hello@zenxyprivacy.org</a> with the session you want, in person or online, a name (a nickname is fine), and any access needs (ASL, captions, anything else). Pay what you can: suggested $10, $25, or $50, or nothing. Nobody checks.</p>
-<p>Want a session for your group, or to bring us to your city? <a href="mailto:hello@zenxyprivacy.org?subject=Session%20for%20my%20group">Email us</a> with your city and group.</p>`);
+<p>Email <a href="mailto:bookings@zenprivacycollective.org?subject=Workshop%20seat">hello@zenprivacycollective.org</a> with the session you want, in person or online, a name (a nickname is fine), and any access needs (ASL, captions, anything else). Pay what you can: suggested $10, $25, or $50, or nothing. Nobody checks.</p>
+<p>Want a session for your group, or to bring us to your city? <a href="mailto:bookings@zenprivacycollective.org?subject=Session%20for%20my%20group">Email us</a> with your city and group.</p>`);
 
 const items = (news.items || []).slice(0, 30);
 h(`<h2 id="news">Latest privacy &amp; security headlines</h2>
@@ -136,7 +136,7 @@ ${out.join("\n\n")}
 </main>
 <footer class="pz"><div class="in">
   <span>Zen Privacy Collective · Protect each other.</span>
-  <span><a href="privacy.html">Privacy</a> · <a href="conduct.html">Code of conduct</a> · <a href="accessibility.html">Accessibility</a> · <a href="mailto:hello@zenxyprivacy.org">Contact</a></span>
+  <span><a href="privacy.html">Privacy</a> · <a href="conduct.html">Code of conduct</a> · <a href="accessibility.html">Accessibility</a> · <a href="mailto:hello@zenprivacycollective.org">Contact</a></span>
 </div></footer>
 </body>
 </html>
