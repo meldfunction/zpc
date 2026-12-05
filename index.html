@@ -45,6 +45,36 @@ window.__resources = {
   "https://unpkg.com/@babel/standalone@7.29.0/babel.min.js": "vendor/babel.min.js"
 };
 </script>
+<script>
+/* Nothing is saved on this device unless you ask. Until then the site keeps its notes (quiz ticks, saved stories, last page) in memory only,
+   and clears anything an older version saved. "Remember my place" at the bottom of the page turns saving on. */
+window.ZS = (function () {
+  var mem = {}, on = false, KEY = "zpc-remember";
+  try { on = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  function wipe() { try { Object.keys(localStorage).filter(function (k) { return k.indexOf("zpc-") === 0; }).forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {} }
+  if (!on) wipe();
+  var z = {
+    get: function (k) { if (on) { try { return localStorage.getItem(k); } catch (e) { return null; } } return k in mem ? mem[k] : null; },
+    set: function (k, v) { mem[k] = String(v); if (on) { try { localStorage.setItem(k, String(v)); } catch (e) {} } },
+    isOn: function () { return on; },
+    turn: function (yes) {
+      if (yes) { on = true; try { localStorage.setItem(KEY, "1"); Object.keys(mem).forEach(function (k) { localStorage.setItem(k, mem[k]); }); } catch (e) {} }
+      else { on = false; wipe(); }
+    }
+  };
+  addEventListener("DOMContentLoaded", function () {
+    var p = document.createElement("p");
+    p.id = "zpc-remember";
+    p.setAttribute("style", "max-width:1240px;margin:0 auto;padding:14px 24px 90px;font:14px/1.4 system-ui,sans-serif");
+    var lab = document.createElement("label"), cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = on; cb.style.marginRight = "8px";
+    cb.addEventListener("change", function () { z.turn(cb.checked); });
+    lab.appendChild(cb); lab.appendChild(document.createTextNode("Remember my place on this device (quiz ticks, saved stories). Off by default: this site saves nothing unless you turn this on."));
+    p.appendChild(lab); document.body.appendChild(p);
+  });
+  return z;
+})();
+</script>
 <script defer src="vendor/anime.min.js"></script>
 <script defer src="comic.js"></script>
 <script defer src="carousel.js"></script>
@@ -3438,7 +3468,7 @@ class Component extends DCLogic {
       return ZPC_PAGES.includes(h) ? { page: h } : null;
     };
     let p = hashPage();
-    if (!p && !location.hash) { try { const saved = localStorage.getItem("zpc-page"); if (ZPC_PAGES.includes(saved) && saved !== "guide") p = { page: saved }; } catch (e) {} }
+    if (!p && !location.hash) { try { const saved = ZS.get("zpc-page"); if (ZPC_PAGES.includes(saved) && saved !== "guide") p = { page: saved }; } catch (e) {} }
     if (p && p.page === "news") p = { ...p, ...this.newsFromHash() };
     this.setState(p || { page: this.props.startPage || "home" });
     if (location.hash === "#about-us") setTimeout(() => this.goAnchor("about-us"), 400);
@@ -3460,12 +3490,12 @@ class Component extends DCLogic {
     };
     window.addEventListener("keydown", this.onKey);
     this.rogueTimer = setInterval(() => { if (!this.state.roguePaused && this.state.page === "about") this.rogueStep(1); }, 7000);
-    let m0 = ""; try { m0 = localStorage.getItem("zpc-mode") || ""; } catch (e) {}
+    let m0 = ""; try { m0 = ZS.get("zpc-mode") || ""; } catch (e) {}
     // Simple-mode checklist ticks: kept on this device only.
-    try { const done = JSON.parse(localStorage.getItem("zpc-done") || "{}"); if (done && typeof done === "object") this.setState({ simDone: done }); } catch (e) {}
+    try { const done = JSON.parse(ZS.get("zpc-done") || "{}"); if (done && typeof done === "object") this.setState({ simDone: done }); } catch (e) {}
     if (m0 === "simple" || m0 === "full") this.setState({ mode: m0 });
-    try { this.setState({ nPrev: Number(localStorage.getItem("zpc-news-seen") || 0) }); } catch (e) {}
-    try { const sv = JSON.parse(localStorage.getItem("zpc-news-saved") || "[]"), wt = JSON.parse(localStorage.getItem("zpc-news-watch") || "[]"); this.setState({ nSaved: Array.isArray(sv) ? sv.slice(0, 200) : [], nWatch: Array.isArray(wt) ? wt.slice(0, 10) : [] }); } catch (e) {}
+    try { this.setState({ nPrev: Number(ZS.get("zpc-news-seen") || 0) }); } catch (e) {}
+    try { const sv = JSON.parse(ZS.get("zpc-news-saved") || "[]"), wt = JSON.parse(ZS.get("zpc-news-watch") || "[]"); this.setState({ nSaved: Array.isArray(sv) ? sv.slice(0, 200) : [], nWatch: Array.isArray(wt) ? wt.slice(0, 10) : [] }); } catch (e) {}
     if (p && p.page === "news") this.markNewsSeen();
     this.loadNews();
     import(new URL("zpc-data.js", location.href).href).then(d => this.setState({ data: d })).catch(e => console.error(e));
@@ -3529,12 +3559,12 @@ class Component extends DCLogic {
       if (aKey !== null) this.aTimer = setTimeout(() => this.searchArchive(false), 350);
     }
   }
-  keepNews(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
-  markNewsSeen() { try { localStorage.setItem("zpc-news-seen", String(Date.now())); } catch (e) {} }
+  keepNews(key, val) { try { ZS.set(key, JSON.stringify(val)); } catch (e) {} }
+  markNewsSeen() { try { ZS.set("zpc-news-seen", String(Date.now())); } catch (e) {} }
   goto(page, extra) {
     this.setState({ page, drawer: false, ...(extra || {}) });
     if (page === "news") this.markNewsSeen();
-    try { localStorage.setItem("zpc-page", page); } catch (e) {}
+    try { ZS.set("zpc-page", page); } catch (e) {}
     const target = page === "guide" ? "guide/" + ((extra && extra.guide) || this.state.guide) : page;
     if (decodeURIComponent(location.hash.slice(1).split("?")[0]) !== target) { try { history.pushState(null, "", page === "home" ? location.pathname + location.search : "#" + target); } catch (e) {} }
     window.scrollTo(0, 0);
@@ -4053,7 +4083,7 @@ class Component extends DCLogic {
       };
     })();
     // Two doors: "simple" (five questions, three steps each) or "full" (everything). Chosen on first visit, remembered per device.
-    const setMode = (m, stay) => { this.setState({ mode: m, simDoor: "" }); try { localStorage.setItem("zpc-mode", m); } catch (e) {} if (!stay && s.page !== "home") this.goto("home"); else if (!stay) window.scrollTo(0, 0); };
+    const setMode = (m, stay) => { this.setState({ mode: m, simDoor: "" }); try { ZS.set("zpc-mode", m); } catch (e) {} if (!stay && s.page !== "home") this.goto("home"); else if (!stay) window.scrollTo(0, 0); };
     is.homeDoors = s.page === "home" && !s.mode; is.homeSimple = s.page === "home" && s.mode === "simple"; is.homeFull = s.page === "home" && s.mode === "full"; is.homeAbout = s.page === "home";
     const modeV = { pickSimple: () => setMode("simple"), pickFull: () => setMode("full"), stayFull: () => setMode("full", true), toggle: () => s.mode === "simple" ? setMode("full", true) : setMode("simple"),
       simpleBg: s.mode === "simple" ? ACID : "transparent", fullBg: s.mode === "full" ? ACID : "transparent",
@@ -4076,7 +4106,7 @@ class Component extends DCLogic {
           pick: () => { this.setState({ simDoor: open ? "" : dr.k }); try { document.querySelector('[data-screen-label="Simple"]').scrollIntoView(); } catch (e) {} },
           progress: doneN === dr.steps.length ? "All " + dr.steps.length + " done. That's real protection." : doneN + " of " + dr.steps.length + " done",
           steps: dr.steps.map((t, i) => { const key = dr.k + i, on = !!s.simDone[key]; return { t, on, mark: on ? "✓" : "", bg: on ? "var(--acid-tint)" : "var(--surface)",
-            toggle: () => this.setState(st => { const simDone = { ...st.simDone, [key]: !st.simDone[key] }; try { localStorage.setItem("zpc-done", JSON.stringify(simDone)); } catch (e) {} return { simDone }; }) }; }),
+            toggle: () => this.setState(st => { const simDone = { ...st.simDone, [key]: !st.simDone[key] }; try { ZS.set("zpc-done", JSON.stringify(simDone)); } catch (e) {} return { simDone }; }) }; }),
           hasHelp: !!dr.help, help: dr.help || "", ev,
           ask: () => zpcMail("Question: " + dr.q, ["Hi ZPC,", "", dr.q + ".", "", "(Tell us a little, only what you're comfortable sharing.)", "", "Best way to reply: "]),
           hasExtra: !!dr.extra, extraLabel: dr.extra ? dr.extra[0] : "", extraHref: dr.extra ? dr.extra[1] : "",
@@ -4320,5 +4350,6 @@ class Component extends DCLogic {
   }
 }
 </script>
+<script src="quick-exit.js" defer></script>
 </body>
 </html>
