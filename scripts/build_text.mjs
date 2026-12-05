@@ -31,58 +31,21 @@ const h = s => out.push(s);
 
 h(`<p class="eyebrow">Text version · no JavaScript needed</p>
 <h1>Zen Privacy Collective, in plain text.</h1>
-<p class="lede">Pay-what-you-can privacy and security education for families, co-ops, organizers, and anyone being targeted. This page has the site's core content without the app: workshops, the calendar, headlines, and our guides. <a href="./">The full site</a> has the quiz, search, and interactive guides.</p>
-<nav class="box" aria-label="On this page"><strong>On this page:</strong> <a href="#workshops">Workshops</a> · <a href="#calendar">Calendar</a> · <a href="#members">Chapters</a> · <a href="#projects">Projects</a> · <a href="#book">How to book</a> · <a href="#news">Headlines</a> · <a href="#fails">Common fails</a> · <a href="#tools">Tools</a> · <a href="#commons">Gear</a> · <a href="#library">Library</a></nav>`);
+<p class="lede">Pay-what-you-can privacy and security education for families, co-ops, organizers, and anyone being targeted. This page has the site's core content without the app: the classes, headlines, and our guides. <a href="./">The full site</a> has the quiz, search, and interactive guides.</p>
+<nav class="box" aria-label="On this page"><strong>On this page:</strong> <a href="#workshops">Workshops</a> · <a href="#book">How to ask for a seat</a> · <a href="#news">Headlines</a> · <a href="#fails">Common fails</a> · <a href="#tools">Tools</a> · <a href="#commons">Gear</a> · <a href="#library">Library</a></nav>`);
 
-h(`<h2 id="workshops">Workshops: five Fridays, zero panic</h2>
-<p>Fridays, 6:30–8 PM ET, in person and online. 20 seats per room. Pay what you can; no one turned away. ASL interpretation on request.</p>`);
+h(`<h2 id="workshops">Five Fridays, starting February 2027</h2>
+<p>Friday evenings in Richmond, Virginia, in a library room and online. Pay what you can; no one turned away. ASL interpretation on request. We set the dates and the room once enough neighbors ask. <a href="ask.html">Ask for a seat</a>.</p>`);
 for (const w of ws) {
-  h(`<h3>${esc(w.date)}: Workshop ${w.n}, ${esc(w.title)}${w.tag ? " (" + esc(w.tag) + ")" : ""}</h3>
+  h(`<h3>Night ${w.n}: ${esc(w.title)}${w.tag ? " (" + esc(w.tag) + ")" : ""}</h3>
 <p>${esc(w.blurb)}</p>
 <ul>${(w.learn || []).map(l => `<li>${esc(l)}</li>`).join("")}</ul>
 <p class="small"><strong>Before you come:</strong> ${esc(w.prereq)}</p>`);
 }
 
-h(`<h2 id="calendar">Calendar</h2>
-<p>Confirmed events can be booked now. <strong>Proposed</strong> dates aren't set yet: email us if you want one and we'll tell you when it's confirmed.</p>`);
-const byMonth = new Map();
-for (const e of D.events || []) {
-  const [y, m, d] = e.d.split("-").map(Number), dt = new Date(Date.UTC(y, m - 1, d, 12));
-  const key = dt.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
-  const w = e.series ? ws.find(x => x.n === e.series) : null;
-  if (!byMonth.has(key)) byMonth.set(key, []);
-  byMonth.get(key).push({ day: dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" }), title: w ? `Workshop ${w.n}: ${w.title}` : e.title, kind: w ? "Workshop" : e.kind || "Workshop", topic: e.topic, where: e.where || "In person + online", time: span(e.t), status: e.status === "confirmed" ? "Confirmed" : "Proposed" });
-}
-for (const [month, list] of byMonth) {
-  h(`<h3>${esc(month)}</h3>
-<div class="tablewrap"><table><thead><tr><th>Date</th><th>Event</th><th>Topic</th><th>Status</th></tr></thead><tbody>
-${list.map(e => `<tr><td>${esc(e.day)}<br><span class="small">${esc(e.time)}</span></td><td>${esc(e.title)}<br><span class="small">${esc(e.kind)} · ${esc(e.where)}</span></td><td>${esc(e.topic)}</td><td>${e.status}</td></tr>`).join("\n")}
-</tbody></table></div>`);
-}
-
-h(`<h2 id="members">Chapters and members</h2>
-<p>We list each other by initials only. <strong>Sample directory:</strong> these chapters and members are placeholders while the collective sets up. To reach someone, email <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a> with their initials and city in the subject.</p>`);
-for (const c of D.chapters || []) {
-  const ms = (D.members || []).filter(m => m.c === c.k);
-  h(`<h3>${esc(c.name)}, ${esc(c.region)} (${esc(c.k)})</h3>
-<p>${esc(c.blurb)} <span class="small">${esc(c.status)} · ${esc(c.meets)}</span></p>
-<ul>${ms.map(m => `<li><strong>${esc(m.i)}</strong>, ${esc(m.role)}: ${esc(m.bio)} <span class="small">(Speaks ${esc(m.langs.join(", "))} · ${esc(m.focus.join(", "))})</span></li>`).join("\n")}</ul>`);
-}
-
-h(`<h2 id="projects">Projects in flight</h2>
-<p><strong>Example projects:</strong> anonymized composites, not real clients. Each moves through five stages: ${(D.projectStages || []).map(x => esc(x.pizza + " (" + x.t + ")")).join(" \u2192 ")}.</p>
-<div class="tablewrap"><table><thead><tr><th>Project</th><th>Stage</th><th>Status</th></tr></thead><tbody>
-${(D.projects || []).map(p => `<tr><td><strong>${esc(p.code)}</strong>: ${esc(p.org)} (${esc(p.city)}), ${esc(p.foundation)}. Lead ${esc(p.lead)}.<br><span class="small">${esc(p.now)}</span></td><td>${esc(((D.projectStages || [])[p.stage] || {}).pizza || "")}</td><td>${esc(p.health)}${p.cost ? "<br><span class=\"small\">Cost to fix: " + esc(p.cost) + "</span>" : ""}</td></tr>`).join("\n")}
-</tbody></table></div>`);
-h(`<h3>How a project works, step by step</h3>`);
-(D.projectStages || []).forEach((st, i) => {
-  const ow = k => ((D.workflowOwners || []).find(o => o.k === k) || {}).label || k;
-  h(`<p><strong>${i + 1}. ${esc(st.pizza)} (${esc(st.t)}).</strong> ${esc(st.d)}</p><ul>${((D.workflow || [])[i] || []).map(([t, k, dd]) => `<li><strong>${esc(t)}</strong> <span class="small">(${esc(ow(k))})</span>: ${esc(dd)}</li>`).join("")}</ul>`);
-});
-
-h(`<h2 id="book">How to book</h2>
-<p>Email <a href="mailto:bookings@zenprivacycollective.org?subject=Workshop%20seat">hello@zenprivacycollective.org</a> with the session you want, in person or online, a name (a nickname is fine), and any access needs (ASL, captions, anything else). Pay what you can: suggested $10, $25, or $50, or nothing. Nobody checks.</p>
-<p>Want a session for your group, or to bring us to your city? <a href="mailto:bookings@zenprivacycollective.org?subject=Session%20for%20my%20group">Email us</a> with your city and group.</p>`);
+h(`<h2 id="book">How to ask for a seat</h2>
+<p>Use the <a href="ask.html">Ask for a seat</a> page, or email <a href="mailto:hello@zenprivacycollective.org?subject=Ask%20for%20a%20seat">hello@zenprivacycollective.org</a> with your name (a nickname is fine), how to reach you, which nights you want, and any access needs (ASL, captions, anything else). Pay what you can; no one is turned away.</p>
+<p>Want a session for your group, or to bring us to your city? <a href="your-city.html">Tell us about your city</a>, or <a href="mailto:hello@zenprivacycollective.org?subject=Session%20for%20my%20group">email us</a>.</p>`);
 
 const items = (news.items || []).slice(0, 30);
 h(`<h2 id="news">Latest privacy &amp; security headlines</h2>
@@ -128,7 +91,7 @@ ${ROBOTS}<meta name="referrer" content="no-referrer">
 <a class="skip" href="#content">Skip to content</a>
 <header class="pz"><div class="in">
   <a class="brand" href="./"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
-  <nav aria-label="Site"><a href="./">Full site</a><a href="#calendar">Calendar</a><a href="#book">Book</a><a href="#news">News</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="map.html">Find groups</a></nav>
+  <nav aria-label="Site"><a href="./">Full site</a><a href="ask.html">Ask for a seat</a><a href="#news">News</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="map.html">Find groups</a></nav>
 </div></header>
 <main id="content">
 ${out.join("\n\n")}
