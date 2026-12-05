@@ -74,16 +74,16 @@ OUT_ES = os.path.join(ROOT, "news-es.json")
 # Same topic names as English, so the page's topic filters work in both languages.
 TOPICS_ES = [
     ("AI & agents", r"inteligencia artificial|\bIA\b|chatbot|\bLLMs?\b|deepfake|openai|chatgpt|gemini|copilot|aprendizaje autom"),
-    ("Scams & phishing", r"estafa|fraude|phishing|smishing|suplantaci|extorsi|sextorsi|clonaci[oó]n de voz|falso (correo|empleo|sitio)"),
+    ("Scams & phishing", r"estafa|fraude|phishing|smishing|suplantaci|spoofing|extorsi|sextorsi|clonaci[oó]n de voz|falso (correo|empleo|sitio)"),
     ("Breaches & leaks", r"filtraci[oó]n|brecha|datos expuestos|robo de datos|hackeo|hackearon|comprometid"),
     ("Malware & ransomware", r"ransomware|malware|troyano|botnet|infostealer|backdoor|puerta trasera|exploit|vulnerabilidad|parche|d[ií]a cero"),
     ("Spyware & stalkerware", r"spyware|stalkerware|pegasus|\bNSO\b|paragon|predator|programa esp[ií]a|espionaje"),
     ("Surveillance", r"vigilancia|polic[ií]a|reconocimiento facial|biom[eé]tric|lectores? de placas|c[aá]maras|\bFBI\b|\bNSA\b|escuchas|orden judicial"),
-    ("Data brokers & tracking", r"corredores de datos|rastreo|rastreadores|cookies|publicidad|datos de ubicaci[oó]n|huella digital|telemetr[ií]a"),
+    ("Data brokers & tracking", r"dise[nñ]o manipulativo|patrones oscuros|corredores de datos|rastreo|rastreadores|cookies|publicidad|datos de ubicaci[oó]n|huella digital|telemetr[ií]a"),
     ("Kids & families", r"ni[nñ][oa]s?|menores|adolescentes|escuelas?|padres|infancia|juventud|verificaci[oó]n de edad"),
-    ("Law & policy", r"\bley(es)?\b|proyecto de ley|legislaci|regulaci|tribunal|\bjuez|demanda|congreso|senado|corte suprema|sentencia|prohib"),
-    ("Encryption & accounts", r"cifrado|encripta|\bsignal\b|extremo a extremo|whatsapp|passkey|contrase[nñ]a|autenticaci|\bVPN\b|\b2FA\b"),
-    ("Workers & organizing", r"sindicat|trabajador|laboral|organizaci[oó]n|protesta|activista|periodista|libertad de prensa|sociedad civil|derechos humanos"),
+    ("Law & policy", r"gobernanza|democracia|elecciones|incidencia|\bley(es)?\b|proyecto de ley|legislaci|regulaci|tribunal|\bjuez|demanda|congreso|senado|corte suprema|sentencia|prohib"),
+    ("Encryption & accounts", r"seguridad digital|cifrado|encripta|\bsignal\b|extremo a extremo|whatsapp|passkey|contrase[nñ]a|autenticaci|\bVPN\b|\b2FA\b"),
+    ("Workers & organizing", r"violencia (digital|de g[eé]nero)|defensoras?|comunicadoras?|feminist|derechos digitales|ciudadan[ií]a|sindicat|trabajador|laboral|organizaci[oó]n|protesta|activista|periodista|libertad de prensa|sociedad civil|derechos humanos"),
 ]
 TOPIC_RE_ES = [(name, re.compile(pat, re.I)) for name, pat in TOPICS_ES]
 
