@@ -248,3 +248,25 @@ th{background:var(--sky);color:var(--ink);font-weight:800}
 .map figcaption{margin-top:.4rem}
 .key{display:inline-block;width:14px;height:14px;border:3px solid var(--ink);border-radius:50%;vertical-align:-2px}
 .key.k1{background:var(--lamp)}.key.k2{background:var(--skydeep)}.key.k3{background:none}
+
+/* ---- Footer (6 Dec 2026): four even columns, then one small legal line ---- */
+footer.pz .foot{display:block;padding-top:34px;padding-bottom:30px}
+footer.pz .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 22px}
+footer.pz .fh{margin:0 0 .6rem;font-weight:800;font-size:15px;color:#EAF0F2;opacity:.75;letter-spacing:.02em}
+footer.pz ul{list-style:none;margin:0;padding:0}
+footer.pz li{margin:.35rem 0;max-width:none}
+footer.pz .fc a{font-size:17px;text-decoration:none;border-bottom:2px solid transparent}
+footer.pz .fc a:hover{border-bottom-color:var(--fixed-ink)}
+footer.pz .legal{margin:1.8rem 0 0;padding-top:1.1rem;border-top:2px solid rgba(234,240,242,.25);font-size:15px;line-height:1.55;max-width:60rem;color:#EAF0F2;opacity:.9}
+@media (max-width:40rem){footer.pz .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---- Curriculum (6 Dec 2026): one row per class, never a short last row ---- */
+.actions.jump .btn{min-height:50px}
+.courses{list-style:none;margin:1rem 0 2rem;padding:0;display:grid;gap:14px}
+.course{max-width:none;display:grid;grid-template-columns:minmax(0,1fr);gap:8px 22px;background:var(--surface);color:var(--ink);border:3px solid var(--edge);border-radius:10px;padding:14px 18px;margin:0}
+.course h3{margin:0 0 .35rem;font-size:21px}
+.course p{margin:.25rem 0;max-width:none}
+.course .chips{display:flex;flex-wrap:wrap;gap:6px;margin:.2rem 0 0}
+.course .chip{font-size:14px;font-weight:700;padding:1px 9px}
+.course .leave{font-weight:500}
+@media (min-width:52rem){.course{grid-template-columns:minmax(0,15rem) minmax(0,1fr);align-items:start}}
