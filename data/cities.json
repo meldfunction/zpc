@@ -1,0 +1,289 @@
+{
+  "_readme": "Source of truth for donate.html and city-*.html. Edit this file, then run: node scripts/build_cities.mjs. To add a city: add an entry to `cities` (status 'soon' needs only slug/name/blurb; add `costs` and `planning` when you have researched it). Figures are planning estimates, not quotes. Rates last checked December 2026.",
+  "campaignUrl": "https://givebutter.com/zen-privacy-collective-z5kjab",
+  "premium": 0.2,
+  "sessionsPerSeries": 5,
+  "common": {
+    "perSession": {
+      "facilitators": 300,
+      "materials": 40,
+      "travel": 50,
+      "translation": 25,
+      "marketing": 25
+    },
+    "startupNewCity": 800,
+    "rows": [
+      [
+        "Facilitators",
+        "Two paid facilitators at every session (about $150 each)",
+        "Our estimate"
+      ],
+      [
+        "Printed materials",
+        "About $40 per session",
+        "Our estimate"
+      ],
+      [
+        "Travel",
+        "About $50 per session",
+        "Our estimate"
+      ],
+      [
+        "Translation",
+        "English by default; Spanish when translators are available. About $25 per session on average",
+        "Our estimate"
+      ],
+      [
+        "Getting the word out",
+        "About $25 per session, plus $300 to launch a new city",
+        "Our estimate"
+      ],
+      [
+        "Starting a new city",
+        "About $800: local outreach, a facilitator stipend and a starter kit",
+        "Our estimate"
+      ],
+      [
+        "Insurance and bookkeeping",
+        "Yearly, shared across all cities",
+        "Our estimate"
+      ]
+    ]
+  },
+  "cities": [
+    {
+      "slug": "richmond",
+      "name": "Richmond, VA",
+      "status": "starting",
+      "blurb": "Where we begin. A coffee cooperative hosts us, library rooms are next, a local facilitator, and a city where buses are free.",
+      "facilitators": "Our Richmond facilitator works in English and Spanish.",
+      "planning": {
+        "asl": 280,
+        "venue": 525,
+        "childcare": 53
+      },
+      "costs": [
+        {
+          "item": "Afterglow Coffee Cooperative (host)",
+          "range": "$350 an hour",
+          "note": "Their back room, quoted to us in December 2026. A 90-minute class is about $525 a night, about $2,625 for five nights. We plan on this until a free library room is confirmed.",
+          "links": []
+        },
+        {
+          "item": "Meeting room (library)",
+          "range": "Free",
+          "note": "Richmond Public Library lets community groups use meeting rooms free for public educational and civic programs. We may need liability insurance that names the City of Richmond. Not yet confirmed for our classes.",
+          "links": [
+            [
+              "Library meeting room policy",
+              "https://rvalibrary.org/wp-content/uploads/2025/08/09.01-Meeting-Rooms-Policy-Revised-07-23-2025-Copy.pdf"
+            ],
+            [
+              "Meeting rooms",
+              "https://rvalibrary.org/services/meeting-rooms/"
+            ]
+          ]
+        },
+        {
+          "item": "Meeting room (paid backup)",
+          "range": "$25 to $75 an hour",
+          "note": "For nights when a library room isn't free. A two-hour session costs about $50 to $150. Some cafés ask for a minimum spend instead.",
+          "links": [
+            [
+              "Regus Richmond",
+              "https://www.regus.com/en-us/united-states/virginia/richmond/meeting-rooms"
+            ],
+            [
+              "Alliance Virtual Offices",
+              "https://www.alliancevirtualoffices.com/workspace/us/va/richmond"
+            ]
+          ]
+        },
+        {
+          "item": "ASL interpreters",
+          "range": "$60 to $80 an hour each",
+          "note": "Two-hour minimum per interpreter. Sessions over an hour usually need two. These are Virginia court-vendor rates; community rates may differ.",
+          "links": [
+            [
+              "Virginia rates (NCSC)",
+              "https://ncsc.org/consulting-and-research/areas-of-expertise/interpreter-info/resources-for-program-managers/lap-map/virginia"
+            ]
+          ]
+        },
+        {
+          "item": "Childcare at family sessions",
+          "range": "$18 to $22 an hour per sitter",
+          "note": "Evenings and weekends run higher. Sitters get background checks.",
+          "links": [
+            [
+              "Care.com Richmond",
+              "https://www.care.com/cost/babysitters/richmond-va"
+            ],
+            [
+              "Axios Richmond",
+              "https://www.axios.com/local/richmond/2026/02/13/babysitting-rates-richmond-virginia"
+            ]
+          ]
+        },
+        {
+          "item": "Getting there",
+          "range": "Free",
+          "note": "Richmond buses are fare-free, so transit costs nothing for attendees.",
+          "links": []
+        }
+      ]
+    },
+    {
+      "slug": "washington-dc",
+      "name": "Washington, DC",
+      "status": "next",
+      "blurb": "Our second city. Library rooms are free in short blocks, with limits.",
+      "facilitators": "Our DC facilitator works in English and Yoruba.",
+      "planning": {
+        "asl": 190,
+        "venue": 75,
+        "childcare": 59
+      },
+      "costs": [
+        {
+          "item": "Meeting room (library)",
+          "range": "Free, up to 3 hours",
+          "note": "DC Public Library rooms are free for public, no-charge events of three hours or less. A library card holder can book three times in 30 days across the whole system, so a weekly series needs backup rooms.",
+          "links": [
+            [
+              "Meeting and study room guide",
+              "https://www.dclibrary.org/reserve-room/meeting-and-study-room-guide"
+            ]
+          ]
+        },
+        {
+          "item": "Meeting room (paid backup)",
+          "range": "$50 to $75 an hour",
+          "note": "Library rate for nonprofits holding longer or private events. The $50 rate is for DC-based nonprofits on weekdays; other nonprofits pay $75.",
+          "links": [
+            [
+              "Library event rate sheet",
+              "https://www.dclibrary.org/library-policies/private-event-rate-sheet"
+            ]
+          ]
+        },
+        {
+          "item": "ASL interpreters",
+          "range": "$35 to $60 an hour each",
+          "note": "Average about $43 an hour in the DC area. Agencies often set a minimum booking, and sessions over an hour usually need two interpreters.",
+          "links": [
+            [
+              "Payscale, DC interpreters",
+              "https://www.payscale.com/research/US/Job=Sign_Language_Interpreter/Hourly_Rate/738ad818/Washington-DC"
+            ]
+          ]
+        },
+        {
+          "item": "Childcare at family sessions",
+          "range": "$22 to $24 an hour per sitter",
+          "note": "Rates rise a little for two children.",
+          "links": [
+            [
+              "Nanny Lane, DC",
+              "https://www.nannylane.com/en-us/cost/babysitters/dc/washington"
+            ],
+            [
+              "UrbanSitter via NBC Washington",
+              "https://www.nbcwashington.com/news/national-international/how-much-should-you-pay-your-babysitter-check-out-rates-near-you/4061012/"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dorchester",
+      "name": "Dorchester, Boston",
+      "status": "next",
+      "blurb": "Our third city. Four library branches have community rooms from 25 to 150 seats.",
+      "facilitators": "Our Dorchester facilitator works in Haitian Creole and English.",
+      "planning": {
+        "asl": 196,
+        "venue": 37,
+        "childcare": 64
+      },
+      "costs": [
+        {
+          "item": "Meeting room (library)",
+          "range": "Free",
+          "note": "Boston Public Library branches in Dorchester have community rooms: Adams Street (about 100 seats), Codman Square (150), Fields Corner (40) and Uphams Corner (25). Apply at least three weeks ahead. The library can bump a booking for its own events.",
+          "links": [
+            [
+              "Reservable community spaces",
+              "https://www.bpl.org/reservable-community-spaces/"
+            ]
+          ]
+        },
+        {
+          "item": "ASL interpreters",
+          "range": "About $45 to $50 an hour each",
+          "note": "Massachusetts' 2022 state schedule listed $40 to $44 an hour, plus $5 an hour on site. Two-hour minimum per interpreter. We are confirming current rates.",
+          "links": [
+            [
+              "How to request an interpreter",
+              "https://www.mass.gov/how-to/how-to-request-an-asl-interpreter-or-cart-provider"
+            ],
+            [
+              "2022 rate schedule",
+              "https://www.mass.gov/doc/interpreter-service-rates-fy23-word/download"
+            ]
+          ]
+        },
+        {
+          "item": "Childcare at family sessions",
+          "range": "$25 to $26 an hour per sitter",
+          "note": "Bilingual sitters cost a little more.",
+          "links": [
+            [
+              "UrbanSitter via NBC Boston",
+              "https://www.nbcboston.com/news/national-international/how-much-should-you-pay-your-babysitter-check-out-rates-near-you/3898824/"
+            ],
+            [
+              "Care.com Boston",
+              "https://www.care.com/cost/child-care/boston-ma"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "los-angeles",
+      "name": "Los Angeles",
+      "status": "soon",
+      "blurb": "Coming soon.",
+      "facilitators": "Our Los Angeles facilitator works in Korean and English."
+    },
+    {
+      "slug": "portland",
+      "name": "Portland, OR",
+      "status": "soon",
+      "blurb": "Coming soon.",
+      "facilitators": "Our Portland facilitator works in English and Russian."
+    },
+    {
+      "slug": "austin",
+      "name": "Austin, TX",
+      "status": "soon",
+      "blurb": "Coming soon.",
+      "facilitators": "Our Austin facilitator works in English."
+    },
+    {
+      "slug": "dallas",
+      "name": "Dallas, TX",
+      "status": "soon",
+      "blurb": "Coming soon. We are looking for local partners.",
+      "facilitators": ""
+    },
+    {
+      "slug": "mexico-city",
+      "name": "Mexico City (CDMX)",
+      "status": "soon",
+      "blurb": "Coming soon. We are looking for local partners and facilitators.",
+      "facilitators": ""
+    }
+  ]
+}
