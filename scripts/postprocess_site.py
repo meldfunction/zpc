@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Applies the current site shell and voice to the pages the generators write
+(city-*.html, donate, funders, wishes, thanks, map, text). Run after the generators; safe to run twice.
+   python3 scripts/postprocess_site.py   (from the repo root)
+   scripts/build_all.sh                  runs the generators and then this"""
+import re,glob,os
+SKIP_SHELL={'learn.html','text.html','es.html','pide.html','voluntariado.html','404.html','flyer.html'}
+LM={'host.html':'partners.html#room','art.html':'volunteer.html#art','wishes.html':'funders.html#wishes','press.html':'about.html#plain-facts','class.html':'ask.html#class'}
+NAV=[("./","Home"),("learn.html","Learn"),("donate.html","Support"),("funders.html","For funders"),("map.html","Find groups"),("ask.html","Ask for a seat"),("volunteer.html","Volunteer")]
+def col(h,items): return f'<div class="fc"><p class="fh">{h}</p><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in items)+'</ul></div>'
+FOOT=('<footer class="pz"><div class="in foot">\n<div class="cols">'
+ +col('Learn',[('curriculum.html','Curriculum'),('ask.html','Ask for a seat'),('map.html','Find groups'),('learn.html#quiz','Take the quiz')])
+ +col('Take part',[('volunteer.html','Volunteer'),('partners.html#room','Offer a room'),('consulting.html','For groups'),('donate.html','Give')])
+ +col('About',[('about.html','About'),('about.html#plain-facts','Press'),('funders.html','For funders'),('tech-confessional.html','Tech Confessional')])
+ +col('Fine print',[('privacy.html','Privacy'),('conduct.html','Conduct'),('accessibility.html','Accessibility'),('text.html','Text version')])
+ +'</div>\n<p class="legal">Zen Privacy Collective works through Inquiring Systems, Inc. (ISI), a 501(c)(3) public charity (EIN 94-2524840). Gifts go to ISI. Questions about the organization: <a href="https://limicelia.org">limicelia.org</a>. <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a></p>\n</div></footer>')
+VOICE=[("and we're growing slowly after that.","and grow slowly from there, one city at a time, wherever people ask and a partner is ready."),("a 501(c)(3) public charity (EIN 94-2524840) that serves as our fiscal sponsor.","a 501(c)(3) public charity (EIN 94-2524840). ZPC works through ISI."),
+ ("a 501(c)(3) public charity (EIN 94-2524840) that is our fiscal sponsor.","a 501(c)(3) public charity (EIN 94-2524840). ZPC works through ISI."),
+ ("and our fiscal sponsor makes the final call","and ISI makes the final call"),
+ ("Teach each other how to stay safe.","Learn what your tech is doing. Teach each other."),
+ ("We cover staying safe once you are, including","We cover living with it once you are, including"),
+ ("You just helped a neighbor stay safer.","You just helped a neighbor learn."),
+ ("will leave with their phone and accounts safer than they arrived.","will leave knowing more about what their phone and accounts are doing."),
+ ("A city of neighbors who know how to be safe together across languages and neighborhoods.","A city of neighbors who look after each other's privacy across languages and neighborhoods."),
+ ("Privacy is a team effort, and plenty of groups are already at it. ",""),("Search by city, a group's name or a topic. If a group","Privacy is a team effort, and plenty of groups are already at it. Search by city, a group's name or a topic. If a group")]
+THIRD={'funders':'<a class="btn alt" href="donate.html">Give</a>','city':'<a class="btn alt" href="map.html">Find groups</a>','donate':'<a class="btn alt" href="partners.html#room">Offer a room</a>'}
+BTNP=re.compile(r'<p>((?:\s*<a class="btn[^"]*"[^>]*>[^<]*</a>\s*){2,3})</p>')
+def shell(p,s):
+    if 'css/daylight.css' not in s and 'css/plain.css' in s:
+        i=s.find('</style>',s.find('css/plain.css')); i=s.find('>',s.find('css/plain.css'))+1 if i<0 else i+8
+        s=s[:i]+'\n<link rel="stylesheet" href="css/daylight.css">'+s[i:]
+    nav='<nav aria-label="Site">'+''.join(f'<a href="{h}"'+(' aria-current="page"' if h==p else '')+f'>{l}</a>' for h,l in NAV)+'</nav>'
+    s=re.sub(r'<nav aria-label="Site">.*?</nav>',nav,s,count=1,flags=re.S)
+    s=re.sub(r'<footer class="pz">.*?</footer>',lambda m:FOOT,s,count=1,flags=re.S)
+    def grp(m):
+        L=re.findall(r'<a class="btn.*?</a>',m.group(1),re.S)
+        if len(L)==2:
+            k='city' if p.startswith('city-') else 'donate' if p=='donate.html' else 'funders' if p=='funders.html' else None
+            if not k: return m.group(0)
+            L.append(THIRD[k])
+        return '<div class="actions">'+''.join(L)+'</div>'
+    return BTNP.sub(grp,s)
+def inner(s): a=s.index('<main'); b=s.index('</main>'); m=s[a:b]; return m[m.index('>')+1:]
+def main():
+    # merge wishes into funders (the generator still writes both)
+    if os.path.exists('wishes.html') and os.path.exists('funders.html'):
+        w=inner(open('wishes.html').read()); w=re.sub(r'<div class="hero">.*?</div>','',w,count=1,flags=re.S)
+        w=w.replace('<h1>','<h2 id="wishes-top">').replace('</h1>','</h2>',1)
+        f=open('funders.html').read()
+        f=f.replace('<a class="btn" href="wishes.html">Our wishes</a>','<a class="btn" href="#wishes">See the dollars</a>')
+        if 'id="wishes"' not in f: f=f.replace('</main>','\n<section id="wishes">\n'+w+'\n</section>\n</main>',1)
+        open('funders.html','w').write(f); os.remove('wishes.html')
+    for p in sorted(glob.glob('*.html')):
+        s=open(p).read(); o=s
+        if p not in SKIP_SHELL and ('city-' in p or p in('donate.html','funders.html','thanks.html','map.html')): s=shell(p,s)
+        for a,b in VOICE: s=s.replace(a,b)
+        for a,b in LM.items(): s=s.replace(f'href="{a}"',f'href="{b}"')
+        if s!=o: open(p,'w').write(s); print('updated',p)
+if __name__=='__main__': main()
