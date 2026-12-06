@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Zen Privacy Collective: living well with our technology, together</title>
-<meta name="description" content="Classes where a teacher from your community sits beside you with your own phone. Pay what you can. Starting in Richmond, Virginia, in February 2027.">
+<title>Zen Privacy Collective: everyday privacy classes in library rooms</title>
+<meta name="description" content="Everyday privacy classes in library rooms. A teacher from your community sits beside you with your own phone. Pay what you can. First series in Richmond, Virginia, in February 2027.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f3f0e8">
 <link rel="alternate" type="application/rss+xml" title="ZPC privacy and security news" href="news.xml">
@@ -13,8 +13,8 @@
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zen Privacy Collective">
-<meta property="og:title" content="Zen Privacy Collective: living well with our technology, together">
-<meta property="og:description" content="Classes where a teacher from your community sits beside you with your own phone. Pay what you can. Starting in Richmond, Virginia, in February 2027.">
+<meta property="og:title" content="Zen Privacy Collective: everyday privacy classes in library rooms">
+<meta property="og:description" content="Everyday privacy classes in library rooms. A teacher from your community sits beside you with your own phone. Pay what you can. First series in Richmond, Virginia, in February 2027.">
 <meta property="og:url" content="https://zenprivacycollective.org/">
 <meta property="og:image" content="https://zenprivacycollective.org/img/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -52,40 +52,57 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 /* Old links like /#quiz or /#news?v=archive go to the Learn pages. */
 if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 </script>
+
 <div class="hero">
+<span class="sticker">Pay what you can</span>
 <div>
-<h1>Living well with our technology, together.</h1>
-<p class="lede">Our phones, accounts and apps shape more of our days than we usually notice. We hold classes where a teacher from your community sits beside you with your own device, and together we look at what it is doing and decide what to change. We start in Richmond, Virginia, in February 2027, and you pay what you can.</p>
+<h1>Your phone has been learning about you. Come learn about it.</h1>
+<p class="lede">Everyday privacy classes in library rooms. A teacher from your community sits beside you, you bring your own phone, and you leave with something changed.</p>
+<p><a class="btn" href="ask.html">Ask for a seat</a> <a class="btn alt" href="learn.html#quiz">Take the five-minute quiz</a></p>
+<p class="small quiet"><a href="donate.html">Give</a> &middot; <a href="volunteer.html">Volunteer</a> &middot; <a lang="es" href="es.html">En español</a></p>
 </div>
-<svg class="ring" viewBox="0 0 200 200" role="img" aria-label="An open ring with a small point of light in its gap"><path d="M145 46.4A70 70 0 1 0 169.7 106.1" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/><circle cx="164.7" cy="73.2" r="11" fill="#F6BC3B"/><path d="M40 182H160" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".35"/></svg>
+<svg class="ring" viewBox="0 0 200 200" role="img" aria-label="An open ring with a small point of light in its gap"><path d="M145 46.4A70 70 0 1 0 169.7 106.1" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><circle cx="164.7" cy="73.2" r="12" fill="#F5F8F7" stroke="#1F2A33" stroke-width="4"/></svg>
 </div>
 <p class="small"><span data-seat-count hidden></span></p>
 
-<h2 style="border-top:0;margin-top:1.4em;padding-top:0">Where would you like to start?</h2>
-<div class="doors">
-<section class="door" aria-labelledby="d1">
-<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M46 17.5A21 21 0 1 0 52 33" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="50.5" cy="23" r="4" fill="#F6BC3B"/></svg>
-<h3 id="d1">I am not sure where to begin</h3>
-<p>That is a perfectly good place to start. You can ask for a seat at a class and we will find the next step together, or try a five-minute quiz that needs no sign-up.</p>
-<p><a class="btn" href="ask.html">Ask for a seat</a></p>
-<p class="more"><a href="learn.html#quiz">Take the quiz</a> · <a href="learn.html">Read the guides</a></p>
+<h2 class="first">A class, in three moves</h2>
+<ol class="steps">
+<li><strong>Bring your phone.</strong> Your own device, in your own hands.</li>
+<li><strong>Change one thing.</strong> The teacher shows you a setting and you change it.</li>
+<li><strong>Go home lighter.</strong> It is done, and you know what it was.</li>
+</ol>
+
+<section class="near" aria-labelledby="near-h">
+<h2 id="near-h">Is there a class near you?</h2>
+<form id="near-form" autocomplete="off">
+<label class="f" for="near-q">Your city or town</label>
+<div class="row"><input type="text" id="near-q" maxlength="80" placeholder="For example Dallas, or Cambridge, MA"><button class="btn" type="submit">Check</button></div>
+</form>
+<div id="near-out" role="status" aria-live="polite"></div>
+<p class="small">Typing here sends nothing anywhere. We only receive something if you send the form that follows.</p>
 </section>
-<section class="door" aria-labelledby="d2">
-<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="24" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="40" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M32 19.6A15 15 0 0 1 32 44.4A15 15 0 0 1 32 19.6Z" fill="#F6BC3B"/></svg>
-<h3 id="d2">I would like to help</h3>
-<p>You can teach, offer a room, spread the word, or give. Each is a real way to take part, and we will help you find the one that fits.</p>
-<p><a class="btn alt" href="volunteer.html">See ways to help</a></p>
-<p class="more"><a href="host.html">Offer a room</a> · <a href="donate.html">Give</a></p>
-</section>
+
+<h2>Three ways to begin</h2>
+<div class="paths">
+<section class="path"><h3>Try the quiz</h3><p>Five minutes, no sign-up. You finish with a few things to do this week.</p><p><a class="btn alt" href="learn.html#quiz">Start the quiz</a></p></section>
+<section class="path"><h3>Read the guides</h3><p>Your phone, your accounts, scams, kids and elders, and privacy news in English and Español.</p><p><a class="btn alt" href="learn.html">Open the guides</a></p></section>
+<section class="path"><h3>Come to a class</h3><p>Friday evenings, about 90 minutes. Pay what you can. $20 covers one seat, and nobody is turned away.</p><p><a class="btn" href="ask.html">Ask for a seat</a></p></section>
+</div>
+
+<div class="band help">
+<h2>Want to help?</h2>
+<p>You can teach, offer a room, spread the word, or give. Each is a real way to take part.</p>
+<p><a class="btn" href="volunteer.html">See ways to help</a> <a class="btn alt" href="host.html">Offer a room</a> <a class="btn alt" href="donate.html">Give</a></p>
 </div>
 
 <p class="name-line">Why "Zen"? The word comes from old Chinese and Japanese roots for steady, attentive presence. We borrow that one idea for a time when screens compete for our attention. <a href="about.html#why-zen">What we mean</a>.</p>
 
 <h2>Why we are doing this</h2>
-<p>Most of us feel that our phones and accounts know more about us than we know about them, and the help we find online is either too technical to follow or too frightening to trust. Scams are getting cheaper to run, and the people with the least power tend to be watched the most. We think the better way is a person sitting beside you while you work on your own device, and our teachers come from the community they teach in and are paid for it. We cannot promise that anyone will be safe, because nobody can, but we can help you understand more of what is happening and have more say over it.</p>
+<p>Most of us feel that our phones and accounts know more about us than we know about them, and the help we find online is either too technical to follow or too frightening to trust. We sit beside you while you work on your own phone, and our teachers come from the community they teach in and are paid for it.</p>
+<p>We cannot promise that anyone will be safe, because nobody can. We can help you understand more of what is happening and have more say over it.</p>
 
-<h2>What a night looks like</h2>
-<p>A class runs about 90 minutes on a Friday evening. The teacher shows you a setting, you change it on your own phone, and you leave with it done. A night costs about $1,560 in Richmond, and 20 seats at the suggested $20 bring in $400. Gifts cover the gap, and no one is turned away. <a href="donate.html">See how gifts are used</a>.</p>
+<h2>What a night costs</h2>
+<p>A class runs about 90 minutes. As an example, a night in Richmond costs about $1,560, and 20 seats at the suggested $20 bring in $400. Gifts cover the gap, and no one is turned away. <a href="funders.html">See how gifts are used</a>.</p>
 
 <div class="band">
 <h2 style="margin-top:0">Do you mind being watched?</h2>
@@ -94,8 +111,8 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 </div>
 
 <h2>Where we are going</h2>
-<p>Richmond opens first. Washington, DC and Dorchester come next, and we hope to reach eight cities by 2030. We are looking for people in Los Angeles, Portland, Austin, Dallas and Mexico City.</p>
-<p><a class="btn alt" href="your-city.html">Tell us about your city</a> <a class="btn alt" href="city-richmond.html">About Richmond</a> <a lang="es" class="btn alt" href="es.html">En español</a></p>
+<p>We open a city when we have funding and local partners, such as a library or a community group. Richmond is first, Washington, DC and Dorchester are next, and we hope to reach eight cities by 2030. We are looking for people in Los Angeles, Portland, Austin, Dallas and Mexico City.</p>
+<p><a class="btn alt" href="your-city.html">Tell us about your city</a> <a class="btn alt" href="city-richmond.html">Richmond</a></p>
 
 <h2>Who is helping</h2>
 <p><strong>John Ulmschneider</strong>, Dean of VCU Libraries from 1999 to 2020 and ACRL's 2020 Academic/Research Librarian of the Year, is using his connections at libraries and other institutions to spread the word. Thank you, John.</p>
@@ -130,8 +147,81 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 </form>
 </dialog>
 
+<dialog id="addcity" aria-labelledby="ac-h">
+<form id="ac-form" method="dialog" data-kind="city" novalidate>
+<h2 id="ac-h" style="margin-top:0">Add your city</h2>
+<p>We open a city when we have funding and local partners, such as a library or a community group, so we cannot promise a date. We read every note, and we write back ourselves.</p>
+<label class="f" for="ac-city">City or town, and state</label><input type="text" id="ac-city" name="city" maxlength="80" required autocomplete="off">
+<label class="f" for="ac-name">Name or nickname</label><input type="text" id="ac-name" name="name" maxlength="80" required autocomplete="off">
+<label class="f" for="ac-contact">How can we reach you? (email or phone)</label><input type="text" id="ac-contact" name="contact" maxlength="120" required autocomplete="off">
+<fieldset><legend>How could you take part? (pick any)</legend>
+<label><input type="checkbox" name="roles" value="host"> I know a room that could host</label>
+<label><input type="checkbox" name="roles" value="partner"> My library or group could partner</label>
+<label><input type="checkbox" name="roles" value="teach"> I could teach</label>
+<label><input type="checkbox" name="roles" value="interpret"> I could interpret or translate</label>
+<label><input type="checkbox" name="roles" value="other"> I just want a class here</label></fieldset>
+<label class="f" for="ac-note">A library, group, funder or business we should talk to? Anything else? (optional)</label><textarea id="ac-note" name="note" rows="3" maxlength="900"></textarea>
+<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<p><button class="btn" type="submit">Send</button> <button class="btn alt" type="button" id="ac-close">Close</button></p>
+<div class="msg" role="status" hidden></div>
+</form>
+</dialog>
+
 </main>
 <footer class="pz"><div class="in small"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="conduct.html">Conduct</a> · <a href="accessibility.html">Accessibility</a> · <a href="text.html">Text version</a> · <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a><br>Gifts go to Inquiring Systems, Inc., a 501(c)(3) public charity (EIN 94-2524840) that serves as our fiscal sponsor.</div></footer>
 <script src="forms.js" defer></script>
+<script>
+/* City check: runs in your browser only. Nothing is sent, stored or logged until you send the form. */
+(function () {
+  var CITIES = [
+    { name: "Richmond", where: "Richmond, Virginia", page: "city-richmond.html", st: ["va"], al: ["richmond"], line: "Yes. Richmond is first, with a series planned for February 2027." },
+    { name: "Washington DC", where: "Washington, DC", page: "city-washington-dc.html", st: ["dc","va","md"], al: ["washington","dc","d c","district of columbia","arlington","alexandria","silver spring","bethesda","hyattsville"], line: "Washington, DC is planned next. It is not scheduled yet." },
+    { name: "Dorchester", where: "Dorchester, Boston", page: "city-dorchester.html", st: ["ma"], al: ["dorchester","boston","roxbury","quincy","cambridge","somerville","brookline"], line: "Dorchester, in Boston, is planned next. It is not scheduled yet." },
+    { name: "Los Angeles", where: "Los Angeles", page: "city-los-angeles.html", st: ["ca"], al: ["los angeles","la","santa monica","pasadena","long beach","glendale","burbank"], line: "We are looking for people in Los Angeles. It is not scheduled yet." },
+    { name: "Portland", where: "Portland, Oregon", page: "city-portland.html", st: ["or"], al: ["portland"], line: "We are looking for people in Portland, Oregon. It is not scheduled yet." },
+    { name: "Austin", where: "Austin, Texas", page: "city-austin.html", st: ["tx"], al: ["austin"], line: "We are looking for people in Austin. It is not scheduled yet." },
+    { name: "Dallas", where: "Dallas, Texas", page: "city-dallas.html", st: ["tx"], al: ["dallas"], line: "We are looking for people in Dallas. It is not scheduled yet." },
+    { name: "Mexico City", where: "Mexico City", page: "city-mexico-city.html", st: ["cdmx","mx"], al: ["mexico city","cdmx","ciudad de mexico","mexico df"], line: "We are looking for people in Mexico City. It is not scheduled yet." }
+  ];
+  var STATES = { virginia: "va", "district of columbia": "dc", maryland: "md", massachusetts: "ma", california: "ca", oregon: "or", texas: "tx", maine: "me", ontario: "on" };
+  function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[.]/g, " ").replace(/\s+/g, " ").trim(); }
+  function find(q) {
+    var parts = q.split(","), place = norm(parts[0]), stRaw = norm(parts.slice(1).join(" ")), st = STATES[stRaw] || stRaw;
+    for (var i = 0; i < CITIES.length; i++) {
+      var c = CITIES[i];
+      if (c.al.indexOf(place) < 0) continue;
+      if (st && c.st.indexOf(st) < 0) continue;
+      return c;
+    }
+    return null;
+  }
+  var form = document.getElementById("near-form"), out = document.getElementById("near-out"), dlg = document.getElementById("addcity");
+  if (!form || !out) return;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function openForm(city) {
+    var f = document.getElementById("ac-city"); if (f) f.value = city || "";
+    if (dlg && dlg.showModal) dlg.showModal(); else location.href = "your-city.html";
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var q = document.getElementById("near-q").value.trim();
+    if (!q) { out.innerHTML = "<p>Type a city or town above.</p>"; return; }
+    var c = find(q);
+    if (c) {
+      out.innerHTML = "<p><strong>" + esc(c.line) + "</strong></p><p><a class=\"btn\" href=\"" + c.page + "\">See " + esc(c.where) + "</a> <button class=\"btn alt\" type=\"button\" data-add=\"" + esc(c.where) + "\">Tell us you are interested</button></p>";
+    } else {
+      out.innerHTML = "<p><strong>Not yet.</strong> We open a city when we have funding and local partners, such as a library or a community group. Would you like us to add " + esc(q) + "? If you know a library, a group or a funder who might help, tell us.</p><p><button class=\"btn\" type=\"button\" data-add=\"" + esc(q) + "\">Yes, add my city</button> <a class=\"btn alt\" href=\"learn.html\">Meanwhile, the quiz and guides work anywhere</a></p>";
+    }
+  });
+  out.addEventListener("click", function (e) { var b = e.target.closest("[data-add]"); if (b) openForm(b.getAttribute("data-add")); });
+  var close = document.getElementById("ac-close"); if (close) close.addEventListener("click", function () { if (dlg.close) dlg.close(); });
+  /* The booking service files unlisted cities as "other" and drops the name, so we also put the typed city at the top of the note. */
+  var acf = document.getElementById("ac-form");
+  if (acf) acf.addEventListener("submit", function () {
+    var n = document.getElementById("ac-note"), c = document.getElementById("ac-city");
+    if (n && c && n.value.indexOf("Requested city:") !== 0) n.value = ("Requested city: " + c.value + (n.value ? "\n" + n.value : "")).slice(0, 1000);
+  });
+})();
+</script>
 </body>
 </html>
