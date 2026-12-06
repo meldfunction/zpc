@@ -268,7 +268,7 @@ export async function notify(env, ctx, subject, lines) {
   const send = (async () => {
     try {
       await env.EMAIL.send({
-        from: { email: env.NOTIFY_FROM || "bookings@mail.limicelia.org", name: "ZPC bookings" },
+        from: { email: env.NOTIFY_FROM || "bookings@mail.presentofwork.org", name: "ZPC bookings" },
         to: recipients.length === 1 ? recipients[0] : recipients,
         subject,
         text: lines.join("\n")

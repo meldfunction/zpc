@@ -17,7 +17,7 @@ const env = { EMAIL: { send: async (m) => { sent.push(m); } }, NOTIFY_TO: "organ
 await notify(env, null, "ZPC booking: Test (room, confirmed)", ["line one", "line two"]);
 assert.equal(sent.length, 1);
 assert.equal(sent[0].to, "organizer@example.org");
-assert.equal(sent[0].from.email, "bookings@mail.limicelia.org");
+assert.equal(sent[0].from.email, "bookings@mail.presentofwork.org");
 assert.equal(sent[0].subject, "ZPC booking: Test (room, confirmed)");
 assert.equal(sent[0].text, "line one\nline two");
 ok("sends one message with subject, text, recipient and default sender");
