@@ -4,7 +4,7 @@ import { readdirSync, statSync, writeFileSync } from "fs";
 import { join, relative } from "path";
 const root = new URL("..", import.meta.url).pathname;
 const base = "https://zenprivacycollective.org/";
-const SKIP = new Set(["design", "vendor", "node_modules", ".git", ".github", ".claude", "data", "docs", "news-archive", "registration", "fonts", "img", "css", "h"]);
+const SKIP = new Set(["design", "vendor", "node_modules", ".git", ".github", ".claude", "data", "docs", "news-archive", "registration", "fonts", "img", "css", "h", "flyer.html"]);
 const LEFT_OUT = new Set(["404.html", "thanks.html", "about.html", "education.html", "shop.html", "tech-stack.html", "security-fails.html"]);
 const files = [];
 (function walk(dir) {
