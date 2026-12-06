@@ -206,3 +206,14 @@ th{background:var(--sky);color:var(--ink);font-weight:800}
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M145 46.4A70 70 0 1 0 169.7 106.1' fill='none' stroke='black' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='164.7' cy='73.2' r='11'/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M145 46.4A70 70 0 1 0 169.7 106.1' fill='none' stroke='black' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='164.7' cy='73.2' r='11'/%3E%3C/svg%3E") center/contain no-repeat}
 .brand span br{display:none}
+
+/* action rows: always one even row of three, labels wrap inside the cell (no hanging item) */
+.actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1rem 0}
+.actions .btn{margin:0;text-align:center;display:flex;align-items:center;justify-content:center;line-height:1.2;padding-left:.6rem;padding-right:.6rem}
+@media (max-width:30rem){.actions{gap:8px}.actions .btn{font-size:15px;min-height:56px}}
+/* card rows: columns match the count so the last row is never short */
+.cards{grid-template-columns:1fr}
+@media (min-width:44rem){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:62rem){.cards:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
