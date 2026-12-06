@@ -1,0 +1,79 @@
+/* Daylight theme. Loaded after plain.css and the page's own styles, so it wins.
+   Light: cool white paper, slate ink, sky fields, a lamp-yellow action, moss and linen as quiet earth tones.
+   Dark: the same roles on deep slate. Every text pair was checked for contrast (AA or better).
+   No animation. */
+:root{
+  --paper:#F5F8F7; --surface:#FFFFFF; --ink:#1F2A33; --muted:#4A5963;
+  --sky:#D6EAF4; --skydeep:#245D7C; --lamp:#F6BC3B; --on-lamp:#1F2A33;
+  --moss:#4F6642; --linen:#EFE9DC; --line:#C9D5DB; --focus:#1D4ED8;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#121C24; --surface:#19252F; --ink:#EAF0F2; --muted:#B5C3CB;
+  --sky:#1B3444; --skydeep:#8FC3E0; --moss:#A4BB92; --linen:#222B2A; --line:#2E4150; --focus:#7AA7FF;
+}}
+
+body{font-family:var(--sans);font-size:19px;line-height:1.65;background:var(--paper);color:var(--ink)}
+main{max-width:46rem;padding-top:32px;padding-bottom:64px}
+p,li{max-width:62ch}
+a{color:var(--skydeep);text-decoration-thickness:1.5px;text-underline-offset:4px}
+a:hover{background:var(--sky);color:var(--ink)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:3px}
+
+/* header and footer: quiet, one thin line */
+header.pz{border-bottom:1px solid var(--line);background:var(--paper)}
+header.pz .in{max-width:62rem}
+.brand{gap:12px;color:var(--ink);text-decoration:none}
+.brand:hover{background:none}
+.brand svg{width:34px;height:34px;flex:none}
+.brand span{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.15;text-transform:none;font-stretch:100%}
+header.pz nav{gap:2px 4px}
+header.pz nav a{border:0;border-radius:999px;padding:8px 12px;font-family:var(--sans);font-size:16px;font-weight:600;color:var(--ink);text-decoration:none}
+header.pz nav a:hover{background:var(--sky)}
+footer.pz{background:var(--linen);color:var(--ink);border-top:1px solid var(--line)}
+footer.pz .in{max-width:62rem;font-family:var(--sans);font-size:15px;line-height:1.7}
+footer.pz a{color:var(--skydeep);font-weight:600}
+footer.pz a:hover{background:var(--sky);color:var(--ink)}
+
+/* headings: serif, sentence case, thin rule */
+h1,h2,h3{font-family:var(--serif);color:var(--ink);text-transform:none;font-stretch:100%}
+h2{font-weight:600;font-size:clamp(26px,4vw,34px);line-height:1.2;letter-spacing:-.005em;margin:2.2em 0 .5em;padding-top:1em;border-top:1px solid var(--line)}
+h3{font-weight:600;font-size:21px;line-height:1.3;margin:.2em 0 .4em}
+
+/* hero: a sky field with the open ring */
+.hero{display:grid;grid-template-columns:1fr;gap:20px 36px;align-items:center;background:var(--sky);color:var(--ink);border:0;border-radius:20px;box-shadow:none;padding:clamp(24px,5vw,52px);margin:.4rem 0 1.4rem}
+.hero .ring{width:clamp(110px,28vw,190px);height:auto;justify-self:start;color:var(--ink)}
+.hero h1{font-weight:600;font-size:clamp(34px,6.2vw,52px);line-height:1.12;letter-spacing:-.015em;margin:0 0 .45em}
+.hero .lede{font-size:clamp(18px,2.6vw,21px);line-height:1.6;color:var(--ink);margin:0}
+@media (min-width:44rem){.hero{grid-template-columns:1fr auto}.hero .ring{order:2;justify-self:end}}
+
+/* buttons: the lamp is the one action; others are quiet */
+.btn{font-family:var(--sans);font-weight:700;font-size:17px;min-height:46px;padding:.65rem 1.3rem;border:1.5px solid transparent;border-radius:999px;background:var(--lamp);color:var(--on-lamp);text-decoration:none;display:inline-flex;align-items:center;margin:.25rem .5rem .25rem 0}
+.btn:hover{background:var(--lamp);color:var(--on-lamp);box-shadow:0 0 0 3px var(--sky)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--skydeep)}
+.btn.alt:hover{background:var(--sky);color:var(--ink);box-shadow:none}
+
+/* the two doors */
+.doors{display:grid;gap:16px;grid-template-columns:1fr;margin:1rem 0 1.4rem}
+@media (min-width:44rem){.doors{grid-template-columns:1fr 1fr}}
+.door{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px}
+.door svg{width:56px;height:56px;display:block;margin-bottom:6px}
+.door h3{margin-top:.1em}
+.door p{margin:.4em 0 .8em}
+.door .more{font-size:16px;margin:.6em 0 0}
+
+/* a quiet line for the name */
+.name-line{border-left:3px solid var(--moss);padding:.2em 0 .2em 1em;margin:1.6rem 0;color:var(--muted);font-size:17px}
+
+/* cards, bands, forms, dialog, facts */
+.cards{gap:1rem}
+.card,.band,.msg{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:none}
+.band{background:var(--linen);padding:1.2rem 1.4rem}
+.band h2{border:0;padding-top:0}
+.facts div{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+input[type=text],input[type=email],select,textarea{border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:.7rem .8rem}
+fieldset{border:1px solid var(--line);border-radius:14px}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink)}
+.small{font-size:16px}
+.draft{background:var(--linen);color:var(--ink);border:1px solid var(--line);border-radius:12px}
