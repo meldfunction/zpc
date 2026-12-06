@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Classes</title>
+<link rel="stylesheet" href="../../css/fonts.css"><link rel="stylesheet" href="../../css/plain.css">
+<style>
+.btn{font:inherit;padding:.6rem 1rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;text-decoration:none;display:inline-block;margin:.2rem .4rem .2rem 0;font-weight:700}
+.btn.alt{background:var(--surface);color:var(--ink)}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));margin:1rem 0}
+.card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.9rem}.card h3{margin:.1rem 0 .3rem}
+.next{border:3px solid var(--ink);border-radius:8px;padding:1rem 1.2rem;margin:1.4rem 0;background:var(--surface)}
+.next b{font-size:1.15rem}
+.exit{position:fixed;right:12px;bottom:12px;z-index:50;background:#c8102e;color:#fff;border:3px solid #111;border-radius:8px;font:700 1rem inherit;padding:.7rem 1rem;cursor:pointer}
+.exit:focus-visible{outline:4px solid #111;outline-offset:3px}
+dl.facts{display:grid;grid-template-columns:7rem 1fr;gap:.4rem 1rem;margin:1rem 0}dl.facts dt{font-weight:700}dl.facts dd{margin:0}
+</style></head><body><a class="skip" href="#content">Skip to content</a>
+<header class="pz"><div class="in"><a class="brand" href="home.html"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
+<nav aria-label="Site"><a href="home.html">Home</a><a href="classes.html">Classes</a><a href="safety.html">Safety</a><a href="#">Learn</a><a href="#">Support</a><a href="#">Cities</a><a href="#">About</a></nav></div></header>
+<main id="content">
+<p class="eyebrow">Classes</p><h1>Five Fridays</h1>
+<p class="lede">Five evening classes for people who want practical privacy and security habits. Each stands on its own. Take one night or all five.</p>
+<dl class="facts"><dt>Starting</dt><dd>February 2027, Fridays, evenings</dd>
+<dt>Where</dt><dd>Richmond, in a library room and online. We announce the room with the dates.</dd>
+<dt>Cost</dt><dd>Pay what you can. Suggested $20, from $5. No one is turned away.</dd>
+<dt>Access</dt><dd>Tell us if you need an interpreter, childcare, large print or captions. We arrange it before the night.</dd></dl>
+<h2>The five nights</h2>
+<div class="cards">
+<div class="card"><h3>Night 1: Phone and accounts</h3><p>The settings that matter, ten minutes each.</p></div>
+<div class="card"><h3>Night 2: Messaging and email</h3><p>Who can read what, and how to change it.</p></div>
+<div class="card"><h3>Night 3: Scams and fake voices</h3><p>What to check before you act.</p></div>
+<div class="card"><h3>Night 4: AI tools</h3><p>What they keep, and what to leave out.</p></div>
+<div class="card"><h3>Night 5: Organizing safely</h3><p>Group chats, shared accounts, who sees what.</p></div></div>
+<h2>Ask for a seat</h2>
+<p>Give a name and a way to reach you, and say which nights you want. We write when the dates are set. Your details are used only to hold your seat.</p>
+<p><a class="btn" href="#">Ask for a seat</a></p></main><footer class="pz"><div class="in small"><a href="#">Privacy</a> · <a href="#">Conduct</a> · <a href="#">Accessibility</a> · <a href="#">Members</a> · hello@zenprivacycollective.org<br>Gifts go to Inquiring Systems, Inc., a 501(c)(3) public charity (EIN 94-2524840) that serves as our fiscal sponsor.</div></footer>
+<button class="exit" type="button" id="exit">Leave this site</button>
+<script>
+function out(){location.replace("https://www.google.com/")}
+document.getElementById("exit").onclick=out;
+var t=0;addEventListener("keydown",function(e){if(e.key==="Escape"){var n=Date.now();if(n-t<800)out();t=n}});
+</script></body></html>
