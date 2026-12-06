@@ -195,7 +195,6 @@ const html = `<!DOCTYPE html>
   render();
 })();
 </script>
-<script src="quickexit.js" defer></script>
 </body>
 </html>
 `;
