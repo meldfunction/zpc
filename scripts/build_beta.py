@@ -15,12 +15,16 @@ os.makedirs(out)
 BAR='<div class="betabar" role="note"><strong>Beta preview.</strong> A draft of the new Zen Privacy Collective site, shared for feedback. Things may change. <a href="/">See the live site</a></div>'
 def fix(m):
     attr,val=m.group(1),m.group(2)
-    if re.match(r'(?:[a-z]+:|//|/|#|\.?/?$)',val,re.I) and val not in('./',''): return m.group(0)
-    if val in('./',''): return m.group(0)
+    if val in('./','index.html'): return f'{attr}="/beta/"'
+    if re.match(r'(?:[a-z]+:|//|/|#)',val,re.I) or val=='': return m.group(0)
     path,frag=(val.split('#',1)+[''])[:2]; path=path.split('?')[0]
-    if path in copied or path=='': return m.group(0)
+    if path=='': return m.group(0)
+    f=('#'+frag) if frag else ''
+    if path in copied:
+        if path=='index.html': return f'{attr}="/beta/{f}"'
+        return f'{attr}="/beta/'+(path[:-5] if path.endswith('.html') else path)+f'"'.replace('"',f+'"',1) if False else f'{attr}="/beta/'+(path[:-5] if path.endswith('.html') else path)+f+'"'
     new='/'+(path[:-5] if path.endswith('.html') else path)
-    return f'{attr}="{new}'+('#'+frag if frag else '')+'"'
+    return f'{attr}="{new}{f}"'
 for p in pages:
     s=open(p).read()
     s=re.sub(r'<link rel="canonical"[^>]*>\n?','',s)
