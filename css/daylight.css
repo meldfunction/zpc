@@ -217,3 +217,19 @@ th{background:var(--sky);color:var(--ink);font-weight:800}
 .cards:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 .cards:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:62rem){.cards:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* phones: the nav becomes a fixed bottom tab bar of four (Home, Learn, Ask for a seat, Support).
+   Volunteer, Find groups and For funders move to the footer on small screens (they are in every footer). */
+@media (max-width:40rem){
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+  header.pz nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+    background:var(--paper);border-top:4px solid var(--edge);padding:0 0 env(safe-area-inset-bottom)}
+  header.pz nav a{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:0;min-height:60px;padding:6px 4px;font-size:15px;font-weight:800;line-height:1.15;border-left:1px solid var(--line)}
+  header.pz nav a:first-child{border-left:0}
+  header.pz nav a[aria-current="page"]{background:var(--lamp);color:var(--fixed-ink)}
+  header.pz nav a[href="donate.html"]{order:4}
+  header.pz nav a[href="ask.html"]{order:3}
+  header.pz nav a[href="funders.html"],header.pz nav a[href="map.html"],header.pz nav a[href="volunteer.html"]{display:none}
+  header.pz .in{justify-content:flex-start}
+}
+@media (min-width:40.01rem){footer.pz a[href="volunteer.html"]:not(:first-child){display:inline}}
