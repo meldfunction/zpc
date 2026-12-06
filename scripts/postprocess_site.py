@@ -53,7 +53,7 @@ def main():
     for p in sorted(glob.glob('*.html')):
         s=open(p).read(); o=s
         if p not in SKIP_SHELL and ('city-' in p or p in('donate.html','funders.html','thanks.html','map.html')): s=shell(p,s)
-        if p not in SKIP_SHELL and p!='tech-confessional.html' and 'pager.js' not in s: s=s.replace('</body>','<script src="sectionnav.js" defer></script>\n</body>',1)
+        if p not in SKIP_SHELL and p!='tech-confessional.html' and 'pager.js' not in s: s=s.replace('</body>','<script src="pager.js" defer></script>\n</body>',1)
         for a,b in VOICE: s=s.replace(a,b)
         for a,b in LM.items(): s=s.replace(f'href="{a}"',f'href="{b}"')
         if s!=o: open(p,'w').write(s); print('updated',p)
