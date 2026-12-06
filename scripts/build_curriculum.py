@@ -4,7 +4,7 @@
 import json,re,html
 R=lambda f:json.load(open('data/'+f))
 cat,smp,tit,lv=R('catalog.json'),R('course-samples.json'),R('titles.json'),R('levels.json')
-det=R('course-details.json')['courses']; ext=R('outside-training.json')['resources']
+det=R('course-details.json')['courses']; ext=R('outside-training.json')['resources']; gb=R('givebutter.json')
 # descriptions the sample file does not have yet (plain words, to be reviewed)
 EXTRA={'office-hours':('Bring a question about a phone, an account or something odd you saw. We take them one at a time.','An answer, or a clear next step.'),
  's5-org':('How a group can set a few simple rules about the tools, accounts and information it shares.','A short written agreement your group will keep.'),
@@ -53,6 +53,9 @@ head=re.sub(r'<title>.*?</title>','<title>Curriculum: Zen Privacy Collective</ti
 head=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Every class we teach, grouped by what you want to do: everyday foundations, families, groups, AI and your data, and higher-risk situations. Pay what you can.">',head,count=1)
 head=re.sub(r'<link rel="canonical" href="[^"]*">','<link rel="canonical" href="https://zenprivacycollective.org/curriculum">',head)
 n=len(courses)
+book=gb.get('partyBookingUrl','').strip()
+book_html=(f'<p class="book"><a class="btn" href="{e(book)}" rel="noopener noreferrer">Book a learning party</a> Pay what you can. Booking opens on Givebutter, where payment is handled for ISI. Tell us your classes in the email below so we can plan them with you.</p>' if book else '')
+send_cls=' alt' if book else ''
 ext_html=''.join(f'<li class="res" data-search="{e((r["name"]+" "+r["what"]+" "+r["tags"]).lower())}"><a href="{e(r["url"])}" rel="noopener"><strong>{e(r["name"])}</strong></a> <span class="chip">{e(r["kind"].capitalize())}</span><br>{e(r["what"])}</li>' for r in ext)
 main=f'''<main id="content">
 <p class="eyebrow">Curriculum</p>
@@ -71,7 +74,7 @@ main=f'''<main id="content">
 <div class="actions presets"><button type="button" class="btn alt" data-tree="foundations">Everyday foundations</button><button type="button" class="btn alt" data-tree="family">Families and home</button><button type="button" class="btn alt" data-tree="groups">Groups and co-ops</button><button type="button" class="btn alt" data-tree="ai">AI and your data</button></div>
 <div class="party-box"><p id="party-empty">Nothing picked yet. Press "Add to learning party" on any class, or start from a path.</p><ol id="party-list" class="party-list"></ol>
 <label class="f" for="pg">Your group, and how many people</label><input type="text" id="pg" maxlength="100" autocomplete="off" placeholder="For example, Maple Street tenants, about 15 people">
-<p><a class="btn" id="party-send" href="mailto:hello@zenprivacycollective.org?subject=Learning%20party">Ask us about this party</a> <button type="button" class="btn alt" id="party-clear">Clear</button></p>
+{book_html}<p><a class="btn{send_cls}" id="party-send" href="mailto:hello@zenprivacycollective.org?subject=Learning%20party">Ask us about this party</a> <button type="button" class="btn alt" id="party-clear">Clear</button></p>
 <p class="small">Nothing is saved or sent from this page. The button opens an email draft for you to read and send. Organizations can book parties as <a href="consulting.html#party">training</a>.</p></div>
 </section>
 {body}
