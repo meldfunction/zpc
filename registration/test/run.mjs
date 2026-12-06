@@ -155,7 +155,7 @@ await t("abuse limit kicks in (300/day in tests, 10 by default), per address", a
   eq(last, 429);
 });
 
-console.log("Forms: seat, volunteer, city");
+console.log("Forms: seat, volunteer, city, space");
 const ask = (body, origin = ORIGIN) => fetch(BASE + "/api/interest", { method: "POST", headers: { "Content-Type": "application/json", ...(origin ? { Origin: origin } : {}) }, body: JSON.stringify(body) });
 const count = async () => (await fetch(BASE + "/api/interest", { headers: { Origin: ORIGIN } })).json();
 const forms = () => fetch(BASE + "/admin/interest.csv", { headers: { Authorization: ADMIN } }).then(r => r.text());
@@ -163,6 +163,11 @@ await t("seat count is public below the threshold (starts at the old test row)",
 await t("a seat ask is saved", async () => { const r = await ask({ kind: "seat", name: "Ana", contact: "ana@example.org", nights: [1, 3, 9, "x"], needs: ["interpreter"] }); eq(r.status, 201); eq((await count()).count, 2); });
 await t("the same person asking twice counts once", async () => { const r = await ask({ kind: "seat", name: "Ana", contact: "ANA@example.org" }); eq(r.status, 200); eq((await r.json()).duplicate, true); eq((await count()).count, 2); });
 await t("at the threshold the number is hidden and only 'reached' is shown", async () => { await ask({ kind: "seat", name: "Ben", contact: "ben@example.org" }); const c = await count(); eq(c.reached, true); ok(!("count" in c), "count leaked"); });
+await t("space form needs a city and details; stored and counted", async () => {
+  eq((await ask({ kind: "space", name: "Back Room Cafe", contact: "room@example.org", city: "Richmond" })).status, 400);
+  eq((await ask({ kind: "space", name: "Back Room Cafe", contact: "room@example.org", city: "Richmond", note: "Place: 1 Main St; Capacity: 20" })).status, 201);
+  eq((await ask({ kind: "space", name: "Back Room Cafe", contact: "ROOM@example.org", city: "Richmond", note: "again" })).status, 200);
+});
 await t("volunteer needs at least one valid role; unknown roles are dropped", async () => {
   eq((await ask({ kind: "volunteer", name: "Cy", contact: "cy@example.org", roles: ["nope"] })).status, 400);
   eq((await ask({ kind: "volunteer", name: "Cy", contact: "cy@example.org", roles: ["host", "nope", "interpret"] })).status, 201);

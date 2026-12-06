@@ -16,6 +16,7 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var body = { kind: form.getAttribute("data-kind"), name: val(form, "name"), contact: val(form, "contact"), city: val(form, "city"), note: val(form, "note"), website: val(form, "website"), nights: vals(form, "nights"), needs: vals(form, "needs"), roles: vals(form, "roles") };
+      if (body.kind === "space") { body.note = ["Place: " + val(form, "venue"), "Capacity: " + val(form, "capacity"), "Price: " + val(form, "price"), "Access: " + body.needs.join(", "), "Notes: " + val(form, "note")].join("\n"); if (!val(form, "venue")) { show(form, MSG.need); return; } }
       if (!body.name || !body.contact || (body.kind === "volunteer" && !body.roles.length) || (body.kind === "city" && !body.city)) { show(form, MSG.need); return; }
       var btn = form.querySelector('button[type="submit"]'); if (btn) btn.disabled = true;
       fetch(API + "/api/interest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })

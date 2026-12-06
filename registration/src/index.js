@@ -4,7 +4,7 @@
 //   GET  /api/sessions          seats left per session
 //   POST /api/register          save a seat, or join the waitlist when the room is full
 //   GET  /api/interest          how many neighbors have asked (a number only, and only while below the threshold)
-//   POST /api/interest          forms before dates exist: kind = seat (nights, access needs), volunteer (roles), city (which city, roles)
+//   POST /api/interest          forms before dates exist: kind = seat (nights, access needs), volunteer (roles), city (which city, roles), space (a place or vendor offering a room)
 //   POST /api/interview         "be interviewed": multipart video upload to private storage, with consent boxes
 //   GET  /cancel?ref=&t=        confirm page for cancelling (a button, so link previews can't cancel)
 //   POST /cancel                cancel, and move the next waitlisted person up
@@ -22,7 +22,7 @@
 
 const MAX_BODY = 4096;
 const LIMITS = { name: 80, contact: 120, pay: 40, needs: 200, note: 1000 };
-const KINDS = ["seat", "volunteer", "city"];
+const KINDS = ["seat", "volunteer", "city", "space"];
 const ROLES = ["host", "teach", "interpret", "childcare", "web", "partner", "other"];
 const CITIES = ["Richmond", "Washington DC", "Dorchester", "Los Angeles", "Portland", "Austin", "Dallas", "Mexico City"];
 const MODES = { room: "room", online: "online", "in person": "room" };
@@ -153,6 +153,7 @@ async function api(request, env, url, ctx) {
     if (!name || !contact) return json({ error: "missing_fields" }, 400, headers);
     if (kind === "volunteer" && !roles) return json({ error: "missing_fields" }, 400, headers);
     if (kind === "city" && !city) return json({ error: "missing_fields" }, 400, headers);
+    if (kind === "space" && (!city || !note)) return json({ error: "missing_fields" }, 400, headers);
     if (!(await rateOk(request, env))) return json({ error: "rate_limited" }, 429, headers);
     const dup = await env.DB.prepare("SELECT id FROM interest WHERE kind = ? AND lower(contact) = lower(?)").bind(kind, contact).first();
     if (!dup) {
