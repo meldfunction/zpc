@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ZPC home</title>
+<link rel="stylesheet" href="../../css/fonts.css"><link rel="stylesheet" href="../../css/plain.css">
+<style>
+.btn{font:inherit;padding:.6rem 1rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;text-decoration:none;display:inline-block;margin:.2rem .4rem .2rem 0;font-weight:700}
+.btn.alt{background:var(--surface);color:var(--ink)}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));margin:1rem 0}
+.card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.9rem}.card h3{margin:.1rem 0 .3rem}
+.next{border:3px solid var(--ink);border-radius:8px;padding:1rem 1.2rem;margin:1.4rem 0;background:var(--surface)}
+.next b{font-size:1.15rem}
+.exit{position:fixed;right:12px;bottom:12px;z-index:50;background:#c8102e;color:#fff;border:3px solid #111;border-radius:8px;font:700 1rem inherit;padding:.7rem 1rem;cursor:pointer}
+.exit:focus-visible{outline:4px solid #111;outline-offset:3px}
+dl.facts{display:grid;grid-template-columns:7rem 1fr;gap:.4rem 1rem;margin:1rem 0}dl.facts dt{font-weight:700}dl.facts dd{margin:0}
+</style></head><body><a class="skip" href="#content">Skip to content</a>
+<header class="pz"><div class="in"><a class="brand" href="home.html"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
+<nav aria-label="Site"><a href="home.html">Home</a><a href="classes.html">Classes</a><a href="safety.html">Safety</a><a href="#">Learn</a><a href="#">Support</a><a href="#">Cities</a><a href="#">About</a></nav></div></header>
+<main id="content">
+<h1>Privacy and security classes in library rooms, taught by paid neighbors.</h1>
+<p class="lede">We start in Richmond, Virginia. Classes are pay what you can and no one is turned away. We teach in English, and Spanish pages are on the way.</p>
+<p><a class="btn" href="classes.html">Ask for a seat</a> <a class="btn alt" href="safety.html">If someone is watching your phone</a></p>
+<div class="next"><b>Starting February 2027</b><br>Five Friday evening classes in Richmond, in person and online. We announce the dates and the room once enough neighbors ask. <a href="classes.html">Ask for a seat</a></div>
+<h2>Who it is for</h2>
+<div class="cards">
+<div class="card"><h3>A small group</h3><p>Someone told you to "do something about security" and you don't know where to start.</p></div>
+<div class="card"><h3>A neighbor being targeted</h3><p>An ex tracks a phone, a boss reads messages, a stranger has your address.</p></div>
+<div class="card"><h3>Parents and caregivers</h3><p>Set up a child's or an elder's devices so they work for them.</p></div></div>
+<h2>Do you mind being watched?</h2>
+<p>Most of us trade privacy for convenience without noticing. We are filming short interviews with neighbors who don't think of themselves as techy: what they hand over, what they get back, and whether they would change it. Watch one, then tell us what you'd say.</p>
+<p><a class="btn alt" href="#">Watch the interviews</a> <a class="btn alt" href="#">Be interviewed</a></p>
+<h2>What happens in a room</h2>
+<p>Someone says, "I don't know what this setting does," and leaves with it fixed. Bring your own phone or laptop. Your teacher lives in your city and is paid for the work.</p>
+<h2>Where we are going</h2>
+<p>Richmond opens first because the library rooms are free, we have a local facilitator, and the buses are free. Seven more cities are planned. <a href="#">See the cities</a>.</p>
+<h2>Help us open it</h2>
+<p><a class="btn alt" href="#">Give to the $31,000 campaign</a> <a class="btn alt" href="#">Foundations and companies</a></p></main><footer class="pz"><div class="in small"><a href="#">Privacy</a> · <a href="#">Conduct</a> · <a href="#">Accessibility</a> · <a href="#">Members sign in</a> · hello@zenprivacycollective.org<br>Gifts go to Inquiring Systems, Inc., a 501(c)(3) public charity (EIN 94-2524840) that serves as our fiscal sponsor.</div></footer>
+<button class="exit" type="button" id="exit">Leave this site</button>
+<script>
+function out(){location.replace("https://www.google.com/")}
+document.getElementById("exit").onclick=out;
+var t=0;addEventListener("keydown",function(e){if(e.key==="Escape"){var n=Date.now();if(n-t<800)out();t=n}});
+</script></body></html>

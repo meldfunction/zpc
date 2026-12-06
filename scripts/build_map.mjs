@@ -1,0 +1,203 @@
+#!/usr/bin/env node
+// Builds map.html from data/speakers.json + data/cities.json.
+//   node scripts/build_map.mjs
+// Public rules: organizations only (never individual people), only status "sourced", only entries with coordinates.
+// No tiles, fonts or scripts from third parties; the map is an inline SVG.
+import { readFileSync, writeFileSync } from "fs";
+const root = new URL("..", import.meta.url).pathname;
+const db = JSON.parse(readFileSync(root + "data/speakers.json", "utf8"));
+const cities = JSON.parse(readFileSync(root + "data/cities.json", "utf8")).cities;
+
+const cityMeta = cities.map(c => ({ slug: c.slug, name: c.name, status: c.status, xy: db.cityCoords[c.slug] })).filter(c => c.xy);
+const miles = ([a, b], [c, d]) => {
+  const r = x => x * Math.PI / 180;
+  const h = Math.sin(r(c - a) / 2) ** 2 + Math.cos(r(a)) * Math.cos(r(c)) * Math.sin(r(d - b) / 2) ** 2;
+  return 2 * 3959 * Math.asin(Math.sqrt(h));
+};
+const groups = db.speakers
+  .filter(s => s.kind === "org" && s.status === "sourced" && s.coords)
+  .map(s => {
+    const near = cityMeta.map(c => [c.slug, miles(s.coords, c.xy)]).sort((a, b) => a[1] - b[1])[0];
+    return { name: s.name, about: s.org, place: s.place, topics: s.topics, coords: s.coords, city: near[0], miles: Math.round(near[1]), source: s.source };
+  });
+
+const payload = { cities: cityMeta, groups, topics: db.topics };
+const json = JSON.stringify(payload).replace(/</g, "\\u003c");
+
+const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find groups near you: Zen Privacy Collective</title>
+<meta name="description" content="Search by city for groups already doing privacy, security and digital-rights work, or suggest a team-up.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/plain.css">
+<style>
+.finder{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}
+.finder input{flex:1 1 16rem;font:inherit;padding:.6rem .7rem;border:2px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:6px}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap;margin:.4rem 0 1rem}
+.chips button,.btn{font:inherit;padding:.4rem .7rem;border:2px solid var(--ink);background:var(--surface);color:var(--ink);border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.btn{border-radius:6px;text-decoration:none;display:inline-block}
+.mapbox{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.4rem;margin:1rem 0}
+.mapbox svg{width:100%;height:auto;display:block}
+.grid line{stroke:var(--ink);opacity:.12}
+.glabel{fill:var(--ink);opacity:.45;font:11px sans-serif}
+.dot{fill:var(--ink);opacity:.55}
+.city{fill:var(--paper);stroke:var(--ink);stroke-width:3;cursor:pointer}
+.city.on{fill:var(--ink)}
+.cname{fill:var(--ink);font:600 13px sans-serif;pointer-events:none}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));margin:1rem 0}
+.card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.8rem}
+.card h3{margin:.1rem 0 .3rem}
+.tag{display:inline-block;font-size:.8rem;border:1px solid var(--ink);border-radius:999px;padding:0 .5rem;margin:.1rem .2rem .1rem 0;opacity:.85}
+.empty{border:2px dashed var(--ink);border-radius:8px;padding:1rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="pz"><div class="in">
+  <a class="brand" href="./"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
+  <nav aria-label="Site"><a href="./">Home</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="wishes.html">Our wishes</a><a href="map.html">Find groups</a><a href="ask.html">Ask for a seat</a><a href="volunteer.html">Volunteer</a><a href="text.html">Text version</a></nav>
+</div></header>
+<main id="content">
+<p class="eyebrow">Find your people</p>
+<h1>Who is already doing this near you?</h1>
+<p class="lede">Search by city, a group's name or a topic. If a group near you is already working on privacy, security or digital rights, say hello. If you can't find one, tell us who we should meet, or start a team-up with us.</p>
+
+<div class="finder" role="search">
+  <label for="q" class="small" style="flex-basis:100%">Search a city, group or topic</label>
+  <input id="q" type="search" placeholder="Richmond, surveillance, Austin..." autocomplete="off" inputmode="search">
+</div>
+<div class="chips" id="chips" role="group" aria-label="Cities"></div>
+<p id="status" class="small" role="status" aria-live="polite"></p>
+
+<div class="mapbox" aria-hidden="true"><svg id="map" viewBox="0 0 760 520" focusable="false"></svg></div>
+<p class="small">The map is a plain sketch. Nothing loads from a map service, so no one learns where you looked. Use the city buttons above if you prefer.</p>
+
+<div id="cards" class="cards"></div>
+<div id="empty" class="empty" hidden></div>
+
+<h2>Suggest a group or a team-up</h2>
+<p>Know a group that should be on this map? Want to connect two groups, like a co-op and a local tech meetup? Write to us. We don't publish names without a yes.</p>
+<p><a class="btn" id="suggest" href="mailto:hello@zenprivacycollective.org">Suggest a group</a></p>
+<p class="small">Listing a group here is not an endorsement or a partnership. These are groups we found doing public work; we have not asked them to take part. If you're a listed group and would like a change or removal, email us.</p>
+</main>
+<footer class="pz"><div class="in">
+  <span>Zen Privacy Collective · Protect each other.</span>
+  <span><a href="privacy.html">Privacy</a> · <a href="conduct.html">Code of conduct</a> · <a href="accessibility.html">Accessibility</a> · <a href="mailto:hello@zenprivacycollective.org">Contact</a></span>
+</div></footer>
+<script id="data" type="application/json">${json}</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById("data").textContent);
+  var INBOX = "hello@zenprivacycollective.org";
+  var q = document.getElementById("q"), chips = document.getElementById("chips"), cards = document.getElementById("cards");
+  var map = document.getElementById("map"), statusEl = document.getElementById("status"), empty = document.getElementById("empty");
+  var NS = "http://www.w3.org/2000/svg", selected = "";
+  var label = {starting:"starting here", next:"next up", soon:"coming soon"};
+  function X(lon){ return (lon + 126) * 12.3; }
+  function Y(lat){ return (50 - lat) * 15; }
+  function el(n, a, t){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t) e.textContent = t; return e; }
+  function mail(subject, body){ return "mailto:" + INBOX + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body); }
+  function cityName(s){ for (var i=0;i<D.cities.length;i++) if (D.cities[i].slug===s) return D.cities[i].name; return s; }
+
+  function drawMap(){
+    map.textContent = "";
+    for (var lon=-120; lon<=-70; lon+=10){ map.appendChild(el("line",{x1:X(lon),y1:0,x2:X(lon),y2:520,class:"grid"})); }
+    for (var lat=20; lat<=50; lat+=10){ map.appendChild(el("line",{x1:0,y1:Y(lat),x2:760,y2:Y(lat),class:"grid"})); }
+    D.groups.forEach(function(g){
+      if (selected && g.city !== selected) return;
+      map.appendChild(el("circle",{cx:X(g.coords[1]),cy:Y(g.coords[0]),r:4,class:"dot"}));
+    });
+    D.cities.forEach(function(c){
+      var cx = X(c.xy[1]), cy = Y(c.xy[0]);
+      var on = selected === c.slug;
+      var dot = el("circle",{cx:cx,cy:cy,r:9,class:"city"+(on?" on":"")});
+      dot.addEventListener("click", function(){ pick(c.slug); });
+      map.appendChild(dot);
+      var right = c.slug === "washington-dc" || c.slug === "richmond" ? 14 : 14;
+      var dy = c.slug === "washington-dc" ? -10 : c.slug === "richmond" ? 18 : 4;
+      var dx = c.slug === "dorchester" ? -14 : right;
+      var anchor = c.slug === "dorchester" ? "end" : "start";
+      var t = el("text",{x:cx+dx,y:cy+dy,class:"cname","text-anchor":anchor}, c.name.split(",")[0]);
+      map.appendChild(t);
+    });
+  }
+
+  function drawChips(){
+    chips.textContent = "";
+    D.cities.forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = c.name.split(",")[0] + " (" + label[c.status] + ")";
+      b.setAttribute("aria-pressed", selected === c.slug ? "true" : "false");
+      b.addEventListener("click", function(){ pick(selected === c.slug ? "" : c.slug); });
+      chips.appendChild(b);
+    });
+  }
+
+  function pick(slug){ selected = slug; q.value = ""; render(); }
+
+  function matchQuery(g, text){
+    if (!text) return true;
+    var hay = (g.name+" "+g.about+" "+g.place+" "+g.topics.join(" ")+" "+cityName(g.city)).toLowerCase();
+    return text.toLowerCase().split(/\\s+/).every(function(w){ return hay.indexOf(w) > -1; });
+  }
+
+  function render(){
+    var text = q.value.trim();
+    var typedCity = null;
+    D.cities.forEach(function(c){ if (text && c.name.toLowerCase().indexOf(text.toLowerCase()) === 0 && text.length > 2) typedCity = c.slug; });
+    var activeCity = selected || typedCity || "";
+    var list = D.groups.filter(function(g){
+      if (activeCity && g.city !== activeCity) return false;
+      if (typedCity) return true;
+      return matchQuery(g, text);
+    });
+    list.sort(function(a,b){ return a.miles - b.miles; });
+    cards.textContent = "";
+    list.forEach(function(g){
+      var c = document.createElement("div"); c.className = "card";
+      var h = document.createElement("h3"); h.textContent = g.name; c.appendChild(h);
+      var p = document.createElement("p"); p.className = "small"; p.textContent = g.about + " · " + g.place; c.appendChild(p);
+      var tags = document.createElement("p");
+      g.topics.forEach(function(t){ var s = document.createElement("span"); s.className = "tag"; s.textContent = t.replace(/-/g," "); tags.appendChild(s); });
+      c.appendChild(tags);
+      var a = document.createElement("a"); a.className = "btn"; a.textContent = "Suggest a team-up";
+      a.href = mail("Team-up: " + g.name, "Hello ZPC,\\n\\nI'd like to help connect with " + g.name + " (" + cityName(g.city) + ").\\n\\nWho I am:\\nHow I know them, or why it fits:\\n");
+      c.appendChild(a);
+      var s = document.createElement("p"); s.className = "small";
+      var l = document.createElement("a"); l.href = g.source; l.rel = "noopener noreferrer"; l.textContent = "Where we found this";
+      s.appendChild(l); c.appendChild(s);
+      cards.appendChild(c);
+    });
+    var cn = activeCity ? cityName(activeCity) : "";
+    statusEl.textContent = list.length + (list.length === 1 ? " group" : " groups") + (cn ? " near " + cn : "") + (text && !typedCity ? " matching \\u201C" + text + "\\u201D" : "");
+    empty.hidden = list.length > 0;
+    if (!list.length){
+      empty.textContent = "";
+      var p1 = document.createElement("p");
+      p1.textContent = text ? "We have no groups listed for \\u201C" + text + "\\u201D yet." : "No groups listed here yet.";
+      var p2 = document.createElement("p"); p2.textContent = "Tell us who is doing this near you, or say you'd like to start something.";
+      var a = document.createElement("a"); a.className = "btn"; a.textContent = "Suggest a team-up";
+      a.href = mail("Team-up near " + (text || cn || "me"), "Hello ZPC,\\n\\nPlace:\\nGroup or person:\\nWhat they do:\\nHow to reach them (only if they're OK with it):\\n");
+      empty.appendChild(p1); empty.appendChild(p2); empty.appendChild(a);
+    }
+    selected = activeCity === selected ? selected : selected;
+    drawChips(); drawMap();
+  }
+
+  document.getElementById("suggest").href = mail("Suggest a group", "Hello ZPC,\\n\\nGroup name:\\nCity:\\nWebsite:\\nWhy it fits:\\n");
+  q.addEventListener("input", function(){ selected = ""; render(); });
+  render();
+})();
+</script>
+<script src="quickexit.js" defer></script>
+</body>
+</html>
+`;
+writeFileSync(root + "map.html", html);
+console.log("map.html written;", groups.length, "groups,", cityMeta.length, "cities");
