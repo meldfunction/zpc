@@ -23,13 +23,13 @@
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zen Privacy Collective">
-<meta property="og:title" content="Zen Privacy Collective: the bots got smarter. So can we.">
+<meta property="og:title" content="Zen Privacy Collective: privacy and security classes from your neighbors">
 <meta property="og:description" content="Pay-what-you-can privacy and security education for families, co-ops, organizers, and anyone being targeted.">
 <meta property="og:url" content="https://zenprivacycollective.org/learn">
 <meta property="og:image" content="https://zenprivacycollective.org/img/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Zen Privacy Collective: The bots got smarter. So can we.">
+<meta property="og:image:alt" content="Zen Privacy Collective: privacy and security classes from your neighbors">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/site.css">
@@ -216,8 +216,8 @@ window.__resources = {
           <p style="font-size:21px;font-weight:700;max-width:680px;margin-top:16px;line-height:1.35;">Zen Privacy Collective (ZPC) is a pay-what-you-can collective of local security experts. We teach families, worker co-ops, organizers and anyone with people to protect how to stay safe from AI-powered scams, phishing, voice cloning, stalking and data harvesting. Workshops, plain-language guides, no panic, no jargon.</p>
           <p style="font-size:18px;max-width:680px;margin-top:12px;line-height:1.4;">The hard part isn't one big hack. It's the everyday stuff: a scammer cloning a grandparent's voice, a kid's phone and apps that strangers can reach, photos and locations shared without a thought, accounts reused everywhere, and an ex or stalker who still has your passwords. Personal and family security is a pile of small gaps, and we help you close them one at a time.</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:28px;max-width:960px;">
-            <div style="border-left:5px solid var(--ink);padding-left:14px;"><strong style="font-size:17px;">Privacy is normal.</strong><p style="font-size:15px;margin-top:4px;">Envelopes, not masks. Wanting one needs no explanation.</p></div>
-            <div style="border-left:5px solid var(--ink);padding-left:14px;"><strong style="font-size:17px;">Safety is something we do together.</strong><p style="font-size:15px;margin-top:4px;">Your gap is your family's gap. Privacy is mutual aid.</p></div>
+            <div style="border-left:5px solid var(--ink);padding-left:14px;"><strong style="font-size:17px;">Privacy is normal.</strong><p style="font-size:15px;margin-top:4px;">Wanting privacy needs no explanation.</p></div>
+            <div style="border-left:5px solid var(--ink);padding-left:14px;"><strong style="font-size:17px;">Safety is something we do together.</strong><p style="font-size:15px;margin-top:4px;">Your gap is your family's gap.</p></div>
             <div style="border-left:5px solid var(--ink);padding-left:14px;"><strong style="font-size:17px;">Nobody gets turned away.</strong><p style="font-size:15px;margin-top:4px;">Pay what you can. No panic, no jargon, no gatekeeping.</p></div>
           </div>
           <p style="margin-top:14px;"><button onClick="{{ go.mission }}" style="background:none;border:none;border-bottom:2px solid var(--ink);padding:0;font-weight:900;font-size:14px;">Read the full mission ↓</button></p>
@@ -571,7 +571,7 @@ window.__resources = {
           <div style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;margin-top:40px;">We believe</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:14px;">
             <div style="border-left:5px solid var(--ink);padding-left:14px;"><strong style="font-size:18px;">Privacy is normal.</strong><p style="font-size:15.5px;margin-top:4px;">You wouldn't send all your mail on a postcard, and you shouldn't have to justify wanting an envelope.</p></div>
-            <div style="border-left:5px solid var(--ink);padding-left:14px;"><strong style="font-size:18px;">Safety is something we do together.</strong><p style="font-size:15.5px;margin-top:4px;">Your gap is your family's gap and your group's gap. Privacy is mutual aid.</p></div>
+            <div style="border-left:5px solid var(--ink);padding-left:14px;"><strong style="font-size:18px;">Safety is something we do together.</strong><p style="font-size:15.5px;margin-top:4px;">Your gap is your family's gap and your group's gap.</p></div>
             <div style="border-left:5px solid var(--ink);padding-left:14px;"><strong style="font-size:18px;">Match your effort to your real risk.</strong><p style="font-size:15.5px;margin-top:4px;">Match protection to real risk. Panic helps attackers, not you.</p></div>
             <div style="border-left:5px solid var(--ink);padding-left:14px;"><strong style="font-size:18px;">The best habit is the one you'll keep.</strong><p style="font-size:15.5px;margin-top:4px;">Small, low-friction steps people actually repeat beat perfect setups nobody uses.</p></div>
             <div style="border-left:5px solid var(--ink);padding-left:14px;"><strong style="font-size:18px;">Nobody gets turned away.</strong><p style="font-size:15.5px;margin-top:4px;">Pay what you can, no gatekeeping, no jargon. Education should never depend on your budget.</p></div>
@@ -3549,7 +3549,7 @@ class Component extends DCLogic {
   }
 
   ticker() {
-    const items = ["Pay what you can", "Bring us to your city", "AI agents don't get tired. Neither do good habits.", "Privacy is mutual aid", "Two security keys > one gadget", "Protect each other", "No one turned away"];
+    const items = ["Pay what you can", "Bring us to your city", "AI agents don't get tired. Neither do good habits.", "Protect your group too", "Two security keys > one gadget", "Protect each other", "No one turned away"];
     const run = items.concat(items).map((t, i) => React.createElement("span", { key: i, style: { padding: "0 28px", display: "inline-flex", alignItems: "center", gap: "28px" } }, t, React.createElement("span", { style: { color: ACID } }, "\u2731")));
     return React.createElement("div", { style: { display: "flex", whiteSpace: "nowrap", animation: "zpcTicker 45s linear infinite", fontFamily: "'Space Mono',monospace", fontSize: "13px", fontWeight: 700, textTransform: "uppercase" } }, run);
   }
