@@ -4,7 +4,7 @@
   var res = Array.prototype.slice.call(document.querySelectorAll(".res"));
   var q = document.getElementById("cq"), status = document.getElementById("cstatus");
   var cnone = document.getElementById("cnone"), enone = document.getElementById("enone");
-  function groups() { return Array.prototype.slice.call(document.querySelectorAll("main > h2[id]")).filter(function (h) { return h.nextElementSibling && h.nextElementSibling.nextElementSibling && h.nextElementSibling.nextElementSibling.classList.contains("courses"); }); }
+  function groups() { return Array.prototype.slice.call(document.querySelectorAll("main h2[id]")).filter(function (h) { return h.nextElementSibling && h.nextElementSibling.nextElementSibling && h.nextElementSibling.nextElementSibling.classList.contains("courses"); }); }
   function filter() {
     var terms = (q.value || "").toLowerCase().split(/\s+/).filter(Boolean);
     function ok(el) { var t = el.getAttribute("data-search"); return terms.every(function (w) { return t.indexOf(w) > -1; }); }
