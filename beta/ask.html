@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ask for a seat: Zen Privacy Collective</title>
+<meta name="description" content="Tell us you want a class. We set dates once enough neighbors ask.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f3f0e8">
+<link rel="alternate" type="application/rss+xml" title="ZPC privacy and security news" href="/news.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/plain.css">
+<style>
+.btn{font:inherit;font-weight:700;padding:.7rem 1.1rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;text-decoration:none;display:inline-block;margin:.2rem .4rem .2rem 0;cursor:pointer}
+.btn.alt{background:var(--surface);color:var(--ink)}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));margin:1rem 0}
+.card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.9rem}
+.card h3{margin:.1rem 0 .3rem}
+.band{border:3px solid var(--ink);border-radius:8px;padding:1rem 1.2rem;margin:1.6rem 0;background:var(--surface)}
+label.f{display:block;margin:.8rem 0 .2rem;font-weight:700}
+input[type=text],input[type=email],select,textarea{font:inherit;width:100%;box-sizing:border-box;padding:.6rem;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink)}
+fieldset{border:2px solid var(--ink);border-radius:8px;margin:1rem 0;padding:.6rem .9rem}
+fieldset label{display:block;margin:.3rem 0;font-weight:400}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.msg{margin-top:1rem;padding:.7rem 1rem;border:2px solid var(--ink);border-radius:8px;background:var(--surface)}
+dialog{max-width:36rem;width:calc(100% - 2rem);border:3px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);padding:1.2rem}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+</style>
+<link rel="stylesheet" href="css/daylight.css">
+</head>
+<body>
+<div class="betabar" role="note"><strong>Beta preview.</strong> A draft of the new Zen Privacy Collective site, shared for feedback. Things may change. <a href="/">See the live site</a></div>
+<a class="skip" href="#content">Skip to content</a>
+<header class="pz"><div class="in">
+  <a class="brand" href="./"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
+  <nav aria-label="Site"><a href="./">Home</a><a href="/learn">Learn</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="map.html">Find groups</a><a href="ask.html" aria-current="page">Ask for a seat</a><a href="volunteer.html">Volunteer</a></nav>
+</div></header>
+<main id="content">
+<div class="hero">
+<h1>Ask for a seat.</h1>
+<p class="lede">Classes start in February 2027. We set the dates once enough neighbors ask. Pay what you can.</p>
+</div>
+<div class="facts">
+<div><b>Where</b>Afterglow Coffee Cooperative, 1719 Summit Ave, Richmond. Online too.</div>
+<div><b>When</b>Friday evenings, about 90 minutes. We post the dates here first.</div>
+<div><b>Cost</b>Pay what you can. $20 suggested, $5 least. No one is turned away.</div>
+<div><b>Bring</b>Your own phone or laptop. You don't need to know anything technical.</div>
+</div>
+<p class="small">We are confirming step-free access, restrooms and seating with Afterglow and will post them here before the first class. If you need something, tick it below and we will check before we confirm your seat.</p>
+<form data-kind="seat" novalidate>
+<label class="f" for="name">Name or nickname</label><input type="text" id="name" name="name" maxlength="80" required autocomplete="off">
+<label class="f" for="contact">How can we reach you? (email or phone)</label><input type="text" id="contact" name="contact" maxlength="120" required autocomplete="off">
+<p class="small" data-seat-count hidden></p>
+<fieldset><legend>Which nights do you want? (pick any)</legend>
+<label><input type="checkbox" name="nights" value="1"> Night 1: Phone and accounts</label>
+<label><input type="checkbox" name="nights" value="2"> Night 2: Messaging and email</label>
+<label><input type="checkbox" name="nights" value="3"> Night 3: Scams and fake voices</label>
+<label><input type="checkbox" name="nights" value="4"> Night 4: AI tools</label>
+<label><input type="checkbox" name="nights" value="5"> Night 5: Organizing safely</label></fieldset>
+<fieldset><legend>Anything we should arrange? (optional)</legend>
+<label><input type="checkbox" name="needs" value="interpreter"> Interpreter (sign language or Spanish)</label>
+<label><input type="checkbox" name="needs" value="childcare"> Childcare</label>
+<label><input type="checkbox" name="needs" value="large print or captions"> Large print or captions</label>
+<label><input type="checkbox" name="needs" value="step-free access"> Step-free access</label></fieldset>
+<label class="f" for="note">Anything else we should know? (optional)</label><textarea id="note" name="note" rows="3" maxlength="1000"></textarea>
+<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<p><button class="btn" type="submit">Ask for a seat</button></p>
+<div class="msg" role="status" hidden></div>
+<h2 id="class">What a class is like</h2>
+<p>You come with your own phone and one thing that has been bothering you. A teacher from your community sits beside you while you change it.</p>
+<h3>The five nights</h3>
+<p>Want the full list of classes? See the <a href="curriculum.html">curriculum</a>.</p>
+<p>The first series has five Fridays. Come to one or to all of them.</p>
+<ol>
+<li>Phone and accounts</li>
+<li>Messaging and email</li>
+<li>Scams and fake voices</li>
+<li>AI tools</li>
+<li>Organizing safely</li>
+</ol>
+
+<h3>Who teaches</h3>
+<p>A person from your community, paid for their time. They are there to answer questions and to ask a few, not to give a lecture.</p>
+
+
+
+
+<h3>What we do not promise</h3>
+<p>We cannot make anyone safe. We can help you understand more of what your devices and accounts are doing, and have more say over it.</p>
+
+
+<h2>What happens after you send</h2>
+<ol><li>We save your name and how to reach you. We use them only to tell you about classes.</li><li>When enough neighbors have asked, we pick the dates and the room, and write to you first.</li><li>You choose whether to come. Nothing is charged.</li></ol>
+<h2>Know someone who would want a seat?</h2>
+<p>We set dates once enough neighbors ask, so each friend who asks brings the first class closer. Send them <strong>zenprivacycollective.org/ask</strong>, or <a href="mailto:?subject=A%20privacy%20class%20in%20Richmond&amp;body=Pay-what-you-can%20privacy%20and%20security%20classes%20start%20in%20Richmond%20in%20February%202027.%20Ask%20for%20a%20seat%3A%20https%3A%2F%2Fzenprivacycollective.org%2Fask">email them a note</a>.</p>
+<p class="small">We delete requests after 180 days. See <a href="privacy.html">what we keep</a>.</p>
+</form>
+<p class="small">We use what you send only to answer you and to plan classes. We delete it after 180 days. We don't share it. See our <a href="privacy.html">privacy page</a>.</p>
+
+</main>
+<footer class="pz"><div class="in foot">
+<div class="cols"><div class="fc"><p class="fh">Learn</p><ul><li><a href="curriculum.html">Curriculum</a></li><li><a href="ask.html">Ask for a seat</a></li><li><a href="map.html">Find groups</a></li><li><a href="/learn#quiz">Take the quiz</a></li></ul></div><div class="fc"><p class="fh">Take part</p><ul><li><a href="volunteer.html">Volunteer</a></li><li><a href="partners.html#room">Offer a room</a></li><li><a href="consulting.html">For groups</a></li><li><a href="donate.html">Give</a></li></ul></div><div class="fc"><p class="fh">About</p><ul><li><a href="about.html">About</a></li><li><a href="about.html#plain-facts">Press</a></li><li><a href="funders.html">For funders</a></li><li><a href="tech-confessional.html">Tech Confessional</a></li></ul></div><div class="fc"><p class="fh">Fine print</p><ul><li><a href="privacy.html">Privacy</a></li><li><a href="conduct.html">Conduct</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="/text">Text version</a></li></ul></div></div>
+<p class="legal">Zen Privacy Collective works through Inquiring Systems, Inc. (ISI), a 501(c)(3) public charity (EIN 94-2524840). Gifts go to ISI. Questions about the organization: <a href="https://limicelia.org">limicelia.org</a>. <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a></p>
+</div></footer>
+<script src="forms.js" defer></script>
+</body>
+</html>
