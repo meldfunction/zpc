@@ -126,7 +126,7 @@ export const chapters = [
   { k: "LA", name: "Los Angeles", region: "California", status: "Forming", meets: "Second Saturdays, rotating union halls",
     blurb: "Hospitality and garment workers, Koreatown small businesses, and film crews who carry the whole shoot on one laptop." },
   { k: "PDX", name: "Portland", region: "Oregon", status: "Forming", meets: "Third Wednesdays, a bike co-op back room",
-    blurb: "Self-hosters, survivors' advocates, and mutual aid crews who'd rather run their own tools than rent them." },
+    blurb: "Self-hosters and mutual aid crews who'd rather run their own tools than rent them." },
   { k: "ATX", name: "Austin", region: "Texas", status: "Forming", meets: "Last Sundays, a worker center",
     blurb: "Construction and service workers, parents pushing back on school surveillance, and engineers who know what AI agents can reach." },
   { k: "RVA", name: "Richmond", region: "Virginia", status: "Founding chapter", meets: "First Tuesdays, a library meeting room",
@@ -168,7 +168,7 @@ export const members = [
   { i: "S H", c: "PDX", role: "Tech steward", since: 2025, langs: ["English"], focus: ["AI", "Organizations"],
     bio: "Sysadmin who self-hosts everything, including a small open model for the co-op's paperwork. Teaches the local AI session." },
   { i: "N F", c: "PDX", role: "Accompaniment", since: 2026, langs: ["English", "ASL"], focus: ["High-risk", "Families"],
-    bio: "Works with survivors' advocates on stalkerware, shared accounts, and safe device handoffs." },
+    bio: "Helps with shared accounts, tracker checks, and safe device handoffs." },
   { i: "P G", c: "PDX", role: "Facilitator", since: 2026, langs: ["English", "Russian"], focus: ["Devices", "Foundations"],
     bio: "Runs the drop-in device clinics out of a bike co-op. No judgment, lots of stickers." },
 
@@ -193,7 +193,7 @@ export const simpleDoors = [
     steps: ["List everyone who can open your shared drive. Remove anyone who has left.", "Move the group chat to Signal and turn on disappearing messages.", "Put shared logins in a password manager instead of a spreadsheet or sticky note."] },
   { k: "target", q: "Someone is targeting or watching me", topic: "High-risk", page: "needs",
     steps: ["Check your phone for apps you don't recognize and for location sharing you didn't set up.", "Opt out of people-search sites, starting with the biggest ones.", "Write down what's happening, with dates and screenshots. It helps later."],
-    help: "In danger right now? Call 911. For tech-enabled abuse: The Hotline, 1-800-799-7233. For digital attacks: Access Now's helpline, help@accessnow.org." },
+    help: "In danger right now? Call 911. For digital attacks: Access Now's helpline, help@accessnow.org." },
   { k: "learn", q: "I just want to learn the basics", topic: "Foundations", page: "workshops",
     steps: ["Update your phone and turn on automatic updates.", "Get a password manager, and start with your email password.", "Take the 5-minute quiz to see where you stand."] }
 ];
@@ -235,8 +235,6 @@ export const events = [
   { d: "2027-02-04", t: ["18:30", "20:00"], kind: "Talk", topic: "AI", status: "proposed", page: "ai",
     title: "AI agents at work: prompt injection and over-permissioned tools", blurb: "Real cases of assistants tricked by an email or a web page, and the permission limits that stop them." },
   { d: "2027-02-05", t: ["18:30", "20:00"], series: 2, topic: "Accounts & comms", status: "confirmed", page: "workshops" },
-  { d: "2027-02-11", t: ["18:30", "20:00"], kind: "Workshop", topic: "High-risk", status: "proposed", page: "needs",
-    title: "Tech safety with survivors' advocates", blurb: "Stalkerware, shared accounts, location sharing, and safe device handoffs, built with advocates who do this work." },
   { d: "2027-02-12", t: ["18:30", "20:00"], series: 3, topic: "AI", status: "confirmed", page: "ai" },
   { d: "2027-02-18", t: ["18:30", "20:00"], kind: "Workshop", topic: "Organizing", status: "proposed", page: "phone",
     title: "Devices at protests and borders: know your rights", blurb: "What to carry, what to leave, and how to lock your phone so a quick look doesn't become a full copy." },
@@ -371,7 +369,7 @@ export const failGroups = [
     { t: "Secrets committed to code or documents", tags: [["Common",W],["Tech teams",N]], looks: "An API key or database password in a public repo, a shared doc, or a screenshot. Bots scan for these within minutes.", fix: "Use a secrets manager or environment variables, turn on secret scanning, and rotate any exposed key immediately. Deleting the commit is not enough." }]},
   { title: "People & places", items: [
     { t: "Data broker exposure and doxxing", tags: [["Very common",R],["Organizers \u00b7 public-facing members",N]], looks: "Your address, phone, and relatives are listed on people-search sites. Combined with social media, that's enough to show up at your door.", fix: "Search yourself (Workshop 1), opt out of people-search sites, use a PO box or registered agent for public filings, and lock down profiles." },
-    { t: "Stalkerware and hidden trackers", tags: [["Severe impact",R],["Survivors \u00b7 high-risk individuals",N]], looks: "Monitoring software installed by someone with access to your phone, a family location share nobody turned off, or a Bluetooth tracker in a bag.", fix: "Review location and device-sharing settings; use unknown-tracker alerts. If you suspect stalkerware, plan with an advocate before removing it \u2014 removal can alert the abuser." },
+    { t: "Stalkerware and hidden trackers", tags: [["Severe impact",R],["High-risk individuals",N]], looks: "Monitoring software installed by someone with access to your phone, a family location share nobody turned off, or a Bluetooth tracker in a bag.", fix: "Review location and device-sharing settings; use unknown-tracker alerts." },
     { t: "Physical access: tailgating, shoulder surfing, USB drops", tags: [["Medium",W],["Offices \u00b7 events \u00b7 travel",N]], looks: "Someone follows people through a locked door. A password is read over a shoulder. A \u201cfound\u201d USB stick gets plugged in.", fix: "Lock screens when you step away, use privacy screens, never plug in unknown USB devices, and make it normal to ask visitors who they're with." }]}
 ];
 
@@ -514,8 +512,6 @@ export const orgs = [
     ["Library Freedom Project", "Trains librarians to teach privacy in their communities.", "libraryfreedom.org", 1]]},
   { title: "Care, safety & community defense", items: [
     ["Digital Defense Fund", "Digital security for abortion access and reproductive-care workers.", "digitaldefensefund.org", 1],
-    ["NNEDV Safety Net", "Tech safety for survivors of abuse and the advocates who help them.", "techsafety.org", 1],
-    ["Coalition Against Stalkerware", "Resources for detecting and responding to stalkerware.", "stopstalkerware.org", 1],
     ["Just Futures Law", "Legal support and research on immigration surveillance and data.", "justfutureslaw.org", 1],
     ["Immigrant Defense Project", "Know-your-rights and surveillance resources for immigrant communities.", "immigrantdefenseproject.org", 0]]},
   { title: "Humane & calm technology", items: [
@@ -551,11 +547,11 @@ export const guides = {
     radar: [["Signal with verified safety numbers", 0, 0, "The baseline for sources and patients."], ["SecureDrop", 0, 1, "Anonymous document drops for newsrooms."], ["Unencrypted email or SMS with sources/patients", 0, 3, "Readable by providers and subpoenas."], ["Local, encrypted notes (Cryptomator, VeraCrypt)", 1, 0, "Notes stay on your device, locked."], ["Cloud transcription and AI for interviews", 1, 3, "Your raw material on someone else's servers."], ["Security keys + passkeys", 2, 0, "Phishing-proof accounts."], ["Separate professional identity", 2, 1, "Work number and email apart from your life."], ["Lockdown Mode / Advanced Protection", 3, 1, "For people who may face spyware."], ["Clean travel device", 3, 1, "Carry only what you need across borders."], ["Period and health apps that sync to the cloud", 3, 3, "Health data you don't control."]],
     flags: [["Unexpected login alerts or password resets", 1], ["A source or patient contacts you on a platform you don't use for work", 0], ["Sensitive recordings live in a cloud drive", 0], ["You cross borders with everything on one laptop", 0], ["Patient or source data sits in regular email", 0], ["Your home address shows up in a search of your name", 0]],
     moves: ["Publish one secure contact method", "Keep sensitive notes local and encrypted", "A clean device for travel"], cta: "Get a privacy audit", ctaType: "group" },
-  atrisk: { title: "People being targeted", kicker: "Survivors, immigrant communities & those at elevated risk", h1a: "When someone", h1b: "is looking for you.", lede: "Survivors of abuse and immigrant communities face people and systems actively trying to find them. The fixes here are careful and slow on purpose: acting too fast can tip someone off.", members: ["survivor", "immigrant"],
-    stats: [["3 in 4", "U.S. adults' driver's license data is accessible to ICE, often through commercial data brokers", "Georgetown Law, American Dragnet, 2022", "https://americandragnet.org"], ["2023", "Apple and Google agreed on a joint standard for unknown-tracker alerts after AirTag stalking cases", "Apple & Google", "https://www.apple.com/newsroom/2023/05/apple-google-partner-on-an-industry-specification-to-address-unwanted-tracking/"], ["24/7", "free, confidential help from the National Domestic Violence Hotline, including tech safety", "The Hotline", "https://www.thehotline.org"]],
-    stack: [[7, ["Opt out of people-search sites", "Ask about your state's address confidentiality program"]], [6, ["Keep documents in a safe place only you can reach", "Collect less if you serve these communities"]], [5, ["New accounts from a safe device", "Change recovery emails and security questions"]], [4, ["Check location sharing in every app", "Remove unknown linked devices"]], [3, ["Check for stalkerware with an advocate", "Turn off ad tracking and precise location"]], [2, ["Be careful on shared or monitored Wi-Fi", "Use a trusted device for sensitive searches"]], [1, ["Scan for Bluetooth trackers", "A separate, safe phone if needed"]]],
-    radar: [["Plan with an advocate first", 0, 0, "Before changing anything, so changes don't alert an abuser."], ["Signal with disappearing messages", 0, 0, "For talking with helpers and family."], ["Shared family phone plans", 0, 3, "The account holder can often see a lot."], ["Safe, separate cloud for documents", 1, 1, "IDs and evidence somewhere only you can reach."], ["Unknown-tracker alerts on", 2, 0, "Built into iPhone and Android."], ["Changing passwords from a possibly-compromised device", 2, 3, "Can be seen by stalkerware. Use a safe device."], ["Address confidentiality programs", 2, 1, "State programs that give you a substitute address."], ["Safety Check (iPhone)", 3, 0, "Reviews and resets who you share with."], ["Removing stalkerware alone", 3, 2, "Can alert the abuser. Plan with an advocate."], ["Apps that collect precise location", 3, 3, "Location data gets sold and subpoenaed."]],
-    flags: [["Someone knows where you've been without you telling them", 1], ["Your phone battery drains fast or it runs hot for no reason", 0], ["You find an unknown Bluetooth tracker alert", 1], ["Someone else pays for or manages your phone plan", 0], ["A caller claims to be from immigration or police and wants money or information", 1], ["Your address appears in a search of your name", 0]],
-    moves: ["Talk to an advocate before you change anything", "Check location sharing, trackers, and linked devices", "Opt out of people-search sites"], cta: "Talk to us (Signal available)", ctaType: "group",
-    crisis: "If you're in danger, call 911. For confidential help with abuse, call the National Domestic Violence Hotline at 1-800-799-7233 or text START to 88788." }
+  atrisk: { title: "People being targeted", kicker: "Immigrant communities & those at elevated risk", h1a: "When someone", h1b: "is looking for you.", lede: "Immigrant communities and others at elevated risk face people and systems actively trying to find them. The fixes here are careful and slow on purpose: acting too fast can tip someone off.", members: ["immigrant"],
+    stats: [["3 in 4", "U.S. adults' driver's license data is accessible to ICE, often through commercial data brokers", "Georgetown Law, American Dragnet, 2022", "https://americandragnet.org"], ["2023", "Apple and Google agreed on a joint standard for unknown-tracker alerts after AirTag stalking cases", "Apple & Google", "https://www.apple.com/newsroom/2023/05/apple-google-partner-on-an-industry-specification-to-address-unwanted-tracking/"]],
+    stack: [[7, ["Opt out of people-search sites", "Ask what your state lets you keep out of public records"]], [6, ["Keep documents in a safe place only you can reach", "Collect less if you serve these communities"]], [5, ["New accounts from a safe device", "Change recovery emails and security questions"]], [4, ["Check location sharing in every app", "Remove unknown linked devices"]], [3, ["Check for unknown apps and hidden trackers", "Turn off ad tracking and precise location"]], [2, ["Be careful on shared or monitored Wi-Fi", "Use a trusted device for sensitive searches"]], [1, ["Scan for Bluetooth trackers", "A separate, safe phone if needed"]]],
+    radar: [["Signal with disappearing messages", 0, 0, "For talking with family and people you trust."], ["Shared family phone plans", 0, 3, "The account holder can often see a lot."], ["Safe, separate cloud for documents", 1, 1, "IDs and evidence somewhere only you can reach."], ["Unknown-tracker alerts on", 2, 0, "Built into iPhone and Android."], ["Changing passwords from a possibly-compromised device", 2, 3, "Can be seen by stalkerware. Use a safe device."], ["Safety Check (iPhone)", 3, 0, "Reviews and resets who you share with."], ["Apps that collect precise location", 3, 3, "Location data gets sold and subpoenaed."]],
+    flags: [["You find an unknown Bluetooth tracker alert", 1], ["A caller claims to be from immigration or police and wants money or information", 1], ["Your address appears in a search of your name", 0]],
+    moves: ["Check location sharing, trackers, and linked devices", "Opt out of people-search sites"], cta: "Write to us", ctaType: "group",
+    crisis: "If you're in danger, call 911." }
 };
