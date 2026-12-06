@@ -155,7 +155,7 @@ await t("abuse limit kicks in (300/day in tests, 10 by default), per address", a
   eq(last, 429);
 });
 
-console.log("Forms: seat, volunteer, city, space");
+console.log("Forms: seat, volunteer, city, space, confessional");
 const ask = (body, origin = ORIGIN) => fetch(BASE + "/api/interest", { method: "POST", headers: { "Content-Type": "application/json", ...(origin ? { Origin: origin } : {}) }, body: JSON.stringify(body) });
 const count = async () => (await fetch(BASE + "/api/interest", { headers: { Origin: ORIGIN } })).json();
 const forms = () => fetch(BASE + "/admin/interest.csv", { headers: { Authorization: ADMIN } }).then(r => r.text());
@@ -173,11 +173,19 @@ await t("volunteer needs at least one valid role; unknown roles are dropped", as
   eq((await ask({ kind: "volunteer", name: "Cy", contact: "cy@example.org", roles: ["host", "nope", "interpret"] })).status, 201);
   const csv = await forms(); ok(/volunteer,Cy,cy@example.org,,,"?host,interpret/.test(csv), "roles not stored cleanly: " + csv.slice(0, 300));
 });
-await t("city form: known city kept, unknown city stored as other, empty rejected", async () => {
+await t("city form: listed city kept, unlisted city stored as typed (capped at 80), empty rejected", async () => {
   eq((await ask({ kind: "city", name: "Di", contact: "di@example.org", city: "Portland", roles: ["partner"] })).status, 201);
-  eq((await ask({ kind: "city", name: "Ed", contact: "ed@example.org", city: "Atlantis" })).status, 201);
+  eq((await ask({ kind: "city", name: "Ed", contact: "ed@example.org", city: "Atlantis, Ohio" })).status, 201);
+  eq((await ask({ kind: "city", name: "Gus", contact: "gus@example.org", city: "X".repeat(300) })).status, 201);
   eq((await ask({ kind: "city", name: "Fay", contact: "fay@example.org" })).status, 400);
-  const csv = await forms(); ok(csv.includes("Portland") && /city,Ed,ed@example.org,other/.test(csv), "cities wrong");
+  const csv = await forms(); ok(csv.includes("Portland") && /city,Ed,ed@example.org,"?Atlantis, Ohio/.test(csv), "cities wrong");
+  ok(!csv.includes("X".repeat(81)) && csv.includes("X".repeat(80)), "long city not capped at 80");
+});
+await t("confessional form: needs name and contact; stores who and what in needs and the topic in note; same contact counts once", async () => {
+  eq((await ask({ kind: "confessional", name: "Jo" })).status, 400);
+  eq((await ask({ kind: "confessional", name: "Jo", contact: "jo@example.org", needs: ["individual", "bring a story"], note: "Phones and my team" })).status, 201);
+  eq((await ask({ kind: "confessional", name: "Jo", contact: "JO@example.org", note: "again" })).status, 200);
+  const csv = await forms(); ok(/confessional,Jo,jo@example.org,,,,"?individual, bring a story/.test(csv) && csv.includes("Phones and my team"), "confessional row wrong: " + csv.slice(-400));
 });
 await t("the same contact can sign up for a seat and volunteer (different kinds)", async () => {
   eq((await ask({ kind: "volunteer", name: "Ana", contact: "ana@example.org", roles: ["teach"] })).status, 201);

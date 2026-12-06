@@ -215,12 +215,6 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
   });
   out.addEventListener("click", function (e) { var b = e.target.closest("[data-add]"); if (b) openForm(b.getAttribute("data-add")); });
   var close = document.getElementById("ac-close"); if (close) close.addEventListener("click", function () { if (dlg.close) dlg.close(); });
-  /* The booking service files unlisted cities as "other" and drops the name, so we also put the typed city at the top of the note. */
-  var acf = document.getElementById("ac-form");
-  if (acf) acf.addEventListener("submit", function () {
-    var n = document.getElementById("ac-note"), c = document.getElementById("ac-city");
-    if (n && c && n.value.indexOf("Requested city:") !== 0) n.value = ("Requested city: " + c.value + (n.value ? "\n" + n.value : "")).slice(0, 1000);
-  });
 })();
 </script>
 </body>
