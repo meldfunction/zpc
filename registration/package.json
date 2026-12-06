@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "wrangler d1 migrations apply zpc-registration --local --config wrangler.toml && wrangler dev --local --config wrangler.toml",
     "test": "node test/notify.mjs && node test/run.mjs",
-    "deploy": "wrangler deploy --config wrangler.toml"
+    "deploy": "CLOUDFLARE_ACCOUNT_ID=${ZPC_CLOUDFLARE_ACCOUNT_ID:?set ZPC_CLOUDFLARE_ACCOUNT_ID in your shell, see DEPLOYMENT.md} wrangler deploy --config wrangler.toml",
+    "migrate:remote": "CLOUDFLARE_ACCOUNT_ID=${ZPC_CLOUDFLARE_ACCOUNT_ID:?set ZPC_CLOUDFLARE_ACCOUNT_ID in your shell, see DEPLOYMENT.md} wrangler d1 migrations apply zpc-registration --remote --config wrangler.toml"
   },
   "devDependencies": {
     "wrangler": "4.145.0"
