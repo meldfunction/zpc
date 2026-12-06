@@ -1,0 +1,54 @@
+{
+ "_readme": "Outside training linked from the curriculum page. We link to these and do not run them. Check each site's own privacy practices. Added 6 Dec 2026, review before launch.",
+ "resources": [
+  {
+   "name": "Surveillance Self-Defense",
+   "url": "https://ssd.eff.org",
+   "what": "Plain-language guides from the Electronic Frontier Foundation on protecting yourself and your friends from surveillance.",
+   "kind": "guide",
+   "tags": "surveillance basics phone messaging protest border passwords"
+  },
+  {
+   "name": "Security in a Box",
+   "url": "https://securityinabox.org",
+   "what": "Step-by-step digital security tools and tactics for activists and human rights defenders, from Front Line Defenders and Tactical Tech.",
+   "kind": "guide",
+   "tags": "organizers activists groups tools signal passwords journalists"
+  },
+  {
+   "name": "Data Detox Kit",
+   "url": "https://datadetoxkit.org",
+   "what": "Tactical Tech's practical guides to take more control of your digital footprint, apps and online accounts.",
+   "kind": "guide",
+   "tags": "footprint data broker apps social media cloak"
+  },
+  {
+   "name": "Security Planner",
+   "url": "https://securityplanner.consumerreports.org",
+   "what": "Answer a few questions and get advice that fits you, from Consumer Reports.",
+   "kind": "tool",
+   "tags": "basics beginner passwords accounts phone scam"
+  },
+  {
+   "name": "Privacy Guides",
+   "url": "https://www.privacyguides.org",
+   "what": "Community-written recommendations for privacy tools and services, with the reasons.",
+   "kind": "guide",
+   "tags": "tools email vpn passwords browser messaging"
+  },
+  {
+   "name": "Library Freedom Project",
+   "url": "https://libraryfreedom.org",
+   "what": "Privacy education for librarians and the communities they serve.",
+   "kind": "guide",
+   "tags": "library libraries community teaching"
+  },
+  {
+   "name": "Calm Technology",
+   "url": "https://calmtech.com",
+   "what": "Amber Case's principles for technology that respects your attention.",
+   "kind": "guide",
+   "tags": "calm attention design philosophy"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+  "_readme": "What each city is known for (sourced facts) and what we hope it is also known for (our hope, not a claim). Used by scripts/build_cities.mjs. Each fact: [text, [[link label, url], ...]]. Keep facts to what a source says; put aspiration only in 'hope'. Research gaps are listed in 'gaps'.",
+  "cities": {
+    "richmond": {
+      "knownFor": [
+        ["The capital of the Confederacy from 1861 to 1865, and a city still working out how to tell that history. Monument Avenue's Confederate memorials, built between 1890 and 1929, were deliberate; the Lee monument was taken down on September 8, 2021.", [["Monument Avenue", "https://en.wikipedia.org/wiki/Monument_Avenue"], ["Richmond in the Civil War", "https://www.battlefields.org/learn/articles/richmond-virginia-during-civil-war"]]],
+        ["Museums that hold the stories, including the Black History Museum and Cultural Center of Virginia and the Poe Museum.", [["Frommer's Richmond", "https://www.Frommers.com/destinations/richmond"]]],
+        ["Right now, a public argument over police license-plate cameras, with residents asking what is collected and who sees it.", [["Axios Richmond", "https://www.axios.com/local/richmond/2026/02/26/richmond-flock-license-plate-readers-debate"]]]
+      ],
+      "hope": "A city that tells its history plainly and also protects its neighbors in the present. We hope Richmond becomes known as a place where ordinary people understand what is watching them and have a say in it."
+    },
+    "washington-dc": {
+      "knownFor": [
+        ["Go-Go, the music of Black DC, made the city's official music in 2020. It grew out of U Street and the neighborhoods around it.", [["Washington.org on Go-Go", "https://washington.org/visit-dc/gogo-music"]]],
+        ["U Street, once \"Black Broadway\", with the Lincoln Theatre and a history tied to civil rights pioneers.", [["U Street Corridor", "https://en.wikipedia.org/wiki/U_Street_Corridor"]]],
+        ["Anacostia, home of Frederick Douglass, the Anacostia Community Museum and the Go-Go Museum.", [["African American history and heritage", "https://washington.org/article/african-american-history-heritage"]]],
+        ["Go-Go venues have faced pressure from gentrification, including complaints through neighborhood advisory boards.", [["Wilson Center", "https://www.wilsoncenter.org/article/taking-to-the-streets-the-battle-over-gentrification-and-culture-washington-dc"]]]
+      ],
+      "hope": "A capital known for more than who runs it: a city where residents can learn how records, searches and surveillance work, and where music, memory and neighborhoods are protected rather than priced out."
+    },
+    "dorchester": {
+      "knownFor": [
+        ["One of Boston's most diverse neighborhoods, home to nearly a fifth of the city's people.", [["BU profile of Dorchester", "https://bu.edu/articles/2017/getting-to-know-your-neighborhood-dorchester"], ["City of Boston", "https://boston.gov/neighborhood/dorchester"]]],
+        ["A Haitian community that began settling around two parishes in south Dorchester in the 1950s and 1960s, and an association of Haitian women founded in 1988 that works on domestic violence, housing and youth.", [["Global Boston: Haitians", "https://globalboston.bc.edu/index.php/home/ethnic-groups/haitians/"]]],
+        ["A large Cape Verdean community; by 2016 about 60 percent of Boston's Cape Verdean immigrants lived in Dorchester.", [["Global Boston", "https://globalboston.bc.edu/index.php/home/ethnic-groups/"]]],
+        ["Fields Corner, a Vietnamese cultural district since 2021, and VietAID, a community development corporation founded in 1994.", [["Global Boston: Vietnamese", "https://globalboston.bc.edu/index.php/home/ethnic-groups/vietnamese/"]]]
+      ],
+      "hope": "A neighborhood known for neighbors who look after each other, now also in how they handle phones, accounts and data. We hope Dorchester becomes known for classes taught in the languages people actually speak at home."
+    },
+    "los-angeles": {
+      "knownFor": [
+        ["Koreatown, officially recognized as a neighborhood in 1980. About half its residents are Latino and a third Asian.", [["Koreatown history, LA Public Library", "https://lapl.org/collections-resources/blogs/lapl/history-koreatown-heartbeat-los-angeles"]]],
+        ["Rebuilding and coalition-building after the 1992 unrest, when the Korean community reached out across lines of race.", [["NPR: how Koreatown rose", "https://www.npr.org/2012/04/27/151524921/how-koreatown-rose-from-the-ashes-of-l-a-riots"]]],
+        ["Organizing against police surveillance, led for years by the Stop LAPD Spying Coalition in Skid Row.", [["Stop LAPD Spying", "https://stoplapdspying.org/"]]]
+      ],
+      "hope": "A city of neighbors who know how to be safe together across languages and neighborhoods. We hope Los Angeles becomes known for small businesses and families who protect their data as well as they protect each other."
+    },
+    "portland": {
+      "knownFor": [
+        ["In September 2020 the city council unanimously banned facial recognition for city government and, as the first jurisdiction in the country, for private businesses in public places.", [["OPB", "https://www.opb.org/article/2020/09/09/portland-passes-nations-toughest-restriction-on-facial-recognition-technology/"], ["City of Portland", "https://www.portland.gov/smart-city-pdx/news/2020/9/9/city-council-approves-ordinances-banning-use-face-recognition"]]],
+        ["Neighborhood digital-rights groups: PDX Privacy, Techno-Activism Third Mondays and the city's first Digital Safety Fair.", [["EFF: organizing in the Pacific Northwest", "https://www.eff.org/deeplinks/2024/11/organizing-digital-rights-pacific-northwest?language=en"]]]
+      ],
+      "hope": "A city already known for saying no to face surveillance. We hope Portland also becomes known for teaching it: neighbors showing neighbors how to live with technology without being watched."
+    },
+    "austin": {
+      "knownFor": [
+        ["Live music, \"Keep Austin Weird\" and a growing tech economy, sometimes called Silicon Hills.", [["NPR: how Austin got weird", "https://www.npr.org/2019/03/15/703537827/how-austin-got-weird"]]],
+        ["South by Southwest, the annual film, interactive and music festivals.", [["SXSW history", "https://sxsw.com/history"]]],
+        ["EFF-Austin, a civil-liberties group since 1991 that has testified on Texas privacy and AI laws, and a hacker-security conference scene.", [["EFF on EFF-Austin", "https://www.eff.org/deeplinks/2025/10/eff-austin-organizing-and-making-difference-central-texas"]]]
+      ],
+      "hope": "A tech city known for building tools and also for asking who they serve. We hope Austin becomes known for the people who teach the rest of the city to use technology safely."
+    },
+    "dallas": {
+      "knownFor": [
+        ["Oak Cliff, once its own town until Dallas annexed it in 1903, and one of the freedmen's-town neighborhoods founded after emancipation.", [["Oak Cliff", "https://en.wikipedia.org/wiki/Oak_Cliff"], ["Lonely Planet on Dallas", "https://www.lonelyplanet.com/articles/best-neighborhoods-dallas"]]],
+        ["Deep Ellum, one of the city's first commercial districts for African Americans and European immigrants, with a music history that includes T-Bone Walker and Blind Lemon Jefferson.", [["Lonely Planet on Dallas", "https://www.lonelyplanet.com/articles/best-neighborhoods-dallas"]]],
+        ["Bishop Arts District, listed on the National Register of Historic Places in 1990.", [["Bishop Arts District", "https://www.wikiwand.com/en/articles/Bishop_Arts_District"]]],
+        ["More than 600 AI-powered street cameras, and local organizers asking questions about who can see them.", [["Dallas Observer", "https://www.dallasobserver.com/news/opposition-mounts-to-police-camera-surveillance-state-in-dallas-fort-worth-40694004/"]]]
+      ],
+      "hope": "A city known for its neighborhoods' music and resilience, and now for residents who understand the cameras and data around them. We hope Dallas neighbors lead this, and we would be guests."
+    },
+    "mexico-city": {
+      "knownFor": [
+        ["The Tlatelolco massacre of October 2, 1968, ten days before the Olympics opened. Estimates of the dead range from 350 to 500. October 2 became a National Day of Mourning in 2008, and people march every year.", [["Mexico News Daily", "https://mexiconewsdaily.com/culture/remembering-the-tlatelolco-student-massacre-of-1968/"], ["Tlatelolco massacre", "https://en.wikipedia.org/wiki/Tlatelolco_massacre"]]],
+        ["A civil-society scene working on digital rights and online safety, including R3D and the feminist collective Luchadoras.", [["R3D", "https://ooni.org/partners/r3d/"], ["Luchadoras", "https://luchadoras.mx/wp-content/uploads/2024/08/Luchadoras_PlanEstrategico_2024_1.pdf"]]]
+      ],
+      "hope": "A city that remembers what state violence costs, and where people are safe from being watched or targeted online. We hope this work is led by people who live there, in Spanish, with materials made locally."
+    }
+  },
+  "gaps": [
+    "Richmond: little found on Jackson Ward, Maggie Walker or civil-rights history; add if you want them on the page",
+    "DC: nothing found on home rule or statehood activism",
+    "Dorchester: nothing found on Codman Square or on mutual-aid traditions",
+    "Los Angeles: no sourced material on Skid Row's own history or LA CAN",
+    "Portland: nothing found on co-ops or other civic identity beyond the facial-recognition ban",
+    "Austin: nothing found on its cypherpunk history",
+    "Dallas: nothing found on Latino organizing in Oak Cliff or West Dallas",
+    "Mexico City: nothing found on the Zocalo, Utopias library program or hacker spaces"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "_readme": "Languages for the generated pages. DECISION (Dec 2026): the language toggle shows only versions we can have reviewed by a native speaker from that community. Start with English, Español (Estados Unidos) and Español (México). Next: Español (El Salvador) and Español (Puerto Rico), because Salvadorans are the largest Hispanic group in DC and prominent around Richmond, and Puerto Rican families are central to Massachusetts Latinos. Argentina and Spain were requested but no ZPC city has those communities, so they stay built-in but hidden from the toggle until someone who lives there asks for them. 'toggle': true = shown in the language switcher. 'dir' = output folder ('' = site root, English). 'fallback' = chain tried when a string is missing. 'tokens' = the few words and verb forms that differ between dialects. All translations are DRAFTS until reviewed.",
+  "defaultByCity": {
+    "mexico-city": "es-MX",
+    "los-angeles": "en",
+    "richmond": "en",
+    "washington-dc": "en",
+    "dorchester": "en",
+    "portland": "en",
+    "austin": "en",
+    "dallas": "en"
+  },
+  "offerAlsoByCity": {
+    "mexico-city": ["es-MX", "en"],
+    "los-angeles": ["es-US", "es-MX", "en"],
+    "austin": ["es-US", "es-MX", "en"],
+    "dallas": ["es-US", "es-MX", "en"],
+    "portland": ["es-US", "es-MX", "en"],
+    "washington-dc": ["es-US", "es-SV", "en"],
+    "richmond": ["es-US", "es-SV", "es-MX", "en"],
+    "dorchester": ["es-US", "es-PR", "en"]
+  },
+  "locales": [
+    { "code": "en", "name": "English", "htmlLang": "en", "dir": "", "fallback": [], "status": "live", "toggle": true },
+    { "code": "es-US", "name": "Español (Estados Unidos)", "htmlLang": "es-US", "dir": "es-us", "fallback": ["es-419", "en"], "status": "live", "toggle": true,
+      "tokens": { "cell": "celular", "comp": "computadora", "tell_us": "cuéntanos", "write_us": "escríbenos" }, "why": "Neutral Spanish for our US cities; the default Spanish page" },
+    { "code": "es-MX", "name": "Español (México)", "htmlLang": "es-MX", "dir": "es-mx", "fallback": ["es-419", "en"], "status": "live", "toggle": true,
+      "tokens": { "cell": "celular", "comp": "computadora", "tell_us": "cuéntanos", "write_us": "escríbenos" }, "why": "Mexico City; most Hispanic residents of Los Angeles are of Mexican origin (Pew)" },
+    { "code": "es-SV", "name": "Español (El Salvador)", "htmlLang": "es-SV", "dir": "es-sv", "fallback": ["es-419", "en"], "status": "planned", "toggle": false,
+      "tokens": { "cell": "celular", "comp": "computadora", "tell_us": "contanos", "write_us": "escribinos" }, "why": "Largest Hispanic group in DC (2010 Census); prominent around Richmond; uses vos. Turn on once a Salvadoran reviewer has read it" },
+    { "code": "es-PR", "name": "Español (Puerto Rico)", "htmlLang": "es-PR", "dir": "es-pr", "fallback": ["es-419", "en"], "status": "planned", "toggle": false,
+      "tokens": { "cell": "celular", "comp": "computadora", "tell_us": "cuéntanos", "write_us": "escríbenos" }, "why": "Puerto Rican families are a core part of Massachusetts Latinos. Turn on once a reviewer has read it" },
+    { "code": "es-419", "name": "Español (Latinoamérica, base)", "htmlLang": "es-419", "dir": "es", "fallback": ["en"], "status": "live", "toggle": false,
+      "tokens": { "cell": "celular", "comp": "computadora", "tell_us": "cuéntanos", "write_us": "escríbenos" }, "why": "Internal base the other Spanish versions build on; not shown in the toggle" },
+    { "code": "es-AR", "name": "Español (Argentina)", "htmlLang": "es-AR", "dir": "es-ar", "fallback": ["es-419", "en"], "status": "hold", "toggle": false,
+      "tokens": { "cell": "celular", "comp": "computadora", "tell_us": "contanos", "write_us": "escribinos" }, "why": "Requested. Uses vos. No ZPC city has this community; hidden until someone from there asks" },
+    { "code": "es-ES", "name": "Español (España)", "htmlLang": "es-ES", "dir": "es-es", "fallback": ["es-419", "en"], "status": "hold", "toggle": false,
+      "tokens": { "cell": "móvil", "comp": "ordenador", "tell_us": "cuéntanos", "write_us": "escríbenos" }, "why": "Requested. No ZPC city has this community; hidden until someone from there asks" }
+  ],
+  "languageRequests": {
+    "_readme": "We offer English and Spanish only. Any other language is built when people ask: neighbors vote a language up, we reach out to people in that community, and they help build the materials and run the first live workshops (paid). Nothing below exists yet; these are places where we already know the need. Votes are a future feature; for now requests come by email and the count is kept by hand.",
+    "howItWorks": [
+      "Ask for a language, or vote one up if it's already listed.",
+      "When a language has enough votes, we reach out to people in that community.",
+      "They help translate and adapt the materials, and run the first live workshops. We pay for that work.",
+      "Then the language joins the toggle."
+    ],
+    "known": [
+      { "name": "Haitian Creole (Kreyòl ayisyen)", "city": "Dorchester", "note": "A Dorchester facilitator already works in Haitian Creole", "votes": 0 },
+      { "name": "Cape Verdean Kriolu", "city": "Dorchester", "note": "A large Cape Verdean community", "votes": 0 },
+      { "name": "Vietnamese (Tiếng Việt)", "city": "Dorchester", "note": "Fields Corner is a Vietnamese cultural district", "votes": 0 },
+      { "name": "Korean (한국어)", "city": "Los Angeles", "note": "An LA facilitator already works in Korean", "votes": 0 },
+      { "name": "Russian (Русский)", "city": "Portland", "note": "A Portland facilitator already works in Russian", "votes": 0 },
+      { "name": "Yoruba (Yorùbá)", "city": "Washington, DC", "note": "A DC facilitator already works in Yoruba", "votes": 0 }
+    ]
+  }
+}
