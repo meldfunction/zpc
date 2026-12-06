@@ -8,6 +8,13 @@
     fail: "That didn't go through. Please try again, or email hello@zenprivacycollective.org.",
     need: "Please fill in the required fields."
   };
+  if (document.documentElement.lang === "es") MSG = {
+    ok: "Gracias. Ya tenemos tu mensaje y te escribiremos cuando haya noticias.",
+    dup: "Gracias. Ya te teníamos anotado, así que no cambió nada.",
+    limit: "Se enviaron muchos mensajes desde esta conexión hoy. Inténtalo mañana, o escribe a hello@zenprivacycollective.org.",
+    fail: "No se pudo enviar. Inténtalo de nuevo, o escribe a hello@zenprivacycollective.org.",
+    need: "Por favor llena los campos obligatorios."
+  };
   function show(form, text) { var m = form.querySelector(".msg"); if (!m) return; m.textContent = text; m.hidden = false; m.focus && m.setAttribute("tabindex", "-1"); }
   function vals(form, name) { return Array.prototype.map.call(form.querySelectorAll('[name="' + name + '"]:checked'), function (e) { return e.value; }); }
   function val(form, name) { var e = form.querySelector('[name="' + name + '"]'); return e ? String(e.value || "").trim() : ""; }
@@ -35,8 +42,9 @@
   if (spots.length) {
     fetch(API + "/api/interest").then(function (r) { return r.json(); }).then(function (j) {
       var t = "";
-      if (j && j.reached) t = "Enough neighbors have asked. We are setting the dates.";
-      else if (j && j.count >= 1) t = j.count + " of " + j.threshold + " neighbors have asked. We set dates at " + j.threshold + ".";
+      var es = document.documentElement.lang === "es";
+      if (j && j.reached) t = es ? "Ya pidieron lugar suficientes vecinos. Estamos fijando las fechas." : "Enough neighbors have asked. We are setting the dates.";
+      else if (j && j.count >= 1) t = es ? j.count + " de " + j.threshold + " vecinos han pedido lugar. Fijamos las fechas al llegar a " + j.threshold + "." : j.count + " of " + j.threshold + " neighbors have asked. We set dates at " + j.threshold + ".";
       if (t) spots.forEach(function (s) { s.textContent = t; s.hidden = false; });
     }).catch(function () {});
   }
