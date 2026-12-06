@@ -147,6 +147,7 @@ for (const c of C.cities) {
     const PL = read("data/places-richmond.json");
     out.push(`<h2>Where we meet in Richmond</h2>\n<p class="small">Afterglow Coffee Cooperative will host class nights. The other two are places we have in mind, and neither is confirmed. We will post the room and the dates together.</p>\n<div class="cards">\n${PL.places.map(p => `<div class="card"><h3>${esc(p.name)}</h3><p class="small">${esc(p.where)}</p><p><strong>${esc(p.status)}</strong></p><p>${esc(p.what)}</p></div>`).join("\n")}\n</div>\n<p class="small">From public pages, checked ${esc(PL.checked)}. If you run one of these places or know a better one, <a href="your-city.html">tell us</a>.</p>`);
   }
+  if (c.slug === "richmond") out.push(`<p><strong>Seat math:</strong> a night costs about ${usd(per)}. Twenty seats at the suggested $20 bring in $400, and the gap is covered by gifts. <a href="donate.html">Give</a>.</p>\n`);
   out.push(`<h2>Where this is going</h2>\n<p class="small">A picture of what we're working toward. It's a hope, not a promise.</p>\n<ul>\n${[...v.vision, ...V.shared].map(x => `<li>${esc(x)}</li>`).join("\n")}\n</ul>\n`);
 
   const tiles = sampleTiles(c.slug);
