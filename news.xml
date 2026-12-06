@@ -4,8 +4,74 @@
 <link>https://zenprivacycollective.org/#news</link>
 <description>Privacy and security headlines from newsrooms and watchdogs, sorted by what they mean for you. Each item links to the original story.</description>
 <language>en-us</language>
-<lastBuildDate>Sat, 05 Dec 2026 19:15:07 +0000</lastBuildDate>
+<lastBuildDate>Sun, 06 Dec 2026 19:16:27 +0000</lastBuildDate>
 <atom:link href="https://zenprivacycollective.org/news.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Principal Financial Group hit by cyberattack, takes systems offline</title>
+<link>https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/</guid>
+<pubDate>Sun, 06 Dec 2026 18:36:49 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Principal Financial Group suffered a security breach that prompted the company to take all its systems offline, causing service disruptions for customers over the past several days.</description>
+<category>Breaches &amp; leaks</category>
+</item>
+<item>
+<title>FBI urges automated defenses against AI-powered cyberattacks</title>
+<link>https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/</guid>
+<pubDate>Sun, 06 Dec 2026 17:23:14 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>The FBI is warning that hackers are using artificial intelligence to automate cyberattacks against government agencies and private sector organizations worldwide, urging defenders to automate incident response to counter the speed of these…</description>
+<category>AI &amp; agents</category>
+<category>Surveillance</category>
+<category>Workers &amp; organizing</category>
+</item>
+<item>
+<title>Monash IVF data breach exposes fertility, patient data</title>
+<link>https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/</guid>
+<pubDate>Sun, 06 Dec 2026 15:13:25 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Australian healthcare company Monash IVF Group said hackers breached its network and stole health and fertility treatment information about some of its patients.</description>
+<category>Breaches &amp; leaks</category>
+</item>
+<item>
+<title>This Animal Can Live Longer Than 1,000 Years, Scientists Discover</title>
+<link>https://www.404media.co/this-animal-can-live-longer-than-1-000-years-scientists-discover/</link>
+<guid isPermaLink="true">https://www.404media.co/this-animal-can-live-longer-than-1-000-years-scientists-discover/</guid>
+<pubDate>Sun, 06 Dec 2026 04:41:24 +0000</pubDate>
+<dc:creator>404 Media</dc:creator>
+<description>A pair of new studies probe the mysteries of anhydrobiosis, a state of suspended animation that allows tardigrades to endure without water for decades, or perhaps centuries.</description>
+</item>
+<item>
+<title>Mixpanel discloses new security breach impacting customers</title>
+<link>https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/</guid>
+<pubDate>Sat, 05 Dec 2026 20:33:30 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems.</description>
+<category>Breaches &amp; leaks</category>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’</title>
+<link>https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/</link>
+<guid isPermaLink="true">https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/</guid>
+<pubDate>Sat, 05 Dec 2026 20:22:40 +0000</pubDate>
+<dc:creator>TechCrunch Security</dc:creator>
+<description>OpenAI and Anthropic released a joint statement discussing recent research that apparently set off alarms at federal security agencies.</description>
+<category>AI &amp; agents</category>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>Anthropic, OpenAI confirm flaws in cryptography securing the internet</title>
+<link>https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/</guid>
+<pubDate>Sat, 05 Dec 2026 19:29:11 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet.</description>
+<category>AI &amp; agents</category>
+</item>
 <item>
 <title>GL.iNet admits using reverse shells on routers during breach response</title>
 <link>https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/</link>
@@ -480,68 +546,5 @@
 <dc:creator>FTC Consumer Alerts</dc:creator>
 <description>By BCP Staff Have you gotten something in the mail about a home warranty, seeming to be from your mortgage or utility company? It might have gotten your attention with language like “final notice” or “immediate response required” at the…</description>
 <category>Surveillance</category>
-</item>
-<item>
-<title>Tech giants and the NSA urge faster encryption upgrades</title>
-<link>https://www.malwarebytes.com/blog/ai/2026/12/tech-giants-and-the-nsa-urge-faster-encryption-upgrades</link>
-<guid isPermaLink="true">https://www.malwarebytes.com/blog/ai/2026/12/tech-giants-and-the-nsa-urge-faster-encryption-upgrades</guid>
-<pubDate>Thu, 03 Dec 2026 13:26:08 +0000</pubDate>
-<dc:creator>Malwarebytes</dc:creator>
-<description>Tech giants, AI companies, and the NSA are urging a faster move to post-quantum encryption. What does that mean for you?</description>
-<category>AI &amp; agents</category>
-<category>Surveillance</category>
-<category>Encryption &amp; accounts</category>
-</item>
-<item>
-<title>Private chats could be part of this AI company’s bankruptcy sale</title>
-<link>https://www.malwarebytes.com/blog/privacy/2026/12/character-ai-has-a-buyer-and-your-private-chats-could-go-with-it</link>
-<guid isPermaLink="true">https://www.malwarebytes.com/blog/privacy/2026/12/character-ai-has-a-buyer-and-your-private-chats-could-go-with-it</guid>
-<pubDate>Thu, 03 Dec 2026 12:25:21 +0000</pubDate>
-<dc:creator>Malwarebytes</dc:creator>
-<description>If the court approves Character.AI's bankruptcy sale, adult chat histories will transfer to the new owner.</description>
-<category>AI &amp; agents</category>
-<category>Law &amp; policy</category>
-</item>
-<item>
-<title>UK Forced to Admit it Served Apple with a Secret Decryption Order</title>
-<link>https://www.schneier.com/blog/archives/2026/12/uk-forced-to-admit-it-served-apple-with-a-secret-decryption-order.html</link>
-<guid isPermaLink="true">https://www.schneier.com/blog/archives/2026/12/uk-forced-to-admit-it-served-apple-with-a-secret-decryption-order.html</guid>
-<pubDate>Thu, 03 Dec 2026 12:08:45 +0000</pubDate>
-<dc:creator>Schneier on Security</dc:creator>
-<description>We all kind of knew this, but the UK government has been forced to admit it: Up until today, the UK government’s position has essentially been that it would neither confirm nor deny whether it issued Apple with a Technical Capability…</description>
-</item>
-<item>
-<title>‘Do Not Ignore This’: Tech Giants Sound Urgent Alarm on New Threats to Encryption</title>
-<link>https://www.wired.com/story/openai-and-anthropic-among-those-to-sound-big-alarm-over-global-cyber-security/</link>
-<guid isPermaLink="true">https://www.wired.com/story/openai-and-anthropic-among-those-to-sound-big-alarm-over-global-cyber-security/</guid>
-<pubDate>Thu, 03 Dec 2026 12:00:00 +0000</pubDate>
-<dc:creator>Wired Security</dc:creator>
-<category>Encryption &amp; accounts</category>
-</item>
-<item>
-<title>Microsoft: November Windows updates break Autodesk cloud sync</title>
-<link>https://www.bleepingcomputer.com/news/microsoft/microsoft-november-windows-11-updates-break-autodesk-cloud-sync/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/microsoft/microsoft-november-windows-11-updates-break-autodesk-cloud-sync/</guid>
-<pubDate>Thu, 03 Dec 2026 10:20:08 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Microsoft says Autodesk users are experiencing cloud sync errors after installing the November 2026 Windows 11 security update (KB5132061) or hotpatch (KB5132043).</description>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>Port of Rotterdam Authority discloses data breach after cyberattack</title>
-<link>https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/</guid>
-<pubDate>Thu, 03 Dec 2026 09:08:34 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>The Port of Rotterdam Authority says that threat actors have gained access to employees' personal information in a recent cyberattack.</description>
-<category>Breaches &amp; leaks</category>
-</item>
-<item>
-<title>Microsoft: Recent Windows updates cause boot issues on some PCs</title>
-<link>https://www.bleepingcomputer.com/news/microsoft/microsoft-recent-windows-updates-cause-boot-issues-on-some-pcs/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/microsoft/microsoft-recent-windows-updates-cause-boot-issues-on-some-pcs/</guid>
-<pubDate>Thu, 03 Dec 2026 07:25:58 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers.</description>
 </item>
 </channel></rss>
