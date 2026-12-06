@@ -166,3 +166,43 @@ h2.first{border-top:0;margin-top:1.6em;padding-top:0}
 .path:nth-child(3){background:var(--linen)}
 .path h3{margin-top:.6em}
 .band.help{background:var(--sky)}
+
+/* ---- Site-wide parts (6 Dec 2026): one look for every page that loads plain.css ---- */
+body{font-family:Archivo,system-ui,sans-serif}
+main{max-width:50rem}
+.eyebrow,header.pz nav a,footer.pz .in,th{font-family:Archivo,system-ui,sans-serif}
+.eyebrow{font-size:15px;text-transform:none;letter-spacing:0;font-weight:800;color:var(--skydeep)}
+header.pz nav a{border:0}
+header.pz nav a[aria-current="page"]{background:var(--sky)}
+footer.pz .in{font-size:16px}
+.lede{font-size:clamp(19px,2.4vw,22px)}
+.small{font-size:16px}
+
+/* forms */
+label.f{display:block;margin:.9rem 0 .25rem;font-weight:800}
+input[type=text],input[type=email],input[type=tel],select,textarea{border:3px solid var(--edge);border-radius:8px;background:var(--surface);color:var(--ink);padding:.7rem .8rem;min-height:46px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+fieldset{border:3px solid var(--edge);border-radius:10px;background:var(--surface)}
+dialog{border:4px solid var(--edge);border-radius:10px;box-shadow:8px 8px 0 var(--edge)}
+
+/* notes, boxes, tables */
+.draft{background:var(--lamp);color:var(--fixed-ink);border:3px solid var(--edge);border-radius:8px}
+.box{background:var(--surface);border:3px solid var(--edge);border-radius:10px;box-shadow:5px 5px 0 var(--edge)}
+table{border:3px solid var(--edge);border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--edge)}
+th{background:var(--sky);color:var(--ink);font-weight:800}
+
+/* class tiles (learn guides, samples) */
+.tile{border:3px solid var(--edge);border-radius:10px;background:var(--surface)}
+.tile-more{border-top:2px dashed var(--edge)}
+@media (hover:hover){.tile:hover{box-shadow:5px 5px 0 var(--edge)}}
+.lvl{border:2px solid var(--edge);border-radius:6px;background:var(--surface);color:var(--ink)}
+.lvl-intermediate{background:var(--sky);color:var(--ink)}
+.lvl-advanced{background:var(--lamp);color:var(--fixed-ink);text-shadow:none}
+.chip{border:2px solid var(--edge);background:var(--surface)}
+
+/* old pages carry a "ZPC" badge in the brand link: show the open ring instead, no markup change */
+.brand b{font-size:0;width:34px;height:34px;padding:0;transform:none;flex:none;background:var(--ink);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M145 46.4A70 70 0 1 0 169.7 106.1' fill='none' stroke='black' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='164.7' cy='73.2' r='11'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M145 46.4A70 70 0 1 0 169.7 106.1' fill='none' stroke='black' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='164.7' cy='73.2' r='11'/%3E%3C/svg%3E") center/contain no-repeat}
+.brand span br{display:none}
