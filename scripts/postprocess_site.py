@@ -59,6 +59,7 @@ def main():
         s=open(p).read(); o=s
         if p not in SKIP_SHELL and p!='tech-confessional.html' and not ('city-' in p or p in('donate.html','funders.html','thanks.html','map.html')): s=frame(p,s)
         if p not in SKIP_SHELL and ('city-' in p or p in('donate.html','funders.html','thanks.html','map.html')): s=shell(p,s)
+        if p!='flyer.html' and 'css/accents.css' not in s and '</head>' in s: s=s.replace('</head>','<link rel="stylesheet" href="css/accents.css">\n</head>',1)
         if p not in SKIP_SHELL and p!='tech-confessional.html' and 'pager.js' not in s: s=s.replace('</body>','<script src="pager.js" defer></script>\n</body>',1)
         if p in VIEW and 'data-view=' not in s: s=s.replace('<main id="content">','<main id="content" data-pager="off" data-view="'+VIEW[p]+'">',1)
         for a,b in VOICE: s=s.replace(a,b)
