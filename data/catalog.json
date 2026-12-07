@@ -58,7 +58,7 @@
     { "id": "a-year-end", "title": "Year-end security review for co-ops and nonprofits", "layer": 3, "hrs": 2, "cap": 20, "fac": 2, "access": true, "dev": 24 },
     { "id": "a-shared-drives", "title": "Shared drives and member lists: the co-op cleanup", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 16 },
     { "id": "a-governance", "title": "Privacy governance for co-ops: consent, roles, records", "layer": 3, "hrs": 2, "cap": 20, "fac": 2, "expert": 1, "access": true, "dev": 30 },
-    { "id": "a-journalists", "title": "Journalists and sources: safer first contact", "layer": 3, "hrs": 2, "cap": 15, "fac": 2, "expert": 1, "access": true, "dev": 30 },
+    { "id": "a-journalists", "title": "Journalists and sources: careful first contact", "layer": 3, "hrs": 2, "cap": 15, "fac": 2, "expert": 1, "access": true, "dev": 30 },
     { "id": "a-protests-borders", "title": "Devices at protests and borders: know your rights", "layer": 3, "hrs": 2, "cap": 20, "fac": 2, "expert": 1, "access": true, "dev": 30, "note": "Legal reviewer needed" },
     { "id": "a-worker-data", "title": "Worker data rights and workplace surveillance", "layer": 3, "hrs": 2, "cap": 20, "fac": 2, "expert": 1, "access": true, "dev": 30 },
     { "id": "a-ai-agents", "title": "AI agents at work: prompt injection and over-permissioned tools", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 30 },

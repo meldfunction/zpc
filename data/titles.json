@@ -11,7 +11,7 @@
     "s1-hygiene": "Start here: your digital basics",
     "s2-comms": "Private messaging people really use",
     "s3-local-ai": "Run AI on your own machine",
-    "s4-opsec": "Tougher setup, safer habits",
+    "s4-opsec": "Tougher setup, steadier habits",
     "s5-org": "Privacy rules your group will keep",
     "lab-tails": "A private computer on a USB stick",
     "lab-graphene": "A phone built for privacy",
@@ -22,7 +22,7 @@
     "a-scam-parents": "Scam-proof your parents",
     "a-teens-phones": "Phones and teens: a family agreement",
     "a-holiday-gadgets": "Before you gift it: smart toys",
-    "a-group-chats": "Safer group chats for organizers",
+    "a-group-chats": "Tighter group chats for organizers",
     "a-year-end": "The year-end security checkup",
     "a-shared-drives": "Who can see our files?",
     "a-governance": "Who decides about our data?",
@@ -44,6 +44,6 @@
   },
   "rounds": [
     "Round 1: wrote outcome-led names for all 37, shorter than the catalog titles.",
-    "Round 2 critique: 'Break up with Gmail' was cute but pushy (not everyone leaves Gmail), now 'Move your email somewhere private'. 'Skip the password' hid what the class is, now 'Passkeys: sign in without passwords'. 'Who's listening at home?' was alarmist, now 'What your smart devices know'. Dropped OPSEC from the title ('Tougher setup, safer habits'). 'Get your name off the lists' stays: the plain title inside the tile says it's data-broker opt-out."
+    "Round 2 critique: 'Break up with Gmail' was cute but pushy (not everyone leaves Gmail), now 'Move your email somewhere private'. 'Skip the password' hid what the class is, now 'Passkeys: sign in without passwords'. 'Who's listening at home?' was alarmist, now 'What your smart devices know'. Dropped OPSEC from the title ('Tougher setup, steadier habits'). 'Get your name off the lists' stays: the plain title inside the tile says it's data-broker opt-out."
   ]
 }
