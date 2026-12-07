@@ -488,3 +488,5 @@ table td:first-child,table th:first-child{white-space:nowrap}
 main[data-view="scroll"] .slice>h2{display:inline-block;margin-top:2.2rem;padding:6px 14px;border-radius:8px;border:3px solid var(--fixed-ink);background:var(--c-lamp);color:var(--fixed-ink);box-shadow:4px 4px 0 var(--edge);line-height:1.2}
 main[data-view="scroll"] .slice>h2:nth-of-type(5n+2){background:var(--c-rose)}main[data-view="scroll"] .slice>h2:nth-of-type(5n+3){background:var(--c-sky)}
 main[data-view="scroll"] .slice>h2:nth-of-type(5n+4){background:var(--c-leaf)}main[data-view="scroll"] .slice>h2:nth-of-type(5n+5){background:var(--c-violet)}
+
+form select{font:inherit;font-size:18px;padding:.7rem .8rem;border:3px solid var(--edge);border-radius:8px;background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box;min-height:52px}
