@@ -30,8 +30,8 @@ function sampleTiles(slug) {
     const who = course.expert ? "Two facilitators and a guest expert" : course.fac > 1 ? "Two facilitators" : "One facilitator";
     const price = t.suggested ? `Pay what you can: suggested ${usd(t.suggested)}, from ${usd(t.minimum)}` : "Free for accepted trainees";
     return `<li class="tile">
-  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">${esc(TITLES.names[id] || course.title.replace(/^(Series \d+|Lab): /, ""))}</span><span class="tile-meta"><span class="lvl lvl-${esc((LV.courses[id] || {}).level || "")}">${esc(lv.chip)}</span> ${esc(hrsText(course.hrs))} · up to ${course.cap} people · ${esc(t.name)}</span></button>
-  <div class="tile-more"><p class="small">${esc(lv.where)}</p><p class="small">Full title: ${esc(course.title)}</p><p>${esc(txt[0])}</p><p><strong>You leave with:</strong> ${esc(txt[1])}</p><p class="small">${esc(who)}. ${esc(price)}.</p></div>
+  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">${esc(TITLES.names[id] || course.title.replace(/^(Series \d+|Lab): /, ""))}</span><span class="tile-meta"><span class="lvl lvl-${esc((LV.courses[id] || {}).level || "")}">${esc(lv.chip)}</span> ${esc(hrsText(course.hrs))} · up to ${course.cap} people · ${esc(t.name)}</span><span class="tile-leave"><b>You leave with</b>${esc(txt[1])}</span><span class="tile-open">See what it covers</span></button>
+  <div class="tile-more"><p class="small">${esc(lv.where)}</p><p class="small">Full title: ${esc(course.title)}</p><p>${esc(txt[0])}</p><p class="small">${esc(who)}. ${esc(price)}.</p></div>
 </li>`;
   }).join("\n");
   return tiles;
@@ -154,7 +154,7 @@ ${intro.paras.map(p => `<p>${esc(p)}</p>`).join("\n")}\n<p class="small">${esc(I
 
   const tiles = sampleTiles(c.slug);
   if (tiles) {
-    out.push(`<h2>What you could take here</h2>\n<p class="small">Examples of classes we'd run. This isn't a schedule. Hover, tap or tab to a class to see what it covers. The classes you'd really get here are the ones neighbors ask for.</p>\n<ul class="samples">\n${tiles}\n</ul>\n<p class="small">Prices are planning figures. Everyone pays what they can.</p>\n`);
+    out.push(`<h2>What you could take here</h2>\n<p class="small">Examples of classes we'd run. This isn't a schedule. Tap a class to see what it covers. The classes you'd really get here are the ones neighbors ask for.</p>\n<ul class="samples">\n${tiles}\n</ul>\n<p class="small">Prices are planning figures. Everyone pays what they can.</p>\n`);
   }
 
   out.push(`<h2>Who is already doing this here</h2>\n`);
