@@ -67,7 +67,7 @@ for (const g of D.commons || []) {
   h(`<h3>${esc(g.title)}</h3>${g.note ? `<p class="small">${esc(g.note)}</p>` : ""}<ul>${g.items.map(t => `<li>${ext(t[3], t[0])}: ${esc(t[2])} <span class="small">(${esc(tags(t[1]))})</span></li>`).join("\n")}</ul>`);
 }
 
-h(`<h2 id="library">Library: words that keep you safe</h2><dl>`);
+h(`<h2 id="library">Library: words worth knowing</h2><dl>`);
 for (const e of [...(D.library || [])].sort((a, b) => a.t.localeCompare(b.t))) {
   h(`<dt><strong>${esc(e.t)}</strong>${e.stands ? " (" + esc(e.stands) + ")" : ""}</dt><dd>${esc(e.def)}${e.why ? " <em>Why it matters:</em> " + esc(e.why) : ""}${e.tryit ? " <em>Try it:</em> " + esc(e.tryit) : ""}</dd>`);
 }
