@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+  <title id="t">Zen Privacy Collective mark: an open circle holding a keyhole</title>
+  <rect width="120" height="120" fill="#f3f0e8"/>
+  <!-- ensō: a brushed circle left open at the upper right -->
+  <path d="M89.6 24.8 A46 46 0 1 0 104.4 71.9" fill="none" stroke="#121212" stroke-width="8" stroke-linecap="round"/>
+  <!-- keyhole: what we protect -->
+  <circle cx="60" cy="54" r="9" fill="#121212"/>
+  <path d="M55.5 60 L64.5 60 L68 84 L52 84 Z" fill="#121212"/>
+  <!-- the opening: a neighbor stepping in -->
+  <circle cx="104" cy="46.5" r="4.5" fill="#ff6eb4" stroke="#121212" stroke-width="2"/>
+</svg>

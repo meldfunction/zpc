@@ -16,7 +16,7 @@
 <style>
 .btn{font:inherit;font-weight:700;padding:.7rem 1.1rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;text-decoration:none;display:inline-block;margin:.2rem .4rem .2rem 0;cursor:pointer}
 .btn.alt{background:var(--surface);color:var(--ink)}
-.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));margin:1rem 0}
+.cards{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr);margin:1rem 0}
 .card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.9rem}
 .card h3{margin:.1rem 0 .3rem}
 .band{border:3px solid var(--ink);border-radius:8px;padding:1rem 1.2rem;margin:1.6rem 0;background:var(--surface)}
@@ -29,33 +29,91 @@ fieldset label{display:block;margin:.3rem 0;font-weight:400}
 dialog{max-width:36rem;width:calc(100% - 2rem);border:3px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);padding:1.2rem}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 </style>
+<link rel="stylesheet" href="css/daylight.css">
+<link rel="stylesheet" href="css/accents.css">
+<link rel="stylesheet" href="css/steam.css">
 </head>
-<body>
+<body data-tone="2">
 <a class="skip" href="#content">Skip to content</a>
 <header class="pz"><div class="in">
   <a class="brand" href="./"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
-  <nav aria-label="Site"><a href="./">Home</a><a href="learn.html">Learn</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="map.html">Find groups</a><a href="ask.html">Ask for a seat</a><a href="volunteer.html">Volunteer</a></nav>
+  <nav aria-label="Site"><a href="./">Home</a><a href="curriculum.html">Curriculum</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="map.html">Find groups</a><a href="ask.html">Ask for a seat</a><a href="volunteer.html">Volunteer</a></nav>
 </div></header>
-<main id="content">
+<main id="content" data-pager="off" data-view="scroll">
 <div class="hero">
 <h1>About us.</h1>
-<p class="lede">We teach everyday privacy and security where people already gather, and we pay neighbors to teach it.</p>
+<p class="lede">We teach everyday privacy through practice, philosophy and projects, in the places where people already gather, and we pay people from those communities to teach it. The aim is simple: know-how that stays in the neighborhood and keeps growing.</p>
 </div>
-<h2>What we believe</h2>
+<h3>What we believe</h3>
 <p>Most people don't need to hide. They need normal privacy, the way you close an envelope. We teach habits that fit your real risks, and we decide together with the people who come what to teach next.</p>
-<h2>Who runs this</h2>
+<h2 id="principles">Our principles: think differently, act differently</h2>
+<p>Most technology is built to be used without thinking. These six habits are how we think and act differently around it. They start from calm, not fear, and they work with a phone, a laptop or a smart speaker.</p>
+<p class="small">Scroll sideways, or use the arrow keys, to see all six.</p>
+<p class="small">Want them all on one page? <a href="principles.html">See our principles on their own page</a>.</p>
+<div class="cards principles deck" tabindex="0" role="region" aria-label="Six principles, scroll sideways"><div class="card"><h3>Notice</h3><p><strong>Think.</strong> Look at your digital life the way you would look at your home.</p><p><strong>Act.</strong> Check what your devices, apps and accounts do, and who can see what.</p></div><div class="card"><h3>Choose</h3><p><strong>Think.</strong> Decide on purpose. A clicked "accept" is a choice you did not make.</p><p><strong>Act.</strong> Change a setting, delete an account or refuse a default, and know why.</p></div><div class="card"><h3>Keep less</h3><p><strong>Think.</strong> Less to tend leaves room for your life.</p><p><strong>Act.</strong> Fewer accounts, apps and data. Separate identities for separate things.</p></div><div class="card"><h3>Tend it together</h3><p><strong>Think.</strong> Our circles keep each other steady.</p><p><strong>Act.</strong> A family or group agreement, a shared vault, a person to call, a recovery plan.</p></div><div class="card"><h3>Match the care to the need</h3><p><strong>Think.</strong> Enough is enough, and you can rest.</p><p><strong>Act.</strong> Name what matters and who might want it. Turn the dial up for a real risk, and back down afterward.</p></div><div class="card"><h3>Pass it on</h3><p><strong>Think.</strong> What helped you will help a neighbor.</p><p><strong>Act.</strong> Show one other person how you did it.</p></div></div>
+<h3>What we hold, as a school</h3>
+<ul>
+<li><strong>We start where you are.</strong> Nobody has to already know.</li>
+<li><strong>We promise attention and never promise safety.</strong></li>
+<li><strong>We learn from each other.</strong> Teachers come from the neighborhood, and learners become teachers.</li>
+<li><strong>We keep little of yours.</strong></li>
+</ul>
+<p>Underneath it all: ask for enough, then rest.</p>
+
+<h2 id="why-zen">Why we are called Zen</h2>
+<p>The name is a promise about how we teach. In Zen, people learn by practicing together with a teacher beside them, nobody is ever finished, and everyone begins with what a well-known story calls an empty cup. A visiting professor asks a master about Zen, and the master keeps pouring tea until the cup overflows, then says the professor is as full of opinions as the cup is of tea. We ask people to arrive the same way, without pretending to know and without being afraid to ask.</p>
+<p>It also shapes what we promise. Nobody can be made completely safe, so we don't say you will be. We say you will understand more of what your devices and accounts are doing, you will be able to change what you want to change, and you won't be alone while you do it.</p>
+
+<h2 id="how-we-learn">How we learn</h2>
+<p>Every class works the same way. You bring your own phone or laptop, and a teacher from your community sits with you. Together you look at what it is actually doing. Which apps can see where you are. Who can get into your accounts. What a suspicious message is asking of you. You change what you want to change on the spot and go home with at least one thing fixed. People learn technology by using it, and most of what holds them back is a feeling that they should already know.</p>
+<p>The practice is noticing, and it moves in a direction. You can go as far along it as you like.</p>
+<ol>
+<li><strong>Learn.</strong> You come to a class or a drop-in session and fix something that has been bothering you.</li>
+<li><strong>Help.</strong> After a few visits you can show a friend or relative, and you may be the one answering a question at the next class.</li>
+<li><strong>Teach.</strong> If you want to, you train with us and lead sessions in your own community, and you are paid for it. Teachers are hired when a city opens, and none are hired yet.</li>
+<li><strong>Work.</strong> Trained teachers could take on paid consulting for co-ops, nonprofits and libraries. Groups can already <a href="consulting.html">ask us for help</a>, and it runs through ISI.</li>
+</ol>
+<p>A Zen community depends on people at different stages practicing together, and this path does the same. The person three weeks ahead of you is often your best teacher, and a year from now that could be you.</p>
+
+<h2 id="who">Who is behind this</h2>
+<h3>Who runs it</h3>
 <p>A small team runs the Zen Privacy Collective. We list a person here only after they have said yes to being listed. Until then, write to <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a> and a person answers.</p>
-<h2>Who is helping</h2>
+<h3>Who is helping</h3>
 <p><strong>John Ulmschneider</strong>, Dean of VCU Libraries from 1999 to 2020 and ACRL's 2020 Academic/Research Librarian of the Year, is using his connections at libraries and other institutions to spread the word.</p>
-<p><strong>Afterglow Coffee Cooperative</strong>, 1719 Summit Ave in Richmond, will host our first classes.</p>
-<h2>Who holds the money</h2>
-<p>Gifts go to Inquiring Systems, Inc., a 501(c)(3) public charity (EIN 94-2524840) that is our fiscal sponsor. It makes the final call on how funds are spent. We tell you what we spent, in plain words. <a href="donate.html">How gifts are used</a> · <a href="funders.html">For funders</a>.</p>
-<h2>How we behave</h2>
-<p><a href="conduct.html">Code of conduct</a> · <a href="privacy.html">What we keep</a> · <a href="accessibility.html">Accessibility</a></p>
-<h2>Want to help?</h2>
-<p><a class="btn" href="ask.html">Ask for a seat</a> <a class="btn alt" href="volunteer.html">Volunteer</a> <a class="btn alt" href="host.html">Offer a room</a></p>
+<p><strong>Afterglow Coffee Cooperative</strong>, 1719 Summit Ave in Richmond, has offered a room if Richmond opens. Nothing is booked.</p>
+<h3>Who holds the money</h3>
+<p>Gifts go to Inquiring Systems, Inc., a 501(c)(3) public charity (EIN 94-2524840). ZPC works through ISI, which makes the final call on how funds are spent. Questions about the organization: limicelia.org. We tell you what we spent, in plain words. <a href="donate.html">How gifts are used</a> · <a href="funders.html">For funders</a>.</p>
+<p class="small">How we behave and what we keep: <a href="conduct.html">code of conduct</a>, <a href="privacy.html">privacy</a>, <a href="accessibility.html">accessibility</a>.</p>
+<h2 id="plain-facts">Plain facts, for press and for you</h2>
+<div class="facts">
+<div><b>Organization</b>ZPC works through Inquiring Systems, Inc. (ISI), a 501(c)(3) public charity. EIN 94-2524840.</div>
+<div><b>How a city opens</b>Neighbors vote, funding lines up, then we open. No dates yet.</div>
+<div><b>Cost to attend</b>Pay what you can. $20 suggested, $5 least. No one is turned away.</div>
+</div>
+
+<h3>Who funds it</h3>
+<p>Gifts and grants, and fees for consulting, all through ISI. We do not run ads and we do not sell anyone's information. <a href="funders.html">How gifts are used</a> has the plain numbers.</p>
+
+
+
+
+<h3>What we do not claim</h3>
+<ul>
+<li>We do not claim to make anyone safe. Nobody can.</li>
+<li>We are not an emergency service and we do not offer legal advice.</li>
+<li>We have not run a class yet. No city has opened yet, and no dates are set.</li>
+<li>Our Spanish pages are drafts until a native speaker has read them.</li>
+</ul>
+
+<h3>Reach us</h3>
+<p>For a quote, a question or an interview, write to <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a>. Questions about the organization: <a href="https://limicelia.org">limicelia.org</a>.</p>
+<div class="actions"><a class="btn" href="ask.html">Ask for a seat</a><a class="btn alt" href="volunteer.html">Volunteer</a><a class="btn alt" href="partners.html#room">Offer a room</a></div>
 </main>
-<footer class="pz"><div class="in small"><a href="about.html">About</a> · <a href="privacy.html">Privacy</a> · <a href="conduct.html">Conduct</a> · <a href="accessibility.html">Accessibility</a> · <a href="text.html">Text version</a> · <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a><br>Gifts go to Inquiring Systems, Inc., a 501(c)(3) public charity (EIN 94-2524840) that serves as our fiscal sponsor.</div></footer>
+<footer class="pz"><div class="in foot">
+<div class="cols"><div class="fc"><p class="fh">Learn</p><ul><li><a href="curriculum.html">Curriculum</a></li><li><a href="ai.html">AI</a></li><li><a href="principles.html">Principles</a></li><li><a href="map.html">Find groups</a></li><li><a href="events.html">Events</a></li><li><a href="learn.html#quiz">Take the quiz</a></li></ul></div><div class="fc"><p class="fh">Take part</p><ul><li><a href="volunteer.html">Volunteer</a></li><li><a href="partners.html#room">Offer a room</a></li><li><a href="consulting.html">For groups</a></li><li><a href="donate.html">Give</a></li></ul></div><div class="fc"><p class="fh">About</p><ul><li><a href="about.html">About</a></li><li><a href="about.html#plain-facts">Press</a></li><li><a href="funders.html">For funders</a></li><li><a href="tech-confessional.html">Tech Confessional</a></li></ul></div><div class="fc"><p class="fh">Fine print</p><ul><li><a href="privacy.html">Privacy</a></li><li><a href="conduct.html">Conduct</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="text.html">Text version</a></li></ul></div></div>
+<p class="legal">Zen Privacy Collective works through Inquiring Systems, Inc. (ISI), a 501(c)(3) public charity (EIN 94-2524840). Gifts go to ISI. Questions about the organization: <a href="https://limicelia.org">limicelia.org</a>. <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a></p>
+</div></footer>
 <script src="forms.js" defer></script>
+<script src="pager.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,78 @@
+{
+  "_readme": "Course catalog and cost inputs. Edit numbers here, then run: node scripts/cost_catalog.mjs (prints a table and writes docs/catalog-costs.md). All dollar figures are planning estimates, not quotes.",
+  "rates": {
+    "facilitatorPerHour": 50,
+    "facilitatorPrepHours": 1.5,
+    "expertHonorarium": 150,
+    "asl": { "perInterpreterHour": 62.5, "interpreters": 2, "minHours": 2 },
+    "venueAllowance": 60,
+    "familyChildcareAndSnacks": 160,
+    "facilitatorMeal": 20,
+    "attendeeSnacks": 25,
+    "handoutPerAttendee": 2,
+    "travelPerFacilitator": 25,
+    "marketing": 25,
+    "translation": 25,
+    "devHourly": 40,
+    "outsideTrainerPerHour": 200,
+    "cushion": 0.2
+  },
+  "tiers": {
+    "dropin":  { "name": "Drop-in", "suggested": 20, "minimum": 5,  "rule": "layer 1 clinics: one flat price, no sign-up needed" },
+    "course":  { "name": "Course", "suggested": 40, "minimum": 15, "rule": "layers 2-3 led by our own facilitators; a 5-session series is sold as a pass at 4x the single price" },
+    "special": { "name": "Special teacher", "suggested": 75, "minimum": 25, "rule": "any session with a paid outside expert, or loaner hardware (Graphene, journalists, legal)" },
+    "trainer": { "name": "Train the trainer", "suggested": 0, "minimum": 0, "rule": "free to accepted trainees, who get a stipend; funded by the campaign" }
+  },
+  "expectedFill": 0.7,
+  "layers": {
+    "1": "Clinics (drop-in)",
+    "2": "Core series and hands-on labs",
+    "3": "Audience sessions",
+    "4": "Train the trainer"
+  },
+  "courses": [
+    { "id": "office-hours", "title": "Office hours: bring your questions", "layer": 1, "hrs": 1, "cap": 12, "fac": 1, "dev": 4, "note": "Half-hour questions; run as a block" },
+    { "id": "phone-clinic", "title": "Phone clinic: lock it down in ten minutes", "layer": 1, "hrs": 2, "cap": 12, "fac": 2, "dev": 10, "note": "Uses the 11-switch phone checklist" },
+    { "id": "laptop-clinic", "title": "Laptop clinic: updates, backups, encryption", "layer": 1, "hrs": 2, "cap": 10, "fac": 2, "dev": 14, "kit": 150, "kitNote": "backup drives for demos" },
+    { "id": "password-party", "title": "Password manager setup party", "layer": 1, "hrs": 1.5, "cap": 15, "fac": 1, "dev": 6 },
+    { "id": "data-broker", "title": "Data broker opt-out night", "layer": 1, "hrs": 2, "cap": 15, "fac": 1, "dev": 10, "note": "Site list needs quarterly updates" },
+    { "id": "device-clinic", "title": "Device clinic: bring anything", "layer": 1, "hrs": 2, "cap": 10, "fac": 2, "dev": 8 },
+    { "id": "security-keys", "title": "Security keys and passkeys clinic", "layer": 1, "hrs": 1.5, "cap": 12, "fac": 1, "dev": 10, "kit": 240, "kitNote": "8 demo keys", "isNew": true },
+
+    { "id": "s1-hygiene", "title": "Series 1: Digital Hygiene Foundations", "layer": 2, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 40 },
+    { "id": "s2-comms", "title": "Series 2: Secure Communications and Tools", "layer": 2, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 40 },
+    { "id": "s3-local-ai", "title": "Series 3: Local AI Infrastructure and Privacy", "layer": 2, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 60, "kit": 1500, "kitNote": "one shared demo laptop" },
+    { "id": "s4-opsec", "title": "Series 4: Computer Use Security and OPSEC", "layer": 2, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 50 },
+    { "id": "s5-org", "title": "Series 5: Organizational Privacy Systems", "layer": 2, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 40 },
+    { "id": "lab-tails", "title": "Lab: Tails, a private computer on a USB stick", "layer": 2, "hrs": 2, "cap": 12, "fac": 2, "access": true, "perAttendee": 8, "dev": 30, "kit": 60, "kitNote": "spare sticks", "isNew": true },
+    { "id": "lab-graphene", "title": "Lab: GrapheneOS on a Pixel, install and daily use", "layer": 2, "hrs": 3, "cap": 8, "fac": 2, "expert": 1, "access": true, "perAttendee": 8, "dev": 40, "kit": 800, "kitNote": "2 loaner Pixels", "isNew": true },
+    { "id": "lab-secure-email", "title": "Secure email, aliases and leaving Gmail", "layer": 2, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 24, "isNew": true },
+    { "id": "lab-carrier", "title": "Phone numbers, SIM swaps and private carriers", "layer": 2, "hrs": 1.5, "cap": 20, "fac": 2, "expert": 1, "access": true, "dev": 24, "isNew": true },
+    { "id": "lab-network", "title": "Home network, VPN and DNS: what they do and don't do", "layer": 2, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 24, "isNew": true },
+    { "id": "lab-smart-home", "title": "Smart speakers, cameras and routers", "layer": 2, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 20, "isNew": true },
+
+    { "id": "a-scam-parents", "title": "Scam-proof your parents: voice clones and fake invoices", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "family": true, "access": true, "dev": 20 },
+    { "id": "a-teens-phones", "title": "Teens and phones: write a family tech agreement", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "family": true, "access": true, "dev": 20 },
+    { "id": "a-holiday-gadgets", "title": "Holiday gadget check: smart toys, kids' watches, first phones", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "family": true, "access": true, "dev": 14 },
+    { "id": "a-group-chats", "title": "Group chats for organizers: the Signal settings that matter", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 18 },
+    { "id": "a-year-end", "title": "Year-end security review for co-ops and nonprofits", "layer": 3, "hrs": 2, "cap": 20, "fac": 2, "access": true, "dev": 24 },
+    { "id": "a-shared-drives", "title": "Shared drives and member lists: the co-op cleanup", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 16 },
+    { "id": "a-governance", "title": "Privacy governance for co-ops: consent, roles, records", "layer": 3, "hrs": 2, "cap": 20, "fac": 2, "expert": 1, "access": true, "dev": 30 },
+    { "id": "a-journalists", "title": "Journalists and sources: careful first contact", "layer": 3, "hrs": 2, "cap": 15, "fac": 2, "expert": 1, "access": true, "dev": 30 },
+    { "id": "a-protests-borders", "title": "Devices at protests and borders: know your rights", "layer": 3, "hrs": 2, "cap": 20, "fac": 2, "expert": 1, "access": true, "dev": 30, "note": "Legal reviewer needed" },
+    { "id": "a-worker-data", "title": "Worker data rights and workplace surveillance", "layer": 3, "hrs": 2, "cap": 20, "fac": 2, "expert": 1, "access": true, "dev": 30 },
+    { "id": "a-ai-agents", "title": "AI agents at work: prompt injection and over-permissioned tools", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 30 },
+    { "id": "a-local-ai-afternoon", "title": "Local AI in an afternoon: open models for small orgs", "layer": 3, "hrs": 3, "cap": 12, "fac": 2, "access": true, "dev": 20 },
+    { "id": "a-cloak", "title": "Face, voice and socials: build your invisibility cloak", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 20 },
+    { "id": "a-ai-literacy", "title": "AI literacy for everyday life: chatbots, deepfakes and what you share", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 30, "isNew": true },
+
+    { "id": "t-core", "title": "Train the trainer: core (2 days)", "layer": 4, "hrs": 16, "cap": 8, "fac": 2, "access": true, "stipend": 300, "perAttendee": 40, "dev": 80, "isNew": true },
+    { "id": "t-practicum", "title": "Train the trainer: co-facilitation practicum", "layer": 4, "hrs": 6, "cap": 4, "fac": 1, "stipend": 150, "dev": 20, "isNew": true },
+    { "id": "t-specialist", "title": "Train the trainer: specialist track (journalists, legal)", "layer": 4, "hrs": 8, "cap": 6, "fac": 1, "expert": 2, "stipend": 200, "dev": 40, "isNew": true },
+    { "id": "t-refresh", "title": "Train the trainer: yearly curriculum refresh day", "layer": 4, "hrs": 4, "cap": 12, "fac": 1, "stipend": 75, "dev": 16, "isNew": true },
+    {"id": "a-cloned-voice", "title": "Cloned voices and deepfakes: spot them, and plan for them", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 30, "isNew": true},
+    {"id": "a-break-chatbot", "title": "Break a chatbot (safely): how prompt tricks work", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 30, "isNew": true},
+    {"id": "a-kids-chatbots", "title": "Kids, teens and chatbots: what to know and what to agree on", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 30, "isNew": true},
+    {"id": "a-ai-tool-check", "title": "Is this AI tool right for our group? A simple check", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 30, "isNew": true}
+  ]
+}

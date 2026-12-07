@@ -1,0 +1,437 @@
+{
+ "_readme": "Plain-language needs and skip rules for each class on the curriculum page. DRAFT written 6 Dec 2026 for review: hardware/software/accounts = what to bring; skip_if = skip this class if every listed statement is true; tags = search words. Edit here, then run python3 scripts/build_curriculum.py.",
+ "courses": {
+  "office-hours": {
+   "hardware": [
+    "Any device you have a question about, or a photo of the thing"
+   ],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "Your question is already covered by a class you are signed up for"
+   ],
+   "tags": "question help anything",
+   "note": ""
+  },
+  "phone-clinic": {
+   "hardware": [
+    "Your own phone and charger"
+   ],
+   "software": [
+    "The latest system update, or we help you install it"
+   ],
+   "accounts": [
+    "Your Apple ID or Google account password, or a way to reset it"
+   ],
+   "skip_if": [
+    "Your phone updates itself, locks with a passcode of six digits or more, and can be found if lost, and you have checked its sharing and location settings in the last year"
+   ],
+   "tags": "phone lock update find my location settings ios android",
+   "note": ""
+  },
+  "laptop-clinic": {
+   "hardware": [
+    "Your laptop and charger",
+    "A backup drive if you have one (we have demo drives)"
+   ],
+   "software": [
+    "Your operating system, updated if you can"
+   ],
+   "accounts": [
+    "Your computer's admin password"
+   ],
+   "skip_if": [
+    "Your laptop updates itself, is encrypted, and is backed up somewhere you have restored from once"
+   ],
+   "tags": "laptop mac windows backup encryption update",
+   "note": ""
+  },
+  "password-party": {
+   "hardware": [
+    "Your phone or laptop"
+   ],
+   "software": [
+    "A web browser"
+   ],
+   "accounts": [
+    "A list of your most important accounts, and your email login"
+   ],
+   "skip_if": [
+    "You already use a password manager on every device and have emergency access set up"
+   ],
+   "tags": "password manager passwords vault 2fa",
+   "note": ""
+  },
+  "data-broker": {
+   "hardware": [
+    "A laptop is easiest; a phone works"
+   ],
+   "software": [
+    "A web browser"
+   ],
+   "accounts": [
+    "An email address you are willing to use for opt-outs"
+   ],
+   "skip_if": [
+    "You searched yourself and opted out of the big people-search sites within the last year"
+   ],
+   "tags": "data broker people search opt out address",
+   "note": ""
+  },
+  "device-clinic": {
+   "hardware": [
+    "The device you are worried about: phone, laptop, router or smart speaker"
+   ],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "Nothing about your devices has seemed odd or confusing"
+   ],
+   "tags": "device router speaker help",
+   "note": ""
+  },
+  "security-keys": {
+   "hardware": [
+    "Your phone or laptop (we lend demo keys)"
+   ],
+   "software": [
+    "A web browser"
+   ],
+   "accounts": [
+    "Your email login"
+   ],
+   "skip_if": [
+    "A passkey or security key already protects your email, your bank and your phone"
+   ],
+   "tags": "passkey security key 2fa fido yubikey",
+   "note": ""
+  },
+  "s1-hygiene": {
+   "hardware": [
+    "Your own phone and charger"
+   ],
+   "software": [],
+   "accounts": [
+    "Your main email login"
+   ],
+   "skip_if": [
+    "You have written down who might want your information and have a plan you keep up"
+   ],
+   "tags": "basics threats hygiene beginner",
+   "note": ""
+  },
+  "s2-comms": {
+   "hardware": [
+    "Your own phone and charger"
+   ],
+   "software": [
+    "A messaging app you would like to try (we help you install it)"
+   ],
+   "accounts": [],
+   "skip_if": [
+    "You and the people you talk to already use an encrypted messenger with disappearing messages"
+   ],
+   "tags": "signal messaging email calls encrypted",
+   "note": ""
+  },
+  "s3-local-ai": {
+   "hardware": [
+    "We bring a shared demo laptop. Your own laptop is welcome"
+   ],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "You already run AI models on a machine you control"
+   ],
+   "tags": "local ai llm open models privacy",
+   "note": ""
+  },
+  "s4-opsec": {
+   "hardware": [
+    "Your laptop and phone"
+   ],
+   "software": [],
+   "accounts": [
+    "Your main email login"
+   ],
+   "skip_if": [
+    "You already keep separate accounts, profiles and emails for different roles"
+   ],
+   "tags": "opsec compartment accounts browser threat",
+   "note": ""
+  },
+  "s5-org": {
+   "hardware": [
+    "A laptop"
+   ],
+   "software": [],
+   "accounts": [
+    "Access to your group's shared accounts, if you have it"
+   ],
+   "skip_if": [
+    "Your group already has written rules about accounts, files and who holds the keys"
+   ],
+   "tags": "organization group rules accounts governance",
+   "note": ""
+  },
+  "lab-tails": {
+   "hardware": [
+    "A computer you are allowed to restart from a USB stick (we bring spare sticks)"
+   ],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "You already boot Tails and know when you use it"
+   ],
+   "tags": "tails usb private computer anonymous",
+   "note": "Not for a computer your work or school controls."
+  },
+  "lab-graphene": {
+   "hardware": [
+    "We bring two loaner Pixel phones. If you want to use your own, ask us first"
+   ],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "You do not need a phone without Google services and do not plan to switch"
+   ],
+   "tags": "grapheneos pixel degoogled phone android",
+   "note": "A guest expert teaches this one."
+  },
+  "lab-secure-email": {
+   "hardware": [
+    "Your laptop or phone"
+   ],
+   "software": [],
+   "accounts": [
+    "Your current email login"
+   ],
+   "skip_if": [
+    "You already use a private email provider and aliases for sign-ups"
+   ],
+   "tags": "email gmail alias private provider",
+   "note": ""
+  },
+  "lab-carrier": {
+   "hardware": [
+    "Your own phone and charger"
+   ],
+   "software": [],
+   "accounts": [
+    "Your phone carrier account PIN, if you have one"
+   ],
+   "skip_if": [
+    "You have a carrier PIN and do not use text messages to sign in to important accounts"
+   ],
+   "tags": "sim swap carrier number text message 2fa",
+   "note": "A guest expert helps with this one."
+  },
+  "lab-network": {
+   "hardware": [
+    "Your laptop or phone",
+    "Your router's login, if you know where it is"
+   ],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "You changed your router's default login and know what your VPN does and does not do"
+   ],
+   "tags": "wifi vpn dns router home network",
+   "note": ""
+  },
+  "lab-smart-home": {
+   "hardware": [
+    "A smart speaker, camera or router, or a photo of its box"
+   ],
+   "software": [],
+   "accounts": [
+    "Its app login, if it has one"
+   ],
+   "skip_if": [
+    "You have none of these devices"
+   ],
+   "tags": "smart speaker camera router iot home alexa",
+   "note": ""
+  },
+  "a-scam-parents": {
+   "hardware": [
+    "Your parent, grandparent or neighbor, and their phone"
+   ],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "Your family has agreed a code word and everyone knows how to check an urgent request"
+   ],
+   "tags": "scam voice clone fraud parents elders family",
+   "note": ""
+  },
+  "a-teens-phones": {
+   "hardware": [
+    "Family phones, if you want to look at settings together"
+   ],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "Your family already wrote a tech agreement that you reviewed this year"
+   ],
+   "tags": "teens kids family agreement screen time parents",
+   "note": ""
+  },
+  "a-holiday-gadgets": {
+   "hardware": [
+    "The gadget or its box, or a photo of it"
+   ],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "You are not buying or giving any connected gadget"
+   ],
+   "tags": "gift toys kids watch smart toys first phone",
+   "note": ""
+  },
+  "a-group-chats": {
+   "hardware": [
+    "Your own phone and charger"
+   ],
+   "software": [
+    "Signal installed (we help)"
+   ],
+   "accounts": [],
+   "skip_if": [
+    "Your group chat already uses disappearing messages, usernames and admin roles you set on purpose"
+   ],
+   "tags": "signal group chat organizers disappearing",
+   "note": ""
+  },
+  "a-year-end": {
+   "hardware": [
+    "A laptop"
+   ],
+   "software": [],
+   "accounts": [
+    "Admin access to your group's accounts"
+   ],
+   "skip_if": [
+    "Your group reviewed its accounts and devices in the past year"
+   ],
+   "tags": "review audit nonprofit coop year-end",
+   "note": ""
+  },
+  "a-shared-drives": {
+   "hardware": [
+    "A laptop"
+   ],
+   "software": [],
+   "accounts": [
+    "Admin or editor access to your shared drive or member list"
+   ],
+   "skip_if": [
+    "Only the right people can open your shared files and member lists, and you checked in the last year"
+   ],
+   "tags": "drive files member list sharing permissions cleanup",
+   "note": ""
+  },
+  "a-governance": {
+   "hardware": [],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "Your group has written rules for consent, roles and records, and follows them"
+   ],
+   "tags": "governance consent roles records coop policy",
+   "note": "A guest expert helps with this one."
+  },
+  "a-journalists": {
+   "hardware": [
+    "The phone or laptop you use for work"
+   ],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "You already have a safer way to take first contact, and your sources know it"
+   ],
+   "tags": "journalist sources reporter secure contact",
+   "note": "A guest expert teaches this one."
+  },
+  "a-protests-borders": {
+   "hardware": [
+    "The phone you would carry"
+   ],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "You have decided what you carry and how it is locked, and you know your rights where you travel"
+   ],
+   "tags": "protest border rights devices travel search",
+   "note": "A guest expert teaches this one."
+  },
+  "a-worker-data": {
+   "hardware": [
+    "Your work device, if the rules allow"
+   ],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "You already know what your employer can see on your work and personal devices"
+   ],
+   "tags": "worker employer surveillance monitoring rights",
+   "note": "A guest expert teaches this one."
+  },
+  "a-ai-agents": {
+   "hardware": [
+    "A laptop"
+   ],
+   "software": [
+    "Access to any AI tool you use at work"
+   ],
+   "accounts": [],
+   "skip_if": [
+    "You do not use AI tools that act on your accounts"
+   ],
+   "tags": "ai agents prompt injection permissions tools",
+   "note": ""
+  },
+  "a-local-ai-afternoon": {
+   "hardware": [
+    "A laptop. Ask us what works best when you ask for a seat"
+   ],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "You already run open models on a machine you control"
+   ],
+   "tags": "local ai open models small org afternoon",
+   "note": ""
+  },
+  "a-cloak": {
+   "hardware": [
+    "Your own phone and charger"
+   ],
+   "software": [],
+   "accounts": [
+    "Your social media logins"
+   ],
+   "skip_if": [
+    "You reviewed your public photos, voice recordings and social settings in the last year"
+   ],
+   "tags": "face voice social media photos invisibility doxx",
+   "note": ""
+  },
+  "a-ai-literacy": {
+   "hardware": [
+    "Your phone or laptop"
+   ],
+   "software": [],
+   "accounts": [],
+   "skip_if": [
+    "You already know what you share when you use a chatbot and can spot a deepfake"
+   ],
+   "tags": "ai chatbot deepfake literacy share data",
+   "note": ""
+  },
+    "a-cloned-voice": {"hardware": ["Your phone"], "software": [], "accounts": [], "skip_if": ["You and the people close to you already have a code word for emergency calls"], "tags": "deepfake voice clone scam code word family", "note": ""},
+    "a-break-chatbot": {"hardware": ["A laptop or phone"], "software": [], "accounts": ["No account needed. We provide a practice chatbot"], "skip_if": ["You already test AI tools for tricks, or work in AI security"], "tags": "prompt injection red team jailbreak chatbot hack", "note": "We use a practice tool, never a real person's data or a live service."},
+    "a-kids-chatbots": {"hardware": ["Your phone, and a child's device if they want to bring it"], "software": [], "accounts": [], "skip_if": ["You do not live or work with anyone under 18"], "tags": "kids teens children chatbot ai companion parents family", "note": ""},
+    "a-ai-tool-check": {"hardware": ["A laptop, or paper"], "software": ["Access to one AI tool your group uses or is considering"], "accounts": [], "skip_if": ["Your group already runs a written check before adopting any new tool, AI or not"], "tags": "ai tools work group policy vendor check governance", "note": ""}
+  }
+}

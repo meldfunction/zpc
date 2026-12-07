@@ -12,10 +12,10 @@
 <style>
 .btn{font:inherit;padding:.5rem .9rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;text-decoration:none;display:inline-block;margin:.2rem .4rem .2rem 0}
 .btn.alt{background:var(--surface);color:var(--ink)}
-.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));margin:1rem 0}
+.cards{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr);margin:1rem 0}
 .card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.8rem}
 .card h3{margin:.1rem 0 .3rem}
-.samples{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));align-items:start}
+.samples{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr);align-items:start}
 .tile{border:2px solid var(--ink);border-radius:8px;background:var(--surface)}
 .tile-btn{all:unset;box-sizing:border-box;display:block;width:100%;padding:.75rem .85rem;cursor:pointer}
 .tile-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
@@ -30,29 +30,34 @@
 @media (hover:hover){.tile:hover{box-shadow:4px 4px 0 var(--ink)}}
 .chip{display:inline-block;font-size:.8rem;border:1px solid var(--ink);border-radius:999px;padding:0 .5rem}
 </style>
+<link rel="stylesheet" href="css/daylight.css">
+<link rel="stylesheet" href="css/accents.css">
+<link rel="stylesheet" href="css/steam.css">
 </head>
-<body>
+<body data-tone="0">
 <a class="skip" href="#content">Skip to content</a>
 <header class="pz"><div class="in">
   <a class="brand" href="./"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
-  <nav aria-label="Site"><a href="./">Home</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="wishes.html">Our wishes</a><a href="map.html">Find groups</a><a href="ask.html">Ask for a seat</a><a href="volunteer.html">Volunteer</a></nav>
+  <nav aria-label="Site"><a href="./">Home</a><a href="curriculum.html">Curriculum</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="map.html">Find groups</a><a href="ask.html">Ask for a seat</a><a href="volunteer.html">Volunteer</a></nav>
 </div></header>
-<main id="content">
-<p class="eyebrow">Coming soon</p>
+<main id="content" data-pager="off" data-view="scroll">
+<p class="eyebrow">Collecting votes</p>
 <h1>Mexico City (CDMX)</h1>
 <p class="lede">Coming soon. We are looking for local partners and facilitators.</p>
-<h2>Antes de empezar / Before we begin in Mexico City</h2>
-<p>On October 2, 1968, ten days before the Olympics opened, soldiers fired on a student gathering in Tlatelolco's Plaza de las Tres Culturas. Estimates of the dead range from 350 to 500. Every year people march to remember. Memory here is something the city does together.</p>
-<p>Today groups like R3D and Luchadoras work so that people are safer online and free from digital violence. We'd like to learn from them, and let people who live here lead, in Spanish, with materials written here.</p>
-<p class="small">We wrote this from public sources. If we got something wrong or left something out, write to us. Sources: <a href="https://mexiconewsdaily.com/culture/remembering-the-tlatelolco-student-massacre-of-1968/" rel="noopener noreferrer">Mexico News Daily on Tlatelolco</a> · <a href="https://en.wikipedia.org/wiki/Tlatelolco_massacre" rel="noopener noreferrer">Tlatelolco massacre</a> · <a href="https://ooni.org/partners/r3d/" rel="noopener noreferrer">R3D</a> · <a href="https://luchadoras.mx/wp-content/uploads/2024/08/Luchadoras_PlanEstrategico_2024_1.pdf" rel="noopener noreferrer">Luchadoras</a>.</p>
 <h2>What Mexico City (CDMX) is known for</h2>
 <ul>
 <li>The Tlatelolco massacre of October 2, 1968, ten days before the Olympics opened. Estimates of the dead range from 350 to 500. October 2 became a National Day of Mourning in 2008, and people march every year. <a href="https://mexiconewsdaily.com/culture/remembering-the-tlatelolco-student-massacre-of-1968/" rel="noopener noreferrer">Mexico News Daily</a> · <a href="https://en.wikipedia.org/wiki/Tlatelolco_massacre" rel="noopener noreferrer">Tlatelolco massacre</a></li>
 <li>A civil-society scene working on digital rights and online safety, including R3D and the feminist collective Luchadoras. <a href="https://ooni.org/partners/r3d/" rel="noopener noreferrer">R3D</a> · <a href="https://luchadoras.mx/wp-content/uploads/2024/08/Luchadoras_PlanEstrategico_2024_1.pdf" rel="noopener noreferrer">Luchadoras</a></li>
 </ul>
 <p class="small">Drawn from the sources linked. If we've left something out or got it wrong, <a href="mailto:hello@zenprivacycollective.org?subject=Correction%3A%20Mexico%20City%20(CDMX)">tell us</a>.</p>
-<h2>What we hope it's also known for</h2>
+<h2>What we hope it grows into</h2>
 <div class="box"><p>A city that remembers what state violence costs, and where people are safe from being watched or targeted online. We hope this work is led by people who live there, in Spanish, with materials made locally.</p><p class="small">This is our hope, not a claim about the city today. Peace, privacy and security should be part of how a place is known.</p></div>
+<details class="history"><summary>A short history of Mexico City (CDMX), then and now</summary>
+<p>On October 2, 1968, ten days before the Olympics opened, soldiers fired on a student gathering in Tlatelolco's Plaza de las Tres Culturas. Estimates of the dead range from 350 to 500. Every year people march to remember. Memory here is something the city does together.</p>
+<p>Today groups like R3D and Luchadoras work so that people have more say online and are free from digital violence. We'd like to learn from them, and let people who live here lead, in Spanish, with materials written here.</p>
+<p class="small">We wrote this from public sources. If we got something wrong or left something out, write to us. Sources: <a href="https://mexiconewsdaily.com/culture/remembering-the-tlatelolco-student-massacre-of-1968/" rel="noopener noreferrer">Mexico News Daily on Tlatelolco</a> · <a href="https://en.wikipedia.org/wiki/Tlatelolco_massacre" rel="noopener noreferrer">Tlatelolco massacre</a> · <a href="https://ooni.org/partners/r3d/" rel="noopener noreferrer">R3D</a> · <a href="https://luchadoras.mx/wp-content/uploads/2024/08/Luchadoras_PlanEstrategico_2024_1.pdf" rel="noopener noreferrer">Luchadoras</a>.</p>
+
+</details>
 <h2>Where this is going</h2>
 <p class="small">A picture of what we're working toward. It's a hope, not a promise.</p>
 <ul>
@@ -64,28 +69,28 @@
 <li>Foundations and individuals can back a specific idea, and the board shows what each idea needs.</li>
 <li>Neighbors vote up the languages they need. People from that community help build the materials and run the first live workshops, and are paid for it.</li>
 </ul>
-<h2>What you could take here</h2>
-<p class="small">Examples of classes we'd run. This isn't a schedule. Hover, tap or tab to a class to see what it covers. The classes you'd really get here are the ones neighbors ask for.</p>
+<h2>What we could teach here</h2>
+<p class="small">Examples of classes we'd run. This isn't a schedule. Tap a class to see what it covers. The classes you'd really get here are the ones neighbors ask for.</p>
 <ul class="samples">
 <li class="tile">
-  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Lock your phone in ten minutes</span><span class="tile-meta"><span class="lvl lvl-beginner">Beginner</span> 2 hours · up to 12 people · Drop-in</span></button>
-  <div class="tile-more"><p class="small">Step 1 of 9 in Everyday foundations</p><p class="small">Full title: Phone clinic: lock it down in ten minutes</p><p>Drop in with your phone. We go through the eleven switches on our phone checklist with you, one person at a time.</p><p><strong>You leave with:</strong> A phone with the main protections on.</p><p class="small">Two facilitators. Pay what you can: suggested $20, from $5.</p></div>
+  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Lock your phone in ten minutes</span><span class="tile-meta"><span class="lvl lvl-beginner">Beginner</span> 2 hours · up to 12 people · Drop-in</span><span class="tile-leave"><b>You leave with</b>A phone with the main protections on.</span><span class="tile-open">See what it covers</span></button>
+  <div class="tile-more"><p class="small">Step 1 of 9 in Everyday foundations</p><p class="small">Full title: Phone clinic: lock it down in ten minutes</p><p>Drop in with your phone. We go through the eleven switches on our phone checklist with you, one person at a time.</p><p class="small">Two facilitators. Pay what you can: suggested $20, from $5.</p></div>
 </li>
 <li class="tile">
-  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Start here: your digital basics</span><span class="tile-meta"><span class="lvl lvl-beginner">Beginner</span> 1.5 hours · up to 20 people · Course</span></button>
-  <div class="tile-more"><p class="small">Step 4 of 9 in Everyday foundations</p><p class="small">Full title: Series 1: Digital Hygiene Foundations</p><p>Where your information goes, who wants it, and a personal baseline you can keep up.</p><p><strong>You leave with:</strong> A one-page plan for your own threats.</p><p class="small">Two facilitators. Pay what you can: suggested $40, from $15.</p></div>
+  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Start here: your digital basics</span><span class="tile-meta"><span class="lvl lvl-beginner">Beginner</span> 1.5 hours · up to 20 people · Course</span><span class="tile-leave"><b>You leave with</b>A one-page plan for what you are really worried about.</span><span class="tile-open">See what it covers</span></button>
+  <div class="tile-more"><p class="small">Step 4 of 9 in Everyday foundations</p><p class="small">Full title: Series 1: Digital Hygiene Foundations</p><p>Where your information goes, who wants it, and a personal baseline you can keep up.</p><p class="small">Two facilitators. Pay what you can: suggested $40, from $15.</p></div>
 </li>
 <li class="tile">
-  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Private messaging people really use</span><span class="tile-meta"><span class="lvl lvl-intermediate">Intermediate</span> 1.5 hours · up to 20 people · Course</span></button>
-  <div class="tile-more"><p class="small">Step 6 of 9 in Everyday foundations</p><p class="small">Full title: Series 2: Secure Communications and Tools</p><p>Choosing and using private messaging, email and calls, and habits that stick.</p><p><strong>You leave with:</strong> A set of tools you and your people can really use.</p><p class="small">Two facilitators. Pay what you can: suggested $40, from $15.</p></div>
+  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Private messaging people really use</span><span class="tile-meta"><span class="lvl lvl-intermediate">Intermediate</span> 1.5 hours · up to 20 people · Course</span><span class="tile-leave"><b>You leave with</b>A set of tools you and your people can really use.</span><span class="tile-open">See what it covers</span></button>
+  <div class="tile-more"><p class="small">Step 6 of 9 in Everyday foundations</p><p class="small">Full title: Series 2: Secure Communications and Tools</p><p>Choosing and using private messaging, email and calls, and habits that stick.</p><p class="small">Two facilitators. Pay what you can: suggested $40, from $15.</p></div>
 </li>
 <li class="tile">
-  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Who controls your phone number?</span><span class="tile-meta"><span class="lvl lvl-intermediate">Intermediate</span> 1.5 hours · up to 20 people · Special teacher</span></button>
-  <div class="tile-more"><p class="small">Step 2 of 3 in Higher-risk situations</p><p class="small">Full title: Phone numbers, SIM swaps and private carriers</p><p>SIM swaps, phone numbers and private carriers: what they protect and what they don't.</p><p><strong>You leave with:</strong> A plan for your phone number.</p><p class="small">Two facilitators and a guest expert. Pay what you can: suggested $75, from $25.</p></div>
+  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Who controls your phone number?</span><span class="tile-meta"><span class="lvl lvl-intermediate">Intermediate</span> 1.5 hours · up to 20 people · Special teacher</span><span class="tile-leave"><b>You leave with</b>A plan for your phone number.</span><span class="tile-open">See what it covers</span></button>
+  <div class="tile-more"><p class="small">Step 2 of 3 in Higher-risk situations</p><p class="small">Full title: Phone numbers, SIM swaps and private carriers</p><p>SIM swaps, phone numbers and private carriers: what they protect and what they don't.</p><p class="small">Two facilitators and a guest expert. Pay what you can: suggested $75, from $25.</p></div>
 </li>
 <li class="tile">
-  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Make your face and voice hard to copy</span><span class="tile-meta"><span class="lvl lvl-intermediate">Intermediate</span> 1.5 hours · up to 20 people · Course</span></button>
-  <div class="tile-more"><p class="small">Step 1 of 3 in Higher-risk situations</p><p class="small">Full title: Face, voice and socials: build your invisibility cloak</p><p>Lock down your accounts and make your face and voice harder to scrape, clone or misuse.</p><p><strong>You leave with:</strong> Locked accounts and fewer public photos and clips.</p><p class="small">Two facilitators. Pay what you can: suggested $40, from $15.</p></div>
+  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Make your face and voice hard to copy</span><span class="tile-meta"><span class="lvl lvl-intermediate">Intermediate</span> 1.5 hours · up to 20 people · Course</span><span class="tile-leave"><b>You leave with</b>Locked accounts and fewer public photos and clips.</span><span class="tile-open">See what it covers</span></button>
+  <div class="tile-more"><p class="small">Step 1 of 3 in Higher-risk situations</p><p class="small">Full title: Face, voice and socials: build your invisibility cloak</p><p>Lock down your accounts and make your face and voice harder to scrape, clone or misuse.</p><p class="small">Two facilitators. Pay what you can: suggested $40, from $15.</p></div>
 </li>
 </ul>
 <p class="small">Prices are planning figures. Everyone pays what they can.</p>
@@ -95,7 +100,7 @@
 <div class="card"><h3>Luchadoras</h3><p class="small">Feminist collective, Mexico City · Mexico City</p><p><a href="https://luchadoras.mx/wp-content/uploads/2024/08/Luchadoras_PlanEstrategico_2024_1.pdf" rel="noopener noreferrer">Where we found this</a></p></div>
 </div>
 <p class="small">Listing a group is not an endorsement or a partnership. We found these doing public work and have not asked them to take part. To change or remove a listing, email us.</p>
-<h2>Who we wish were in the room</h2>
+<h2>Who we hope to work with</h2>
 <p class="small">We haven't asked these groups. This is who we'd love to learn from and work with.</p>
 <ul>
 <li><strong>Digital-rights and digital-safety collectives</strong>, to lead and decide how we work in the city.</li>
@@ -103,7 +108,7 @@
 <li><strong>Local-first and open-source tech communities</strong>, to help with tools.</li>
 <li><strong>Universities and civic labs</strong>, to host and review.</li>
 </ul>
-<p><a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Introduce%20us%20near%20Mexico%20City%20(CDMX)">Know someone? Introduce us</a> <a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Team%20up%20near%20Mexico%20City%20(CDMX)">Start a team-up</a></p>
+<div class="actions"><a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Introduce%20us%20near%20Mexico%20City%20(CDMX)">Know someone? Introduce us</a><a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Team%20up%20near%20Mexico%20City%20(CDMX)">Start a team-up</a><a class="btn alt" href="map.html">Find groups</a></div>
 <h2>What it costs here</h2>
 <p>We haven't researched this city's costs yet. We'll post them here, with sources, before we start.</p>
 <h2>Not in your language yet?</h2>
@@ -115,9 +120,9 @@
 <li>Then the language joins the toggle.</li>
 </ol>
 <p><a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Request%20a%20language%20near%20Mexico%20City%20(CDMX)">Ask for a language</a></p>
-<h2>Help bring it here</h2>
+<h2>Help us start here</h2>
 <p>We're looking for volunteers, teachers, experts, and hosts. You don't need to be a security person. Neighbors who ask good questions are what make this work.</p>
-<p><a class="btn " href="https://givebutter.com/zen-privacy-collective-z5kjab" rel="noopener noreferrer">Give</a> <a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Volunteer%20in%20Mexico%20City%20(CDMX)">Volunteer or teach</a> <a class="btn alt" href="donate.html">Our story and goals</a></p>
+<div class="actions"><a class="btn " href="https://givebutter.com/zen-privacy-collective-z5kjab" rel="noopener noreferrer">Give</a><a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Volunteer%20in%20Mexico%20City%20(CDMX)">Volunteer or teach</a><a class="btn alt" href="donate.html">Our story and goals</a></div>
 </main>
 <script>
 // Tap or press to open a class tile (hover and keyboard focus open it with CSS alone).
@@ -129,9 +134,10 @@ document.addEventListener("click", function (e) {
   b.setAttribute("aria-expanded", open ? "true" : "false");
 });
 </script>
-<footer class="pz"><div class="in">
-  <span>Zen Privacy Collective · Protect each other.</span>
-  <span><a href="privacy.html">Privacy</a> · <a href="conduct.html">Code of conduct</a> · <a href="accessibility.html">Accessibility</a> · <a href="mailto:hello@zenprivacycollective.org">Contact</a></span>
+<footer class="pz"><div class="in foot">
+<div class="cols"><div class="fc"><p class="fh">Learn</p><ul><li><a href="curriculum.html">Curriculum</a></li><li><a href="ai.html">AI</a></li><li><a href="principles.html">Principles</a></li><li><a href="map.html">Find groups</a></li><li><a href="events.html">Events</a></li><li><a href="learn.html#quiz">Take the quiz</a></li></ul></div><div class="fc"><p class="fh">Take part</p><ul><li><a href="volunteer.html">Volunteer</a></li><li><a href="partners.html#room">Offer a room</a></li><li><a href="consulting.html">For groups</a></li><li><a href="donate.html">Give</a></li></ul></div><div class="fc"><p class="fh">About</p><ul><li><a href="about.html">About</a></li><li><a href="about.html#plain-facts">Press</a></li><li><a href="funders.html">For funders</a></li><li><a href="tech-confessional.html">Tech Confessional</a></li></ul></div><div class="fc"><p class="fh">Fine print</p><ul><li><a href="privacy.html">Privacy</a></li><li><a href="conduct.html">Conduct</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="text.html">Text version</a></li></ul></div></div>
+<p class="legal">Zen Privacy Collective works through Inquiring Systems, Inc. (ISI), a 501(c)(3) public charity (EIN 94-2524840). Gifts go to ISI. Questions about the organization: <a href="https://limicelia.org">limicelia.org</a>. <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a></p>
 </div></footer>
+<script src="pager.js" defer></script>
 </body>
 </html>

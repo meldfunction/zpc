@@ -23,8 +23,9 @@
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var body = { kind: form.getAttribute("data-kind"), name: val(form, "name"), contact: val(form, "contact"), city: val(form, "city"), note: val(form, "note"), website: val(form, "website"), nights: vals(form, "nights"), needs: vals(form, "needs"), roles: vals(form, "roles") };
+      if (body.kind === "seat" && body.city) { body.note = "City: " + body.city + (body.note ? "\n" + body.note : ""); }   // the booking service keeps the note, so the city is never lost
       if (body.kind === "space") { body.note = ["Place: " + val(form, "venue"), "Capacity: " + val(form, "capacity"), "Price: " + val(form, "price"), "Access: " + body.needs.join(", "), "Notes: " + val(form, "note")].join("\n"); if (!val(form, "venue")) { show(form, MSG.need); return; } }
-      if (!body.name || !body.contact || (body.kind === "volunteer" && !body.roles.length) || (body.kind === "city" && !body.city)) { show(form, MSG.need); return; }
+      if (!body.name || !body.contact || (body.kind === "volunteer" && !body.roles.length) || ((body.kind === "city" || body.kind === "seat") && !body.city)) { show(form, MSG.need); return; }
       var btn = form.querySelector('button[type="submit"]'); if (btn) btn.disabled = true;
       fetch(API + "/api/interest", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
@@ -46,6 +47,8 @@
       if (j && j.reached) t = es ? "Ya pidieron lugar suficientes vecinos. Estamos fijando las fechas." : "Enough neighbors have asked. We are setting the dates.";
       else if (j && j.count >= 1) t = es ? j.count + " de " + j.threshold + " vecinos han pedido lugar. Fijamos las fechas al llegar a " + j.threshold + "." : j.count + " of " + j.threshold + " neighbors have asked. We set dates at " + j.threshold + ".";
       if (t) spots.forEach(function (s) { s.textContent = t; s.hidden = false; });
+      var dl = document.querySelector("[data-seat-dial]");
+      if (dl && j && j.threshold && (j.count >= 1 || j.reached)) { var pc = Math.min(100, Math.round(100 * j.count / j.threshold)); dl.style.setProperty("--v", pc); dl.querySelector("i").setAttribute("aria-label", j.count + " of " + j.threshold + " seats asked"); dl.querySelector("[data-seat-dial-text]").textContent = j.count + " of " + j.threshold; dl.hidden = false; }
     }).catch(function () {});
   }
 

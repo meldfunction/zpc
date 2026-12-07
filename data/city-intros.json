@@ -1,0 +1,70 @@
+{
+  "_readme": "Opening note for each city page, shown first. Written from public sources (links per city). No land acknowledgments, by decision (Dec 2026). Revise with local facilitators before publishing. Spanish and other-language versions should be written by people who live in the city, not translated from here.",
+  "reviewNote": "We wrote this from public sources. If we got something wrong or left something out, write to us.",
+  "cities": {
+    "richmond": {
+      "title": "Before we begin in Richmond",
+      "paras": [
+        "Black Richmonders, enslaved and free, built much of this city, and the Black History Museum and Cultural Center of Virginia holds their stories. Richmond was the capital of the Confederacy, and the monuments that said so came down in living memory.",
+        "Today Richmond is a city of library rooms and free buses, and of neighbors asking out loud what the cameras on their blocks collect and who gets to see it. This city matters to us because the question of who watches whom, and who decides, has never been abstract in this city."
+      ],
+      "sources": [["Monument Avenue", "https://en.wikipedia.org/wiki/Monument_Avenue"], ["Richmond in the Civil War", "https://www.battlefields.org/learn/articles/richmond-virginia-during-civil-war"], ["Axios Richmond on the camera debate", "https://www.axios.com/local/richmond/2026/02/26/richmond-flock-license-plate-readers-debate"]]
+    },
+    "washington-dc": {
+      "title": "Before we begin in Washington, DC",
+      "paras": [
+        "Black Washington built its own world here: the music of go-go, the stages of U Street's \"Black Broadway\", the home of Frederick Douglass in Anacostia. That culture has been pushed hard by rising rents, and people here are still fighting to keep it.",
+        "DC is also the place where decisions about everyone's privacy are made, while the people who live here carry their own questions about records, searches and watching. We want to begin with them."
+      ],
+      "sources": [["Go-Go, Washington.org", "https://washington.org/visit-dc/gogo-music"], ["U Street Corridor", "https://en.wikipedia.org/wiki/U_Street_Corridor"], ["African American history and heritage", "https://washington.org/article/african-american-history-heritage"]]
+    },
+    "dorchester": {
+      "title": "Before we begin in Dorchester",
+      "paras": [
+        "In the last sixty years Dorchester has been made by arrivals. Haitians settled around two south Dorchester parishes in the 1950s and 1960s, and Haitian women organized together here in 1988. Cape Verdeans came, and by 2016 about six in ten of Boston's Cape Verdean immigrants lived here. Vietnamese refugees built Fields Corner, now a cultural district.",
+        "It is one of the most diverse places in the city, and people here already look out for one another. We want to begin with that."
+      ],
+      "sources": [["Global Boston: Haitians", "https://globalboston.bc.edu/index.php/home/ethnic-groups/haitians/"], ["Global Boston: Vietnamese", "https://globalboston.bc.edu/index.php/home/ethnic-groups/vietnamese/"], ["BU profile of Dorchester", "https://bu.edu/articles/2017/getting-to-know-your-neighborhood-dorchester"]]
+    },
+    "los-angeles": {
+      "title": "Before we begin in Los Angeles",
+      "paras": [
+        "Koreatown became an official neighborhood in 1980. About half its residents are Latino and a third are Asian. After the unrest of 1992, its Korean community reached out across lines of race to rebuild and to lessen discrimination.",
+        "For years, neighbors in Skid Row and beyond have organized against police data tools that treat their lives as a risk to be scored. We come as learners first, to meet the people already doing this work."
+      ],
+      "sources": [["Koreatown history, LA Public Library", "https://lapl.org/collections-resources/blogs/lapl/history-koreatown-heartbeat-los-angeles"], ["NPR on Koreatown after 1992", "https://www.npr.org/2012/04/27/151524921/how-koreatown-rose-from-the-ashes-of-l-a-riots"], ["Stop LAPD Spying Coalition", "https://stoplapdspying.org/"]]
+    },
+    "portland": {
+      "title": "Before we begin in Portland",
+      "paras": [
+        "In September 2020 this city's council, unanimously, banned facial recognition by government and, the first in the country, by businesses in public places. That came from neighbors who organized, learned, and showed up.",
+        "We'd like to help the next neighbor learn it too."
+      ],
+      "sources": [["OPB on the 2020 ban", "https://www.opb.org/article/2020/09/09/portland-passes-nations-toughest-restriction-on-facial-recognition-technology/"], ["City of Portland", "https://www.portland.gov/smart-city-pdx/news/2020/9/9/city-council-approves-ordinances-banning-use-face-recognition"], ["EFF: organizing in the Pacific Northwest", "https://www.eff.org/deeplinks/2024/11/organizing-digital-rights-pacific-northwest?language=en"]]
+    },
+    "austin": {
+      "title": "Before we begin in Austin",
+      "paras": [
+        "Austin built a name on live music, on \"keeping Austin weird\", and on tech. Underneath that, since 1991, a small group has asked a plainer question: what do the new technologies mean for people's freedom? EFF-Austin has testified for Texans at the legislature on privacy and AI.",
+        "We'd like to add our voices to those who are making sure the people who live here understand the tools that surround them."
+      ],
+      "sources": [["NPR: how Austin got weird", "https://www.npr.org/2019/03/15/703537827/how-austin-got-weird"], ["EFF on EFF-Austin", "https://www.eff.org/deeplinks/2025/10/eff-austin-organizing-and-making-difference-central-texas"]]
+    },
+    "dallas": {
+      "title": "Before we begin in Dallas",
+      "paras": [
+        "After emancipation, freed people founded more than thirty freedmen's towns in Texas. Oak Cliff, once its own town, was one. Deep Ellum was one of the city's first districts for African Americans and European immigrants. The blues of T-Bone Walker and Blind Lemon Jefferson came up there. People who live in these neighborhoods made Dallas what it is.",
+        "Today they are asking questions about hundreds of cameras on their streets. We come to learn who is already asking, and to help where we're wanted."
+      ],
+      "sources": [["Lonely Planet on Dallas neighborhoods", "https://www.lonelyplanet.com/articles/best-neighborhoods-dallas"], ["Oak Cliff", "https://en.wikipedia.org/wiki/Oak_Cliff"], ["Dallas Observer on cameras", "https://www.dallasobserver.com/news/opposition-mounts-to-police-camera-surveillance-state-in-dallas-fort-worth-40694004/"]]
+    },
+    "mexico-city": {
+      "title": "Antes de empezar / Before we begin in Mexico City",
+      "paras": [
+        "On October 2, 1968, ten days before the Olympics opened, soldiers fired on a student gathering in Tlatelolco's Plaza de las Tres Culturas. Estimates of the dead range from 350 to 500. Every year people march to remember. Memory here is something the city does together.",
+        "Today groups like R3D and Luchadoras work so that people have more say online and are free from digital violence. We'd like to learn from them, and let people who live here lead, in Spanish, with materials written here."
+      ],
+      "sources": [["Mexico News Daily on Tlatelolco", "https://mexiconewsdaily.com/culture/remembering-the-tlatelolco-student-massacre-of-1968/"], ["Tlatelolco massacre", "https://en.wikipedia.org/wiki/Tlatelolco_massacre"], ["R3D", "https://ooni.org/partners/r3d/"], ["Luchadoras", "https://luchadoras.mx/wp-content/uploads/2024/08/Luchadoras_PlanEstrategico_2024_1.pdf"]]
+    }
+  }
+}

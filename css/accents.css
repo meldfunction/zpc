@@ -1,0 +1,25 @@
+/* Accents on every page (BK's rule, 6 Dec 2026: never a muted site). Pink, blue, yellow, green, violet, rotating.
+   Self-contained so it works on old pages too. Linked from every page by scripts/postprocess_site.py. */
+:root{--a1:#F28CA8;--a2:#8FC3E0;--a3:#F6BC3B;--a4:#9BD18B;--a5:#B9A2FF;
+  --stripe:linear-gradient(90deg,#F28CA8 0 20%,#8FC3E0 20% 40%,#F6BC3B 40% 60%,#9BD18B 60% 80%,#B9A2FF 80% 100%)}
+/* a five-colour stripe under the header and above the footer */
+header.pz{background-image:var(--stripe);background-repeat:no-repeat;background-size:100% 8px;background-position:left bottom}
+footer.pz{background-image:var(--stripe);background-repeat:no-repeat;background-size:100% 8px;background-position:left top}
+/* headings get a rotating highlighter bar */
+main h2{width:fit-content;max-width:100%;--hc:var(--a1);background-image:linear-gradient(var(--hc),var(--hc));background-size:100% .22em;background-position:left bottom;background-repeat:no-repeat;padding-bottom:.32em}
+main h2:nth-of-type(5n+2){--hc:var(--a2)}main h2:nth-of-type(5n+3){--hc:var(--a3)}
+main h2:nth-of-type(5n+4){--hc:var(--a4)}main h2:nth-of-type(5n+5){--hc:var(--a5)}
+/* markers, links, tables, form groups, fact cards, secondary buttons */
+main li:nth-child(5n+1)::marker{color:var(--a1)}main li:nth-child(5n+2)::marker{color:var(--a2)}main li:nth-child(5n+3)::marker{color:var(--a3)}
+main li:nth-child(5n+4)::marker{color:var(--a4)}main li:nth-child(5n+5)::marker{color:var(--a5)}
+main p a:not(.btn),main li a:not(.btn){text-decoration-color:var(--a1);text-decoration-thickness:2px;text-underline-offset:3px}
+main table{border-top:8px solid var(--a3)}
+main fieldset{border-left:10px solid var(--a2)}main fieldset:nth-of-type(2n){border-left-color:var(--a4)}
+.facts div{border-top:8px solid var(--a1)}.facts div:nth-child(2){border-top-color:var(--a2)}.facts div:nth-child(3){border-top-color:var(--a3)}.facts div:nth-child(4){border-top-color:var(--a4)}
+.btn.alt:nth-child(5n+1){border-color:var(--a2)}.btn.alt:nth-child(5n+2){border-color:var(--a1)}.btn.alt:nth-child(5n+3){border-color:var(--a3)}
+.btn.alt:nth-child(5n+4){border-color:var(--a4)}.btn.alt:nth-child(5n+5){border-color:var(--a5)}
+main .box{border-left:10px solid var(--a5)}
+
+/* every page's title carries the five-colour rule, so even a short page is never plain */
+h1::after{content:"";display:block;height:10px;width:min(260px,60%);margin-top:.45em;background-image:var(--stripe);border-radius:5px}
+main .lede{border-left:10px solid var(--a2);padding-left:1rem}

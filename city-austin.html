@@ -12,10 +12,10 @@
 <style>
 .btn{font:inherit;padding:.5rem .9rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;text-decoration:none;display:inline-block;margin:.2rem .4rem .2rem 0}
 .btn.alt{background:var(--surface);color:var(--ink)}
-.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));margin:1rem 0}
+.cards{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr);margin:1rem 0}
 .card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.8rem}
 .card h3{margin:.1rem 0 .3rem}
-.samples{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));align-items:start}
+.samples{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr);align-items:start}
 .tile{border:2px solid var(--ink);border-radius:8px;background:var(--surface)}
 .tile-btn{all:unset;box-sizing:border-box;display:block;width:100%;padding:.75rem .85rem;cursor:pointer}
 .tile-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
@@ -30,30 +30,35 @@
 @media (hover:hover){.tile:hover{box-shadow:4px 4px 0 var(--ink)}}
 .chip{display:inline-block;font-size:.8rem;border:1px solid var(--ink);border-radius:999px;padding:0 .5rem}
 </style>
+<link rel="stylesheet" href="css/daylight.css">
+<link rel="stylesheet" href="css/accents.css">
+<link rel="stylesheet" href="css/steam.css">
 </head>
-<body>
+<body data-tone="4">
 <a class="skip" href="#content">Skip to content</a>
 <header class="pz"><div class="in">
   <a class="brand" href="./"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
-  <nav aria-label="Site"><a href="./">Home</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="wishes.html">Our wishes</a><a href="map.html">Find groups</a><a href="ask.html">Ask for a seat</a><a href="volunteer.html">Volunteer</a></nav>
+  <nav aria-label="Site"><a href="./">Home</a><a href="curriculum.html">Curriculum</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="map.html">Find groups</a><a href="ask.html">Ask for a seat</a><a href="volunteer.html">Volunteer</a></nav>
 </div></header>
-<main id="content">
-<p class="eyebrow">Coming soon</p>
+<main id="content" data-pager="off" data-view="scroll">
+<p class="eyebrow">Collecting votes</p>
 <h1>Austin, TX</h1>
 <p class="lede">Coming soon. Our Austin facilitator works in English.</p>
-<h2>Before we begin in Austin</h2>
-<p>Austin built a name on live music, on &quot;keeping Austin weird&quot;, and on tech. Underneath that, since 1991, a small group has asked a plainer question: what do the new technologies mean for people's freedom? EFF-Austin has testified for Texans at the legislature on privacy and AI.</p>
-<p>We'd like to add our voices to those who are making sure the people who live here understand the tools that surround them.</p>
-<p class="small">We wrote this from public sources. If we got something wrong or left something out, write to us. Sources: <a href="https://www.npr.org/2019/03/15/703537827/how-austin-got-weird" rel="noopener noreferrer">NPR: how Austin got weird</a> · <a href="https://www.eff.org/deeplinks/2025/10/eff-austin-organizing-and-making-difference-central-texas" rel="noopener noreferrer">EFF on EFF-Austin</a>.</p>
 <h2>What Austin is known for</h2>
 <ul>
 <li>Live music, &quot;Keep Austin Weird&quot; and a growing tech economy, sometimes called Silicon Hills. <a href="https://www.npr.org/2019/03/15/703537827/how-austin-got-weird" rel="noopener noreferrer">NPR: how Austin got weird</a></li>
 <li>South by Southwest, the annual film, interactive and music festivals. <a href="https://sxsw.com/history" rel="noopener noreferrer">SXSW history</a></li>
-<li>EFF-Austin, a civil-liberties group since 1991 that has testified on Texas privacy and AI laws, and a hacker-security conference scene. <a href="https://www.eff.org/deeplinks/2025/10/eff-austin-organizing-and-making-difference-central-texas" rel="noopener noreferrer">EFF on EFF-Austin</a></li>
+<li>EFF-Austin, a civil-liberties group since 1991 that has testified on Texas privacy and AI laws, and a security conference scene. <a href="https://www.eff.org/deeplinks/2025/10/eff-austin-organizing-and-making-difference-central-texas" rel="noopener noreferrer">EFF on EFF-Austin</a></li>
 </ul>
 <p class="small">Drawn from the sources linked. If we've left something out or got it wrong, <a href="mailto:hello@zenprivacycollective.org?subject=Correction%3A%20Austin%2C%20TX">tell us</a>.</p>
-<h2>What we hope it's also known for</h2>
+<h2>What we hope it grows into</h2>
 <div class="box"><p>A tech city known for building tools and also for asking who they serve. We hope Austin becomes known for the people who teach the rest of the city to use technology safely.</p><p class="small">This is our hope, not a claim about the city today. Peace, privacy and security should be part of how a place is known.</p></div>
+<details class="history"><summary>A short history of Austin, then and now</summary>
+<p>Austin built a name on live music, on &quot;keeping Austin weird&quot;, and on tech. Underneath that, since 1991, a small group has asked a plainer question: what do the new technologies mean for people's freedom? EFF-Austin has testified for Texans at the legislature on privacy and AI.</p>
+<p>We'd like to add our voices to those who are making sure the people who live here understand the tools that surround them.</p>
+<p class="small">We wrote this from public sources. If we got something wrong or left something out, write to us. Sources: <a href="https://www.npr.org/2019/03/15/703537827/how-austin-got-weird" rel="noopener noreferrer">NPR: how Austin got weird</a> · <a href="https://www.eff.org/deeplinks/2025/10/eff-austin-organizing-and-making-difference-central-texas" rel="noopener noreferrer">EFF on EFF-Austin</a>.</p>
+
+</details>
 <h2>Where this is going</h2>
 <p class="small">A picture of what we're working toward. It's a hope, not a promise.</p>
 <ul>
@@ -65,32 +70,32 @@
 <li>Foundations and individuals can back a specific idea, and the board shows what each idea needs.</li>
 <li>Neighbors vote up the languages they need. People from that community help build the materials and run the first live workshops, and are paid for it.</li>
 </ul>
-<h2>What you could take here</h2>
-<p class="small">Examples of classes we'd run. This isn't a schedule. Hover, tap or tab to a class to see what it covers. The classes you'd really get here are the ones neighbors ask for.</p>
+<h2>What we could teach here</h2>
+<p class="small">Examples of classes we'd run. This isn't a schedule. Tap a class to see what it covers. The classes you'd really get here are the ones neighbors ask for.</p>
 <ul class="samples">
 <li class="tile">
-  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Get your name off the lists</span><span class="tile-meta"><span class="lvl lvl-beginner">Beginner</span> 2 hours · up to 15 people · Drop-in</span></button>
-  <div class="tile-more"><p class="small">Stands alone. No prerequisite.</p><p class="small">Full title: Data broker opt-out night</p><p>Search yourself the way an attacker would, then work through the big people-search sites and opt-outs together.</p><p><strong>You leave with:</strong> Your name removed from the biggest lists.</p><p class="small">One facilitator. Pay what you can: suggested $20, from $5.</p></div>
+  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Get your name off the lists</span><span class="tile-meta"><span class="lvl lvl-beginner">Beginner</span> 2 hours · up to 15 people · Drop-in</span><span class="tile-leave"><b>You leave with</b>Your name removed from the biggest lists.</span><span class="tile-open">See what it covers</span></button>
+  <div class="tile-more"><p class="small">Stands alone. No prerequisite.</p><p class="small">Full title: Data broker opt-out night</p><p>Search yourself the way an attacker would, then work through the big people-search sites and opt-outs together.</p><p class="small">One facilitator. Pay what you can: suggested $20, from $5.</p></div>
 </li>
 <li class="tile">
-  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Run AI on your own machine</span><span class="tile-meta"><span class="lvl lvl-intermediate">Intermediate</span> 1.5 hours · up to 20 people · Special teacher</span></button>
-  <div class="tile-more"><p class="small">Step 2 of 4 in AI and your data</p><p class="small">Full title: Series 3: Local AI Infrastructure and Privacy</p><p>Run AI tools without handing your data to a cloud vendor.</p><p><strong>You leave with:</strong> A model running on your own machine.</p><p class="small">Two facilitators. Pay what you can: suggested $75, from $25.</p></div>
+  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Run AI on your own machine</span><span class="tile-meta"><span class="lvl lvl-intermediate">Intermediate</span> 1.5 hours · up to 20 people · Special teacher</span><span class="tile-leave"><b>You leave with</b>A model running on your own machine.</span><span class="tile-open">See what it covers</span></button>
+  <div class="tile-more"><p class="small">Step 4 of 6 in AI and your data</p><p class="small">Full title: Series 3: Local AI Infrastructure and Privacy</p><p>Run AI tools without handing your data to a cloud vendor.</p><p class="small">Two facilitators. Pay what you can: suggested $75, from $25.</p></div>
 </li>
 <li class="tile">
-  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Local AI in one afternoon</span><span class="tile-meta"><span class="lvl lvl-intermediate">Intermediate</span> 3 hours · up to 12 people · Course</span></button>
-  <div class="tile-more"><p class="small">Step 3 of 4 in AI and your data</p><p class="small">Full title: Local AI in an afternoon: open models for small orgs</p><p>Run a current open model on your own machine, and decide what your group should never paste into a cloud chatbot.</p><p><strong>You leave with:</strong> A working local model and a group rule.</p><p class="small">Two facilitators. Pay what you can: suggested $40, from $15.</p></div>
+  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Local AI in one afternoon</span><span class="tile-meta"><span class="lvl lvl-intermediate">Intermediate</span> 3 hours · up to 12 people · Course</span><span class="tile-leave"><b>You leave with</b>A working local model and a group rule.</span><span class="tile-open">See what it covers</span></button>
+  <div class="tile-more"><p class="small">Step 5 of 6 in AI and your data</p><p class="small">Full title: Local AI in an afternoon: open models for small orgs</p><p>Run a current open model on your own machine, and decide what your group should never paste into a cloud chatbot.</p><p class="small">Two facilitators. Pay what you can: suggested $40, from $15.</p></div>
 </li>
 <li class="tile">
-  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">When AI tools get tricked</span><span class="tile-meta"><span class="lvl lvl-advanced">Advanced</span> 1.5 hours · up to 20 people · Course</span></button>
-  <div class="tile-more"><p class="small">Step 4 of 4 in AI and your data</p><p class="small">Full title: AI agents at work: prompt injection and over-permissioned tools</p><p>Real cases of assistants tricked by an email or web page, and the limits that stop them.</p><p><strong>You leave with:</strong> Permission limits for any AI tool you use.</p><p class="small">Two facilitators. Pay what you can: suggested $40, from $15.</p></div>
+  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">When AI tools get tricked</span><span class="tile-meta"><span class="lvl lvl-advanced">Advanced</span> 1.5 hours · up to 20 people · Course</span><span class="tile-leave"><b>You leave with</b>Permission limits for any AI tool you use.</span><span class="tile-open">See what it covers</span></button>
+  <div class="tile-more"><p class="small">Step 6 of 6 in AI and your data</p><p class="small">Full title: AI agents at work: prompt injection and over-permissioned tools</p><p>Real cases of assistants tricked by an email or web page, and the limits that stop them.</p><p class="small">Two facilitators. Pay what you can: suggested $40, from $15.</p></div>
 </li>
 <li class="tile">
-  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">A phone built for privacy</span><span class="tile-meta"><span class="lvl lvl-advanced">Advanced</span> 3 hours · up to 8 people · Special teacher</span></button>
-  <div class="tile-more"><p class="small">A one-off session. No prerequisite, but it moves fast.</p><p class="small">Full title: Lab: GrapheneOS on a Pixel, install and daily use</p><p>Install GrapheneOS on a Pixel, with an expert beside you, and learn what changes day to day.</p><p><strong>You leave with:</strong> A hardened phone, or a clear decision not to.</p><p class="small">Two facilitators and a guest expert. Pay what you can: suggested $75, from $25.</p></div>
+  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">A phone built for privacy</span><span class="tile-meta"><span class="lvl lvl-advanced">Advanced</span> 3 hours · up to 8 people · Special teacher</span><span class="tile-leave"><b>You leave with</b>A hardened phone, or a clear decision not to.</span><span class="tile-open">See what it covers</span></button>
+  <div class="tile-more"><p class="small">A one-off session. No prerequisite, but it moves fast.</p><p class="small">Full title: Lab: GrapheneOS on a Pixel, install and daily use</p><p>Install GrapheneOS on a Pixel, with an expert beside you, and learn what changes day to day.</p><p class="small">Two facilitators and a guest expert. Pay what you can: suggested $75, from $25.</p></div>
 </li>
 <li class="tile">
-  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Who decides about our data?</span><span class="tile-meta"><span class="lvl lvl-advanced">Advanced</span> 2 hours · up to 20 people · Special teacher</span></button>
-  <div class="tile-more"><p class="small">Step 5 of 5 in Groups and co-ops</p><p class="small">Full title: Privacy governance for co-ops: consent, roles, records</p><p>Who decides, who has access, and how long you keep member data. Fits consent-based and co-op decision-making.</p><p><strong>You leave with:</strong> Draft roles and a data-keeping rule.</p><p class="small">Two facilitators and a guest expert. Pay what you can: suggested $75, from $25.</p></div>
+  <button type="button" class="tile-btn" aria-expanded="false"><span class="tile-name">Who decides about our data?</span><span class="tile-meta"><span class="lvl lvl-advanced">Advanced</span> 2 hours · up to 20 people · Special teacher</span><span class="tile-leave"><b>You leave with</b>Draft roles and a data-keeping rule.</span><span class="tile-open">See what it covers</span></button>
+  <div class="tile-more"><p class="small">Step 5 of 6 in Groups and co-ops</p><p class="small">Full title: Privacy governance for co-ops: consent, roles, records</p><p>Who decides, who has access, and how long you keep member data. Fits consent-based and co-op decision-making.</p><p class="small">Two facilitators and a guest expert. Pay what you can: suggested $75, from $25.</p></div>
 </li>
 </ul>
 <p class="small">Prices are planning figures. Everyone pays what they can.</p>
@@ -100,14 +105,14 @@
 <div class="card"><h3>Open Austin</h3><p class="small">Austin civic tech · Austin, TX</p><p><a href="https://efa.eff.org/allies/issue/community" rel="noopener noreferrer">Where we found this</a></p></div>
 </div>
 <p class="small">Listing a group is not an endorsement or a partnership. We found these doing public work and have not asked them to take part. To change or remove a listing, email us.</p>
-<h2>Who we wish were in the room</h2>
+<h2>Who we hope to work with</h2>
 <p class="small">We haven't asked these groups. This is who we'd love to learn from and work with.</p>
 <ul>
 <li><strong>Digital-rights volunteers</strong>, to teach and review material.</li>
 <li><strong>Civic-tech volunteers</strong>, to help build tools the program uses.</li>
 <li><strong>Spanish-language community groups</strong>, to reach more neighbors.</li>
 </ul>
-<p><a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Introduce%20us%20near%20Austin%2C%20TX">Know someone? Introduce us</a> <a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Team%20up%20near%20Austin%2C%20TX">Start a team-up</a></p>
+<div class="actions"><a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Introduce%20us%20near%20Austin%2C%20TX">Know someone? Introduce us</a><a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Team%20up%20near%20Austin%2C%20TX">Start a team-up</a><a class="btn alt" href="map.html">Find groups</a></div>
 <h2>What it costs here</h2>
 <p>We haven't researched this city's costs yet. We'll post them here, with sources, before we start.</p>
 <h2>Not in your language yet?</h2>
@@ -119,9 +124,9 @@
 <li>Then the language joins the toggle.</li>
 </ol>
 <p><a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Request%20a%20language%20near%20Austin%2C%20TX">Ask for a language</a></p>
-<h2>Help bring it here</h2>
+<h2>Help us start here</h2>
 <p>We're looking for volunteers, teachers, experts, and hosts. You don't need to be a security person. Neighbors who ask good questions are what make this work.</p>
-<p><a class="btn " href="https://givebutter.com/zen-privacy-collective-z5kjab" rel="noopener noreferrer">Give</a> <a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Volunteer%20in%20Austin%2C%20TX">Volunteer or teach</a> <a class="btn alt" href="donate.html">Our story and goals</a></p>
+<div class="actions"><a class="btn " href="https://givebutter.com/zen-privacy-collective-z5kjab" rel="noopener noreferrer">Give</a><a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Volunteer%20in%20Austin%2C%20TX">Volunteer or teach</a><a class="btn alt" href="donate.html">Our story and goals</a></div>
 </main>
 <script>
 // Tap or press to open a class tile (hover and keyboard focus open it with CSS alone).
@@ -133,9 +138,10 @@ document.addEventListener("click", function (e) {
   b.setAttribute("aria-expanded", open ? "true" : "false");
 });
 </script>
-<footer class="pz"><div class="in">
-  <span>Zen Privacy Collective · Protect each other.</span>
-  <span><a href="privacy.html">Privacy</a> · <a href="conduct.html">Code of conduct</a> · <a href="accessibility.html">Accessibility</a> · <a href="mailto:hello@zenprivacycollective.org">Contact</a></span>
+<footer class="pz"><div class="in foot">
+<div class="cols"><div class="fc"><p class="fh">Learn</p><ul><li><a href="curriculum.html">Curriculum</a></li><li><a href="ai.html">AI</a></li><li><a href="principles.html">Principles</a></li><li><a href="map.html">Find groups</a></li><li><a href="events.html">Events</a></li><li><a href="learn.html#quiz">Take the quiz</a></li></ul></div><div class="fc"><p class="fh">Take part</p><ul><li><a href="volunteer.html">Volunteer</a></li><li><a href="partners.html#room">Offer a room</a></li><li><a href="consulting.html">For groups</a></li><li><a href="donate.html">Give</a></li></ul></div><div class="fc"><p class="fh">About</p><ul><li><a href="about.html">About</a></li><li><a href="about.html#plain-facts">Press</a></li><li><a href="funders.html">For funders</a></li><li><a href="tech-confessional.html">Tech Confessional</a></li></ul></div><div class="fc"><p class="fh">Fine print</p><ul><li><a href="privacy.html">Privacy</a></li><li><a href="conduct.html">Conduct</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="text.html">Text version</a></li></ul></div></div>
+<p class="legal">Zen Privacy Collective works through Inquiring Systems, Inc. (ISI), a 501(c)(3) public charity (EIN 94-2524840). Gifts go to ISI. Questions about the organization: <a href="https://limicelia.org">limicelia.org</a>. <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a></p>
 </div></footer>
+<script src="pager.js" defer></script>
 </body>
 </html>

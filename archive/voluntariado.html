@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ofrécete de voluntario: Zen Privacy Collective</title>
+<meta name="description" content="Cuéntanos qué puedes hacer. Te escribimos con lo que hace falta en tu ciudad.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f3f0e8">
+<link rel="alternate" type="application/rss+xml" title="ZPC privacy and security news" href="news.xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/plain.css">
+<style>
+.btn{font:inherit;font-weight:700;padding:.7rem 1.1rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;text-decoration:none;display:inline-block;margin:.2rem .4rem .2rem 0;cursor:pointer}
+.btn.alt{background:var(--surface);color:var(--ink)}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));margin:1rem 0}
+.card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.9rem}
+.card h3{margin:.1rem 0 .3rem}
+.band{border:3px solid var(--ink);border-radius:8px;padding:1rem 1.2rem;margin:1.6rem 0;background:var(--surface)}
+label.f{display:block;margin:.8rem 0 .2rem;font-weight:700}
+input[type=text],input[type=email],select,textarea{font:inherit;width:100%;box-sizing:border-box;padding:.6rem;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink)}
+fieldset{border:2px solid var(--ink);border-radius:8px;margin:1rem 0;padding:.6rem .9rem}
+fieldset label{display:block;margin:.3rem 0;font-weight:400}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.msg{margin-top:1rem;padding:.7rem 1rem;border:2px solid var(--ink);border-radius:8px;background:var(--surface)}
+dialog{max-width:36rem;width:calc(100% - 2rem);border:3px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);padding:1.2rem}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="pz"><div class="in">
+  <a class="brand" href="./"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
+  <nav aria-label="Sitio"><a href="es.html">Inicio</a><a href="pide.html">Pide un lugar</a><a href="voluntariado.html">Voluntariado</a><a href="./" lang="en">English</a></nav>
+</div></header>
+<main id="content">
+<div class="hero">
+<h1>Ofrécete de voluntario.</h1>
+<p class="lede">Cuéntanos qué puedes hacer. Te escribimos con lo que hace falta en tu ciudad.</p>
+</div>
+<form data-kind="volunteer" novalidate>
+<label class="f" for="name">Nombre o apodo</label><input type="text" id="name" name="name" maxlength="80" required autocomplete="off">
+<label class="f" for="contact">¿Cómo te encontramos? (correo o teléfono)</label><input type="text" id="contact" name="contact" maxlength="120" required autocomplete="off">
+<fieldset><legend>¿Qué puedes hacer? (elige las que quieras)</legend>
+<label><input type="checkbox" name="roles" value="host"> Prestar o alquilar un salón</label>
+<label><input type="checkbox" name="roles" value="teach"> Enseñar</label>
+<label><input type="checkbox" name="roles" value="interpret"> Interpretar o traducir</label>
+<label><input type="checkbox" name="roles" value="childcare"> Cuidar niños en las noches de clase</label>
+<label><input type="checkbox" name="roles" value="web"> Ayudar con el sitio web</label>
+<label><input type="checkbox" name="roles" value="other"> Otra cosa</label></fieldset>
+<label class="f" for="city">Tu ciudad (opcional)</label><input type="text" id="city" name="city" maxlength="80" autocomplete="off">
+<label class="f" for="note">¿Algo más que debamos saber? (opcional)</label><textarea id="note" name="note" rows="3" maxlength="1000"></textarea>
+<div class="hp" aria-hidden="true"><label>Déjalo vacío <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<p><button class="btn" type="submit">Enviar</button></p>
+<div class="msg" role="status" hidden></div>
+</form>
+<p class="small">Usamos lo que envíes solo para responderte y planear las clases. Lo borramos a los 180 días y no lo compartimos. Más en la <a href="privacy.html">página de privacidad</a> (en inglés).</p>
+<p class="small"><a href="es.html">Volver a la página en español</a></p>
+</main>
+<footer class="pz"><div class="in small"><a href="about.html" lang="en">About (en inglés)</a> · <a href="privacy.html" lang="en">Privacy (en inglés)</a> · <a href="conduct.html" lang="en">Conduct (en inglés)</a> · <a href="accessibility.html" lang="en">Accessibility (en inglés)</a> · <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a><br>Los donativos van a Inquiring Systems, Inc., una organización 501(c)(3) (EIN 94-2524840) que es nuestro patrocinador fiscal.</div></footer>
+<script src="forms.js" defer></script>
+</body>
+</html>

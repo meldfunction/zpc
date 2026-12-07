@@ -2,7 +2,7 @@
 // Builds map.html from data/speakers.json + data/cities.json.
 //   node scripts/build_map.mjs
 // Public rules: organizations only (never individual people), only status "sourced", only entries with coordinates.
-// No tiles, fonts or scripts from third parties; the map is an inline SVG.
+// Map pictures load from OpenFreeMap; the map software (MapLibre) is hosted on this site.
 import { readFileSync, writeFileSync } from "fs";
 const root = new URL("..", import.meta.url).pathname;
 const db = JSON.parse(readFileSync(root + "data/speakers.json", "utf8"));
@@ -50,11 +50,18 @@ const html = `<!DOCTYPE html>
 .city{fill:var(--paper);stroke:var(--ink);stroke-width:3;cursor:pointer}
 .city.on{fill:var(--ink)}
 .cname{fill:var(--ink);font:600 13px sans-serif;pointer-events:none}
-.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));margin:1rem 0}
+.cards{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr);margin:1rem 0}
 .card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.8rem}
 .card h3{margin:.1rem 0 .3rem}
 .tag{display:inline-block;font-size:.8rem;border:1px solid var(--ink);border-radius:999px;padding:0 .5rem;margin:.1rem .2rem .1rem 0;opacity:.85}
 .empty{border:2px dashed var(--ink);border-radius:8px;padding:1rem;margin:1rem 0}
+.realmap{height:min(72vh,560px);border:3px solid var(--ink);border-radius:10px;margin:1rem 0;overflow:hidden}
+.pin{width:26px;height:26px;border-radius:50%;border:3px solid #1F2A33;padding:0;cursor:pointer;box-shadow:2px 2px 0 #1F2A33}
+.pin.starting{background:#F6BC3B}.pin.next{background:#F28CA8}.pin.soon{background:#8FC3E0}
+.gpin{width:12px;height:12px;border-radius:50%;border:2px solid #1F2A33;background:#fff;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+#cards .card>.btn{margin-top:auto;text-align:center}
+.mapnote{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
 </style>
 </head>
 <body>
@@ -75,8 +82,11 @@ const html = `<!DOCTYPE html>
 <div class="chips" id="chips" role="group" aria-label="Cities"></div>
 <p id="status" class="small" role="status" aria-live="polite"></p>
 
-<div class="mapbox" aria-hidden="true"><svg id="map" viewBox="0 0 760 520" focusable="false"></svg></div>
-<p class="small">The map is a plain sketch. Nothing loads from a map service, so no one learns where you looked. Use the city buttons above if you prefer.</p>
+<div id="outlinemap" class="outlinemap" hidden></div>
+<p id="mapnote2" class="small" hidden>Your browser blocked the detailed map (WebGL), often by fingerprint protection or a privacy extension. This is a simple outline instead. It is not a survey, and the list below has everything.</p>
+<div id="realmap" class="realmap" role="region" aria-label="Map of the cities and groups"></div>
+<p class="small">Map pictures come from OpenFreeMap, a free service with no account or key, and the map software (MapLibre) is hosted on this site. When this page opens, your browser asks OpenFreeMap for the map pictures, and we do not control what they keep. If your browser blocks maps, the list below still works.</p>
+
 
 <div id="cards" class="cards"></div>
 <div id="empty" class="empty" hidden></div>
@@ -96,37 +106,14 @@ const html = `<!DOCTYPE html>
   var D = JSON.parse(document.getElementById("data").textContent);
   var INBOX = "hello@zenprivacycollective.org";
   var q = document.getElementById("q"), chips = document.getElementById("chips"), cards = document.getElementById("cards");
-  var map = document.getElementById("map"), statusEl = document.getElementById("status"), empty = document.getElementById("empty");
+  var statusEl = document.getElementById("status"), empty = document.getElementById("empty");
   var NS = "http://www.w3.org/2000/svg", selected = "";
-  var label = {starting:"starting here", next:"next up", soon:"coming soon"};
+  var label = {starting:"collecting votes", next:"collecting votes", soon:"collecting votes"};
   function X(lon){ return (lon + 126) * 12.3; }
   function Y(lat){ return (50 - lat) * 15; }
   function el(n, a, t){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t) e.textContent = t; return e; }
   function mail(subject, body){ return "mailto:" + INBOX + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body); }
   function cityName(s){ for (var i=0;i<D.cities.length;i++) if (D.cities[i].slug===s) return D.cities[i].name; return s; }
-
-  function drawMap(){
-    map.textContent = "";
-    for (var lon=-120; lon<=-70; lon+=10){ map.appendChild(el("line",{x1:X(lon),y1:0,x2:X(lon),y2:520,class:"grid"})); }
-    for (var lat=20; lat<=50; lat+=10){ map.appendChild(el("line",{x1:0,y1:Y(lat),x2:760,y2:Y(lat),class:"grid"})); }
-    D.groups.forEach(function(g){
-      if (selected && g.city !== selected) return;
-      map.appendChild(el("circle",{cx:X(g.coords[1]),cy:Y(g.coords[0]),r:4,class:"dot"}));
-    });
-    D.cities.forEach(function(c){
-      var cx = X(c.xy[1]), cy = Y(c.xy[0]);
-      var on = selected === c.slug;
-      var dot = el("circle",{cx:cx,cy:cy,r:9,class:"city"+(on?" on":"")});
-      dot.addEventListener("click", function(){ pick(c.slug); });
-      map.appendChild(dot);
-      var right = c.slug === "washington-dc" || c.slug === "richmond" ? 14 : 14;
-      var dy = c.slug === "washington-dc" ? -10 : c.slug === "richmond" ? 18 : 4;
-      var dx = c.slug === "dorchester" ? -14 : right;
-      var anchor = c.slug === "dorchester" ? "end" : "start";
-      var t = el("text",{x:cx+dx,y:cy+dy,class:"cname","text-anchor":anchor}, c.name.split(",")[0]);
-      map.appendChild(t);
-    });
-  }
 
   function drawChips(){
     chips.textContent = "";
@@ -166,12 +153,12 @@ const html = `<!DOCTYPE html>
       var tags = document.createElement("p");
       g.topics.forEach(function(t){ var s = document.createElement("span"); s.className = "tag"; s.textContent = t.replace(/-/g," "); tags.appendChild(s); });
       c.appendChild(tags);
-      var a = document.createElement("a"); a.className = "btn"; a.textContent = "Suggest a team-up";
-      a.href = mail("Team-up: " + g.name, "Hello ZPC,\\n\\nI'd like to help connect with " + g.name + " (" + cityName(g.city) + ").\\n\\nWho I am:\\nHow I know them, or why it fits:\\n");
-      c.appendChild(a);
       var s = document.createElement("p"); s.className = "small";
       var l = document.createElement("a"); l.href = g.source; l.rel = "noopener noreferrer"; l.textContent = "Where we found this";
       s.appendChild(l); c.appendChild(s);
+      var a = document.createElement("a"); a.className = "btn"; a.textContent = "Suggest a team-up";
+      a.href = mail("Team-up: " + g.name, "Hello ZPC,\\n\\nI'd like to help connect with " + g.name + " (" + cityName(g.city) + ").\\n\\nWho I am:\\nHow I know them, or why it fits:\\n");
+      c.appendChild(a);
       cards.appendChild(c);
     });
     var cn = activeCity ? cityName(activeCity) : "";
@@ -187,12 +174,73 @@ const html = `<!DOCTYPE html>
       empty.appendChild(p1); empty.appendChild(p2); empty.appendChild(a);
     }
     selected = activeCity === selected ? selected : selected;
-    drawChips(); drawMap();
+    drawChips(); updateReal(); if (fallback) drawOutline();
   }
 
+
+  var fallback = false;
+  var SHAPES = [[[-124.7,48.4],[-123,48.3],[-122.8,49],[-95.2,49],[-94.6,48.7],[-89.6,48],[-84.8,46.9],[-82.5,45.3],[-82.4,43],[-83.1,42],[-79,42.8],[-76.8,43.6],[-74.7,45],[-71.5,45],[-70.2,46.5],[-69.2,47.4],[-67.8,47.1],[-67,44.8],[-70,43.7],[-70.6,42.6],[-70,41.7],[-71.5,41.3],[-74,40.6],[-74,39.5],[-75.5,38.4],[-75.9,37],[-75.5,35.3],[-77.5,34.5],[-79.5,33],[-81.2,31.8],[-81.3,30],[-80,27],[-80.4,25.2],[-81.2,25.4],[-82.7,27.6],[-82.8,29.2],[-84,30],[-85.4,29.7],[-87.5,30.3],[-89.5,30.2],[-89.4,29],[-91,29.2],[-93.8,29.7],[-95,29],[-97.2,27.6],[-97.4,25.9],[-99.1,26.4],[-100.6,28.5],[-101.4,29.8],[-102.7,29.7],[-104.4,29.5],[-106.5,31.8],[-108.2,31.8],[-108.2,31.3],[-111,31.3],[-114.8,32.5],[-117.1,32.5],[-118.5,34],[-120.6,34.6],[-122,36.8],[-123.2,38.3],[-124.3,40.4],[-124.1,42.8],[-124.5,46.2]], [[-114.8,32.5],[-111,31.3],[-108.2,31.3],[-108.2,31.8],[-106.5,31.8],[-104.4,29.5],[-102.7,29.7],[-101.4,29.8],[-100.6,28.5],[-99.1,26.4],[-97.4,25.9],[-97.7,22],[-97.2,20.6],[-96.2,19.2],[-94.5,18.2],[-92.5,18.6],[-91,18.8],[-90.4,21],[-88,21.5],[-87,21.5],[-87.5,18.5],[-88.3,18.4],[-89.2,17.8],[-91.4,17.8],[-92.2,15.2],[-94.5,16.2],[-96.5,15.7],[-99,16.7],[-101.5,17.8],[-103.5,18.5],[-105.5,20.2],[-105.2,21.5],[-106.5,23.2],[-108.8,25.4],[-111,27.8],[-112.8,29.8]], [[-117.1,32.5],[-114.7,30],[-112.2,26.5],[-110.2,23],[-109.5,23.2],[-110.5,24.3],[-112.2,26.7],[-114.5,28.5],[-115.8,30]]];
+  function drawOutline(){
+    var box = document.getElementById("outlinemap"); box.hidden = false; box.textContent = "";
+    var svg = el("svg", {viewBox:"0 0 700 540", role:"group", "aria-label":"Simple outline map of the United States and Mexico with city and group dots", class:"outline"});
+    SHAPES.forEach(function(sh){ svg.appendChild(el("path", {d:"M" + sh.map(function(p){ return X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join("L") + "Z", fill:"currentColor", "fill-opacity":".12", stroke:"currentColor", "stroke-width":"2", "stroke-linejoin":"round"})); });
+    D.groups.forEach(function(g){ if (selected && g.city !== selected) return; var d = el("circle", {cx:X(g.coords[1]), cy:Y(g.coords[0]), r:5, fill:"#F28CA8", stroke:"currentColor", "stroke-width":"2"}); d.appendChild(el("title", {}, g.name + " (" + g.place + ")")); svg.appendChild(d); });
+    D.cities.forEach(function(c){
+      var on = !selected || selected === c.slug, fill = c.status === "starting" ? "#F6BC3B" : c.status === "next" ? "#8FC3E0" : "none";
+      var g2 = el("g", {tabindex:"0", role:"button", "aria-label":c.name + ", " + label[c.status], "aria-pressed": selected === c.slug ? "true" : "false", style:"cursor:pointer;opacity:" + (on ? 1 : .4)});
+      g2.appendChild(el("circle", {cx:X(c.xy[1]), cy:Y(c.xy[0]), r:12, fill:fill, stroke:"currentColor", "stroke-width":"3"}));
+      g2.appendChild(el("text", {x:X(c.xy[1]) + (c.xy[1] > -90 ? -16 : 16), y:Y(c.xy[0]) + 5, "text-anchor": c.xy[1] > -90 ? "end" : "start", fill:"currentColor", "font-size":"16", "font-weight":"700"}, c.name.split(",")[0]));
+      var go = function(){ pick(selected === c.slug ? "" : c.slug); };
+      g2.addEventListener("click", go); g2.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } });
+      svg.appendChild(g2);
+    });
+    box.appendChild(svg);
+  }
+  var real = null, pins = [], realReady = false;
+  function loadReal(cb){
+    if (window.maplibregl) { cb(); return; }
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "vendor/maplibre/maplibre-gl.css"; document.head.appendChild(l);
+    var sc = document.createElement("script"); sc.src = "vendor/maplibre/maplibre-gl.js"; sc.onload = cb;
+    sc.onerror = function(){ statusEl.textContent = "The map could not load. The list below still works."; };
+    document.head.appendChild(sc);
+  }
+  function updateReal(){
+    if (!real || !realReady) return;
+    pins.forEach(function(m){ m.remove(); }); pins = [];
+    var b = new maplibregl.LngLatBounds(), n = 0;
+    D.cities.forEach(function(c){
+      var e = document.createElement("button"); e.type = "button"; e.className = "pin " + c.status;
+      e.setAttribute("aria-label", c.name + ", " + label[c.status]);
+      e.addEventListener("click", function(){ pick(selected === c.slug ? "" : c.slug); });
+      pins.push(new maplibregl.Marker({element:e}).setLngLat([c.xy[1], c.xy[0]]).addTo(real));
+      if (!selected || selected === c.slug) { b.extend([c.xy[1], c.xy[0]]); n++; }
+    });
+    D.groups.forEach(function(g){
+      if (selected && g.city !== selected) return;
+      var e = document.createElement("button"); e.type = "button"; e.className = "gpin"; e.setAttribute("aria-label", g.name + ", " + g.place);
+      var pop = new maplibregl.Popup({offset:10}).setText(g.name + " (" + g.place + ")");
+      pins.push(new maplibregl.Marker({element:e}).setLngLat([g.coords[1], g.coords[0]]).setPopup(pop).addTo(real));
+      b.extend([g.coords[1], g.coords[0]]); n++;
+    });
+    if (n) real.fitBounds(b, {padding:60, maxZoom: selected ? 11 : 5, duration: 600});
+  }
+  function webglOk(){ try { var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
+  function startMap(){
+    var box = document.getElementById("realmap");
+    if (!webglOk() || /[?&]outline=1/.test(location.search)) { box.hidden = true; fallback = true; drawOutline(); document.getElementById("mapnote2").hidden = false; return; }
+    loadReal(function(){
+      try {
+        real = new maplibregl.Map({container:"realmap", style:"https://tiles.openfreemap.org/styles/liberty", center:[-96,38], zoom:3, attributionControl:{compact:true}});
+      } catch (err) { real = null; box.hidden = true; fallback = true; drawOutline(); document.getElementById("mapnote2").hidden = false; return; }
+      real.addControl(new maplibregl.NavigationControl({showCompass:false}), "top-right");
+      realReady = true; updateReal();
+      real.on("error", function(e){ statusEl.textContent = "Some map pictures did not load. A privacy extension may be blocking tiles.openfreemap.org. The list below still works."; });
+    });
+  }
   document.getElementById("suggest").href = mail("Suggest a group", "Hello ZPC,\\n\\nGroup name:\\nCity:\\nWebsite:\\nWhy it fits:\\n");
   q.addEventListener("input", function(){ selected = ""; render(); });
   render();
+  startMap();
 })();
 </script>
 </body>

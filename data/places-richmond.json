@@ -1,0 +1,24 @@
+{
+ "places": [
+  {
+   "name": "Afterglow Coffee Cooperative",
+   "where": "1719 Summit Ave, Richmond, VA 23230",
+   "what": "A coffee cooperative and roastery.",
+   "status": "Will host class nights",
+   "internal_cost_note": "Back room, $350 per hour (told to us 5 Dec 2026). Not public. A 90-minute class is about $525 a night."
+  },
+  {
+   "name": "303 West Broad",
+   "where": "303 W. Broad St, Richmond, VA 23220",
+   "what": "An events space in the Arts District, in a building that also holds a coworking office.",
+   "status": "A place we have in mind"
+  },
+  {
+   "name": "VCU James Branch Cabell Library",
+   "where": "Virginia Commonwealth University, Richmond",
+   "what": "VCU Libraries buildings are open to the public, and community members can attend library events. Event rooms are booked through the library's events office.",
+   "status": "A place we have in mind"
+  }
+ ],
+ "checked": "2026-12-05"
+}

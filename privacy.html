@@ -9,14 +9,17 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/plain.css">
+<link rel="stylesheet" href="css/daylight.css">
+<link rel="stylesheet" href="css/accents.css">
+<link rel="stylesheet" href="css/steam.css">
 </head>
-<body>
+<body data-tone="4">
 <a class="skip" href="#content">Skip to content</a>
 <header class="pz"><div class="in">
   <a class="brand" href="./"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
-  <nav aria-label="Site"><a href="./">Home</a><a href="ask.html">Ask for a seat</a><a href="volunteer.html">Volunteer</a><a href="text.html">Text version</a></nav>
+  <nav aria-label="Site"><a href="./">Home</a><a href="curriculum.html">Curriculum</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="map.html">Find groups</a><a href="ask.html">Ask for a seat</a><a href="volunteer.html">Volunteer</a></nav>
 </div></header>
-<main id="content">
+<main id="content" data-pager="off" data-view="scroll">
 <p class="eyebrow">Privacy policy</p>
 <h1>We collect almost nothing.</h1>
 <p class="lede">We're a privacy education collective. It would be embarrassing to track you, so we don't. Here is everything this site and our workshops touch, in plain words.</p>
@@ -35,7 +38,7 @@
 <h2>When you contact us or book</h2>
 <p><strong>Workshop seats</strong> are saved in our own small booking system, which runs on Cloudflare. It keeps your name or handle, how to reach you, which session, in the room or online, and any access needs or note you add. Nothing else: no IP address (a scrambled code that changes daily stops spam), no tracking, no account. You get a private link to cancel; we only keep a scrambled copy of it.</p>
 <p><strong>The forms</strong> (ask for a seat, volunteer, tell us about your city) go to the same booking system. They keep your name or nickname, how to reach you, what you picked (nights, ways to help, or city), any access needs or note you add, and the date. Nothing else: no IP address, no tracking, no account. The same contact counts once. The only thing shown publicly is the number of neighbors who have asked for a seat, and only while it is between 1 and 9. We delete form answers 180 days after you send them. Organizers can see them and download a list.</p>
-<p><strong>Interview videos</strong> ("Be interviewed") are kept in private storage that only our organizers can open. We ask for a way to reach you, and optionally a name and city, and whether we may show your face, name and city. You must be 18 or older. We publish nothing unless you have seen the final cut and said yes in writing, and you can take it back at any time. A video we haven't been approved to keep is deleted a year after it arrives. Email us to have yours deleted sooner.</p>
+<p><strong>Interview videos</strong> ("Be interviewed") are kept in private storage that only our organizers can open. We ask for a way to reach you, and optionally a name and city, and whether we may show your face, name and city. Be 18 or older. We publish nothing unless you have seen the final cut and said yes in writing, and you can take it back at any time. A video we haven't been approved to keep is deleted a year after it arrives. Email us to have yours deleted sooner.</p>
 <p><strong>Everything else</strong> (the "bring us to your city" form, kits, questions) doesn't send anything by itself. It opens <em>your</em> email app with a message already written. We only receive what you choose to send, and it arrives in one inbox, <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a>. If the booking system is ever down, the booking form falls back to email too.</p>
 <ul>
 <li><strong>What we use it for:</strong> replying, saving your seat, arranging access needs (ASL, anything else you tell us), and nothing else.</li>
@@ -54,9 +57,10 @@
 <p>Email <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a> to see, correct, or delete anything we have about you. We'll reply as soon as we can. You don't need to give a reason.</p>
 <p class="small">Found a security problem with this site? See <a href=".well-known/security.txt">security.txt</a>.</p>
 </main>
-<footer class="pz"><div class="in">
-  <span>Zen Privacy Collective · Protect each other.</span>
-  <span><a href="privacy.html">Privacy</a> · <a href="conduct.html">Code of conduct</a> · <a href="accessibility.html">Accessibility</a> · <a href="mailto:hello@zenprivacycollective.org">Contact</a></span>
+<footer class="pz"><div class="in foot">
+<div class="cols"><div class="fc"><p class="fh">Learn</p><ul><li><a href="curriculum.html">Curriculum</a></li><li><a href="ai.html">AI</a></li><li><a href="principles.html">Principles</a></li><li><a href="map.html">Find groups</a></li><li><a href="events.html">Events</a></li><li><a href="learn.html#quiz">Take the quiz</a></li></ul></div><div class="fc"><p class="fh">Take part</p><ul><li><a href="volunteer.html">Volunteer</a></li><li><a href="partners.html#room">Offer a room</a></li><li><a href="consulting.html">For groups</a></li><li><a href="donate.html">Give</a></li></ul></div><div class="fc"><p class="fh">About</p><ul><li><a href="about.html">About</a></li><li><a href="about.html#plain-facts">Press</a></li><li><a href="funders.html">For funders</a></li><li><a href="tech-confessional.html">Tech Confessional</a></li></ul></div><div class="fc"><p class="fh">Fine print</p><ul><li><a href="privacy.html">Privacy</a></li><li><a href="conduct.html">Conduct</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="text.html">Text version</a></li></ul></div></div>
+<p class="legal">Zen Privacy Collective works through Inquiring Systems, Inc. (ISI), a 501(c)(3) public charity (EIN 94-2524840). Gifts go to ISI. Questions about the organization: <a href="https://limicelia.org">limicelia.org</a>. <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a></p>
 </div></footer>
+<script src="pager.js" defer></script>
 </body>
 </html>

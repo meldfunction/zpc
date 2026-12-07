@@ -227,3 +227,7 @@ tar czf zpc-site-backup-$(date +%Y%m%d).tar.gz /var/www/zpc-site
 ## Questions?
 
 Contact: hello@zenprivacycollective.org
+
+## Which Cloudflare account (booking service)
+
+Your shell may set `CLOUDFLARE_ACCOUNT_ID` for other projects. The booking service lives in a different account, so `npm run deploy` and `npm run migrate:remote` (in `registration/`) read `ZPC_CLOUDFLARE_ACCOUNT_ID` from your shell and use it for that command only. Put it in your shell profile once: `export ZPC_CLOUDFLARE_ACCOUNT_ID="<the account id shown by npx wrangler whoami>"`. Do not commit the id.

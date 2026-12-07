@@ -34,8 +34,8 @@ h(`<p class="eyebrow">Text version · no JavaScript needed</p>
 <p class="lede">Pay-what-you-can privacy and security education for families, co-ops, organizers, and anyone being targeted. This page has the site's core content without the app: the classes, headlines, and our guides. <a href="./">The full site</a> has the quiz, search, and interactive guides.</p>
 <nav class="box" aria-label="On this page"><strong>On this page:</strong> <a href="#workshops">Workshops</a> · <a href="#book">How to ask for a seat</a> · <a href="#news">Headlines</a> · <a href="#fails">Common fails</a> · <a href="#tools">Tools</a> · <a href="#commons">Gear</a> · <a href="#library">Library</a></nav>`);
 
-h(`<h2 id="workshops">Five Fridays, starting February 2027</h2>
-<p>Friday evenings in Richmond, Virginia, at Afterglow Coffee Cooperative and online. Pay what you can; no one turned away. ASL interpretation on request. We set the dates and the room once enough neighbors ask. <a href="ask.html">Ask for a seat</a>.</p>`);
+h(`<h2 id="workshops">Five nights, once a city opens</h2>
+<p>In the city that opens, and online. Pay what you can; no one turned away. ASL interpretation on request. We set the dates and the room once a city opens, by vote and funding. <a href="ask.html">Ask for a seat</a>.</p>`);
 for (const w of ws) {
   h(`<h3>Night ${w.n}: ${esc(w.title)}${w.tag ? " (" + esc(w.tag) + ")" : ""}</h3>
 <p>${esc(w.blurb)}</p>
@@ -67,7 +67,7 @@ for (const g of D.commons || []) {
   h(`<h3>${esc(g.title)}</h3>${g.note ? `<p class="small">${esc(g.note)}</p>` : ""}<ul>${g.items.map(t => `<li>${ext(t[3], t[0])}: ${esc(t[2])} <span class="small">(${esc(tags(t[1]))})</span></li>`).join("\n")}</ul>`);
 }
 
-h(`<h2 id="library">Library: words that keep you safe</h2><dl>`);
+h(`<h2 id="library">Library: words worth knowing</h2><dl>`);
 for (const e of [...(D.library || [])].sort((a, b) => a.t.localeCompare(b.t))) {
   h(`<dt><strong>${esc(e.t)}</strong>${e.stands ? " (" + esc(e.stands) + ")" : ""}</dt><dd>${esc(e.def)}${e.why ? " <em>Why it matters:</em> " + esc(e.why) : ""}${e.tryit ? " <em>Try it:</em> " + esc(e.tryit) : ""}</dd>`);
 }
