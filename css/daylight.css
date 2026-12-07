@@ -351,3 +351,29 @@ main.paged{max-width:74rem}
 .sticker{background:var(--rose);color:var(--on-rose);border-color:var(--fixed-ink)}
 .next.cta{background:var(--rose);color:var(--on-rose)}
 .next.cta h2{color:var(--on-rose)}
+
+/* ---- Color on cards (6 Dec 2026): every card in a row carries one palette color, so pages stop reading as one muted block ---- */
+:root{--c-lamp:#F6BC3B;--c-rose:#F28CA8;--c-sky:#8FC3E0;--c-leaf:#A4BB92;--c-violet:#B9A2FF}
+.cards .card{border-top:14px solid var(--c-lamp)}
+.cards .card:nth-child(6n+2){border-top-color:var(--c-rose)}
+.cards .card:nth-child(6n+3){border-top-color:var(--c-sky)}
+.cards .card:nth-child(6n+4){border-top-color:var(--c-leaf)}
+.cards .card:nth-child(6n+5){border-top-color:var(--c-violet)}
+.cards .card:nth-child(6n+6){border-top-color:var(--c-lamp)}
+.cards .card h3{display:inline-block;margin-top:.1rem;padding:2px 10px;border-radius:6px;background:var(--c-lamp);color:var(--fixed-ink)}
+.cards .card:nth-child(6n+2) h3{background:var(--c-rose)}
+.cards .card:nth-child(6n+3) h3{background:var(--c-sky)}
+.cards .card:nth-child(6n+4) h3{background:var(--c-leaf)}
+.cards .card:nth-child(6n+5) h3{background:var(--c-violet)}
+.cards .card h3 a{color:var(--fixed-ink)}
+
+/* Principles: full-colour cards, big titles, Think and Act as labels */
+.principles .card{background:var(--pc,var(--c-lamp));color:var(--fixed-ink);border:4px solid var(--fixed-ink);border-radius:12px;box-shadow:7px 7px 0 var(--edge);padding:18px 20px 22px}
+.principles .card:nth-child(6n+2){--pc:var(--c-rose)}
+.principles .card:nth-child(6n+3){--pc:var(--c-sky)}
+.principles .card:nth-child(6n+4){--pc:var(--c-leaf)}
+.principles .card:nth-child(6n+5){--pc:var(--c-violet)}
+.principles .card:nth-child(6n+6){--pc:var(--c-lamp)}
+.principles .card h3{background:none;padding:0;margin:0 0 .7rem;font-size:30px;line-height:1.05;letter-spacing:-.02em;color:var(--fixed-ink)}
+.principles .card p{font-size:18px;line-height:1.45;color:var(--fixed-ink)}
+.principles .card p strong:first-child{display:inline-block;background:var(--fixed-ink);color:var(--fixed-paper);border-radius:5px;padding:0 8px;margin-right:6px;font-size:15px}
