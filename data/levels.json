@@ -33,9 +33,9 @@
     "s5-org":             { "level": "intermediate", "kind": "path", "path": "groups", "order": 4 },
     "a-governance":       { "level": "advanced",     "kind": "path", "path": "groups", "order": 5 },
     "a-ai-literacy":      { "level": "beginner",     "kind": "path", "path": "ai", "order": 1 },
-    "s3-local-ai":        { "level": "intermediate", "kind": "path", "path": "ai", "order": 2 },
-    "a-local-ai-afternoon": { "level": "intermediate", "kind": "path", "path": "ai", "order": 3 },
-    "a-ai-agents":        { "level": "advanced",     "kind": "path", "path": "ai", "order": 4 },
+    "s3-local-ai":        { "level": "intermediate", "kind": "path", "path": "ai", "order": 4 },
+    "a-local-ai-afternoon": { "level": "intermediate", "kind": "path", "path": "ai", "order": 5 },
+    "a-ai-agents":        { "level": "advanced",     "kind": "path", "path": "ai", "order": 6 },
     "lab-tails":          { "level": "advanced",     "kind": "path", "path": "higher-risk", "order": 3 },
     "lab-graphene":       { "level": "advanced",     "kind": "one-off" },
     "a-journalists":      { "level": "advanced",     "kind": "one-off" },
@@ -44,6 +44,10 @@
     "t-core":             { "level": "advanced",     "kind": "path", "path": "trainers", "order": 1 },
     "t-practicum":        { "level": "advanced",     "kind": "path", "path": "trainers", "order": 2 },
     "t-specialist":       { "level": "advanced",     "kind": "path", "path": "trainers", "order": 3 },
-    "t-refresh":          { "level": "advanced",     "kind": "standalone" }
+    "t-refresh":          { "level": "advanced",     "kind": "standalone" },
+    "a-cloned-voice": {"level": "beginner", "kind": "path", "path": "ai", "order": 2},
+    "a-break-chatbot": {"level": "intermediate", "kind": "path", "path": "ai", "order": 3},
+    "a-kids-chatbots": {"level": "beginner", "kind": "path", "path": "family", "order": 5},
+    "a-ai-tool-check": {"level": "intermediate", "kind": "path", "path": "groups", "order": 6}
   }
 }

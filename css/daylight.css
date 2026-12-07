@@ -5,13 +5,13 @@
 :root{
   --paper:#F5F8F7; --surface:#FFFFFF; --ink:#1F2A33; --muted:#4A5963;
   --sky:#D6EAF4; --skydeep:#245D7C; --lamp:#F6BC3B; --on-lamp:#1F2A33;
-  --moss:#4F6642; --linen:#EFE9DC; --line:#C9D5DB; --focus:#1D4ED8;
+  --moss:#4F6642; --uv:#6B3FD4; --on-uv:#FFFFFF; --linen:#EFE9DC; --line:#C9D5DB; --focus:#1D4ED8;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
   --paper:#121C24; --surface:#19252F; --ink:#EAF0F2; --muted:#B5C3CB;
-  --sky:#1B3444; --skydeep:#8FC3E0; --moss:#A4BB92; --linen:#222B2A; --line:#2E4150; --focus:#7AA7FF;
+  --sky:#1B3444; --skydeep:#8FC3E0; --uv:#B9A2FF; --on-uv:#1F2A33; --moss:#A4BB92; --linen:#222B2A; --line:#2E4150; --focus:#7AA7FF;
 }}
 
 body{font-family:var(--sans);font-size:19px;line-height:1.65;background:var(--paper);color:var(--ink)}
@@ -334,3 +334,11 @@ main.paged{max-width:74rem}
   .pager.all .pbar{display:none}
   .pnav{margin-bottom:5.5rem}
 }
+
+/* ---- Ultraviolet (6 Dec 2026): the AI accent. Use it for the AI path and AI pages only. ---- */
+.btn.uv{background:var(--uv);color:var(--on-uv);border-color:var(--edge)}
+.course[data-path="ai"]{border-left:12px solid var(--uv);box-shadow:5px 5px 0 var(--uv)}
+.course[data-path="ai"] .chip:first-child{background:var(--uv);color:var(--on-uv);border-color:var(--edge)}
+#ai{border-top-color:var(--uv)}
+.aiclasses{padding-left:1.4rem}
+.aiclasses li{margin:.35rem 0}

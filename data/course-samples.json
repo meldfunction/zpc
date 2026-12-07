@@ -28,7 +28,11 @@
     "a-ai-agents": ["Real cases of assistants tricked by an email or web page, and the limits that stop them.", "Permission limits for any AI tool you use."],
     "a-local-ai-afternoon": ["Run a current open model on your own machine, and decide what your group should never paste into a cloud chatbot.", "A working local model and a group rule."],
     "a-cloak": ["Lock down your accounts and make your face and voice harder to scrape, clone or misuse.", "Locked accounts and fewer public photos and clips."],
-    "a-ai-literacy": ["What chatbots and deepfakes can and can't do, and what you share when you use them.", "Simple rules for what to share with AI tools."]
+    "a-ai-literacy": ["What chatbots and deepfakes can and can't do, and what you share when you use them.", "Simple rules for what to share with AI tools."],
+    "a-cloned-voice": ["How voices and faces get copied, what the scams sound like, and the plan that beats them: a code word your people agree on ahead of time.", "A family or group code word, and a script for what to do when a call feels wrong."],
+    "a-break-chatbot": ["Try to trick a practice chatbot, together, and see why it works. The same moves red teams use at security conferences, in a room built for beginners.", "A feel for how AI tools get fooled, and what that means for what you trust them with."],
+    "a-kids-chatbots": ["What chatbots and AI companions do with what young people tell them, and how to set house rules together without spying.", "A short family agreement about AI tools that everyone had a say in."],
+    "a-ai-tool-check": ["A short, repeatable check for any AI tool a group is thinking of using: where the data goes, who can see it, what it can do on its own, and how to say no.", "A one-page check your group can run on any tool, and a first answer on one you use now."]
   },
   "cities": {
     "richmond": ["phone-clinic", "password-party", "s1-hygiene", "a-scam-parents", "a-group-chats", "a-ai-literacy"],

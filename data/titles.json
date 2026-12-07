@@ -36,7 +36,11 @@
     "t-core": "Learn to teach this: two days",
     "t-practicum": "Teach beside us: practice sessions",
     "t-specialist": "Teach the hard topics",
-    "t-refresh": "Teachers' refresh day"
+    "t-refresh": "Teachers' refresh day",
+    "a-cloned-voice": "Fake voices and faces: spot them, plan for them",
+    "a-break-chatbot": "Break a chatbot (safely)",
+    "a-kids-chatbots": "Kids, teens and chatbots",
+    "a-ai-tool-check": "Is this AI tool right for our group?"
   },
   "rounds": [
     "Round 1: wrote outcome-led names for all 37, shorter than the catalog titles.",

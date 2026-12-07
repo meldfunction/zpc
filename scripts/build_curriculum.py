@@ -34,7 +34,8 @@ def card(i,pname=''):
     if x.get('note'): more.append(f'<p class="small">{e(x["note"])}</p>')
     more.append(f'<p class="small">Full title: {e(c["title"])}. {who}. Pay what you can: suggested ${t["suggested"]}, from ${t["minimum"]}.</p>')
     hay=' '.join([name,c['title'],d[0],d[1],level,pname,x.get('tags',''),kind]+bring).lower()
-    return (f'<li class="course" data-id="{i}" data-name="{e(name)}" data-search="{e(hay)}"><div class="ch"><h3>{e(name)}</h3><p class="chips">{chips}</p>'
+    pid=v.get('path','')
+    return (f'<li class="course" id="{i}" data-path="{pid}" data-id="{i}" data-name="{e(name)}" data-search="{e(hay)}"><div class="ch"><h3>{e(name)}</h3><p class="chips">{chips}</p>'
             f'<button type="button" class="party-add" aria-pressed="false">Add to learning party</button></div>'
             f'<div class="cb"><p>{e(d[0])}</p><p class="leave"><strong>You leave with:</strong> {e(d[1])}</p>{skiptag}'
             f'<details class="more"><summary>What to bring, and who can skip it</summary><div class="more-body">{"".join(more)}</div></details></div></li>')
@@ -45,7 +46,7 @@ for pid,pname in paths.items():
         sections.append((pid,pname,[i for _,i in steps])); used|={i for _,i in steps}
 rest=[i for i in courses if i not in used]
 sections.append(('single','Stand-alone sessions',rest))
-intro={'foundations':'Start here. Each step builds on the one before, and you can come to just one.','family':'For the people you live with: parents, teens, kids and gifts.','groups':'For organizers, co-ops and teams who share tools and information.','ai':'What chatbots, deepfakes and AI tools do with what you give them.','higher-risk':'For people whose work or situation puts them at more risk. These move faster and often have a guest expert.','single':'Useful on their own, with no prerequisite. Come once, or try several.'}
+intro={'foundations':'Start here. Each step builds on the one before, and you can come to just one.','family':'For the people you live with: parents, teens, kids and gifts.','groups':'For organizers, co-ops and teams who share tools and information.','ai':'What chatbots, deepfakes and AI tools do with what you give them. <a href="ai.html">What we think about AI</a>.','higher-risk':'For people whose work or situation puts them at more risk. These move faster and often have a guest expert.','single':'Useful on their own, with no prerequisite. Come once, or try several.'}
 jump=''.join(f'<a class="btn alt" href="#{p}">{e(n)}</a>' for p,n,_ in sections)
 body=''.join(f'<h2 id="{p}">{e(n)}</h2><p>{intro.get(p,"")}</p><ol class="courses">'+''.join(card(i,n) for i in ids)+'</ol>' for p,n,ids in sections if ids)
 a=open('about.html').read(); head=a[:a.index('<main')]; foot=a[a.index('</main>'):]

@@ -69,6 +69,10 @@
     { "id": "t-core", "title": "Train the trainer: core (2 days)", "layer": 4, "hrs": 16, "cap": 8, "fac": 2, "access": true, "stipend": 300, "perAttendee": 40, "dev": 80, "isNew": true },
     { "id": "t-practicum", "title": "Train the trainer: co-facilitation practicum", "layer": 4, "hrs": 6, "cap": 4, "fac": 1, "stipend": 150, "dev": 20, "isNew": true },
     { "id": "t-specialist", "title": "Train the trainer: specialist track (journalists, legal)", "layer": 4, "hrs": 8, "cap": 6, "fac": 1, "expert": 2, "stipend": 200, "dev": 40, "isNew": true },
-    { "id": "t-refresh", "title": "Train the trainer: yearly curriculum refresh day", "layer": 4, "hrs": 4, "cap": 12, "fac": 1, "stipend": 75, "dev": 16, "isNew": true }
+    { "id": "t-refresh", "title": "Train the trainer: yearly curriculum refresh day", "layer": 4, "hrs": 4, "cap": 12, "fac": 1, "stipend": 75, "dev": 16, "isNew": true },
+    {"id": "a-cloned-voice", "title": "Cloned voices and deepfakes: spot them, and plan for them", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 30, "isNew": true},
+    {"id": "a-break-chatbot", "title": "Break a chatbot (safely): how prompt tricks work", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 30, "isNew": true},
+    {"id": "a-kids-chatbots", "title": "Kids, teens and chatbots: what to know and what to agree on", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 30, "isNew": true},
+    {"id": "a-ai-tool-check", "title": "Is this AI tool right for our group? A simple check", "layer": 3, "hrs": 1.5, "cap": 20, "fac": 2, "access": true, "dev": 30, "isNew": true}
   ]
 }

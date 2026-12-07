@@ -428,6 +428,10 @@
    ],
    "tags": "ai chatbot deepfake literacy share data",
    "note": ""
+  },
+    "a-cloned-voice": {"hardware": ["Your phone"], "software": [], "accounts": [], "skip_if": ["You and the people close to you already have a code word for emergency calls"], "tags": "deepfake voice clone scam code word family", "note": ""},
+    "a-break-chatbot": {"hardware": ["A laptop or phone"], "software": [], "accounts": ["No account needed. We provide a practice chatbot"], "skip_if": ["You already test AI tools for tricks, or work in AI security"], "tags": "prompt injection red team jailbreak chatbot hack", "note": "We use a practice tool, never a real person's data or a live service."},
+    "a-kids-chatbots": {"hardware": ["Your phone, and a child's device if they want to bring it"], "software": [], "accounts": [], "skip_if": ["You do not live or work with anyone under 18"], "tags": "kids teens children chatbot ai companion parents family", "note": ""},
+    "a-ai-tool-check": {"hardware": ["A laptop, or paper"], "software": ["Access to one AI tool your group uses or is considering"], "accounts": [], "skip_if": ["Your group already runs a written check before adopting any new tool, AI or not"], "tags": "ai tools work group policy vendor check governance", "note": ""}
   }
- }
 }
