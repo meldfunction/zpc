@@ -110,8 +110,9 @@ body=f'''<main id="content" data-pager="off" class="home2">
 <section id="ask" class="next cta"><h2>Join in</h2>
 <p>You do not need to know anything technical. Pick one way in.</p>
 <div class="actions"><a class="btn" href="your-city.html">Vote for a city</a><a class="btn alt" href="donate.html">Fund a city</a><a class="btn alt" href="partners.html#room">Offer a room</a></div>
+<p class="small">Votes decide where we open first, and gifts help decide when.</p>
 <p class="small"><b>When you vote:</b> we save your name and how to reach you, count your vote for your city, and write when it moves. Nothing is charged. We keep little of yours.</p>
-<p class="small">Run a library, co-op or community space? <a href="partners.html">See what we ask of a room, and what we bring</a>. A night in a city costs about $1,560, and gifts cover what seats do not. Gifts go through ISI. <a href="funders.html">See how gifts are used</a>.</p></section>
+<p class="small">Run a library, co-op or community space? <a href="partners.html">See what we ask of a room, and what we bring</a>. Run a company or tool? <a href="partners.html#tech">Partner with us</a>. A night in a city costs about $1,560, and gifts cover what seats do not. Gifts go through ISI. <a href="funders.html">See how gifts are used</a>.</p></section>
 
 <section id="more"><h2>Learn more</h2>
 <div class="tiles">
