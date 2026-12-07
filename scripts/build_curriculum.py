@@ -59,7 +59,7 @@ head=re.sub(r'<meta name="description" content="[^"]*">','<meta name="descriptio
 head=re.sub(r'<link rel="canonical" href="[^"]*">','<link rel="canonical" href="https://zenprivacycollective.org/curriculum">',head)
 n=len(courses)
 book=gb.get('partyBookingUrl','').strip()
-book_html=(f'<p class="book"><a class="btn" href="{e(book)}" rel="noopener noreferrer">Book a learning party</a> Pay what you can. Booking opens on Givebutter, where payment is handled for ISI. Tell us your classes in the email below so we can plan them with you.</p>' if book else '')
+book_html=(f'<p class="book"><a class="btn" href="{e(book)}" rel="noopener noreferrer">Support a learning party</a> Pay what you can. Our Givebutter page handles the gift for ISI; it is not a booking calendar yet. Tell us your classes in the email below so we can plan them with you.</p>' if book else '')
 send_cls=' alt' if book else ''
 ext_html=''.join(f'<li class="res" data-search="{e((r["name"]+" "+r["what"]+" "+r["tags"]).lower())}"><a href="{e(r["url"])}" rel="noopener"><strong>{e(r["name"])}</strong></a> <span class="chip">{e(r["kind"].capitalize())}</span><br>{e(r["what"])}</li>' for r in ext)
 main=f'''<main id="content" data-pager="off" data-view="list">
