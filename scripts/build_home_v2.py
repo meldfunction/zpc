@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Build home-v2.html (unlisted, noindex): the nine-beat Home with side rails on desktop.
-Shell (header/footer) is taken from index.html; copy is Home's own. Run before postprocess/launch."""
+"""Build index.html (the Home): the nine-beat Home with side rails on desktop.
+Shell (header/footer) is taken from archive/home-v1.html; copy is Home's own. Run before postprocess/launch."""
 import json,re,datetime,html
-src=open('index.html').read()
+src=open('archive/home-v1.html').read()
+src=src.replace('<meta name="robots" content="noindex, nofollow">\n','',1)
 head=src[:src.index('<main')]
 foot=src[src.index('</main>')+len('</main>'):]
-head=re.sub(r'<title>.*?</title>','<title>Privacy, practiced together · Zen Privacy Collective</title>',head,count=1,flags=re.S)
-if 'name="robots"' not in head: head=head.replace('<head>','<head>\n<meta name="robots" content="noindex, nofollow">',1)
+foot=re.sub(r'<script>\s*/\* City check.*?</script>','',foot,count=1,flags=re.S)
+head=re.sub(r'<title>.*?</title>','<title>Zen Privacy Collective: privacy, practiced together</title>',head,count=1,flags=re.S)
+head=head.replace('everyday privacy through practice, philosophy and projects','privacy, practiced together')
 if 'css/home2.css' not in head: head=head.replace('</head>','<link rel="stylesheet" href="css/home2.css">\n</head>',1)
 # keep the near-me and add-city dialog scripts/markup from Home
 m=src[src.index('<main'):src.index('</main>')]
 dlg=re.search(r'<dialog id="addcity".*?</dialog>',m,re.S)
-dlg=dlg.group(0) if dlg else ''
+dlg=''  # near-me check and add-city dialog dropped with the city pages
 mapsvg=re.search(r'<figure class="map">.*?</figure>',m,re.S).group(0)
 d=json.load(open('data/events.json'))
 today=datetime.date.today().isoformat()
@@ -98,7 +100,7 @@ body=f'''<main id="content" data-pager="off" class="home2">
 <p><a href="principles.html">Read the six principles</a>.</p></section>
 
 <section id="where"><h2>Where it goes</h2>
-<p>A city of neighbors who look after each other's privacy, across languages and neighborhoods. Eight cities by 2030, each run by its own neighbors. Every pin is a city collecting votes.</p>
+<p>A city of neighbors who look after each other's privacy, across languages and neighborhoods. Each city is run by its own neighbors. Every pin is a city collecting votes.</p>
 <iframe class="homemap" src="map.html?embed=1" title="Map of the cities collecting votes and groups already working on privacy" loading="lazy"></iframe>
 <p class="small"><a href="map.html">Open the full map</a>: search groups near you.</p>
 <ol class="timeline">
@@ -137,5 +139,5 @@ body=f'''<main id="content" data-pager="off" class="home2">
 SPY=r'''<script>(function(){var L=[].slice.call(document.querySelectorAll('.h2rail a'));if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){L.forEach(function(a){a.removeAttribute('aria-current')});var a=document.querySelector('.h2rail a[href="#'+e.target.id+'"]');if(a)a.setAttribute('aria-current','location')}})},{rootMargin:'-20% 0px -70% 0px'});L.forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(t)io.observe(t)})})()</script>
 '''
 body=body.replace('</main>',SPY+'</main>')
-open('home-v2.html','w').write(head+body+foot)
-print('home-v2.html written; events:',len(ev))
+open('index.html','w').write(head+body+foot)
+print('index.html written; events:',len(ev))
