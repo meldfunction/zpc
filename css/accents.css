@@ -6,7 +6,7 @@
 header.pz{background-image:var(--stripe);background-repeat:no-repeat;background-size:100% 8px;background-position:left bottom}
 footer.pz{background-image:var(--stripe);background-repeat:no-repeat;background-size:100% 8px;background-position:left top}
 /* headings get a rotating highlighter bar */
-main h2{width:fit-content;max-width:100%;--hc:var(--a1);background-image:linear-gradient(transparent 62%,var(--hc) 62%,var(--hc) 92%,transparent 92%);background-repeat:no-repeat}
+main h2{width:fit-content;max-width:100%;--hc:var(--a1);background-image:linear-gradient(transparent 80%,var(--hc) 80%,var(--hc) 96%,transparent 96%);background-repeat:no-repeat}
 main h2:nth-of-type(5n+2){--hc:var(--a2)}main h2:nth-of-type(5n+3){--hc:var(--a3)}
 main h2:nth-of-type(5n+4){--hc:var(--a4)}main h2:nth-of-type(5n+5){--hc:var(--a5)}
 /* markers, links, tables, form groups, fact cards, secondary buttons */
