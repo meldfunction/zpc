@@ -483,7 +483,6 @@ main .course{grid-template-columns:minmax(0,1fr)}
 .slice-nav .btn:disabled{opacity:.4;cursor:default}
 @media (max-width:40rem){.slice-tabs .btn span{display:none}.slice-tabs .btn{min-height:56px}.slice-tabs .btn b{font-size:16px}}
 td strong,th strong{white-space:nowrap}
-table td:first-child,table th:first-child{white-space:nowrap}
 
 main[data-view="scroll"] .slice>h2{display:inline-block;margin-top:2.2rem;padding:6px 14px;border-radius:8px;border:3px solid var(--fixed-ink);background:var(--c-lamp);color:var(--fixed-ink);box-shadow:4px 4px 0 var(--edge);line-height:1.2}
 main[data-view="scroll"] .slice>h2:nth-of-type(5n+2){background:var(--c-rose)}main[data-view="scroll"] .slice>h2:nth-of-type(5n+3){background:var(--c-sky)}
