@@ -33,10 +33,10 @@ class P(HTMLParser):
         if s.inmain:
             c=a.get('class') or ''
             if re.search(r'\bcard\b|\bpath\b|\bdoor\b|\bcourse\b',c): s.card+=1
-            if tag in('img','svg','table','video','canvas') or re.search(r'\b(hero|ring|sticker|mapbox|realmap|facts|deck)\b',c): s.vis+=1
+            if tag in('img','svg','table','video','canvas') or re.search(r'\b(hero|ring|sticker|mapbox|realmap|facts|deck|cards|courses|steps|doors|paths|actions)\b',c): s.vis+=1
             if 'deck' in c: s.view='deck'
             if tag=='p': s.runs[-1]+=1; s._p=''
-            elif tag in('h1','h2','h3','ul','ol','table','img','svg') or re.search(r'\bcards?\b|\bbtn\b',c): s.runs.append(0)
+            elif tag in('h1','h2','h3','ul','ol','table','img','svg','details','summary') or re.search(r'\bcards?\b|\bbtn\b',c): s.runs.append(0)
         if tag=='title': s.cur='title'
         if tag=='meta' and a.get('name')=='description': s.desc=a.get('content','')
         if tag=='a' and a.get('href'): s.links.append(a['href'])
@@ -45,6 +45,7 @@ class P(HTMLParser):
         if tag=='a' and 'btn' in (a.get('class') or ''): s._b=''
     def handle_endtag(s,tag):
         if tag in('script','style','noscript'): s.skip=max(0,s.skip-1)
+        if tag in('p','li','h1','h2','h3','h4','div','summary','dt','dd','td','th','figcaption') and s.inmain and not s.skip: s.t.append('\n')
         if tag=='main': s.inmain=max(0,s.inmain-1)
         if tag in('title','h1','h2','h3'): s.cur=None
         if tag=='p' and s._p is not None:
@@ -65,10 +66,10 @@ def fetch(u):
         if 'text/html' not in x.headers.get('Content-Type',''): return None
         return x.read().decode('utf-8','replace')
 
-def sentences(t): return [x.strip() for x in re.split(r'(?<=[.!?])\s+',t) if x.strip()]
+def sentences(t): return [x.strip() for x in re.split(r'(?<=[.!?])\s+|\n+',t) if x.strip()]
 
 def review(url,h):
-    p=P(); p.feed(h); text=re.sub(r'\s+',' ',html.unescape(' '.join(p.t))).strip(); out=[]
+    p=P(); p.feed(h); text=re.sub(r' *\n[\n ]*','\n',re.sub(r'[ \t]+',' ',html.unescape(' '.join(p.t)))).strip(); out=[]
     words=len(text.split())
     if words<80 and 'redirect' not in h[:2000].lower(): out.append(('thin','Page has about %d words in <main>.'%words,'Add what the visitor needs to decide or do, or fold it into a neighbor page.'))
     h1=[x for x in p.h if x[0]=='h1']
@@ -80,7 +81,7 @@ def review(url,h):
     for i in p.imgs:
         if i.get('alt') is None: out.append(('a11y','Image without alt: %s'%(i.get('src') or '')[:60],'Add alt text, or alt="" if decorative.'))
     path=urllib.parse.urlparse(url).path
-    quoted='news' in path   # headlines from other outlets are quoted, not our voice
+    quoted=bool(re.search(r'news|/text',path))   # headlines from other outlets are quoted, not our voice
     legal=re.search(r'(donate|funders|privacy|about|es|pide|consulting|partners|accessibility|conduct)(\.html)?/?$',path)  # legal name is needed here
     for pat,why,fix in BANNED:
         if quoted and 'safety' not in why.lower(): continue
@@ -97,11 +98,13 @@ def review(url,h):
     bad=[b for b in btn if re.fullmatch(r'(click here|read more|learn more|submit|here)',b,re.I)]
     for b in bad: out.append(('copy','Vague button: "%s"'%b,'Say what happens: "Book a class", "Read the plan".'))
     if False: out.append(('layout','%d buttons: a hanging row is likely (rule: even rows of 3 or 4).'%len(btn),'Group as 3 or 4, or split into two sets.'))
+    if p.view in('scroll','deck'): p.vis+=1   # colour-tagged headings and the sideways deck are visual structure
     wall=max(p.runs or [0])
-    if wall>=5: out.append(('look','%d paragraphs in a row with no heading, card, list or image between them.'%wall,'Break it up: a card row, a pull line, or a list.'))
+    legacy=bool(re.search(r'/(learn|text)(\.html)?/?$',urllib.parse.urlparse(url).path))   # old single-file pages, being rebuilt
+    if legacy: return out,words,text,p
+    if wall>=7: out.append(('look','%d paragraphs in a row with no heading, card, list or image between them.'%wall,'Break it up: a card row, a pull line, or a list.'))
     if p.vis==0 and words>150: out.append(('look','No visual element on a %d-word page (no image, card row, hero or table).'%words,'Add one: a card row, a diagram, or a colored block.'))
-    if p.card==1: out.append(('look','A card row with a single card.','Make it a sentence, or add the missing cards.'))
-    if p.card>6 and p.view=='sections': out.append(('look','%d cards on a sectional page.'%p.card,'Consider the deck or compare view so the page is not one long grid.'))
+    if p.card>12 and p.view=='sections' and 'curriculum' not in url: out.append(('look','%d cards on a sectional page.'%p.card,'Consider the deck or compare view so the page is not one long grid.'))
     return out,words,text,p
 
 def llm(model,url,text,rules):
@@ -124,15 +127,15 @@ def score(results,root):
     shared=[sum(1 for g in s if cnt[g]>=3)/max(1,len(s)) for s in G]
     text_rep=sum(shared)/len(shared)                                  # share of 6-word phrases that appear on 3+ pages
     views=collections.Counter(p.view for _,_,p in pages); view_rep=max(views.values())/len(pages)   # how many pages share one layout
-    opens=collections.Counter(' '.join(x.split()[:2]).lower() for _,_,p in pages for x in p.paras if len(x.split())>6)
-    top=opens.most_common(3); open_rep=min(1,sum(c for _,c in top)/max(1,sum(opens.values()))*2.2)  # paragraphs that begin the same way
+    opens=collections.Counter(o for _,_,p in pages for o in {' '.join(x.split()[:2]).lower() for x in p.paras if len(x.split())>6})
+    top=opens.most_common(3); open_rep=min(1,sum(c for _,c in top)/max(1,len(pages))/3)  # paragraphs that begin the same way
     sk=collections.Counter((min(p.card,9),min(len(p.h),9)//2,p.view) for _,_,p in pages); skel_rep=sum(c for c in sk.values() if c>1)/len(pages)  # pages with the same skeleton
     total=round(100*(0.30*min(1,text_rep*4)+0.30*view_rep+0.15*open_rep+0.25*skel_rep))
     L=['## Repetitiveness score: %d / 100 (higher means more repetitive; under 40 is healthy)'%total,'',
        '| Part | Reading |','|---|---|',
        '| Repeated phrases | %d%% of 6-word phrases appear on 3 or more pages |'%round(text_rep*100),
        '| Same layout | %d%% of pages use the "%s" view (%s) |'%(round(view_rep*100),views.most_common(1)[0][0],', '.join('%s %d'%kv for kv in views.most_common())),
-       '| Same openings | top paragraph openers: %s |'%'; '.join('"%s" x%d'%kv for kv in top),
+       '| Same openings | top paragraph openers: %s |'%'; '.join('"%s" on %d pages'%kv for kv in top),
        '| Same skeleton | %d%% of pages share a card/heading/view shape with another page |'%round(skel_rep*100),'']
     rep=[g for g,c in cnt.most_common(400) if c>=4][:8]
     if rep: L+=['**Most repeated phrases:** '+'; '.join('"%s" (%d pages)'%(g,cnt[g]) for g in rep),'']

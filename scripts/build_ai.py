@@ -118,7 +118,7 @@ page('ai-data.html','AI and your data','How we think about what you give AI tool
 page('ai-safety.html','AI safety, the field','Where Zen Privacy Collective sits next to the research and policy field of AI safety, and where to learn more.','AI, area three','AI safety, the field: we are neighbors of it, not part of it.',
  'AI safety is a research and policy field with its own people, journals and arguments. We are a school for everyday privacy. This page says where we sit, and points you to the people who work there.',
  '''<h2 id="what">What the field is</h2>
-<p>People in the field work on questions such as how to test AI systems, how to find where they fail, how to make them behave as intended, and what the wider risks to society might be. They disagree about a lot, including how big the risks are. We do not settle those arguments.</p>
+<p>People in the field work on how to test AI systems and find where they fail. They work on making systems behave as intended, and on the wider risks to society. They disagree about a lot, including how big the risks are. We do not settle those arguments.</p>
 
 <h2 id="sit">Where we sit</h2>
 <ul>
