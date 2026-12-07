@@ -80,7 +80,7 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 <div class="card"><h3>Attention is scarce</h3><p>Technology multiplies. Our attention does not. We choose where it goes, on purpose.</p></div>
 <div class="card"><h3>We practice together</h3><p>Privacy is a team habit. We learn it beside neighbors, not alone with a settings menu.</p></div>
 </div>
-<p>We promise attention. We never promise safety.</p>
+<p>We promise attention. We never promise safety. <a href="/beta/about#principles">Our six principles</a> show how to think, and act, differently around technology.</p>
 
 <h2 id="problem">The problem</h2>
 <p>Your devices and accounts know more about you than you know about them. A whole economy runs on your data, and AI makes scams cheap and fast. The people with the least power get watched the most.</p>
@@ -153,13 +153,6 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 <h2>What a night costs</h2>
 <p>A class runs about 90 minutes. As an example, a night in Richmond costs about $1,560, and 20 seats at the suggested $20 bring in $400. Gifts cover the gap, and no one is turned away. <a href="/beta/funders">See how gifts are used</a>.</p>
 
-<div class="band">
-<h2 style="margin-top:0">Do you mind being watched?</h2>
-<p>Most of us give up some privacy for convenience without noticing. We are making short videos with neighbors who don't think of themselves as techy: what they hand over, what they get back, and whether they would change it.</p>
-<p><button class="btn" type="button" data-open="interview">Be interviewed</button></p>
-<div class="voices"><h3>In their words</h3><p>Nothing here yet, on purpose. A neighbor's words and face appear here only after they see the final cut and say yes in writing.</p></div>
-</div>
-
 <div class="band conf">
 <h2 style="margin-top:0">The Tech Confessional</h2>
 <p>An invitation, not a lecture. Come share what is alive for you with technology, through a story, in the company of other people. The calls are live, and nothing is recorded or kept.</p>
@@ -171,33 +164,6 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 
 <h2>For groups</h2>
 <p>Need help for your group or organization? <a href="/beta/consulting">See how we can work together</a>.</p>
-
-<dialog id="interview" aria-labelledby="iv-h">
-<form id="iv-form" method="dialog" data-interview>
-<h2 id="iv-h" style="margin-top:0">Be interviewed</h2>
-<p>Send us a video that answers a few questions. When we launch the class series, we will feature the videos you say yes to on this site.</p>
-<fieldset><legend>Pick any three questions. About a minute each. A phone is fine.</legend>
-<label><input type="checkbox" name="q" value="1"> What is one thing on your phone you wouldn't want a stranger to see?</label>
-<label><input type="checkbox" name="q" value="2"> What do you hand over without thinking because it's easy?</label>
-<label><input type="checkbox" name="q" value="3"> When did an app or a store know something about you that surprised you?</label>
-<label><input type="checkbox" name="q" value="4"> What do you wish someone had shown you?</label>
-<label><input type="checkbox" name="q" value="5"> Would you change anything now that you've thought about it?</label></fieldset>
-<label class="f" for="iv-name">First name or nickname (optional)</label><input type="text" id="iv-name" name="name" maxlength="80" autocomplete="off">
-<label class="f" for="iv-contact">How can we reach you?</label><input type="text" id="iv-contact" name="contact" maxlength="120" required autocomplete="off">
-<label class="f" for="iv-city">City (optional)</label><input type="text" id="iv-city" name="city" maxlength="80" autocomplete="off">
-<label class="f" for="iv-video">Your video (up to 100 MB)</label><input type="file" id="iv-video" name="video" accept="video/*,audio/*" required>
-<fieldset><legend>What we may show if you say yes later</legend>
-<label><input type="checkbox" name="show_face" value="yes"> My face (otherwise only my voice)</label>
-<label><input type="checkbox" name="show_name" value="yes"> My name</label>
-<label><input type="checkbox" name="show_city" value="yes"> My city</label></fieldset>
-<label><input type="checkbox" name="adult" value="yes" required> I am 18 or older.</label>
-<label><input type="checkbox" name="consent" value="yes" required> I understand nothing is published unless I see the final cut and say yes in writing. I can take it back at any time, and you will delete the video.</label>
-<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-<p><button class="btn" type="submit">Send my video</button> <button class="btn alt" type="button" data-close="interview">Not now</button></p>
-<div class="msg" role="status" hidden></div>
-<p class="small">Prefer email? Send a link to <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a>.</p>
-</form>
-</dialog>
 
 <dialog id="addcity" aria-labelledby="ac-h">
 <form id="ac-form" method="dialog" data-kind="city" novalidate>
