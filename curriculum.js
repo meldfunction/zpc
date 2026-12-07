@@ -5,20 +5,42 @@
   var q = document.getElementById("cq"), status = document.getElementById("cstatus");
   var cnone = document.getElementById("cnone"), enone = document.getElementById("enone");
   function groups() { return Array.prototype.slice.call(document.querySelectorAll("main h2[id]")).filter(function (h) { return h.nextElementSibling && h.nextElementSibling.nextElementSibling && h.nextElementSibling.nextElementSibling.classList.contains("courses"); }); }
+  var sel = { path: [], level: [], kind: [] };   // active filters; within one group a class matches any, across groups all
+  function passes(c) { return ["path", "level", "kind"].every(function (g) { return !sel[g].length || sel[g].indexOf(c.getAttribute("data-" + g)) > -1; }); }
   function filter() {
     var terms = (q.value || "").toLowerCase().split(/\s+/).filter(Boolean);
+    var filtering = sel.path.length + sel.level.length + sel.kind.length > 0;
     function ok(el) { var t = el.getAttribute("data-search"); return terms.every(function (w) { return t.indexOf(w) > -1; }); }
     var shown = 0, rshown = 0;
-    cards.forEach(function (c) { var on = ok(c); c.hidden = !on; if (on) shown++; });
+    cards.forEach(function (c) { var on = ok(c) && passes(c); c.hidden = !on; if (on) shown++; });
     res.forEach(function (r) { var on = ok(r); r.hidden = !on; if (on) rshown++; });
     groups().forEach(function (h) {
       var list = h.nextElementSibling.nextElementSibling, any = list.querySelector(".course:not([hidden])");
       h.hidden = h.nextElementSibling.hidden = list.hidden = !any;
     });
-    cnone.hidden = shown > 0 || !terms.length; enone.hidden = rshown > 0 || !terms.length;
-    status.textContent = terms.length ? shown + " of " + cards.length + " classes match, and " + rshown + " of " + res.length + " places to learn right now." : "";
+    cnone.hidden = shown > 0 || !(terms.length || filtering); enone.hidden = rshown > 0 || !terms.length;
+    status.textContent = filtering && !terms.length ? shown + " of " + cards.length + " classes match your filters." : terms.length ? shown + " of " + cards.length + " classes match, and " + rshown + " of " + res.length + " places to learn right now." : "";
   }
   q.addEventListener("input", filter);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-f]"), function (b) {
+    b.addEventListener("click", function () {
+      var g = b.getAttribute("data-f"), v = b.getAttribute("data-v"), i = sel[g].indexOf(v);
+      if (i > -1) sel[g].splice(i, 1); else sel[g].push(v);
+      b.setAttribute("aria-pressed", i > -1 ? "false" : "true"); filter();
+    });
+  });
+  document.getElementById("flt-clear").addEventListener("click", function () {
+    sel = { path: [], level: [], kind: [] }; q.value = "";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-f]"), function (b) { b.setAttribute("aria-pressed", "false"); });
+    filter();
+  });
+  // each class is a row that opens to show what it covers
+  function setOpen(c, on) { var t = c.querySelector(".c-toggle"), body = c.querySelector(".cb"); t.setAttribute("aria-expanded", on ? "true" : "false"); body.hidden = !on; c.classList.toggle("open", on); }
+  cards.forEach(function (c) { c.querySelector(".c-toggle").addEventListener("click", function () { setOpen(c, c.querySelector(".cb").hidden); }); });
+  document.getElementById("exp-all").addEventListener("click", function () { cards.forEach(function (c) { if (!c.hidden) setOpen(c, true); }); });
+  document.getElementById("col-all").addEventListener("click", function () { cards.forEach(function (c) { setOpen(c, false); }); });
+  function fromHash() { var id = location.hash.slice(1), c = id && document.querySelector('.course[data-id="' + id + '"]'); if (c) { c.hidden = false; setOpen(c, true); c.scrollIntoView(); } }
+  addEventListener("hashchange", fromHash); fromHash();
 
   var picked = []; // ids in the order chosen
   var list = document.getElementById("party-list"), empty = document.getElementById("party-empty");

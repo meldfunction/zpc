@@ -35,9 +35,9 @@ def card(i,pname=''):
     more.append(f'<p class="small">Full title: {e(c["title"])}. {who}. Pay what you can: suggested ${t["suggested"]}, from ${t["minimum"]}.</p>')
     hay=' '.join([name,c['title'],d[0],d[1],level,pname,x.get('tags',''),kind]+bring).lower()
     pid=v.get('path','')
-    return (f'<li class="course" id="{i}" data-path="{pid}" data-id="{i}" data-name="{e(name)}" data-search="{e(hay)}"><div class="ch"><h3>{e(name)}</h3><p class="chips">{chips}</p>'
+    return (f'<li class="course" id="{i}" data-path="{pid or 'single'}" data-level="{e(v.get('level') or '')}" data-kind="{kind.lower()}" data-id="{i}" data-name="{e(name)}" data-search="{e(hay)}"><div class="ch"><h3><button type="button" class="c-toggle" aria-expanded="false" aria-controls="cb-{i}">{e(name)}</button></h3><p class="chips">{chips}</p>'
             f'<button type="button" class="party-add" aria-pressed="false">Add to learning party</button></div>'
-            f'<div class="cb"><p>{e(d[0])}</p><p class="leave"><strong>You leave with:</strong> {e(d[1])}</p>{skiptag}'
+            f'<div class="cb" id="cb-{i}" hidden><p>{e(d[0])}</p><p class="leave"><strong>You leave with:</strong> {e(d[1])}</p>{skiptag}'
             f'<details class="more"><summary>What to bring, and who can skip it</summary><div class="more-body">{"".join(more)}</div></details></div></li>')
 paths=lv['paths']; sections=[]; used=set()
 for pid,pname in paths.items():
@@ -47,7 +47,7 @@ for pid,pname in paths.items():
 rest=[i for i in courses if i not in used]
 sections.append(('single','Stand-alone sessions',rest))
 intro={'foundations':'Start here. Each step builds on the one before, and you can come to just one.','family':'For the people you live with: parents, teens, kids and gifts.','groups':'For organizers, co-ops and teams who share tools and information.','ai':'What chatbots, deepfakes and AI tools do with what you give them. <a href="ai.html">What we think about AI</a>.','higher-risk':'For people whose work or situation puts them at more risk. These move faster and often have a guest expert.','single':'Useful on their own, with no prerequisite. Come once, or try several.'}
-jump=''.join(f'<a class="btn alt" href="#{p}">{e(n)}</a>' for p,n,_ in sections)
+pathbtns=''.join(f'<button type="button" class="btn alt" data-f="path" data-v="{p}" aria-pressed="false">{e(n)}</button>' for p,n,_ in sections)
 body=''.join(f'<h2 id="{p}">{e(n)}</h2><p>{intro.get(p,"")}</p><ol class="courses">'+''.join(card(i,n) for i in ids)+'</ol>' for p,n,ids in sections if ids)
 a=open('about.html').read(); head=a[:a.index('<main')]; foot=a[a.index('</main>'):]
 head=re.sub(r'<title>.*?</title>','<title>Curriculum: Zen Privacy Collective</title>',head,count=1,flags=re.S)
@@ -58,7 +58,7 @@ book=gb.get('partyBookingUrl','').strip()
 book_html=(f'<p class="book"><a class="btn" href="{e(book)}" rel="noopener noreferrer">Book a learning party</a> Pay what you can. Booking opens on Givebutter, where payment is handled for ISI. Tell us your classes in the email below so we can plan them with you.</p>' if book else '')
 send_cls=' alt' if book else ''
 ext_html=''.join(f'<li class="res" data-search="{e((r["name"]+" "+r["what"]+" "+r["tags"]).lower())}"><a href="{e(r["url"])}" rel="noopener"><strong>{e(r["name"])}</strong></a> <span class="chip">{e(r["kind"].capitalize())}</span><br>{e(r["what"])}</li>' for r in ext)
-main=f'''<main id="content">
+main=f'''<main id="content" data-pager="off" data-view="list">
 <p class="eyebrow">Curriculum</p>
 <h1>What we teach</h1>
 <p class="lede">{n} classes, grouped by what you want to do. Start with one that fits what has been bothering you. Every class is pay what you can, and no one is turned away.</p>
@@ -68,7 +68,16 @@ main=f'''<main id="content">
 <input type="search" id="cq" placeholder="Try passkeys, scams, Signal, kids, AI" autocomplete="off" maxlength="60">
 <p id="cstatus" class="small" role="status" aria-live="polite"></p>
 </section>
-<div class="actions jump">{jump}</div>
+<section class="filters" aria-label="Filter the classes">
+<p class="f">What it is about</p>
+<div class="flt flt3">{pathbtns}</div>
+<p class="f">How much you know already</p>
+<div class="flt flt4"><button type="button" class="btn alt" data-f="level" data-v="beginner" aria-pressed="false">Beginner</button><button type="button" class="btn alt" data-f="level" data-v="intermediate" aria-pressed="false">Intermediate</button><button type="button" class="btn alt" data-f="level" data-v="advanced" aria-pressed="false">Advanced</button><button type="button" class="btn" id="flt-clear">Clear filters</button></div>
+<p class="f">How it runs, and the list</p>
+<div class="flt flt4"><button type="button" class="btn alt" data-f="kind" data-v="drop-in" aria-pressed="false">Drop-in</button><button type="button" class="btn alt" data-f="kind" data-v="course" aria-pressed="false">Course</button><button type="button" class="btn alt" id="exp-all">Open every class</button><button type="button" class="btn alt" id="col-all">Close every class</button></div>
+</section>
+<p class="small">Planning for a group? Press "Add to learning party" on any class, then <a href="#party">plan your party</a>.</p>
+{body}
 <section class="party" id="party" aria-labelledby="party-h">
 <h2 id="party-h">Plan a learning party</h2>
 <p>A learning party is a class, or a short series, picked for your group: a family, a co-op, a team, a congregation, a classroom. Choose your own classes below, or start from a ready-made path.</p>
@@ -78,7 +87,6 @@ main=f'''<main id="content">
 {book_html}<p><a class="btn{send_cls}" id="party-send" href="mailto:hello@zenprivacycollective.org?subject=Learning%20party">Ask us about this party</a> <button type="button" class="btn alt" id="party-clear">Clear</button></p>
 <p class="small">Nothing is saved or sent from this page. The button opens an email draft for you to read and send. Organizations can book parties as <a href="consulting.html#party">training</a>.</p></div>
 </section>
-{body}
 <section id="elsewhere" aria-labelledby="else-h"><h2 id="else-h">Learn right now</h2>
 <p>Don't want to wait for a live class? These are good places to start today. They are run by other people, so check each site's own privacy practices, and a link here is not a partnership.</p>
 <ul class="elsewhere">{ext_html}</ul>
