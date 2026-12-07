@@ -22,11 +22,21 @@ BANNED = [  # (pattern, why, suggestion)
 CLICHE_OPEN = re.compile(r'^(in today\'s|welcome to|at zen privacy collective, we)', re.I)
 
 class P(HTMLParser):
-    def __init__(s): super().__init__(); s.t=[]; s.links=[]; s.h=[]; s.imgs=[]; s.title=''; s.desc=''; s.cur=None; s.skip=0; s.main=False; s.btn=[]; s._b=None; s.inmain=0
+    def __init__(s): super().__init__(); s.t=[]; s.links=[]; s.h=[]; s.imgs=[]; s.title=''; s.desc=''; s.cur=None; s.skip=0; s.main=False; s.btn=[]; s._b=None; s.inmain=0; s.card=0; s.vis=0; s.runs=[0]; s.view='sections'; s.paras=[]; s._p=None
     def handle_starttag(s,tag,a):
         a=dict(a)
         if tag in('script','style','noscript'): s.skip+=1
-        if tag=='main': s.inmain+=1
+        if tag=='main':
+            s.inmain+=1
+            if a.get('data-view'): s.view=a['data-view']
+            elif a.get('data-pager')=='off': s.view='plain'
+        if s.inmain:
+            c=a.get('class') or ''
+            if re.search(r'\bcard\b|\bpath\b|\bdoor\b|\bcourse\b',c): s.card+=1
+            if tag in('img','svg','table','video','canvas') or re.search(r'\b(hero|ring|sticker|mapbox|realmap|facts|deck)\b',c): s.vis+=1
+            if 'deck' in c: s.view='deck'
+            if tag=='p': s.runs[-1]+=1; s._p=''
+            elif tag in('h1','h2','h3','ul','ol','table','img','svg') or re.search(r'\bcards?\b|\bbtn\b',c): s.runs.append(0)
         if tag=='title': s.cur='title'
         if tag=='meta' and a.get('name')=='description': s.desc=a.get('content','')
         if tag=='a' and a.get('href'): s.links.append(a['href'])
@@ -37,6 +47,9 @@ class P(HTMLParser):
         if tag in('script','style','noscript'): s.skip=max(0,s.skip-1)
         if tag=='main': s.inmain=max(0,s.inmain-1)
         if tag in('title','h1','h2','h3'): s.cur=None
+        if tag=='p' and s._p is not None:
+            if s._p.strip(): s.paras.append(s._p.strip())
+            s._p=None
         if tag=='a' and s._b is not None: s.btn.append(s._b.strip()); s._b=None
     def handle_data(s,d):
         if s.skip: return
@@ -44,6 +57,7 @@ class P(HTMLParser):
         elif s.cur in('h1','h2','h3'): s.h[-1][1]+=d
         if s._b is not None: s._b+=d
         if s.inmain: s.t.append(d)
+        if s._p is not None and s.inmain: s._p+=d
 
 def fetch(u):
     r=urllib.request.Request(u,headers={'User-Agent':'zpc-review-bot/1.0 (read-only, own site)'})
@@ -83,6 +97,11 @@ def review(url,h):
     bad=[b for b in btn if re.fullmatch(r'(click here|read more|learn more|submit|here)',b,re.I)]
     for b in bad: out.append(('copy','Vague button: "%s"'%b,'Say what happens: "Book a class", "Read the plan".'))
     if False: out.append(('layout','%d buttons: a hanging row is likely (rule: even rows of 3 or 4).'%len(btn),'Group as 3 or 4, or split into two sets.'))
+    wall=max(p.runs or [0])
+    if wall>=5: out.append(('look','%d paragraphs in a row with no heading, card, list or image between them.'%wall,'Break it up: a card row, a pull line, or a list.'))
+    if p.vis==0 and words>150: out.append(('look','No visual element on a %d-word page (no image, card row, hero or table).'%words,'Add one: a card row, a diagram, or a colored block.'))
+    if p.card==1: out.append(('look','A card row with a single card.','Make it a sentence, or add the missing cards.'))
+    if p.card>6 and p.view=='sections': out.append(('look','%d cards on a sectional page.'%p.card,'Consider the deck or compare view so the page is not one long grid.'))
     return out,words,text,p
 
 def llm(model,url,text,rules):
@@ -93,6 +112,33 @@ def llm(model,url,text,rules):
     try:
         with urllib.request.urlopen(r,timeout=90) as x: return json.load(x)['choices'][0]['message']['content'].strip()
     except Exception as e: return '(model call failed: %s)'%e
+
+def grams(t,n=6):
+    w=re.findall(r"[a-z0-9']+",t.lower()); return {' '.join(w[i:i+n]) for i in range(max(0,len(w)-n+1))}
+
+def score(results,root):
+    """Repetitiveness 0 to 100 (higher = more repetitive) from three parts, and a plain list of what repeats."""
+    pages=[(u.replace(root,'/'),t,p) for u,_,_,t,p in results if len(t.split())>60]
+    if len(pages)<3: return ['(too few pages to score repetition)','']
+    G=[grams(t) for _,t,_ in pages]; cnt=collections.Counter(g for s in G for g in s)
+    shared=[sum(1 for g in s if cnt[g]>=3)/max(1,len(s)) for s in G]
+    text_rep=sum(shared)/len(shared)                                  # share of 6-word phrases that appear on 3+ pages
+    views=collections.Counter(p.view for _,_,p in pages); view_rep=max(views.values())/len(pages)   # how many pages share one layout
+    opens=collections.Counter(' '.join(x.split()[:2]).lower() for _,_,p in pages for x in p.paras if len(x.split())>6)
+    top=opens.most_common(3); open_rep=min(1,sum(c for _,c in top)/max(1,sum(opens.values()))*2.2)  # paragraphs that begin the same way
+    sk=collections.Counter((min(p.card,9),min(len(p.h),9)//2,p.view) for _,_,p in pages); skel_rep=sum(c for c in sk.values() if c>1)/len(pages)  # pages with the same skeleton
+    total=round(100*(0.30*min(1,text_rep*4)+0.30*view_rep+0.15*open_rep+0.25*skel_rep))
+    L=['## Repetitiveness score: %d / 100 (higher means more repetitive; under 40 is healthy)'%total,'',
+       '| Part | Reading |','|---|---|',
+       '| Repeated phrases | %d%% of 6-word phrases appear on 3 or more pages |'%round(text_rep*100),
+       '| Same layout | %d%% of pages use the "%s" view (%s) |'%(round(view_rep*100),views.most_common(1)[0][0],', '.join('%s %d'%kv for kv in views.most_common())),
+       '| Same openings | top paragraph openers: %s |'%'; '.join('"%s" x%d'%kv for kv in top),
+       '| Same skeleton | %d%% of pages share a card/heading/view shape with another page |'%round(skel_rep*100),'']
+    rep=[g for g,c in cnt.most_common(400) if c>=4][:8]
+    if rep: L+=['**Most repeated phrases:** '+'; '.join('"%s" (%d pages)'%(g,cnt[g]) for g in rep),'']
+    L+=['**Look and feel by page:** view / cards / visual elements / headings','']
+    L+=['- %s: %s / %d / %d / %d'%(n,p.view,p.card,p.vis,len(p.h)) for n,_,p in sorted(pages,key=lambda x:x[2].vis)[:10]]
+    return L+['']
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('url',nargs='?',default='https://zenprivacycollective.org/beta/'); ap.add_argument('--max',type=int,default=60)
@@ -106,21 +152,22 @@ def main():
         try: h=fetch(u)
         except Exception as e: broken.append((u,str(e)[:60])); continue
         if h is None: continue
-        iss,words,text,p=review(u,h); results.append((u,iss,words,text))
+        iss,words,text,p=review(u,h); results.append((u,iss,words,text,p))
         for l in p.links:
             n=urllib.parse.urljoin(u,l).split('#')[0]; pr=urllib.parse.urlparse(n)
             if pr.netloc==base.netloc and n.startswith(root.rstrip('/')) and not re.search(r'\.(pdf|png|jpg|svg|ics|json|xml|css|js|webp|txt|zip)$',pr.path) and n not in seen: q.append(n)
         time.sleep(0.4)
-    tally=collections.Counter(c for _,i,_,_ in results for c,_,_ in i)
+    tally=collections.Counter(c for _,i,_,_,_ in results for c,_,_ in i)
     L=['# Site review, %s'%datetime.date.today().isoformat(),'','Start: %s. Pages visited: %d. Read-only; nothing was changed.'%(a.url,len(results)),'']
+    L+=score(results,root)
     L+=['**Issue counts:** '+(', '.join('%s %d'%(k,v) for k,v in tally.most_common()) or 'none'),'']
     if broken: L+=['## Pages that did not load']+['- %s (%s)'%b for b in broken]+['']
-    for u,iss,words,text in sorted(results,key=lambda r:-len(r[1])):
+    for u,iss,words,text,_p in sorted(results,key=lambda r:-len(r[1])):
         L+=['## %s'%u.replace(root,'/'),'%d words, %d findings.'%(words,len(iss)),'']
         for c,what,fix in iss: L.append('- **%s:** %s  \n  Edit: %s'%(c,what,fix))
         if a.llm:
             L+=['','Model suggestions (%s):'%a.model,'',llm(a.model,u,text,iss)]
         L.append('')
     os.makedirs(os.path.dirname(a.out) or '.',exist_ok=True); open(a.out,'w').write('\n'.join(L))
-    print('pages %d, findings %d -> %s'%(len(results),sum(len(i) for _,i,_,_ in results),a.out)); print(dict(tally))
+    print('pages %d, findings %d -> %s'%(len(results),sum(len(i) for _,i,_,_,_ in results),a.out)); print(dict(tally))
 main()
