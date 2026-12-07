@@ -44,7 +44,7 @@ def frame(p,s):
     nav='<nav aria-label="Site">'+''.join(f'<a href="{h}"'+(' aria-current="page"' if h==p else '')+f'>{l}</a>' for h,l in NAV)+'</nav>'
     s=re.sub(r'<nav aria-label="Site">.*?</nav>',nav,s,count=1,flags=re.S)
     return re.sub(r'<footer class="pz">.*?</footer>',lambda m:FOOT,s,count=1,flags=re.S)
-VIEW={'funders.html':'scroll','conduct.html':'scroll','accessibility.html':'scroll','city-richmond.html':'scroll','city-washington-dc.html':'scroll','city-dorchester.html':'scroll','city-los-angeles.html':'scroll','city-portland.html':'scroll','city-austin.html':'scroll','city-dallas.html':'scroll','city-mexico-city.html':'scroll','donate.html':'scroll','consulting.html':'scroll','partners.html':'scroll','privacy.html':'scroll'}   # pages that read as one editorial scroll
+VIEW={'about.html':'scroll','funders.html':'scroll','conduct.html':'scroll','accessibility.html':'scroll','city-richmond.html':'scroll','city-washington-dc.html':'scroll','city-dorchester.html':'scroll','city-los-angeles.html':'scroll','city-portland.html':'scroll','city-austin.html':'scroll','city-dallas.html':'scroll','city-mexico-city.html':'scroll','donate.html':'scroll','consulting.html':'scroll','partners.html':'scroll','privacy.html':'scroll'}   # pages that read as one editorial scroll
 def inner(s): a=s.index('<main'); b=s.index('</main>'); m=s[a:b]; return m[m.index('>')+1:]
 def main():
     # merge wishes into funders (the generator still writes both)
