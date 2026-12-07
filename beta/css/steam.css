@@ -19,8 +19,7 @@ footer.pz{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035
 /* 5. raked-sand line above every heading */
 main h2{border-top:12px solid transparent;border-image:repeating-linear-gradient(180deg,var(--edge) 0 2px,transparent 2px 5px) 12 0 0 0 / 12px 0 0 0;padding-top:.5em}
 /* 4. nameplate and seal */
-.eyebrow,main .plate{display:inline-block;width:fit-content;padding:.15rem .8rem;border:3px solid var(--edge);border-radius:4px;background:var(--brass);color:var(--fixed-ink);font-weight:800;font-size:15px;letter-spacing:.03em;box-shadow:3px 3px 0 var(--edge);background-image:radial-gradient(circle at 6px 50%,var(--rv) 0 2px,transparent 2.5px),radial-gradient(circle at calc(100% - 6px) 50%,var(--rv) 0 2px,transparent 2.5px);padding-inline:1.2rem}
-.tile-leave,.tile-open{display:inline-block;transform:rotate(-2deg);border:3px solid #B3261E;color:#B3261E;border-radius:6px;padding:.05rem .5rem;font-weight:800;background:transparent}
+.eyebrow,main .plate{display:inline-block;width:fit-content;padding:.15rem .8rem;border:3px solid var(--edge);border-radius:4px;background:var(--brass);color:#1F2A33!important;font-weight:800;font-size:15px;letter-spacing:.03em;box-shadow:3px 3px 0 var(--edge);background-image:radial-gradient(circle at 6px 50%,var(--rv) 0 2px,transparent 2.5px),radial-gradient(circle at calc(100% - 6px) 50%,var(--rv) 0 2px,transparent 2.5px);padding-inline:1.2rem}
 /* 3. gauges */
 .dial{--v:50;display:flex;align-items:center;gap:1rem;margin:.4rem 0 1rem}
 .dial i{flex:none;width:92px;height:92px;border-radius:50%;border:4px solid var(--edge);box-shadow:4px 4px 0 var(--edge);position:relative;background:conic-gradient(from 225deg,var(--patina) 0 calc(var(--v)*2.7deg),color-mix(in srgb,var(--surface) 80%,var(--edge)) 0 270deg,transparent 0)}
@@ -44,7 +43,7 @@ main h2:nth-of-type(even){position:relative;border-top:0;border-image:none;margi
 main h2:nth-of-type(even)::before{content:"";position:absolute;left:0;right:0;top:-24px;width:min(100%,34rem);height:10px;border-top:3px solid var(--edge);border-bottom:3px solid var(--edge);background:linear-gradient(90deg,var(--brass),var(--copper));border-radius:5px}
 main h2:nth-of-type(even)::after{content:"";position:absolute;left:18px;top:-30px;width:22px;height:22px;border-radius:50%;border:3px solid var(--edge);background:var(--surface);box-shadow:inset 0 0 0 4px var(--brass)}
 /* brass nav: active page is a plate, hover glows like a lamp */
-header.pz nav a[aria-current="page"]{background:var(--brass);color:var(--fixed-ink);border-radius:4px;border:3px solid var(--edge);box-shadow:3px 3px 0 var(--edge)}
+header.pz nav a[aria-current="page"]{background:var(--brass);color:#1F2A33!important;border-radius:4px;border:3px solid var(--edge);box-shadow:3px 3px 0 var(--edge)}
 header.pz nav a:hover:not([aria-current="page"]){box-shadow:0 0 0 3px var(--brass),0 0 14px 3px rgba(246,188,59,.55)}
 /* deeper hero tones in dark mode so they sit on the navy instead of glaring */
 @media (prefers-color-scheme:dark){body[data-tone="0"] .hero{background-color:#E3A82F}body[data-tone="1"] .hero{background-color:#E9809E}body[data-tone="2"] .hero{background-color:#86BE79}body[data-tone="3"] .hero{background-color:#7DB3D6}body[data-tone="4"] .hero{background-color:#A893F2}}
@@ -61,3 +60,12 @@ header.pz nav a:hover:not([aria-current="page"]){box-shadow:0 0 0 3px var(--bras
 @media (max-width:44rem){.timeline{grid-template-columns:minmax(0,1fr);gap:22px;padding-left:44px}.timeline::before{left:12px;right:auto;top:0;bottom:0;width:6px;height:auto}.timeline li{padding-top:0}.timeline li::before{left:-44px;top:0}}
 .principles .plate{display:inline-block}
 .outlinemap{max-width:100%}
+
+/* buttons inside the yellow "next" panel stay readable */
+.next .btn.alt,.next .btn.alt:hover{background:var(--fixed-paper);color:var(--fixed-ink)}
+.next .btn.alt:hover{background:var(--fixed-ink);color:var(--lamp)}
+
+/* contrast: dark ink on every light accent fill, light ink on every dark fill (BK, 7 Dec 2026) */
+.tech-confessional .num,span.num,summary{--x:0}
+main [style*="F28CA8"] span.num,main .num{color:#1F2A33}
+main [class*="pink"] summary,main .card summary{color:inherit}

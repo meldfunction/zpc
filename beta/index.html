@@ -62,7 +62,7 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 <div>
 <h1>Privacy classes from your neighbors.</h1>
 <p class="lede">Technology sits between us and almost everything we do. We learn to live with it on purpose, together, through practice, philosophy and projects. Pay what you can. Classes open city by city, when neighbors vote and funding lines up.</p>
-<div class="actions"><a class="btn" href="/beta/ask">Ask for a seat</a><a class="btn alt" href="#near-h">Find a class near you</a><a class="btn alt" href="/beta/learn#quiz">Take the quiz</a></div>
+<div class="actions"><a class="btn" href="/beta/ask">Ask for a seat</a><a class="btn alt" href="#near-h">Check your city</a><a class="btn alt" href="/beta/learn#quiz">Take the quiz</a></div>
 <p class="small quiet"><a href="/beta/donate">Give</a> &middot; <a href="/beta/volunteer">Volunteer</a> &middot; <a lang="es" href="/beta/es">En español</a></p>
 </div>
 <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="An open ring with a small point of light in its gap"><path d="M145 46.4A70 70 0 1 0 169.7 106.1" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><circle cx="164.7" cy="73.2" r="12" fill="#F28CA8" stroke="#1F2A33" stroke-width="4"/></svg>
@@ -70,9 +70,9 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 <p class="small"><span data-seat-count hidden></span></p>
 
 <section class="next" aria-labelledby="next-h">
-<h2 id="next-h">Next class</h2>
+<h2 id="next-h">When will a class open?</h2>
 <p><strong>No dates yet.</strong> A city opens when enough neighbors vote for it and funding covers it. Vote for yours, and we post any dates here first.</p>
-<div class="actions"><a class="btn" href="/beta/ask">Tell me when</a><a class="btn alt" href="/beta/city-richmond">See the room</a><a class="btn alt" href="/beta/learn#quiz">Try the quiz now</a></div>
+<div class="actions"><a class="btn" href="/beta/your-city">Vote for a city</a><a class="btn alt" href="/beta/partners#room">Offer a room</a><a class="btn alt" href="/beta/donate">Fund a city</a></div>
 </section>
 
 <h2 id="philosophy">What we believe</h2>
@@ -128,7 +128,7 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 <div class="actions"><a class="btn alt" href="/beta/your-city">Vote for the next city</a><a class="btn alt" href="/beta/city-richmond">See Richmond</a><a class="btn alt" href="/beta/volunteer">Help us open one</a></div>
 
 <section class="near" aria-labelledby="near-h">
-<h2 id="near-h">Is there a class near you?</h2>
+<h2 id="near-h">Is a class coming to your city?</h2>
 <form id="near-form" autocomplete="off">
 <label class="f" for="near-q">Your city or town</label>
 <div class="row"><input type="text" id="near-q" maxlength="80" placeholder="For example Dallas, or Cambridge, MA"><button class="btn" type="submit">Check</button></div>
@@ -204,13 +204,13 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 (function () {
   var CITIES = [
     { name: "Richmond", where: "Richmond, Virginia", page: "city-richmond.html", st: ["va"], al: ["richmond"], line: "Not yet. Richmond is collecting votes, and funding decides when it opens." },
-    { name: "Washington DC", where: "Washington, DC", page: "city-washington-dc.html", st: ["dc","va","md"], al: ["washington","dc","d c","district of columbia","arlington","alexandria","silver spring","bethesda","hyattsville"], line: "Washington, DC is planned next. It is not scheduled yet." },
-    { name: "Dorchester", where: "Dorchester, Boston", page: "city-dorchester.html", st: ["ma"], al: ["dorchester","boston","roxbury","quincy","cambridge","somerville","brookline"], line: "Dorchester, in Boston, is planned next. It is not scheduled yet." },
-    { name: "Los Angeles", where: "Los Angeles", page: "city-los-angeles.html", st: ["ca"], al: ["los angeles","la","santa monica","pasadena","long beach","glendale","burbank"], line: "We are looking for people in Los Angeles. It is not scheduled yet." },
-    { name: "Portland", where: "Portland, Oregon", page: "city-portland.html", st: ["or"], al: ["portland"], line: "We are looking for people in Portland, Oregon. It is not scheduled yet." },
-    { name: "Austin", where: "Austin, Texas", page: "city-austin.html", st: ["tx"], al: ["austin"], line: "We are looking for people in Austin. It is not scheduled yet." },
-    { name: "Dallas", where: "Dallas, Texas", page: "city-dallas.html", st: ["tx"], al: ["dallas"], line: "We are looking for people in Dallas. It is not scheduled yet." },
-    { name: "Mexico City", where: "Mexico City", page: "city-mexico-city.html", st: ["cdmx","mx"], al: ["mexico city","cdmx","ciudad de mexico","mexico df"], line: "We are looking for people in Mexico City. It is not scheduled yet." }
+    { name: "Washington DC", where: "Washington, DC", page: "city-washington-dc.html", st: ["dc","va","md"], al: ["washington","dc","d c","district of columbia","arlington","alexandria","silver spring","bethesda","hyattsville"], line: "Washington, DC is collecting votes. It is not scheduled yet." },
+    { name: "Dorchester", where: "Dorchester, Boston", page: "city-dorchester.html", st: ["ma"], al: ["dorchester","boston","roxbury","quincy","cambridge","somerville","brookline"], line: "Dorchester, in Boston, is collecting votes. It is not scheduled yet." },
+    { name: "Los Angeles", where: "Los Angeles", page: "city-los-angeles.html", st: ["ca"], al: ["los angeles","la","santa monica","pasadena","long beach","glendale","burbank"], line: "Los Angeles is collecting votes. It is not scheduled yet." },
+    { name: "Portland", where: "Portland, Oregon", page: "city-portland.html", st: ["or"], al: ["portland"], line: "Portland, Oregon is collecting votes. It is not scheduled yet." },
+    { name: "Austin", where: "Austin, Texas", page: "city-austin.html", st: ["tx"], al: ["austin"], line: "Austin is collecting votes. It is not scheduled yet." },
+    { name: "Dallas", where: "Dallas, Texas", page: "city-dallas.html", st: ["tx"], al: ["dallas"], line: "Dallas is collecting votes. It is not scheduled yet." },
+    { name: "Mexico City", where: "Mexico City", page: "city-mexico-city.html", st: ["cdmx","mx"], al: ["mexico city","cdmx","ciudad de mexico","mexico df"], line: "Mexico City is collecting votes. It is not scheduled yet." }
   ];
   var STATES = { virginia: "va", "district of columbia": "dc", maryland: "md", massachusetts: "ma", california: "ca", oregon: "or", texas: "tx", maine: "me", ontario: "on" };
   function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[.]/g, " ").replace(/\s+/g, " ").trim(); }
