@@ -39,7 +39,7 @@ main=f'''<main id="content" data-pager="off" data-view="scroll">
 <h2 id="big">DEF CON</h2>
 <p>The biggest security gathering in the world, held every August in Las Vegas. It has dozens of "villages" you can walk between, including the AI Village, which runs public tests of chatbots. It is crowded and loud, and a day pass can be a lot for a first visit. A BSides is a gentler start.</p>
 {block(["big"])}
-<p>Curious about the AI side first? See <a href="ai-safety.html">our page on AI safety, the field</a>.</p>
+<p>Curious about the AI side first? See <a href="ai.html#safety">our page on AI safety, the field</a>.</p>
 
 <h2 id="more">Missing one, or want us there?</h2>
 <p>Know an event we should list? Tell us the name, dates, place and website, and a person will check it. The button opens an email draft for you to read and send.</p>
