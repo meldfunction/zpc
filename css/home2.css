@@ -46,3 +46,4 @@
   .h2main>section{max-width:none}
 }
 .home2 .cta a:not(.btn){color:var(--fixed-ink);font-weight:700}
+.homemap{display:block;width:100%;height:26rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:1rem 0 .4rem}

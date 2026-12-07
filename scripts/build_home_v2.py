@@ -70,7 +70,8 @@ body=f'''<main id="content" data-pager="off" class="home2">
 
 <section id="where"><h2>Where it goes</h2>
 <p>Eight cities by 2030, each run by its own neighbors. Every dot is a city collecting votes.</p>
-{mapsvg}
+<iframe class="homemap" src="map.html?embed=1" title="Map of the cities collecting votes and groups already working on privacy" loading="lazy"></iframe>
+<p class="small"><a href="map.html">Open the full map</a>: search groups near you.</p>
 <ol class="timeline">
 <li style="--tc:#F28CA8"><b class="plate">Vote</b><p>Neighbors say which city they want. <a href="your-city.html">Cast a vote</a>.</p></li>
 <li style="--tc:#F6BC3B"><b class="plate">Fund</b><p>Gifts and grants cover the room, the teacher and the interpreter. <a href="donate.html">Give</a>.</p></li>

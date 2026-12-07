@@ -56,6 +56,7 @@ const html = `<!DOCTYPE html>
 .tag{display:inline-block;font-size:.8rem;border:1px solid var(--ink);border-radius:999px;padding:0 .5rem;margin:.1rem .2rem .1rem 0;opacity:.85}
 .empty{border:2px dashed var(--ink);border-radius:8px;padding:1rem;margin:1rem 0}
 .realmap{height:min(72vh,560px);border:3px solid var(--ink);border-radius:10px;margin:1rem 0;overflow:hidden}
+.embed header.pz,.embed footer.pz,.embed main>*:not(#realmap):not(#outlinemap):not(#mapnote2){display:none!important}.embed main{padding:0!important;max-width:none!important;margin:0!important}.embed .realmap{height:100vh!important;border:0!important;border-radius:0!important;margin:0!important}.embed body{background:transparent}
 .pin{width:26px;height:26px;border-radius:50%;border:3px solid #1F2A33;padding:0;cursor:pointer;box-shadow:2px 2px 0 #1F2A33}
 .pin.starting{background:#F6BC3B}.pin.next{background:#F28CA8}.pin.soon{background:#8FC3E0}
 .gpin{width:12px;height:12px;border-radius:50%;border:2px solid #1F2A33;background:#fff;padding:0;cursor:pointer}
@@ -225,6 +226,7 @@ const html = `<!DOCTYPE html>
     if (n) real.fitBounds(b, {padding:60, maxZoom: selected ? 11 : 5, duration: 600});
   }
   function webglOk(){ try { var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
+  if(/[?&]embed=1/.test(location.search)) document.documentElement.classList.add("embed");
   function startMap(){
     var box = document.getElementById("realmap");
     if (!webglOk() || /[?&]outline=1/.test(location.search)) { box.hidden = true; fallback = true; drawOutline(); document.getElementById("mapnote2").hidden = false; return; }
