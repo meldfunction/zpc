@@ -40,3 +40,47 @@ body[data-scheme="garden"] main h2{background-color:color-mix(in srgb,var(--z) 3
 body[data-scheme="garden"] main h2:nth-of-type(even){background-color:color-mix(in srgb,var(--z2) 30%,transparent)!important;border-color:var(--z2)!important}
 /* rail: current section is a wash, not a solid block */
 .h2rail a:hover,.h2rail a[aria-current="location"]{background:color-mix(in srgb,var(--z) 24%,transparent)!important;color:var(--ink)!important;border-left-color:var(--z)!important}
+
+/* ===== Calm pass (BK: "a little busy, not as zen") =====
+   Less ink: no pipe ornaments, no hard shadows, hairline borders, plain headings, air between sections. */
+body[data-scheme] main h2::before,body[data-scheme] main h2::after{display:none!important;content:none!important}
+body[data-scheme] main h2{background-image:none!important;padding-bottom:0;margin-top:3.2rem;font-weight:700;letter-spacing:-.01em;border-top:0}
+body[data-scheme] main h2:first-child{margin-top:0}
+body[data-scheme] h1::after{height:3px;width:56px;margin-top:.7em;background:var(--z);border-radius:2px}
+header.pz,footer.pz{background-size:100% 3px}
+body[data-scheme] main .lede{border-left:0;padding-left:0;font-size:1.2rem;line-height:1.6}
+body[data-scheme] .cards .card,body[data-scheme] .stat,body[data-scheme] .tile,body[data-scheme] .side,body[data-scheme] .facts div{box-shadow:none!important;border:1px solid var(--line)!important;border-radius:10px;background:transparent}
+body[data-scheme] .cards:not(.principles) .card{border-top:1px solid var(--line)!important}
+body[data-scheme] .cards:not(.principles) .card h3{background:none!important;padding:0;margin:0 0 .4rem;display:block;color:var(--ink)!important;font-size:1.1rem;border-left:3px solid var(--z);padding-left:.6rem}
+body[data-scheme] .cards:not(.principles) .card:nth-child(2n) h3{border-left-color:var(--z2);background:none!important}
+body[data-scheme] .stat,body[data-scheme] .tile,body[data-scheme] .side{border-top:1px solid var(--line)!important;border-left:1px solid var(--line)!important}
+.stat b{color:var(--z);font-weight:800;font-size:2.6rem}
+body[data-scheme] .btn{box-shadow:none!important;border-width:2px;border-radius:999px}
+body[data-scheme] .btn:hover{box-shadow:none!important;transform:none;filter:brightness(1.06)}
+body[data-scheme] .btn.alt{background:transparent;border-color:var(--z2)}
+/* home: sections are open space separated by a hairline, not boxes; only the call to action gets a wash */
+.home2 .h2main>section{border:0!important;border-radius:0;background:none!important;padding:0 0 .5rem;margin-bottom:0;border-top:1px solid var(--line)!important;padding-top:3rem}
+.home2 .h2main>section.hero2{border-top:0!important;padding-top:.5rem}
+.home2 .h2main>section.next.cta{background:color-mix(in srgb,var(--z) 14%,transparent)!important;border:0!important;border-radius:14px;padding:2.2rem 2rem;margin-top:3rem}
+.home2 .h2main>section.closer{border-top:1px solid var(--line)!important}
+.home2 .h2main>section>h2{margin-top:0}
+.home2 .big{font-weight:500;font-size:1.35rem;line-height:1.5}
+.home2 .steps,.home2 .timeline{margin-top:1.6rem}
+.home2 .hero2 h1{font-weight:800;margin-bottom:.4em}
+.home2 .h2side .side{margin-bottom:1.2rem;padding:1.1rem 1.2rem}
+.home2 .h2side .side h2{font-size:1.05rem;margin:0 0 .5rem;font-weight:700}
+.home2 .h2rail a{font-weight:500;font-size:15px}
+.timeline .plate,.evl .plate{background:none!important;border:0;box-shadow:none;padding:0;font-weight:800;color:var(--z);text-transform:none}
+.evl .plate{min-width:3.6rem;text-align:left}
+.sticker{display:none}
+body[data-scheme] main h2{border-image:none!important;border-top:0!important;padding-top:0!important}
+body[data-scheme] .steps li,body[data-scheme] .steps li:nth-child(n){background:transparent!important;box-shadow:none!important;border:0!important;border-top:2px solid var(--z)!important;border-radius:0;padding:14px 4px 0}
+body[data-scheme] .steps li:nth-child(2n){border-top-color:var(--z2)!important}
+body[data-scheme] .steps strong{font-size:1.1rem}
+body[data-scheme] .timeline .plate,body[data-scheme] .evl .plate{color:var(--z)!important;background:none!important;box-shadow:none!important;border:0!important}
+body[data-scheme] .evl .plate::before,body[data-scheme] .evl .plate::after,body[data-scheme] .timeline .plate::before,body[data-scheme] .timeline .plate::after{display:none!important}
+.home2 section.next.cta{box-shadow:none!important;border:0!important}
+.home2 section.next.cta h2,.home2 section.next.cta p,.home2 section.next.cta small{color:var(--ink)!important}
+.home2 section.next.cta .btn:not(.alt){background:var(--lamp);color:var(--fixed-ink)!important;border-color:var(--lamp)}
+.home2 section.next.cta .btn.alt{color:var(--ink)!important}
+.home2 section.next.cta a:not(.btn){color:var(--ink)!important;text-decoration:underline}
