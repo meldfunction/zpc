@@ -414,5 +414,10 @@ main .cards.deck>.card{flex:0 0 min(84%,21rem);scroll-snap-align:start;grid-colu
 main .cards.deck:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:10px}
 @media (prefers-reduced-motion:no-preference){main .cards.deck{scroll-behavior:smooth}}
 
+/* city history: collapsed, below what the city is known for */
+details.history{background:var(--surface);color:var(--ink);border:3px solid var(--edge);border-radius:10px;padding:.2rem 1rem;margin:1.2rem 0}
+details.history>summary{cursor:pointer;font-weight:800;padding:.7rem 0;font-size:18px}
+details.history[open]>summary{border-bottom:2px solid var(--line);margin-bottom:.6rem}
+
 /* beta bar */
 .betabar{background:#1F2A33;color:#EAF0F2;text-align:center;padding:8px 14px;font:700 15px/1.4 Archivo,system-ui,sans-serif}.betabar a{color:#F6BC3B}
