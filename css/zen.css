@@ -92,3 +92,6 @@ body[data-scheme] .evl .plate::before,body[data-scheme] .evl .plate::after,body[
 .sp b,.se b{font-size:.9rem;color:var(--muted);font-weight:700}
 .srow:nth-child(odd) .sl b{border-left:3px solid var(--z);padding-left:.6rem}.srow:nth-child(even) .sl b{border-left:3px solid var(--z2);padding-left:.6rem}
 @media (max-width:48rem){.srow{grid-template-columns:minmax(0,1fr)}}
+
+.sgroup{margin:1.6rem 0 .2rem;font-size:1.05rem;color:var(--muted)}
+.sgroup+.stack{margin-top:.4rem}
