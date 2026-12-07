@@ -82,6 +82,8 @@ const html = `<!DOCTYPE html>
 <div class="chips" id="chips" role="group" aria-label="Cities"></div>
 <p id="status" class="small" role="status" aria-live="polite"></p>
 
+<div id="outlinemap" class="outlinemap" hidden></div>
+<p id="mapnote2" class="small" hidden>Your browser blocked the detailed map (WebGL), often by fingerprint protection or a privacy extension. This is a simple outline instead. It is not a survey, and the list below has everything.</p>
 <div id="realmap" class="realmap" role="region" aria-label="Map of the cities and groups"></div>
 <p class="small">Map pictures come from OpenFreeMap, a free service with no account or key, and the map software (MapLibre) is hosted on this site. When this page opens, your browser asks OpenFreeMap for the map pictures, and we do not control what they keep. If your browser blocks maps, the list below still works.</p>
 
@@ -172,10 +174,28 @@ const html = `<!DOCTYPE html>
       empty.appendChild(p1); empty.appendChild(p2); empty.appendChild(a);
     }
     selected = activeCity === selected ? selected : selected;
-    drawChips(); updateReal();
+    drawChips(); updateReal(); if (fallback) drawOutline();
   }
 
 
+  var fallback = false;
+  var SHAPES = [[[-124.7,48.4],[-123,48.3],[-122.8,49],[-95.2,49],[-94.6,48.7],[-89.6,48],[-84.8,46.9],[-82.5,45.3],[-82.4,43],[-83.1,42],[-79,42.8],[-76.8,43.6],[-74.7,45],[-71.5,45],[-70.2,46.5],[-69.2,47.4],[-67.8,47.1],[-67,44.8],[-70,43.7],[-70.6,42.6],[-70,41.7],[-71.5,41.3],[-74,40.6],[-74,39.5],[-75.5,38.4],[-75.9,37],[-75.5,35.3],[-77.5,34.5],[-79.5,33],[-81.2,31.8],[-81.3,30],[-80,27],[-80.4,25.2],[-81.2,25.4],[-82.7,27.6],[-82.8,29.2],[-84,30],[-85.4,29.7],[-87.5,30.3],[-89.5,30.2],[-89.4,29],[-91,29.2],[-93.8,29.7],[-95,29],[-97.2,27.6],[-97.4,25.9],[-99.1,26.4],[-100.6,28.5],[-101.4,29.8],[-102.7,29.7],[-104.4,29.5],[-106.5,31.8],[-108.2,31.8],[-108.2,31.3],[-111,31.3],[-114.8,32.5],[-117.1,32.5],[-118.5,34],[-120.6,34.6],[-122,36.8],[-123.2,38.3],[-124.3,40.4],[-124.1,42.8],[-124.5,46.2]], [[-114.8,32.5],[-111,31.3],[-108.2,31.3],[-108.2,31.8],[-106.5,31.8],[-104.4,29.5],[-102.7,29.7],[-101.4,29.8],[-100.6,28.5],[-99.1,26.4],[-97.4,25.9],[-97.7,22],[-97.2,20.6],[-96.2,19.2],[-94.5,18.2],[-92.5,18.6],[-91,18.8],[-90.4,21],[-88,21.5],[-87,21.5],[-87.5,18.5],[-88.3,18.4],[-89.2,17.8],[-91.4,17.8],[-92.2,15.2],[-94.5,16.2],[-96.5,15.7],[-99,16.7],[-101.5,17.8],[-103.5,18.5],[-105.5,20.2],[-105.2,21.5],[-106.5,23.2],[-108.8,25.4],[-111,27.8],[-112.8,29.8]], [[-117.1,32.5],[-114.7,30],[-112.2,26.5],[-110.2,23],[-109.5,23.2],[-110.5,24.3],[-112.2,26.7],[-114.5,28.5],[-115.8,30]]];
+  function drawOutline(){
+    var box = document.getElementById("outlinemap"); box.hidden = false; box.textContent = "";
+    var svg = el("svg", {viewBox:"0 0 700 540", role:"group", "aria-label":"Simple outline map of the United States and Mexico with city and group dots", class:"outline"});
+    SHAPES.forEach(function(sh){ svg.appendChild(el("path", {d:"M" + sh.map(function(p){ return X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1); }).join("L") + "Z", fill:"currentColor", "fill-opacity":".12", stroke:"currentColor", "stroke-width":"2", "stroke-linejoin":"round"})); });
+    D.groups.forEach(function(g){ if (selected && g.city !== selected) return; var d = el("circle", {cx:X(g.coords[1]), cy:Y(g.coords[0]), r:5, fill:"#F28CA8", stroke:"currentColor", "stroke-width":"2"}); d.appendChild(el("title", {}, g.name + " (" + g.place + ")")); svg.appendChild(d); });
+    D.cities.forEach(function(c){
+      var on = !selected || selected === c.slug, fill = c.status === "starting" ? "#F6BC3B" : c.status === "next" ? "#8FC3E0" : "none";
+      var g2 = el("g", {tabindex:"0", role:"button", "aria-label":c.name + ", " + label[c.status], "aria-pressed": selected === c.slug ? "true" : "false", style:"cursor:pointer;opacity:" + (on ? 1 : .4)});
+      g2.appendChild(el("circle", {cx:X(c.xy[1]), cy:Y(c.xy[0]), r:12, fill:fill, stroke:"currentColor", "stroke-width":"3"}));
+      g2.appendChild(el("text", {x:X(c.xy[1]) + (c.xy[1] > -90 ? -16 : 16), y:Y(c.xy[0]) + 5, "text-anchor": c.xy[1] > -90 ? "end" : "start", fill:"currentColor", "font-size":"16", "font-weight":"700"}, c.name.split(",")[0]));
+      var go = function(){ pick(selected === c.slug ? "" : c.slug); };
+      g2.addEventListener("click", go); g2.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } });
+      svg.appendChild(g2);
+    });
+    box.appendChild(svg);
+  }
   var real = null, pins = [], realReady = false;
   function loadReal(cb){
     if (window.maplibregl) { cb(); return; }
@@ -207,11 +227,11 @@ const html = `<!DOCTYPE html>
   function webglOk(){ try { var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
   function startMap(){
     var box = document.getElementById("realmap");
-    if (!webglOk()) { box.hidden = true; statusEl.textContent = "Your browser blocked WebGL, which the map needs. This often happens with fingerprint protection or a privacy extension. The list below still works."; return; }
+    if (!webglOk() || /[?&]outline=1/.test(location.search)) { box.hidden = true; fallback = true; drawOutline(); document.getElementById("mapnote2").hidden = false; return; }
     loadReal(function(){
       try {
         real = new maplibregl.Map({container:"realmap", style:"https://tiles.openfreemap.org/styles/liberty", center:[-96,38], zoom:3, attributionControl:{compact:true}});
-      } catch (err) { real = null; box.hidden = true; statusEl.textContent = "The map could not start in this browser. The list below still works."; return; }
+      } catch (err) { real = null; box.hidden = true; fallback = true; drawOutline(); document.getElementById("mapnote2").hidden = false; return; }
       real.addControl(new maplibregl.NavigationControl({showCompass:false}), "top-right");
       realReady = true; updateReal();
       real.on("error", function(e){ statusEl.textContent = "Some map pictures did not load. A privacy extension may be blocking tiles.openfreemap.org. The list below still works."; });

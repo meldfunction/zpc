@@ -9,7 +9,7 @@ LM={'host.html':'partners.html#room','art.html':'volunteer.html#art','wishes.htm
 NAV=[("./","Home"),("curriculum.html","Curriculum"),("donate.html","Support"),("funders.html","For funders"),("map.html","Find groups"),("ask.html","Ask for a seat"),("volunteer.html","Volunteer")]
 def col(h,items): return f'<div class="fc"><p class="fh">{h}</p><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in items)+'</ul></div>'
 FOOT=('<footer class="pz"><div class="in foot">\n<div class="cols">'
- +col('Learn',[('curriculum.html','Curriculum'),('ai.html','AI'),('map.html','Find groups'),('events.html','Events'),('learn.html#quiz','Take the quiz')])
+ +col('Learn',[('curriculum.html','Curriculum'),('ai.html','AI'),('principles.html','Principles'),('map.html','Find groups'),('events.html','Events'),('learn.html#quiz','Take the quiz')])
  +col('Take part',[('volunteer.html','Volunteer'),('partners.html#room','Offer a room'),('consulting.html','For groups'),('donate.html','Give')])
  +col('About',[('about.html','About'),('about.html#plain-facts','Press'),('funders.html','For funders'),('tech-confessional.html','Tech Confessional')])
  +col('Fine print',[('privacy.html','Privacy'),('conduct.html','Conduct'),('accessibility.html','Accessibility'),('text.html','Text version')])

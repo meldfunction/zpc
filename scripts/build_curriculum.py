@@ -73,9 +73,9 @@ main=f'''<main id="content" data-pager="off" data-view="list">
 <p id="cstatus" class="small" role="status" aria-live="polite"></p>
 </section>
 <section class="filters" aria-label="Filter the classes">
-<p class="f">What it is about</p>
+<p class="f">Tune the list: what it is about</p>
 <div class="flt flt3">{pathbtns}</div>
-<p class="f">How much you know already</p>
+<p class="f">Set the level: how much you know already</p>
 <div class="flt flt4"><button type="button" class="btn alt" data-f="level" data-v="beginner" aria-pressed="false">Beginner</button><button type="button" class="btn alt" data-f="level" data-v="intermediate" aria-pressed="false">Intermediate</button><button type="button" class="btn alt" data-f="level" data-v="advanced" aria-pressed="false">Advanced</button><button type="button" class="btn" id="flt-clear">Clear filters</button></div>
 <p class="f">How it runs, and the list</p>
 <div class="flt flt4"><button type="button" class="btn alt" data-f="kind" data-v="drop-in" aria-pressed="false">Drop-in</button><button type="button" class="btn alt" data-f="kind" data-v="course" aria-pressed="false">Course</button><button type="button" class="btn alt" id="exp-all">Open every class</button><button type="button" class="btn alt" id="col-all">Close every class</button></div>

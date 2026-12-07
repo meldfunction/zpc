@@ -490,3 +490,5 @@ main[data-view="scroll"] .slice>h2:nth-of-type(5n+2){background:var(--c-rose)}ma
 main[data-view="scroll"] .slice>h2:nth-of-type(5n+4){background:var(--c-leaf)}main[data-view="scroll"] .slice>h2:nth-of-type(5n+5){background:var(--c-violet)}
 
 form select{font:inherit;font-size:18px;padding:.7rem .8rem;border:3px solid var(--edge);border-radius:8px;background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box;min-height:52px}
+
+.outlinemap{border:4px solid var(--edge);border-radius:10px;box-shadow:6px 6px 0 var(--edge);background:var(--surface);padding:.5rem;margin:1rem 0;color:var(--ink)}.outlinemap svg{width:100%;height:auto;display:block}.outlinemap [hidden]{display:none}
