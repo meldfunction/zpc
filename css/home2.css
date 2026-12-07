@@ -63,3 +63,4 @@
 .habits li{max-width:none;border-left:3px solid var(--z);padding-left:.8rem}.habits li:nth-child(2n){border-left-color:var(--z2)}
 .habits b{display:block;font-size:1.08rem}.habits span{color:var(--muted);font-size:1rem;line-height:1.45}
 @media (max-width:48rem){.path4{grid-template-columns:repeat(2,minmax(0,1fr))}.habits{grid-template-columns:minmax(0,1fr)}}
+.founding{margin:.2rem 0 .4rem;font-size:1.05rem;border-left:3px solid var(--z);padding-left:.8rem;max-width:38rem}
