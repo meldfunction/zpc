@@ -1,0 +1,30 @@
+{
+ "_readme": "Outside events we list on events.html. Dates came from public calendar listings on 6 Dec 2026 (bsides.org and event sites found by search), NOT from reading each official page, so every entry says to confirm. Left out on purpose: events a listing marked unconfirmed, postponed, or without a year (BSides Jacksonville, BSides Nashville, BSides Montreal). Add entries here, then run python3 scripts/build_events.py. area: us | ca | eu | big.",
+ "checked": "2026-12-06",
+ "events": [
+  {"name":"BSides St. Pete","start":"2027-02-05","end":"2027-02-06","city":"St. Petersburg","region":"Florida","area":"us","url":"https://bsidesstpete.com/"},
+  {"name":"BSides Seattle","start":"2027-03-05","end":"2027-03-06","city":"Redmond","region":"Washington","area":"us","url":"https://www.bsidesseattle.com/","note":"Theme: Human Still Required."},
+  {"name":"BSides Regina","start":"2027-03-17","end":"2027-03-18","city":"Regina","region":"Saskatchewan","area":"ca","url":"https://bsides.org/events/"},
+  {"name":"BSides Rochester","start":"2027-03-20","end":"2027-03-21","city":"Rochester","region":"New York","area":"us","url":"https://bsides.org/events/"},
+  {"name":"BSides Lancashire","start":"2027-03-24","end":"2027-03-24","city":"Lancashire","region":"United Kingdom","area":"eu","url":"https://bsides.org/event/bsides-lancashire/"},
+  {"name":"BSides Sofia","start":"2027-03-26","end":"2027-03-28","city":"Sofia","region":"Bulgaria","area":"eu","url":"https://bsides.org/events/category/europe/"},
+  {"name":"BSides San Diego","start":"2027-03-27","end":"2027-03-27","city":"San Diego","region":"California","area":"us","url":"https://www.bsidessd.org/"},
+  {"name":"BSidesSF","start":"2027-04-03","end":"2027-04-04","city":"San Francisco","region":"California","area":"us","url":"https://bsides.org/events/","note":"The listing says the venue is not confirmed yet."},
+  {"name":"BSides Prague","start":"2027-04-07","end":"2027-04-08","city":"Prague","region":"Czechia","area":"eu","url":"https://bsides.org/events/category/europe/"},
+  {"name":"BSides Groningen","start":"2027-04-09","end":"2027-04-09","city":"Groningen","region":"Netherlands","area":"eu","url":"https://bsides.org/events/category/europe/"},
+  {"name":"BSides OT UK","start":"2027-04-09","end":"2027-04-09","city":"Manchester","region":"United Kingdom","area":"eu","url":"https://bsides.org/events/category/europe/"},
+  {"name":"BSides Idaho Falls","start":"2027-04-16","end":"2027-04-17","city":"Idaho Falls","region":"Idaho","area":"us","url":"https://bsides.org/events/"},
+  {"name":"BSidesKC","start":"2027-04-24","end":"2027-04-24","city":"Kansas City","region":"Missouri","area":"us","url":"https://bsides.org/events/"},
+  {"name":"BSides London (Canada)","start":"2027-05-01","end":"2027-05-01","city":"London","region":"Ontario","area":"ca","url":"https://bsides.org/events/"},
+  {"name":"BSides Porto","start":"2027-05-05","end":"2027-05-06","city":"Porto","region":"Portugal","area":"eu","url":"https://bsides.org/events/category/europe/"},
+  {"name":"BSides South Florida","start":"2027-05-06","end":"2027-05-06","city":"Fort Lauderdale","region":"Florida","area":"us","url":"https://bsides.org/events/"},
+  {"name":"BSidesNOLA","start":"2027-05-11","end":"2027-05-11","city":"New Orleans","region":"Louisiana","area":"us","url":"https://bsides.org/events/"},
+  {"name":"BSidesKnoxville","start":"2027-05-14","end":"2027-05-14","city":"Knoxville","region":"Tennessee","area":"us","url":"https://bsides.org/events/"},
+  {"name":"BSides Białystok","start":"2027-05-20","end":"2027-05-22","city":"Białystok","region":"Poland","area":"eu","url":"https://bsides.org/event/bsides-bialystok/","note":"Training days moved to February 20 to 21, per the event page."},
+  {"name":"BSidesHarrisburg","start":"2027-05-21","end":"2027-05-21","city":"Harrisburg","region":"Pennsylvania","area":"us","url":"https://bsides.org/events/"},
+  {"name":"BSidesSATX","start":"2027-06-11","end":"2027-06-12","city":"San Antonio","region":"Texas","area":"us","url":"https://www.bsidessatx.com/","note":"The event's own page also shows June 13, so check the days."},
+  {"name":"BSides Athens","start":"2027-06-26","end":"2027-06-26","city":"Athens","region":"Greece","area":"eu","url":"https://bsides.org/events/category/europe/"},
+  {"name":"DEF CON 35","start":"2027-08-05","end":"2027-08-08","city":"Las Vegas","region":"Nevada","area":"big","url":"https://defcon.org/","note":"At the Las Vegas Convention Center. Registration had not opened in the listings we found. The AI Village runs there."},
+  {"name":"BSides Phoenix","start":"2027-10-16","end":"2027-10-16","city":"Phoenix","region":"Arizona","area":"us","url":"https://bsides.org/events/"}
+ ]
+}

@@ -7,3 +7,4 @@ node scripts/build_text.mjs
 python3 scripts/postprocess_site.py
 python3 scripts/build_curriculum.py
 python3 scripts/build_ai.py
+python3 scripts/build_events.py
