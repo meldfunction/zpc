@@ -23,6 +23,12 @@
     cur.nodes.push(k);
   });
   panels = panels.filter(function (p) { return p.nodes.length; });
+  // a section with almost nothing in it does not get its own screen: it joins the one before
+  function wc(p) { return p.nodes.reduce(function (n, el) { return n + (el.textContent || "").trim().split(/\s+/).length; }, 0); }
+  panels = panels.reduce(function (out, p) {
+    if (out.length && wc(p) < 45) { out[out.length - 1].nodes = out[out.length - 1].nodes.concat(p.nodes); } else { out.push(p); }
+    return out;
+  }, []);
   if (panels.length < 4) return;
 
   var pager = document.createElement("div"); pager.className = "pager";
