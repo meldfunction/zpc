@@ -25,11 +25,16 @@
 .city{fill:var(--paper);stroke:var(--ink);stroke-width:3;cursor:pointer}
 .city.on{fill:var(--ink)}
 .cname{fill:var(--ink);font:600 13px sans-serif;pointer-events:none}
-.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));margin:1rem 0}
+.cards{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr);margin:1rem 0}
 .card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.8rem}
 .card h3{margin:.1rem 0 .3rem}
 .tag{display:inline-block;font-size:.8rem;border:1px solid var(--ink);border-radius:999px;padding:0 .5rem;margin:.1rem .2rem .1rem 0;opacity:.85}
 .empty{border:2px dashed var(--ink);border-radius:8px;padding:1rem;margin:1rem 0}
+.realmap{height:min(72vh,560px);border:3px solid var(--ink);border-radius:10px;margin:1rem 0;overflow:hidden}
+.pin{width:26px;height:26px;border-radius:50%;border:3px solid #1F2A33;padding:0;cursor:pointer;box-shadow:2px 2px 0 #1F2A33}
+.pin.starting{background:#F6BC3B}.pin.next{background:#F28CA8}.pin.soon{background:#8FC3E0}
+.gpin{width:12px;height:12px;border-radius:50%;border:2px solid #1F2A33;background:#fff;padding:0;cursor:pointer}
+.mapnote{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
 </style>
 <link rel="stylesheet" href="/beta/css/daylight.css">
 </head>
@@ -52,8 +57,12 @@
 <div class="chips" id="chips" role="group" aria-label="Cities"></div>
 <p id="status" class="small" role="status" aria-live="polite"></p>
 
-<div class="mapbox" aria-hidden="true"><svg id="map" viewBox="0 0 760 520" focusable="false"></svg></div>
-<p class="small">The map is a plain sketch. Nothing loads from a map service, so no one learns where you looked. Use the city buttons above if you prefer.</p>
+<div id="realmap" class="realmap" role="region" aria-label="Map of the cities and groups" hidden></div>
+<div class="mapbox" id="sketchbox" aria-hidden="true"><svg id="map" viewBox="0 0 760 520" focusable="false"></svg></div>
+<div class="mapnote">
+<p><button class="btn" id="showmap" type="button">Show the real map</button> <button class="btn" id="hidemap" type="button" hidden>Back to the plain sketch</button></p>
+<p class="small">The plain sketch loads nothing from anyone, so no one learns where you looked. The real map uses MapLibre, free open-source software hosted on this site, with map pictures from OpenFreeMap, which needs no account or key. Nothing is requested from them until you press the button. After that, your browser contacts their servers, and we do not control what they keep. The list below always works without it.</p>
+</div>
 
 <div id="cards" class="cards"></div>
 <div id="empty" class="empty" hidden></div>
@@ -164,9 +173,54 @@
       empty.appendChild(p1); empty.appendChild(p2); empty.appendChild(a);
     }
     selected = activeCity === selected ? selected : selected;
-    drawChips(); drawMap();
+    drawChips(); drawMap(); updateReal();
   }
 
+
+  var real = null, pins = [], realReady = false;
+  function loadReal(cb){
+    if (window.maplibregl) { cb(); return; }
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "vendor/maplibre/maplibre-gl.css"; document.head.appendChild(l);
+    var sc = document.createElement("script"); sc.src = "vendor/maplibre/maplibre-gl.js"; sc.onload = cb;
+    sc.onerror = function(){ statusEl.textContent = "The map could not load. The list below still works."; };
+    document.head.appendChild(sc);
+  }
+  function updateReal(){
+    if (!real || !realReady) return;
+    pins.forEach(function(m){ m.remove(); }); pins = [];
+    var b = new maplibregl.LngLatBounds(), n = 0;
+    D.cities.forEach(function(c){
+      var e = document.createElement("button"); e.type = "button"; e.className = "pin " + c.status;
+      e.setAttribute("aria-label", c.name + ", " + label[c.status]);
+      e.addEventListener("click", function(){ pick(selected === c.slug ? "" : c.slug); });
+      pins.push(new maplibregl.Marker({element:e}).setLngLat([c.xy[1], c.xy[0]]).addTo(real));
+      if (!selected || selected === c.slug) { b.extend([c.xy[1], c.xy[0]]); n++; }
+    });
+    D.groups.forEach(function(g){
+      if (selected && g.city !== selected) return;
+      var e = document.createElement("button"); e.type = "button"; e.className = "gpin"; e.setAttribute("aria-label", g.name + ", " + g.place);
+      var pop = new maplibregl.Popup({offset:10}).setText(g.name + " (" + g.place + ")");
+      pins.push(new maplibregl.Marker({element:e}).setLngLat([g.coords[1], g.coords[0]]).setPopup(pop).addTo(real));
+      b.extend([g.coords[1], g.coords[0]]); n++;
+    });
+    if (n) real.fitBounds(b, {padding:60, maxZoom: selected ? 11 : 5, duration: 600});
+  }
+  document.getElementById("showmap").addEventListener("click", function(){
+    var box = document.getElementById("realmap"); box.hidden = false;
+    document.getElementById("sketchbox").hidden = true;
+    document.getElementById("showmap").hidden = true; document.getElementById("hidemap").hidden = false;
+    loadReal(function(){
+      if (!real) {
+        real = new maplibregl.Map({container:"realmap", style:"https://tiles.openfreemap.org/styles/liberty", center:[-96,38], zoom:3, attributionControl:{compact:true}});
+        real.addControl(new maplibregl.NavigationControl({showCompass:false}), "top-right");
+        real.on("load", function(){ realReady = true; updateReal(); });
+      } else { real.resize(); updateReal(); }
+    });
+  });
+  document.getElementById("hidemap").addEventListener("click", function(){
+    document.getElementById("realmap").hidden = true; document.getElementById("sketchbox").hidden = false;
+    document.getElementById("showmap").hidden = false; document.getElementById("hidemap").hidden = true;
+  });
   document.getElementById("suggest").href = mail("Suggest a group", "Hello ZPC,\n\nGroup name:\nCity:\nWebsite:\nWhy it fits:\n");
   q.addEventListener("input", function(){ selected = ""; render(); });
   render();

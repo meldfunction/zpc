@@ -13,10 +13,10 @@
 <style>
 .btn{font:inherit;padding:.5rem .9rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;text-decoration:none;display:inline-block;margin:.2rem .4rem .2rem 0}
 .btn.alt{background:var(--surface);color:var(--ink)}
-.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));margin:1rem 0}
+.cards{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr);margin:1rem 0}
 .card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.8rem}
 .card h3{margin:.1rem 0 .3rem}
-.samples{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.7rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));align-items:start}
+.samples{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr);align-items:start}
 .tile{border:2px solid var(--ink);border-radius:8px;background:var(--surface)}
 .tile-btn{all:unset;box-sizing:border-box;display:block;width:100%;padding:.75rem .85rem;cursor:pointer}
 .tile-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
@@ -40,7 +40,7 @@
   <a class="brand" href="/beta/"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
   <nav aria-label="Site"><a href="/beta/">Home</a><a href="/beta/curriculum">Curriculum</a><a href="/beta/donate" aria-current="page">Support</a><a href="/beta/funders">For funders</a><a href="/beta/map">Find groups</a><a href="/beta/ask">Ask for a seat</a><a href="/beta/volunteer">Volunteer</a></nav>
 </div></header>
-<main id="content">
+<main id="content" data-pager="off" data-view="scroll">
 <p class="eyebrow">Support our work</p>
 <h1>Learn what your tech is doing. Teach each other.</h1>
 <p class="lede">The Zen Privacy Collective teaches everyday privacy and security through practice, philosophy and projects, wherever people gather. Classes are pay-what-you-can and taught by paid neighbors. We start in Richmond, then Washington, DC and Dorchester, and grow slowly from there, one city at a time, wherever people ask and a partner is ready.</p>

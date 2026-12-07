@@ -17,7 +17,7 @@
 <style>
 .btn{font:inherit;font-weight:700;padding:.7rem 1.1rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;text-decoration:none;display:inline-block;margin:.2rem .4rem .2rem 0;cursor:pointer}
 .btn.alt{background:var(--surface);color:var(--ink)}
-.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));margin:1rem 0}
+.cards{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr);margin:1rem 0}
 .card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.9rem}
 .card h3{margin:.1rem 0 .3rem}
 .band{border:3px solid var(--ink);border-radius:8px;padding:1rem 1.2rem;margin:1.6rem 0;background:var(--surface)}
@@ -43,12 +43,28 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <p class="eyebrow">AI</p>
 <h1>AI is three conversations. We keep them apart.</h1>
 <p class="lede">People say "AI safety" and mean very different things. We split it into three, say what we think about each, and show which classes fit. We do not promise safety, and we do not tell you to love AI or leave it.</p>
-<div class="actions"><a class="btn uv" href="/beta/ai-personal">Personal AI safety</a><a class="btn alt" href="/beta/ai-data">AI and your data</a><a class="btn alt" href="/beta/ai-safety">AI safety, the field</a></div>
-<h2 id="map">The three areas</h2>
+
+<div class="cards areas">
+<div class="card"><h3>Personal AI safety</h3><p>Fakes, scams, kids and chatbots, and assistants that get tricked.</p><p class="small"><strong>The question:</strong> who else needs to agree on a plan?</p><p><a class="btn" href="/beta/ai-personal">Open personal AI safety</a></p></div>
+<div class="card"><h3>AI and your data</h3><p>What you hand to the tools, who keeps it, and how to keep a say.</p><p class="small"><strong>The question:</strong> what is worth keeping?</p><p><a class="btn alt" href="/beta/ai-data">Open AI and your data</a></p></div>
+<div class="card"><h3>AI safety, the field</h3><p>The research and policy world. We are neighbors of it, not part of it.</p><p class="small"><strong>The question:</strong> whose work should we follow?</p><p><a class="btn alt" href="/beta/ai-safety">Open AI safety, the field</a></p></div>
+</div>
+
+<h2 id="think">What we invite you to think about</h2>
+<p>Before any setting, a question. These come from our principles, and they work on any tool, new or old.</p>
+<div class="cards">
+<div class="card"><h3>What is worth keeping?</h3><p>Name what matters to you. Then decide, on purpose, what a tool gets to see.</p></div>
+<div class="card"><h3>Who decides?</h3><p>Is it you, the company, or a default nobody chose? A clicked "accept" is a choice you did not make.</p></div>
+<div class="card"><h3>Where does my attention go?</h3><p>Tools are built to hold it. Notice what it costs you, and where you would rather spend it.</p></div>
+<div class="card"><h3>What would enough look like?</h3><p>Use the least that does the job. Then rest. More is not always better.</p></div>
+</div>
+<p>Then act: <a href="/beta/about#principles">our six principles</a> turn each question into a small step.</p>
+
+<h2 id="map">The three areas, side by side</h2>
 <ul>
-<li><strong>Personal AI safety.</strong> Staying a step ahead of AI-made fakes and scams, for you and the people close to you: cloned voices, kids and chatbots, assistants that get tricked. <a href="/beta/ai-personal">How we think, and our classes</a>.</li>
-<li><strong>AI and your data.</strong> What you hand to the tools, who keeps it, and how to keep a say, including running AI on your own machine. <a href="/beta/ai-data">How we think, and our classes</a>.</li>
-<li><strong>AI safety, the field.</strong> The research and policy world that works on making AI systems behave, from testing and red teaming to alignment and society-wide risk. We are not part of it, and we say where we sit. <a href="/beta/ai-safety">Where we sit, and where to learn more</a>.</li>
+<li><strong>Personal AI safety.</strong> A step ahead of AI-made fakes and scams, for you and the people close to you. <a href="/beta/ai-personal">How we think, and our classes</a>.</li>
+<li><strong>AI and your data.</strong> What you hand to the tools, who keeps it, and how to run AI on your own machine. <a href="/beta/ai-data">How we think, and our classes</a>.</li>
+<li><strong>AI safety, the field.</strong> The research and policy world that works on testing and steering AI systems. We say where we sit. <a href="/beta/ai-safety">Where we sit, and where to learn more</a>.</li>
 </ul>
 
 <h2 id="why">Why we keep them apart</h2>
