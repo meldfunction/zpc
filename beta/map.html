@@ -35,6 +35,7 @@
 .pin.starting{background:#F6BC3B}.pin.next{background:#F28CA8}.pin.soon{background:#8FC3E0}
 .gpin{width:12px;height:12px;border-radius:50%;border:2px solid #1F2A33;background:#fff;padding:0;cursor:pointer}
 [hidden]{display:none!important}
+#cards .card>.btn{margin-top:auto;text-align:center}
 .mapnote{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
 </style>
 <link rel="stylesheet" href="/beta/css/daylight.css">
@@ -58,12 +59,12 @@
 <div class="chips" id="chips" role="group" aria-label="Cities"></div>
 <p id="status" class="small" role="status" aria-live="polite"></p>
 
+<div class="mapnote">
+<p><button class="btn" id="showmap" type="button">Show the map</button> <button class="btn" id="hidemap" type="button" hidden>Back to the plain sketch</button></p>
+<p class="small">Until you press the button, the plain sketch below loads nothing from anyone, so no one learns where you looked. The real map uses MapLibre, free open-source software hosted on this site, with map pictures from OpenFreeMap, which needs no account or key. Nothing is requested from them until you press the button. After that, your browser contacts their servers, and we do not control what they keep. The list below always works without it.</p>
+</div>
 <div id="realmap" class="realmap" role="region" aria-label="Map of the cities and groups" hidden></div>
 <div class="mapbox" id="sketchbox" aria-hidden="true"><svg id="map" viewBox="0 0 760 520" focusable="false"></svg></div>
-<div class="mapnote">
-<p><button class="btn" id="showmap" type="button">Show the real map</button> <button class="btn" id="hidemap" type="button" hidden>Back to the plain sketch</button></p>
-<p class="small">The plain sketch loads nothing from anyone, so no one learns where you looked. The real map uses MapLibre, free open-source software hosted on this site, with map pictures from OpenFreeMap, which needs no account or key. Nothing is requested from them until you press the button. After that, your browser contacts their servers, and we do not control what they keep. The list below always works without it.</p>
-</div>
 
 <div id="cards" class="cards"></div>
 <div id="empty" class="empty" hidden></div>
@@ -153,12 +154,12 @@
       var tags = document.createElement("p");
       g.topics.forEach(function(t){ var s = document.createElement("span"); s.className = "tag"; s.textContent = t.replace(/-/g," "); tags.appendChild(s); });
       c.appendChild(tags);
-      var a = document.createElement("a"); a.className = "btn"; a.textContent = "Suggest a team-up";
-      a.href = mail("Team-up: " + g.name, "Hello ZPC,\n\nI'd like to help connect with " + g.name + " (" + cityName(g.city) + ").\n\nWho I am:\nHow I know them, or why it fits:\n");
-      c.appendChild(a);
       var s = document.createElement("p"); s.className = "small";
       var l = document.createElement("a"); l.href = g.source; l.rel = "noopener noreferrer"; l.textContent = "Where we found this";
       s.appendChild(l); c.appendChild(s);
+      var a = document.createElement("a"); a.className = "btn"; a.textContent = "Suggest a team-up";
+      a.href = mail("Team-up: " + g.name, "Hello ZPC,\n\nI'd like to help connect with " + g.name + " (" + cityName(g.city) + ").\n\nWho I am:\nHow I know them, or why it fits:\n");
+      c.appendChild(a);
       cards.appendChild(c);
     });
     var cn = activeCity ? cityName(activeCity) : "";
