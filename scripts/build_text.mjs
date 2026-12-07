@@ -35,7 +35,7 @@ h(`<p class="eyebrow">Text version · no JavaScript needed</p>
 <nav class="box" aria-label="On this page"><strong>On this page:</strong> <a href="#workshops">Workshops</a> · <a href="#book">How to ask for a seat</a> · <a href="#news">Headlines</a> · <a href="#fails">Common fails</a> · <a href="#tools">Tools</a> · <a href="#commons">Gear</a> · <a href="#library">Library</a></nav>`);
 
 h(`<h2 id="workshops">Five nights, once a city opens</h2>
-<p>In the city that opens, and online. Pay what you can; no one turned away. ASL interpretation on request. We set the dates and the room once enough neighbors ask. <a href="ask.html">Ask for a seat</a>.</p>`);
+<p>In the city that opens, and online. Pay what you can; no one turned away. ASL interpretation on request. We set the dates and the room once a city opens, by vote and funding. <a href="ask.html">Ask for a seat</a>.</p>`);
 for (const w of ws) {
   h(`<h3>Night ${w.n}: ${esc(w.title)}${w.tag ? " (" + esc(w.tag) + ")" : ""}</h3>
 <p>${esc(w.blurb)}</p>
