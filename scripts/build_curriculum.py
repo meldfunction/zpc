@@ -12,6 +12,10 @@ EXTRA={'office-hours':('Bring a question about a phone, an account or something 
  'a-shared-drives':('Who can open the files your group shares, and how to tighten it without making it hard to use.','A shared drive set up so only the right people can open it.')}
 courses={c['id']:c for c in cat['courses'] if c['layer']<4}
 e=html.escape
+def lvl_pips(l):
+    n={"beginner":1,"intermediate":2,"advanced":3}.get(l or "",1)
+    return "".join('<b class="on"></b>' if k<n else "<b></b>" for k in range(3))
+
 def tier(c):
     t='dropin' if c['layer']==1 else 'special' if (c.get('expert') or (c.get('kit') or 0)>=500) else 'course'
     return cat['tiers'][t]
@@ -35,7 +39,7 @@ def card(i,pname=''):
     more.append(f'<p class="small">Full title: {e(c["title"])}. {who}. Pay what you can: suggested ${t["suggested"]}, from ${t["minimum"]}.</p>')
     hay=' '.join([name,c['title'],d[0],d[1],level,pname,x.get('tags',''),kind]+bring).lower()
     pid=v.get('path','')
-    return (f'<li class="course" id="{i}" data-path="{pid or 'single'}" data-level="{e(v.get('level') or '')}" data-kind="{kind.lower()}" data-id="{i}" data-name="{e(name)}" data-search="{e(hay)}"><div class="ch"><h3><button type="button" class="c-toggle" aria-expanded="false" aria-controls="cb-{i}">{e(name)}</button></h3><p class="chips">{chips}</p>'
+    return (f'<li class="course" id="{i}" data-path="{pid or 'single'}" data-level="{e(v.get('level') or '')}" data-kind="{kind.lower()}" data-id="{i}" data-name="{e(name)}" data-search="{e(hay)}"><div class="ch"><h3><button type="button" class="c-toggle" aria-expanded="false" aria-controls="cb-{i}">{e(name)}<span class="lvl" role="img" aria-label="Level: {e(v.get('level') or '')}">{lvl_pips(v.get('level'))}</span></button></h3><p class="chips">{chips}</p>'
             f'<button type="button" class="party-add" aria-pressed="false">Add to learning party</button></div>'
             f'<div class="cb" id="cb-{i}" hidden><p>{e(d[0])}</p><p class="leave"><strong>You leave with:</strong> {e(d[1])}</p>{skiptag}'
             f'<details class="more"><summary>What to bring, and who can skip it</summary><div class="more-body">{"".join(more)}</div></details></div></li>')

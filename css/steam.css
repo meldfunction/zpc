@@ -1,0 +1,35 @@
+/* Zen tech steampunk: a quiet machine. Brass, copper, patina, blue glass, ink-wash = the five accent colours. Boldness lives in the hero gear and the dials; the rest stays open.
+   Linked from every page by scripts/postprocess_site.py. */
+:root{--brass:#F6BC3B;--copper:#F28CA8;--patina:#9BD18B;--glass:#8FC3E0;--wash:#B9A2FF;--rv:rgba(31,42,51,.62)}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes lamp{0%,100%{box-shadow:2px 2px 0 #1F2A33,0 0 0 0 rgba(246,188,59,.0)}50%{box-shadow:2px 2px 0 #1F2A33,0 0 0 7px rgba(246,188,59,.45)}}
+/* 1. hero colour changes by page; a gear turns behind it */
+body[data-tone="0"] .hero{background-color:var(--brass)}body[data-tone="1"] .hero{background-color:var(--copper)}body[data-tone="2"] .hero{background-color:var(--patina)}
+body[data-tone="3"] .hero{background-color:var(--glass)}body[data-tone="4"] .hero{background-color:var(--wash)}
+.hero{isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cpath fill-rule=%22evenodd%22 fill=%22%231F2A33%22 d=%22M100.0,20.0 L107.9,2.3 L124.4,5.1 L126.1,24.4 L134.7,27.9 L149.5,15.4 L163.1,25.1 L156.3,43.2 L162.5,50.1 L181.3,45.3 L189.4,59.9 L175.4,73.2 L178.0,82.2 L197.0,86.0 L198.0,102.6 L179.5,108.6 L178.0,117.8 L193.5,129.4 L187.1,144.9 L167.9,142.3 L162.5,149.9 L171.4,167.1 L159.0,178.2 L142.9,167.5 L134.7,172.1 L135.3,191.4 L119.2,196.1 L109.3,179.5 L100.0,180.0 L92.1,197.7 L75.6,194.9 L73.9,175.6 L65.3,172.1 L50.5,184.6 L36.9,174.9 L43.7,156.8 L37.5,149.9 L18.7,154.7 L10.6,140.1 L24.6,126.8 L22.0,117.8 L3.0,114.0 L2.0,97.4 L20.5,91.4 L22.0,82.2 L6.5,70.6 L12.9,55.1 L32.1,57.7 L37.5,50.1 L28.6,32.9 L41.0,21.8 L57.1,32.5 L65.3,27.9 L64.7,8.6 L80.8,3.9 L90.7,20.5Z M72,100 a28,28 0 1 0 56,0 a28,28 0 1 0 -56,0Z%22/%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2258%22 fill=%22none%22 stroke=%22%231F2A33%22 stroke-width=%225%22 stroke-dasharray=%223 7%22/%3E%3C/svg%3E") right -70px bottom -80px/clamp(200px,34vw,330px) no-repeat;opacity:.16;pointer-events:none}
+.hero::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cpath fill-rule=%22evenodd%22 fill=%22%231F2A33%22 d=%22M100.0,22.0 L111.1,2.6 L133.8,8.0 L135.0,30.3 L145.8,36.9 L166.2,27.7 L181.4,45.4 L169.3,64.2 L174.2,75.9 L196.0,80.4 L197.9,103.7 L177.1,111.7 L174.2,124.1 L189.2,140.6 L177.1,160.6 L155.5,154.8 L145.8,163.1 L148.3,185.3 L126.7,194.3 L112.7,177.0 L100.0,178.0 L88.9,197.4 L66.2,192.0 L65.0,169.7 L54.2,163.1 L33.8,172.3 L18.6,154.6 L30.7,135.8 L25.8,124.1 L4.0,119.6 L2.1,96.3 L22.9,88.3 L25.8,75.9 L10.8,59.4 L22.9,39.4 L44.5,45.2 L54.2,36.9 L51.7,14.7 L73.3,5.7 L87.3,23.0Z M70,100 a30,30 0 1 0 60,0 a30,30 0 1 0 -60,0Z%22/%3E%3C/svg%3E") left -34px top -34px/96px no-repeat;opacity:.12;pointer-events:none}
+/* 2. riveted plates: four rivets at the corners of heroes, bands, doors and cards */
+:is(.hero,.band,.door,.card:not(.tile),.facts div){background-image:radial-gradient(circle at 12px 12px,var(--rv) 0 3px,transparent 3.5px),radial-gradient(circle at calc(100% - 12px) 12px,var(--rv) 0 3px,transparent 3.5px),radial-gradient(circle at 12px calc(100% - 12px),var(--rv) 0 3px,transparent 3.5px),radial-gradient(circle at calc(100% - 12px) calc(100% - 12px),var(--rv) 0 3px,transparent 3.5px);background-repeat:no-repeat}
+.hero{background-image:radial-gradient(circle at 14px 14px,var(--rv) 0 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 14px) 14px,var(--rv) 0 4px,transparent 4.5px),radial-gradient(circle at 14px calc(100% - 14px),var(--rv) 0 4px,transparent 4.5px),radial-gradient(circle at calc(100% - 14px) calc(100% - 14px),var(--rv) 0 4px,transparent 4.5px)}
+.facts div{padding-top:1.1rem}
+/* texture: faint brushed metal on bands and the footer, patina on the footer edge */
+.band{background-color:color-mix(in srgb,var(--linen) 92%,var(--brass))}
+footer.pz{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px),var(--stripe);background-repeat:repeat,no-repeat;background-size:auto,100% 8px;background-position:0 0,left top}
+/* 5. raked-sand line above every heading */
+main h2{border-top:12px solid transparent;border-image:repeating-linear-gradient(180deg,var(--edge) 0 2px,transparent 2px 5px) 12 0 0 0 / 12px 0 0 0;padding-top:.5em}
+/* 4. nameplate and seal */
+.eyebrow,main .plate{display:inline-block;width:fit-content;padding:.15rem .8rem;border:3px solid var(--edge);border-radius:4px;background:var(--brass);color:var(--fixed-ink);font-weight:800;font-size:15px;letter-spacing:.03em;box-shadow:3px 3px 0 var(--edge);background-image:radial-gradient(circle at 6px 50%,var(--rv) 0 2px,transparent 2.5px),radial-gradient(circle at calc(100% - 6px) 50%,var(--rv) 0 2px,transparent 2.5px);padding-inline:1.2rem}
+.tile-leave,.tile-open{display:inline-block;transform:rotate(-2deg);border:3px solid #B3261E;color:#B3261E;border-radius:6px;padding:.05rem .5rem;font-weight:800;background:transparent}
+/* 3. gauges */
+.dial{--v:50;display:flex;align-items:center;gap:1rem;margin:.4rem 0 1rem}
+.dial i{flex:none;width:92px;height:92px;border-radius:50%;border:4px solid var(--edge);box-shadow:4px 4px 0 var(--edge);position:relative;background:conic-gradient(from 225deg,var(--patina) 0 calc(var(--v)*2.7deg),color-mix(in srgb,var(--surface) 80%,var(--edge)) 0 270deg,transparent 0)}
+.dial i::before{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--surface);border:3px solid var(--edge)}
+.dial i::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:38px;margin-left:-2px;background:var(--edge);border-radius:2px;transform-origin:50% 0;transform:rotate(calc(var(--v)*2.7deg + 135deg))}
+.dial span{font-weight:800}.dial small{display:block;font-weight:500;font-size:15px;color:var(--muted)}
+.lvl{display:inline-flex;gap:3px;margin-left:auto;flex:none}.lvl b{width:11px;height:20px;border:2px solid var(--edge);border-radius:3px;background:transparent}.lvl b.on{background:var(--brass)}
+.course[data-level="intermediate"] .lvl b.on{background:var(--copper)}.course[data-level="advanced"] .lvl b.on{background:var(--wash)}
+.pin{animation:lamp 3.2s ease-in-out infinite}.pin.soon{animation-duration:5s}
+.brand svg{animation:turn 40s linear infinite}
+@media (prefers-reduced-motion:reduce){.hero::before,.hero::after,.brand svg,.pin{animation:none}}
+@media (max-width:30rem){.hero::before{opacity:.12}.dial i{width:76px;height:76px}.dial i::after{height:30px}}

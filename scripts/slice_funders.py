@@ -8,7 +8,11 @@ a=s.index('<h2>The problem</h2>'); mend=s.index('</main>')
 # where each slice starts, by heading text
 def at(t): return re.search(r'<h2(?: [^>]*)?>'+re.escape(t)+r'</h2>',s).start()
 c2=at('The cities we plan to serve'); c3=at('What each level of funding makes possible'); end=at('If you are a neighbor, not a funder')
-case,plan,money,tail=s[a:c2],s[c2:c3],s[c3:end],s[end:mend]
+def dials(h):
+    for amt,v in(('250,000',100),('150,000',60),('100,000',40),('45,000',18)):
+        h=re.sub(r'(<h2[^>]*>\$'+amt+r':[^<]*</h2>)',lambda m:m.group(1)+f'<div class="dial" style="--v:{v}"><i role="img" aria-label="Gauge at {v} percent of the full build"></i><span>${amt}<small>{v}% of the full build, biggest version first</small></span></div>',h,count=1)
+    return h
+case,plan,money,tail=s[a:c2],s[c2:c3],dials(s[c3:end]),s[end:mend]
 names=[('The case','The problem, what exists, our approach'),('The plan','The cities, and how we choose them'),('The money','What each level makes possible')]
 tabs=''.join(f'<button type="button" class="btn{" " if i else " uv"}{"" if i==0 else " alt"}" role="tab" id="st-{i}" aria-controls="sl-{i}" aria-selected="{"true" if i==0 else "false"}" data-i="{i}"><b>{n}</b><span>{d}</span></button>' for i,(n,d) in enumerate(names))
 def slice_(i,body): return f'<div class="slice" id="sl-{i}" role="tabpanel" aria-labelledby="st-{i}"{"" if i==0 else " hidden"}>{body}</div>'
