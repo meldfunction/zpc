@@ -69,3 +69,6 @@ header.pz nav a:hover:not([aria-current="page"]){box-shadow:0 0 0 3px var(--bras
 .tech-confessional .num,span.num,summary{--x:0}
 main [style*="F28CA8"] span.num,main .num{color:#1F2A33}
 main [class*="pink"] summary,main .card summary{color:inherit}
+
+/* hover: alt buttons turn sky, which is dark in dark mode, so the text must follow the page ink (was dark on dark) */
+.btn.alt:hover{color:var(--ink)}

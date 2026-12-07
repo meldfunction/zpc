@@ -25,7 +25,7 @@ class P(HTMLParser):
     def __init__(s): super().__init__(); s.t=[]; s.links=[]; s.h=[]; s.imgs=[]; s.title=''; s.desc=''; s.cur=None; s.skip=0; s.main=False; s.btn=[]; s._b=None; s.inmain=0; s.card=0; s.vis=0; s.runs=[0]; s.view='sections'; s.paras=[]; s._p=None
     def handle_starttag(s,tag,a):
         a=dict(a)
-        if tag in('script','style','noscript'): s.skip+=1
+        if tag in('script','style','noscript','option','select'): s.skip+=1
         if tag=='main':
             s.inmain+=1
             if a.get('data-view'): s.view=a['data-view']
@@ -44,7 +44,7 @@ class P(HTMLParser):
         if tag=='img': s.imgs.append(a)
         if tag=='a' and 'btn' in (a.get('class') or ''): s._b=''
     def handle_endtag(s,tag):
-        if tag in('script','style','noscript'): s.skip=max(0,s.skip-1)
+        if tag in('script','style','noscript','option','select'): s.skip=max(0,s.skip-1)
         if tag in('p','li','h1','h2','h3','h4','div','summary','dt','dd','td','th','figcaption') and s.inmain and not s.skip: s.t.append('\n')
         if tag=='main': s.inmain=max(0,s.inmain-1)
         if tag in('title','h1','h2','h3'): s.cur=None
@@ -69,6 +69,7 @@ def fetch(u):
 def sentences(t): return [x.strip() for x in re.split(r'(?<=[.!?])\s+|\n+',t) if x.strip()]
 
 def review(url,h):
+    if 'http-equiv="refresh"' in h[:3000]: return []   # redirect stub, nothing to review
     p=P(); p.feed(h); text=re.sub(r' *\n[\n ]*','\n',re.sub(r'[ \t]+',' ',html.unescape(' '.join(p.t)))).strip(); out=[]
     words=len(text.split())
     if words<80 and 'redirect' not in h[:2000].lower(): out.append(('thin','Page has about %d words in <main>.'%words,'Add what the visitor needs to decide or do, or fold it into a neighbor page.'))
