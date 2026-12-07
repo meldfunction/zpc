@@ -6,10 +6,10 @@
 import re,glob,os
 SKIP_SHELL={'learn.html','text.html','es.html','pide.html','voluntariado.html','404.html','flyer.html'}
 LM={'host.html':'partners.html#room','art.html':'volunteer.html#art','wishes.html':'funders.html#wishes','press.html':'about.html#plain-facts','class.html':'ask.html#class'}
-NAV=[("./","Home"),("learn.html","Learn"),("donate.html","Support"),("funders.html","For funders"),("map.html","Find groups"),("ask.html","Ask for a seat"),("volunteer.html","Volunteer")]
+NAV=[("./","Home"),("curriculum.html","Curriculum"),("donate.html","Support"),("funders.html","For funders"),("map.html","Find groups"),("ask.html","Ask for a seat"),("volunteer.html","Volunteer")]
 def col(h,items): return f'<div class="fc"><p class="fh">{h}</p><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in items)+'</ul></div>'
 FOOT=('<footer class="pz"><div class="in foot">\n<div class="cols">'
- +col('Learn',[('curriculum.html','Curriculum'),('ask.html','Ask for a seat'),('map.html','Find groups'),('learn.html#quiz','Take the quiz')])
+ +col('Learn',[('curriculum.html','Curriculum'),('ai.html','AI'),('map.html','Find groups'),('learn.html#quiz','Take the quiz')])
  +col('Take part',[('volunteer.html','Volunteer'),('partners.html#room','Offer a room'),('consulting.html','For groups'),('donate.html','Give')])
  +col('About',[('about.html','About'),('about.html#plain-facts','Press'),('funders.html','For funders'),('tech-confessional.html','Tech Confessional')])
  +col('Fine print',[('privacy.html','Privacy'),('conduct.html','Conduct'),('accessibility.html','Accessibility'),('text.html','Text version')])
@@ -40,6 +40,10 @@ def shell(p,s):
             L.append(THIRD[k])
         return '<div class="actions">'+''.join(L)+'</div>'
     return BTNP.sub(grp,s)
+def frame(p,s):
+    nav='<nav aria-label="Site">'+''.join(f'<a href="{h}"'+(' aria-current="page"' if h==p else '')+f'>{l}</a>' for h,l in NAV)+'</nav>'
+    s=re.sub(r'<nav aria-label="Site">.*?</nav>',nav,s,count=1,flags=re.S)
+    return re.sub(r'<footer class="pz">.*?</footer>',lambda m:FOOT,s,count=1,flags=re.S)
 def inner(s): a=s.index('<main'); b=s.index('</main>'); m=s[a:b]; return m[m.index('>')+1:]
 def main():
     # merge wishes into funders (the generator still writes both)
@@ -52,6 +56,7 @@ def main():
         open('funders.html','w').write(f); os.remove('wishes.html')
     for p in sorted(glob.glob('*.html')):
         s=open(p).read(); o=s
+        if p not in SKIP_SHELL and p!='tech-confessional.html' and not ('city-' in p or p in('donate.html','funders.html','thanks.html','map.html')): s=frame(p,s)
         if p not in SKIP_SHELL and ('city-' in p or p in('donate.html','funders.html','thanks.html','map.html')): s=shell(p,s)
         if p not in SKIP_SHELL and p!='tech-confessional.html' and 'pager.js' not in s: s=s.replace('</body>','<script src="pager.js" defer></script>\n</body>',1)
         for a,b in VOICE: s=s.replace(a,b)

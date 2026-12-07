@@ -32,7 +32,7 @@ page('ai.html','AI: three ways in','Three things people mean by AI safety, how w
  doors+'''
 <h2 id="map">The three areas</h2>
 <ul>
-<li><strong>Personal AI safety.</strong> Protecting yourself and the people close to you from AI-made harm: cloned voices, scams, kids and chatbots, assistants that get tricked. <a href="ai-personal.html">How we think, and our classes</a>.</li>
+<li><strong>Personal AI safety.</strong> Staying a step ahead of AI-made fakes and scams, for you and the people close to you: cloned voices, kids and chatbots, assistants that get tricked. <a href="ai-personal.html">How we think, and our classes</a>.</li>
 <li><strong>AI and your data.</strong> What you hand to the tools, who keeps it, and how to keep a say, including running AI on your own machine. <a href="ai-data.html">How we think, and our classes</a>.</li>
 <li><strong>AI safety, the field.</strong> The research and policy world that works on making AI systems behave, from testing and red teaming to alignment and society-wide risk. We are not part of it, and we say where we sit. <a href="ai-safety.html">Where we sit, and where to learn more</a>.</li>
 </ul>
@@ -52,7 +52,7 @@ page('ai.html','AI: three ways in','Three things people mean by AI safety, how w
 '''+HONEST)
 
 # ---- personal
-page('ai-personal.html','Personal AI safety','How we think about protecting yourself and the people near you from AI-made harm, and the classes we teach.','AI, area one','Personal AI safety: protect your people from AI-made harm.',
+page('ai-personal.html','Personal AI safety','How we think about keeping you and the people near you a step ahead of AI-made fakes and scams, and the classes we teach.','AI, area one','Personal AI safety: stay a step ahead of the fakes.',
  'Cloned voices, fake faces, scams that sound exactly like someone you love, kids talking to chatbots, assistants that get steered by a stranger. This page is about plans and habits, not fear.',
  '''<h2 id="think">How we think about it</h2>
 <ul>
