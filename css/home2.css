@@ -55,3 +55,11 @@
 .hero2 .actions .btn{white-space:nowrap}
 .hero2-art{max-width:20rem}
 .hero2 .actions .btn{padding:.7rem 1.8rem;min-width:max-content}
+
+.path4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:.6rem 0 1rem}
+.path4>div{border-top:2px solid var(--z);padding-top:.6rem}.path4>div:nth-child(2n){border-top-color:var(--z2)}
+.path4 b{font-size:1.1rem}.path4 p{margin:.3rem 0 0;font-size:1rem}
+.habits{list-style:none;padding:0;margin:1rem 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px}
+.habits li{max-width:none;border-left:3px solid var(--z);padding-left:.8rem}.habits li:nth-child(2n){border-left-color:var(--z2)}
+.habits b{display:block;font-size:1.08rem}.habits span{color:var(--muted);font-size:1rem;line-height:1.45}
+@media (max-width:48rem){.path4{grid-template-columns:repeat(2,minmax(0,1fr))}.habits{grid-template-columns:minmax(0,1fr)}}

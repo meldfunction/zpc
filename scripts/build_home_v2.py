@@ -22,16 +22,17 @@ evs=''.join(f'<li><b class="plate">{fmt(e)}</b><span><a href="{html.escape(e["ur
 body=f'''<main id="content" data-pager="off" class="home2">
 <div class="h2grid">
 <nav class="h2rail" aria-label="On this page"><p class="h2k">On this page</p><ol>
-<li><a href="#open">Opening</a></li><li><a href="#problem">The problem</a></li><li><a href="#evidence">What it costs</a></li>
-<li><a href="#gap">What exists</a></li><li><a href="#approach">Our approach</a></li><li><a href="#where">Where it goes</a></li>
+<li><a href="#open">Opening</a></li><li><a href="#problem">The problem</a></li><li><a href="#class">A class</a></li>
+<li><a href="#habits">Six habits</a></li><li><a href="#where">Where it goes</a></li>
 <li><a href="#ask">Join in</a></li><li><a href="#more">Learn more</a></li></ol></nav>
 
 <div class="h2main">
 <section id="open" class="hero2">
 <div class="hero2-text">
 <h1>Privacy, practiced together.</h1>
-<p class="lede">Technology sits between us and almost everything we do. We learn to live with it on purpose, together. Classes are taught by paid neighbors, pay what you can, and open city by city when neighbors vote and funding lines up.</p>
+<p class="lede">Technology sits between us and almost everything we do. We learn to live with it on purpose, together, in classes taught by paid neighbors. Pay what you can. A city opens when neighbors vote and funding lines up.</p>
 <div class="actions"><a class="btn" href="your-city.html">Vote for your city</a></div>
+<p class="small"><span data-seat-count hidden></span></p>
 <p class="small quiet"><a href="ask.html">Ask for a seat</a> &middot; <a href="learn.html#quiz">Take the quiz</a> &middot; <a href="donate.html">Give</a> &middot; <a href="volunteer.html">Volunteer</a> &middot; <a lang="es" href="es.html">En español</a></p>
 </div>
 <svg class="hero2-art" viewBox="0 0 420 320" role="img" aria-label="A row of five houses joined by one thin line, with a lamp lit over the middle one">
@@ -51,52 +52,56 @@ body=f'''<main id="content" data-pager="off" class="home2">
 
 <section id="problem"><h2>The problem</h2>
 <p class="big">Your devices and accounts know more about you than you know about them. A whole economy runs on your data, and AI makes scams cheap and fast.</p>
-<p>The help out there is either too technical to follow or too frightening to trust. The defaults are built to keep you from looking. Nobody is the villain. Nobody ever sat down beside you.</p></section>
-
-<section id="evidence"><h2>What it costs us</h2>
+<p>The help out there is either too technical to follow or too frightening to trust. Nobody is the villain. Nobody ever sat down beside you.</p>
 <div class="stats">
 <div class="stat s1"><b>81%</b><p>of U.S. adults are concerned about how companies use their data.</p><small>Pew Research Center, 2023</small></div>
 <div class="stat s2"><b>73%</b><p>feel they have little or no control over the data companies collect.</p><small>Pew Research Center, 2023</small></div>
-<div class="stat s3"><b>$21B</b><p>in losses to internet crime reported to the FBI in 2025, up 26% in a year.</p><small>FBI Internet Crime Complaint Center, 2025</small></div>
+<div class="stat s3"><b>$21B</b><p>in internet-crime losses reported to the FBI in 2025, most of it fraud. People 60 and older reported about $7.7B.</p><small>FBI Internet Crime Complaint Center, 2025</small></div>
 </div>
-<p>The cost lands unevenly. People 60 and older reported about $7.7 billion of those losses, up 37% from the year before. These are reported figures, so the real numbers are higher. The people we serve are the neighbors who get hit and told it was their fault.</p>
-<p class="small quiet">Sources: <a href="https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/" rel="noopener">Pew 2023</a> &middot; <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" rel="noopener">FBI IC3 2025 report</a></p></section>
+<p class="small quiet">These are reported figures, so the real numbers are higher. Sources: <a href="https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/" rel="noopener">Pew 2023</a> &middot; <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" rel="noopener">FBI IC3 2025 report</a></p></section>
 
-<section id="gap"><h2>What exists, and where it stops</h2>
-<div class="cards">
-<div class="card"><h3>Guides and videos</h3><p>Useful, but you are alone with them, and the next setting menu is different.</p></div>
-<div class="card"><h3>Warnings and scare stories</h3><p>They get attention, then leave people frozen or switched off.</p></div>
-<div class="card"><h3>Paid consultants</h3><p>Built for companies. A family or a block cannot afford them.</p></div>
-</div></section>
-
-<section id="approach"><h2>Our approach</h2>
-<p class="big">A neighbor who lives in your city teaches you, and is paid to. You work on your own things, with a person beside you.</p>
-<div class="cards">
-<div class="card"><h3>Practice</h3><p>Your own phone and accounts. You change one thing, and you keep it.</p></div>
-<div class="card"><h3>Philosophy</h3><p>What is worth protecting, who decides, and where does our attention go?</p></div>
-<div class="card"><h3>Projects</h3><p>Something real, made together: a family code word, a group agreement.</p></div>
-</div>
+<section id="class"><h2>A neighbor sits beside you</h2>
+<p class="big">A teacher who lives in your city is paid to help you with your own phone and accounts. Pay what you can. $5 is the least anyone pays, and nobody is turned away.</p>
 <ol class="steps">
 <li><strong>Bring something real.</strong> A question, a worry, a device.</li>
 <li><strong>Change one thing.</strong> The teacher shows you, and you do it yourself.</li>
 <li><strong>Go home with it done.</strong> You know what changed, and why.</li>
 </ol>
-<p>We promise attention. We never promise safety. <a href="principles.html">Our six principles</a>.</p></section>
+<h3>It keeps growing</h3>
+<div class="path4">
+<div><b>Learn</b><p>Fix something that has been bothering you.</p></div>
+<div><b>Help</b><p>Show a friend or relative what you learned.</p></div>
+<div><b>Teach</b><p>Train with us and lead sessions in your neighborhood, paid.</p></div>
+<div><b>Work</b><p>Trained neighbors can take paid consulting for co-ops, nonprofits and libraries.</p></div>
+</div>
+<p class="small quiet">Teachers are hired when a city opens. None are hired yet. <a href="curriculum.html">See every class</a>.</p></section>
+
+<section id="habits"><h2>Six habits</h2>
+<p>Each class turns one of these into a small step you do yourself. They start from calm, not fear. We promise attention and never promise safety.</p>
+<ul class="habits">
+<li><b>Notice</b><span>Look at your digital life like you look at your home.</span></li>
+<li><b>Choose</b><span>Decide on purpose. A clicked "accept" is a choice you did not make.</span></li>
+<li><b>Keep less</b><span>Fewer accounts, apps and data.</span></li>
+<li><b>Tend it together</b><span>A group agreement, a shared vault, a person to call.</span></li>
+<li><b>Match the care to the need</b><span>Turn the dial up for a real risk, and back down.</span></li>
+<li><b>Pass it on</b><span>Show one other person how you did it.</span></li>
+</ul>
+<p><a href="principles.html">Read the six principles</a>.</p></section>
 
 <section id="where"><h2>Where it goes</h2>
-<p>Eight cities by 2030, each run by its own neighbors. Every dot is a city collecting votes.</p>
+<p>A city of neighbors who look after each other's privacy, across languages and neighborhoods. Eight cities by 2030, each run by its own neighbors. Every pin is a city collecting votes.</p>
 <iframe class="homemap" src="map.html?embed=1" title="Map of the cities collecting votes and groups already working on privacy" loading="lazy"></iframe>
 <p class="small"><a href="map.html">Open the full map</a>: search groups near you.</p>
 <ol class="timeline">
 <li style="--tc:#F28CA8"><b class="plate">Vote</b><p>Neighbors say which city they want. <a href="your-city.html">Cast a vote</a>.</p></li>
-<li style="--tc:#F6BC3B"><b class="plate">Fund</b><p>Gifts and grants cover the room, the teacher and the interpreter. <a href="donate.html">Give</a>.</p></li>
+<li style="--tc:#F6BC3B"><b class="plate">Fund</b><p>Gifts cover the room, the teacher and the interpreter. <a href="donate.html">Give</a>.</p></li>
 <li style="--tc:#8FC3E0"><b class="plate">Open</b><p>A local lead and a partner room say yes, and we post the dates here first.</p></li>
 </ol></section>
 
 <section id="ask" class="next cta"><h2>Join in</h2>
 <p>You do not need to know anything technical. Pick one way in.</p>
 <div class="actions"><a class="btn" href="your-city.html">Vote for a city</a><a class="btn alt" href="donate.html">Fund a city</a><a class="btn alt" href="partners.html#room">Offer a room</a></div>
-<p class="small">A night in a city like Richmond costs about $1,560. Gifts cover what seats do not, and no one is turned away. <a href="funders.html">See how gifts are used</a>.</p></section>
+<p class="small">We keep little of yours. A night in a city like Richmond costs about $1,560, and gifts cover what seats do not. Gifts go through ISI. <a href="funders.html">See how gifts are used</a>.</p></section>
 
 <section id="more"><h2>Learn more</h2>
 <div class="tiles">
