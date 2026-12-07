@@ -19,7 +19,7 @@
   },
   "tiers": {
     "dropin":  { "name": "Drop-in", "suggested": 20, "minimum": 5,  "rule": "layer 1 clinics: one flat price, no sign-up needed" },
-    "course":  { "name": "Course", "suggested": 40, "minimum": 15, "rule": "layers 2-3 led by our own facilitators; a 5-session series is sold as a pass at 4x the single price" },
+    "course":  { "name": "Course", "suggested": 40, "minimum": 15, "rule": "layers 2-3 led by our own teachers; a 5-session series is sold as a pass at 4x the single price" },
     "special": { "name": "Special teacher", "suggested": 75, "minimum": 25, "rule": "any session with a paid outside expert, or loaner hardware (Graphene, journalists, legal)" },
     "trainer": { "name": "Train the trainer", "suggested": 0, "minimum": 0, "rule": "free to accepted trainees, who get a stipend; funded by the campaign" }
   },

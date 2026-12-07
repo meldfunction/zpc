@@ -23,7 +23,7 @@ def hrs(h): return '1 hour' if h==1 else f'{h:g} hours'
 def ul(items): return '<ul>'+''.join(f'<li>{e(x)}</li>' for x in items)+'</ul>' if items else ''
 def card(i,pname=''):
     c=courses[i]; d=smp['courses'].get(i) or EXTRA.get(i); v=lv['courses'].get(i,{}); t=tier(c); x=det.get(i,{})
-    name=tit['names'].get(i,c['title']); who='Two facilitators and a guest expert' if c.get('expert') else 'Two facilitators' if c['fac']>1 else 'One facilitator'
+    name=tit['names'].get(i,c['title']); who='Two teachers and a guest expert' if c.get('expert') else 'Two teachers' if c['fac']>1 else 'One teacher'
     kind='Drop-in' if c['layer']==1 else 'Course'
     level=lv['levels'].get(v.get('level'),'')
     chips=''.join(f'<span class="chip">{e(q)}</span>' for q in [level,hrs(c['hrs']),f"up to {c['cap']} people",kind] if q)

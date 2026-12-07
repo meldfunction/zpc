@@ -2,7 +2,7 @@
   "_readme": "Per-city vision and wish list, used by scripts/build_cities.mjs. 'vision' = bullets describing what we're working toward (shown as a hope, not a promise). 'wish' = [who, why]: groups we'd love to work with. We have not asked them. Add a city by adding a key matching its slug in cities.json.",
   "shared": [
     "Neighbors propose classes on an idea board, and registered people vote on how a share of the city's pot is spent.",
-    "A city circle of facilitators and learners decides by consent how the program grows, and sends delegates to a shared ZPC circle.",
+    "A city circle of teachers and learners decides by consent how the program grows, and sends delegates to a shared ZPC circle.",
     "Learners are nominated by their neighbors to train as teachers, and are paid to teach the next class.",
     "Foundations and individuals can back a specific idea, and the board shows what each idea needs.",
     "Neighbors vote up the languages they need. People from that community help build the materials and run the first live workshops, and are paid for it."

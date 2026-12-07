@@ -67,7 +67,7 @@ def main():
         if p!='flyer.html' and 'css/accents.css' not in s and '</head>' in s: s=s.replace('</head>','<link rel="stylesheet" href="css/accents.css">\n</head>',1)
         if 'class="brand"' in s and 'gear-teeth' not in s: s=re.sub(r'(<a class="brand"[^>]*><svg[^>]*>)',lambda m:m.group(1)+'<circle class="gear-teeth" cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="10" stroke-dasharray="13 14" opacity=".55"/>',s,count=1)
         if '<body>' in s and p!='flyer.html': s=s.replace('<body>','<body data-tone="'+str(sum(map(ord,p))%5)+'">',1)
-        if '<body data-tone' in s and 'data-scheme' not in s: s=re.sub(r'<body data-tone="(\d)"',lambda m:'<body data-tone="'+m.group(1)+'" data-scheme="'+scheme(p)+'"',s,count=1)
+        if '<body data-tone' in s: s=re.sub(r'<body data-tone="(\d)"( data-scheme="[a-z]+")?',lambda m:'<body data-tone="'+m.group(1)+'" data-scheme="'+scheme(p)+'"',s,count=1)
         if p!='flyer.html' and 'css/zen.css' not in s and 'css/steam.css' in s: s=s.replace('<link rel="stylesheet" href="css/steam.css">','<link rel="stylesheet" href="css/steam.css">\n<link rel="stylesheet" href="css/zen.css">',1)
         if p!='flyer.html' and 'css/steam.css' not in s and 'css/accents.css' in s: s=s.replace('<link rel="stylesheet" href="css/accents.css">','<link rel="stylesheet" href="css/accents.css">\n<link rel="stylesheet" href="css/steam.css">',1)
         if p not in SKIP_SHELL and p!='tech-confessional.html' and 'pager.js' not in s: s=s.replace('</body>','<script src="pager.js" defer></script>\n</body>',1)

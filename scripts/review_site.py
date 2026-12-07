@@ -69,7 +69,7 @@ def fetch(u):
 def sentences(t): return [x.strip() for x in re.split(r'(?<=[.!?])\s+|\n+',t) if x.strip()]
 
 def review(url,h):
-    if 'http-equiv="refresh"' in h[:3000]: return []   # redirect stub, nothing to review
+    if 'http-equiv="refresh"' in h[:3000]: return [],0,'',P()   # redirect stub, nothing to review
     p=P(); p.feed(h); text=re.sub(r' *\n[\n ]*','\n',re.sub(r'[ \t]+',' ',html.unescape(' '.join(p.t)))).strip(); out=[]
     words=len(text.split())
     if words<80 and 'redirect' not in h[:2000].lower(): out.append(('thin','Page has about %d words in <main>.'%words,'Add what the visitor needs to decide or do, or fold it into a neighbor page.'))

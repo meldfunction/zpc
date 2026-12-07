@@ -14,8 +14,8 @@
     "startupNewCity": 800,
     "rows": [
       [
-        "Facilitators",
-        "Two paid facilitators at every session (about $150 each)",
+        "Teachers",
+        "Two paid teachers at every session (about $150 each)",
         "Our estimate"
       ],
       [
@@ -40,7 +40,7 @@
       ],
       [
         "Starting a new city",
-        "About $800: local outreach, a facilitator stipend and a starter kit",
+        "About $800: local outreach, a teacher stipend and a starter kit",
         "Our estimate"
       ],
       [
@@ -55,8 +55,8 @@
       "slug": "richmond",
       "name": "Richmond, VA",
       "status": "soon",
-      "blurb": "A coffee cooperative has offered a back room, a local facilitator works in English and Spanish, and buses are free. Neighbors voting and funding decide when.",
-      "facilitators": "Our Richmond facilitator works in English and Spanish.",
+      "blurb": "A coffee cooperative has offered a back room, a local teacher works in English and Spanish, and buses are free. Neighbors voting and funding decide when.",
+      "facilitators": "Our Richmond teacher works in English and Spanish.",
       "planning": {
         "asl": 280,
         "venue": 525,
@@ -138,7 +138,7 @@
       "name": "Washington, DC",
       "status": "soon",
       "blurb": "Library rooms are free in short blocks, with limits. Neighbors voting and funding decide when.",
-      "facilitators": "Our DC facilitator works in English and Yoruba.",
+      "facilitators": "Our DC teacher works in English and Yoruba.",
       "planning": {
         "asl": 190,
         "venue": 75,
@@ -200,7 +200,7 @@
       "name": "Dorchester, Boston",
       "status": "soon",
       "blurb": "Four library branches have community rooms from 25 to 150 seats. Neighbors voting and funding decide when.",
-      "facilitators": "Our Dorchester facilitator works in Haitian Creole and English.",
+      "facilitators": "Our Dorchester teacher works in Haitian Creole and English.",
       "planning": {
         "asl": 196,
         "venue": 37,
@@ -255,21 +255,21 @@
       "name": "Los Angeles",
       "status": "soon",
       "blurb": "Coming soon.",
-      "facilitators": "Our Los Angeles facilitator works in Korean and English."
+      "facilitators": "Our Los Angeles teacher works in Korean and English."
     },
     {
       "slug": "portland",
       "name": "Portland, OR",
       "status": "soon",
       "blurb": "Coming soon.",
-      "facilitators": "Our Portland facilitator works in English and Russian."
+      "facilitators": "Our Portland teacher works in English and Russian."
     },
     {
       "slug": "austin",
       "name": "Austin, TX",
       "status": "soon",
       "blurb": "Coming soon.",
-      "facilitators": "Our Austin facilitator works in English."
+      "facilitators": "Our Austin teacher works in English."
     },
     {
       "slug": "dallas",
@@ -282,7 +282,7 @@
       "slug": "mexico-city",
       "name": "Mexico City (CDMX)",
       "status": "soon",
-      "blurb": "Coming soon. We are looking for local partners and facilitators.",
+      "blurb": "Coming soon. We are looking for local partners and teachers.",
       "facilitators": ""
     }
   ]

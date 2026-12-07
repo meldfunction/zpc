@@ -70,7 +70,7 @@ body=f'''<main id="content" data-pager="off" class="home2">
 </div></section>
 
 <section id="class"><h2>A neighbor sits beside you</h2>
-<p class="big">A teacher who lives in your city is paid to help you with your own phone and accounts. Pay what you can. $5 is the least anyone pays, and nobody is turned away.</p>
+<p class="big">A teacher who lives in your city is paid to help you with your own phone and accounts, because teaching is work and know-how should pay its own neighbors. Pay what you can. $5 is the least anyone pays, and nobody is turned away.</p>
 <ol class="steps">
 <li><strong>Bring something real.</strong> A question, a worry, a device.</li>
 <li><strong>Change one thing.</strong> The teacher shows you, and you do it yourself.</li>
@@ -86,7 +86,7 @@ body=f'''<main id="content" data-pager="off" class="home2">
 <p class="small quiet">Teachers are hired when a city opens. None are hired yet. <a href="curriculum.html">See every class</a>.</p></section>
 
 <section id="habits"><h2>Six habits</h2>
-<p>Each class turns one of these into a small step you do yourself. They start from calm, not fear. We promise attention and never promise safety.</p>
+<p>We pay attention to our relationship with technology, and we tend it together. These six habits are how. Each class turns one into a small step you do yourself. They start from calm, not fear. We promise attention and never promise safety.</p>
 <ul class="habits">
 <li><b>Notice</b><span>Look at your digital life like you look at your home.</span></li>
 <li><b>Choose</b><span>Decide on purpose. A clicked "accept" is a choice you did not make.</span></li>
