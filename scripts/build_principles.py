@@ -10,7 +10,6 @@ head=head.replace(' aria-current="page"','')
 m=re.search(r'<div class="cards principles deck"[^>]*>(.*?)</div>\n',a,re.S)
 cards=re.findall(r'<div class="card">.*?</div>(?=<div class="card">|$)',m.group(1)+'',re.S) if m else []
 inner=m.group(1) if m else ''
-inner=re.sub(r'<h3>','<h3 class="plate">',inner)
 main=f'''<main id="content" data-pager="off" data-view="scroll">
 <div class="hero"><h1>Think differently. Act differently.</h1>
 <p class="lede">Most technology is built to be used without thinking. These six habits are how we think and act around it. They start from calm, not fear, and they work with a phone, a laptop or a smart speaker.</p></div>
