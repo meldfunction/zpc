@@ -59,12 +59,9 @@
 <div class="chips" id="chips" role="group" aria-label="Cities"></div>
 <p id="status" class="small" role="status" aria-live="polite"></p>
 
-<div class="mapnote">
-<p><button class="btn" id="showmap" type="button">Show the map</button> <button class="btn" id="hidemap" type="button" hidden>Back to the plain sketch</button></p>
-<p class="small">Until you press the button, the plain sketch below loads nothing from anyone, so no one learns where you looked. The real map uses MapLibre, free open-source software hosted on this site, with map pictures from OpenFreeMap, which needs no account or key. Nothing is requested from them until you press the button. After that, your browser contacts their servers, and we do not control what they keep. The list below always works without it.</p>
-</div>
-<div id="realmap" class="realmap" role="region" aria-label="Map of the cities and groups" hidden></div>
-<div class="mapbox" id="sketchbox" aria-hidden="true"><svg id="map" viewBox="0 0 760 520" focusable="false"></svg></div>
+<div id="realmap" class="realmap" role="region" aria-label="Map of the cities and groups"></div>
+<p class="small">Map pictures come from OpenFreeMap, a free service with no account or key, and the map software (MapLibre) is hosted on this site. When this page opens, your browser asks OpenFreeMap for the map pictures, and we do not control what they keep. If your browser blocks maps, the list below still works.</p>
+
 
 <div id="cards" class="cards"></div>
 <div id="empty" class="empty" hidden></div>
@@ -84,7 +81,7 @@
   var D = JSON.parse(document.getElementById("data").textContent);
   var INBOX = "hello@zenprivacycollective.org";
   var q = document.getElementById("q"), chips = document.getElementById("chips"), cards = document.getElementById("cards");
-  var map = document.getElementById("map"), statusEl = document.getElementById("status"), empty = document.getElementById("empty");
+  var statusEl = document.getElementById("status"), empty = document.getElementById("empty");
   var NS = "http://www.w3.org/2000/svg", selected = "";
   var label = {starting:"starting here", next:"next up", soon:"coming soon"};
   function X(lon){ return (lon + 126) * 12.3; }
@@ -92,29 +89,6 @@
   function el(n, a, t){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t) e.textContent = t; return e; }
   function mail(subject, body){ return "mailto:" + INBOX + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body); }
   function cityName(s){ for (var i=0;i<D.cities.length;i++) if (D.cities[i].slug===s) return D.cities[i].name; return s; }
-
-  function drawMap(){
-    map.textContent = "";
-    for (var lon=-120; lon<=-70; lon+=10){ map.appendChild(el("line",{x1:X(lon),y1:0,x2:X(lon),y2:520,class:"grid"})); }
-    for (var lat=20; lat<=50; lat+=10){ map.appendChild(el("line",{x1:0,y1:Y(lat),x2:760,y2:Y(lat),class:"grid"})); }
-    D.groups.forEach(function(g){
-      if (selected && g.city !== selected) return;
-      map.appendChild(el("circle",{cx:X(g.coords[1]),cy:Y(g.coords[0]),r:4,class:"dot"}));
-    });
-    D.cities.forEach(function(c){
-      var cx = X(c.xy[1]), cy = Y(c.xy[0]);
-      var on = selected === c.slug;
-      var dot = el("circle",{cx:cx,cy:cy,r:9,class:"city"+(on?" on":"")});
-      dot.addEventListener("click", function(){ pick(c.slug); });
-      map.appendChild(dot);
-      var right = c.slug === "washington-dc" || c.slug === "richmond" ? 14 : 14;
-      var dy = c.slug === "washington-dc" ? -10 : c.slug === "richmond" ? 18 : 4;
-      var dx = c.slug === "dorchester" ? -14 : right;
-      var anchor = c.slug === "dorchester" ? "end" : "start";
-      var t = el("text",{x:cx+dx,y:cy+dy,class:"cname","text-anchor":anchor}, c.name.split(",")[0]);
-      map.appendChild(t);
-    });
-  }
 
   function drawChips(){
     chips.textContent = "";
@@ -175,7 +149,7 @@
       empty.appendChild(p1); empty.appendChild(p2); empty.appendChild(a);
     }
     selected = activeCity === selected ? selected : selected;
-    drawChips(); drawMap(); updateReal();
+    drawChips(); updateReal();
   }
 
 
@@ -208,32 +182,22 @@
     if (n) real.fitBounds(b, {padding:60, maxZoom: selected ? 11 : 5, duration: 600});
   }
   function webglOk(){ try { var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
-  function backToSketch(msg){
-    document.getElementById("realmap").hidden = true; document.getElementById("sketchbox").hidden = false;
-    document.getElementById("showmap").hidden = false; document.getElementById("hidemap").hidden = true;
-    if (msg) statusEl.textContent = msg;
-  }
-  document.getElementById("showmap").addEventListener("click", function(){
-    if (!webglOk()) { statusEl.textContent = "Your browser blocked WebGL, which the real map needs. This often happens with fingerprint protection or a privacy extension. The sketch and the list below still work."; return; }
-    var box = document.getElementById("realmap"); box.hidden = false;
-    document.getElementById("sketchbox").hidden = true;
-    document.getElementById("showmap").hidden = true; document.getElementById("hidemap").hidden = false;
+  function startMap(){
+    var box = document.getElementById("realmap");
+    if (!webglOk()) { box.hidden = true; statusEl.textContent = "Your browser blocked WebGL, which the map needs. This often happens with fingerprint protection or a privacy extension. The list below still works."; return; }
     loadReal(function(){
-      if (!real) {
-        try { real = new maplibregl.Map({container:"realmap", style:"https://tiles.openfreemap.org/styles/liberty", center:[-96,38], zoom:3, attributionControl:{compact:true}}); } catch (err) { real = null; backToSketch("The real map could not start in this browser. The sketch and the list below still work."); return; }
-        real.addControl(new maplibregl.NavigationControl({showCompass:false}), "top-right");
-        realReady = true; updateReal();
-        real.on("error", function(e){ statusEl.textContent = "Some map pictures did not load. A privacy extension may be blocking tiles.openfreemap.org. The list below still works."; });
-      } else { real.resize(); updateReal(); }
+      try {
+        real = new maplibregl.Map({container:"realmap", style:"https://tiles.openfreemap.org/styles/liberty", center:[-96,38], zoom:3, attributionControl:{compact:true}});
+      } catch (err) { real = null; box.hidden = true; statusEl.textContent = "The map could not start in this browser. The list below still works."; return; }
+      real.addControl(new maplibregl.NavigationControl({showCompass:false}), "top-right");
+      realReady = true; updateReal();
+      real.on("error", function(e){ statusEl.textContent = "Some map pictures did not load. A privacy extension may be blocking tiles.openfreemap.org. The list below still works."; });
     });
-  });
-  document.getElementById("hidemap").addEventListener("click", function(){
-    document.getElementById("realmap").hidden = true; document.getElementById("sketchbox").hidden = false;
-    document.getElementById("showmap").hidden = false; document.getElementById("hidemap").hidden = true;
-  });
+  }
   document.getElementById("suggest").href = mail("Suggest a group", "Hello ZPC,\n\nGroup name:\nCity:\nWebsite:\nWhy it fits:\n");
   q.addEventListener("input", function(){ selected = ""; render(); });
   render();
+  startMap();
 })();
 </script>
 <script src="/beta/pager.js" defer></script>

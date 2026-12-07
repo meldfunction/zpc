@@ -17,7 +17,7 @@
 <style>
 .btn{font:inherit;font-weight:700;padding:.7rem 1.1rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;text-decoration:none;display:inline-block;margin:.2rem .4rem .2rem 0;cursor:pointer}
 .btn.alt{background:var(--surface);color:var(--ink)}
-.cards{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr);margin:1rem 0}
+.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));margin:1rem 0}
 .card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.9rem}
 .card h3{margin:.1rem 0 .3rem}
 .band{border:3px solid var(--ink);border-radius:8px;padding:1rem 1.2rem;margin:1.6rem 0;background:var(--surface)}
@@ -30,7 +30,6 @@ fieldset label{display:block;margin:.3rem 0;font-weight:400}
 dialog{max-width:36rem;width:calc(100% - 2rem);border:3px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);padding:1.2rem}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 </style>
-<link rel="stylesheet" href="/beta/css/daylight.css">
 </head>
 <body>
 <div class="betabar" role="note"><strong>Beta preview.</strong> A draft of the new Zen Privacy Collective site, shared for feedback. Things may change. <a href="/">See the live site</a></div>
@@ -42,10 +41,10 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <main id="content">
 <div class="hero">
 <h1>Ask for a seat.</h1>
-<p class="lede">Classes start in February 2027. We set the dates once enough neighbors ask, so every seat you ask for brings the first night closer. Pay what you can.</p>
+<p class="lede">Classes start in February 2027. We set the dates once enough neighbors ask. Pay what you can.</p>
 </div>
 <div class="facts">
-<div><b>Where</b>Afterglow Coffee Cooperative, 1719 Summit Ave, Richmond. Online too.</div>
+<div><b>Where</b>Richmond first: Afterglow Coffee Cooperative, 1719 Summit Ave. Online too. Other cities as they open.</div>
 <div><b>When</b>Friday evenings, about 90 minutes. We post the dates here first.</div>
 <div><b>Cost</b>Pay what you can. $20 suggested, $5 least. No one is turned away.</div>
 <div><b>Bring</b>Your own phone or laptop. You don't need to know anything technical.</div>
@@ -54,6 +53,9 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <form data-kind="seat" novalidate>
 <label class="f" for="name">Name or nickname</label><input type="text" id="name" name="name" maxlength="80" required autocomplete="off">
 <label class="f" for="contact">How can we reach you? (email or phone)</label><input type="text" id="contact" name="contact" maxlength="120" required autocomplete="off">
+<label class="f" for="city">Which city do you want a class in?</label>
+<select id="city" name="city" required><option value="">Pick one</option><option value="Richmond, VA">Richmond, VA (first series, February 2027)</option><option value="Washington, DC">Washington, DC (next to open)</option><option value="Dorchester, Boston">Dorchester, Boston (next to open)</option><option value="Los Angeles">Los Angeles (we need people and funding)</option><option value="Portland, OR">Portland, OR (we need people and funding)</option><option value="Austin, TX">Austin, TX (we need people and funding)</option><option value="Dallas, TX">Dallas, TX (we need people and funding)</option><option value="Mexico City (CDMX)">Mexico City (CDMX) (we need people and funding)</option><option value="Somewhere else">Somewhere else (tell us below)</option></select>
+<p class="small">Richmond opens first. We open another city when we have funding and local partners, and every request from a city counts toward that. Not on the list? Pick "Somewhere else" and say where.</p>
 <p class="small" data-seat-count hidden></p>
 <fieldset><legend>Which nights do you want? (pick any)</legend>
 <label><input type="checkbox" name="nights" value="1"> Night 1: Phone and accounts</label>
@@ -70,29 +72,6 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <p><button class="btn" type="submit">Ask for a seat</button></p>
 <div class="msg" role="status" hidden></div>
-<h2 id="class">What a class is like</h2>
-<p>You come with your own phone and one thing that has been bothering you. A teacher from your community sits beside you while you change it.</p>
-<h3>The five nights</h3>
-<p>Want the full list of classes? See the <a href="/beta/curriculum">curriculum</a>.</p>
-<p>The first series has five Fridays. Come to one or to all of them.</p>
-<ol>
-<li>Phone and accounts</li>
-<li>Messaging and email</li>
-<li>Scams and fake voices</li>
-<li>AI tools</li>
-<li>Organizing safely</li>
-</ol>
-
-<h3>Who teaches</h3>
-<p>A person from your community, paid for their time. They are there to answer questions and to ask a few, not to give a lecture.</p>
-
-
-
-
-<h3>What we do not promise</h3>
-<p>We cannot make anyone safe. We can help you understand more of what your devices and accounts are doing, and have more say over it.</p>
-
-
 <h2>What happens after you send</h2>
 <ol><li>We save your name and how to reach you. We use them only to tell you about classes.</li><li>When enough neighbors have asked, we pick the dates and the room, and write to you first.</li><li>You choose whether to come. Nothing is charged.</li></ol>
 <h2>Know someone who would want a seat?</h2>

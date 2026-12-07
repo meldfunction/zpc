@@ -489,5 +489,7 @@ main[data-view="scroll"] .slice>h2{display:inline-block;margin-top:2.2rem;paddin
 main[data-view="scroll"] .slice>h2:nth-of-type(5n+2){background:var(--c-rose)}main[data-view="scroll"] .slice>h2:nth-of-type(5n+3){background:var(--c-sky)}
 main[data-view="scroll"] .slice>h2:nth-of-type(5n+4){background:var(--c-leaf)}main[data-view="scroll"] .slice>h2:nth-of-type(5n+5){background:var(--c-violet)}
 
+form select{font:inherit;font-size:18px;padding:.7rem .8rem;border:3px solid var(--edge);border-radius:8px;background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box;min-height:52px}
+
 /* beta bar */
 .betabar{background:#1F2A33;color:#EAF0F2;text-align:center;padding:8px 14px;font:700 15px/1.4 Archivo,system-ui,sans-serif}.betabar a{color:#F6BC3B}
