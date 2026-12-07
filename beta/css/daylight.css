@@ -452,5 +452,7 @@ main .tile-open{margin-top:auto;padding-top:.4rem;font-weight:800;font-size:15px
 .door-h{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:.2rem 0 .6rem}
 @media (max-width:40rem){.door-tabs{top:0;gap:8px}.door-tabs .btn{font-size:15px;padding:.5rem .4rem;min-height:56px}}
 
+main[data-view="scroll"]>h2{line-height:1.2;padding-block:6px}
+
 /* beta bar */
 .betabar{background:#1F2A33;color:#EAF0F2;text-align:center;padding:8px 14px;font:700 15px/1.4 Archivo,system-ui,sans-serif}.betabar a{color:#F6BC3B}
