@@ -108,7 +108,7 @@ const html = `<!DOCTYPE html>
   var q = document.getElementById("q"), chips = document.getElementById("chips"), cards = document.getElementById("cards");
   var statusEl = document.getElementById("status"), empty = document.getElementById("empty");
   var NS = "http://www.w3.org/2000/svg", selected = "";
-  var label = {starting:"starting here", next:"next up", soon:"coming soon"};
+  var label = {starting:"collecting votes", next:"collecting votes", soon:"collecting votes"};
   function X(lon){ return (lon + 126) * 12.3; }
   function Y(lat){ return (50 - lat) * 15; }
   function el(n, a, t){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t) e.textContent = t; return e; }
