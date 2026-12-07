@@ -441,5 +441,16 @@ main .tile-open{margin-top:auto;padding-top:.4rem;font-weight:800;font-size:15px
   body{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
 }
 
+/* AI doors: three areas as divs on one page; each is one continuous scroll (no sections inside) */
+.door-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:1rem 0 1.4rem;position:sticky;top:0;z-index:30;background:var(--paper);padding:10px 0}
+.door-tabs .btn{width:100%;text-align:center;justify-content:center}
+.door-tabs .btn[aria-selected="true"]{outline:4px solid var(--fixed-ink);outline-offset:-4px}
+.door-view{border-top:14px solid var(--c-violet);padding-top:1rem;margin-top:.5rem;scroll-margin-top:90px}
+.door-view#data{border-top-color:var(--c-sky)}.door-view#safety{border-top-color:var(--c-leaf)}
+.door-view[hidden]{display:none}
+.door-view h2:not(.door-h){margin-top:2.2rem}
+.door-h{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:.2rem 0 .6rem}
+@media (max-width:40rem){.door-tabs{top:0;gap:8px}.door-tabs .btn{font-size:15px;padding:.5rem .4rem;min-height:56px}}
+
 /* beta bar */
 .betabar{background:#1F2A33;color:#EAF0F2;text-align:center;padding:8px 14px;font:700 15px/1.4 Archivo,system-ui,sans-serif}.betabar a{color:#F6BC3B}
