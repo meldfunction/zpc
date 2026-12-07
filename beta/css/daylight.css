@@ -5,7 +5,7 @@
 :root{
   --paper:#F5F8F7; --surface:#FFFFFF; --ink:#1F2A33; --muted:#4A5963;
   --sky:#D6EAF4; --skydeep:#245D7C; --lamp:#F6BC3B; --on-lamp:#1F2A33;
-  --moss:#4F6642; --uv:#6B3FD4; --on-uv:#FFFFFF; --linen:#EFE9DC; --line:#C9D5DB; --focus:#1D4ED8;
+  --moss:#4F6642; --rose:#F28CA8; --on-rose:#1F2A33; --uv:#6B3FD4; --on-uv:#FFFFFF; --linen:#EFE9DC; --line:#C9D5DB; --focus:#1D4ED8;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
@@ -202,9 +202,8 @@ th{background:var(--sky);color:var(--ink);font-weight:800}
 .chip{border:2px solid var(--edge);background:var(--surface)}
 
 /* old pages carry a "ZPC" badge in the brand link: show the open ring instead, no markup change */
-.brand b{font-size:0;width:34px;height:34px;padding:0;transform:none;flex:none;background:var(--ink);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M145 46.4A70 70 0 1 0 169.7 106.1' fill='none' stroke='black' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='164.7' cy='73.2' r='11'/%3E%3C/svg%3E") center/contain no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M145 46.4A70 70 0 1 0 169.7 106.1' fill='none' stroke='black' stroke-width='12' stroke-linecap='round'/%3E%3Ccircle cx='164.7' cy='73.2' r='11'/%3E%3C/svg%3E") center/contain no-repeat}
+.brand b{font-size:0;width:34px;height:34px;padding:0;transform:none;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M145 46.4A70 70 0 1 0 169.7 106.1' fill='none' stroke='%231F2A33' stroke-width='14' stroke-linecap='round'/%3E%3Ccircle cx='164.7' cy='73.2' r='13' fill='%23F28CA8' stroke='%231F2A33' stroke-width='5'/%3E%3C/svg%3E") center/contain no-repeat;border:0;box-shadow:none;border-radius:0}
+@media (prefers-color-scheme:dark){.brand b{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M145 46.4A70 70 0 1 0 169.7 106.1' fill='none' stroke='%23EAF0F2' stroke-width='14' stroke-linecap='round'/%3E%3Ccircle cx='164.7' cy='73.2' r='13' fill='%23F28CA8' stroke='%23EAF0F2' stroke-width='5'/%3E%3C/svg%3E")}}
 .brand span br{display:none}
 
 /* action rows: always one even row of three, labels wrap inside the cell (no hanging item) */
@@ -347,6 +346,11 @@ main.paged{max-width:74rem}
 .events{list-style:none;padding:0;margin:1rem 0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
 .evt{max-width:none;background:var(--surface);color:var(--ink);border:3px solid var(--edge);border-radius:10px;padding:12px 16px;margin:0}
 .evt .chip{font-size:14px;font-weight:700;padding:1px 9px}
+
+/* ---- Rose (6 Dec 2026): the "neighbor stepping in" color. The dot in the mark, the sticker, the closing call to action. ---- */
+.sticker{background:var(--rose);color:var(--on-rose);border-color:var(--fixed-ink)}
+.next.cta{background:var(--rose);color:var(--on-rose)}
+.next.cta h2{color:var(--on-rose)}
 
 /* beta bar */
 .betabar{background:#1F2A33;color:#EAF0F2;text-align:center;padding:8px 14px;font:700 15px/1.4 Archivo,system-ui,sans-serif}.betabar a{color:#F6BC3B}

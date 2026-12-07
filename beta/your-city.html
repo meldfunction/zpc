@@ -42,13 +42,15 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <main id="content">
 <div class="hero">
 <h1>Tell us about your city</h1>
-<p class="lede">A new city opens when funding and local partners line up, such as a library or a community group. We hope to reach eight cities by 2030. Richmond opens first, then Washington, DC and Dorchester, and we are looking for people in Los Angeles, Portland, Austin, Dallas and Mexico City. If your city is not on the list, tell us anyway.</p>
+<p class="lede">Want classes where you live? Tell us. A city opens when funding and local partners line up, such as a library, a co-op or a community group. We hope to reach eight cities by 2030, and we would like to hear from yours.</p>
+<p class="small">Opening first: Richmond, Virginia. Next: Washington, DC and Dorchester, Massachusetts. Looking for people in Los Angeles, Portland, Austin, Dallas and Mexico City.</p>
 </div>
 <form data-kind="city" novalidate>
 <label class="f" for="name">Name or nickname</label><input type="text" id="name" name="name" maxlength="80" required autocomplete="off">
 <label class="f" for="contact">How can we reach you? (email or phone)</label><input type="text" id="contact" name="contact" maxlength="120" required autocomplete="off">
-<label class="f" for="city">Which city?</label>
-<select id="city" name="city" required><option value="">Choose a city</option><option value="Richmond">Richmond</option><option value="Washington DC">Washington DC</option><option value="Dorchester">Dorchester</option><option value="Los Angeles">Los Angeles</option><option value="Portland">Portland</option><option value="Austin">Austin</option><option value="Dallas">Dallas</option><option value="Mexico City">Mexico City</option><option value="somewhere else">Somewhere else</option></select>
+<label class="f" for="city">Your city, and your state or country</label>
+<input type="text" id="city" name="city" maxlength="80" required autocomplete="off" list="citylist" placeholder="Start typing, or write your own">
+<datalist id="citylist"><option value="Richmond, VA"><option value="Washington, DC"><option value="Dorchester (Boston), MA"><option value="Los Angeles, CA"><option value="Portland, OR"><option value="Austin, TX"><option value="Dallas, TX"><option value="Mexico City, Mexico"></datalist>
 <fieldset><legend>How would you like to help? (pick any)</legend>
 <label><input type="checkbox" name="roles" value="host"> Host a room</label>
 <label><input type="checkbox" name="roles" value="teach"> Teach</label>
@@ -60,6 +62,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <p><button class="btn" type="submit">Send</button></p>
 <div class="msg" role="status" hidden></div>
 </form>
+<h2>What happens next</h2>
+<p>A person reads it and writes back. We keep a list of where people are asking, and who could host a room, teach or partner. A city opens when that list and the funding meet, so this does not promise a class. It does put you on the map.</p>
 <p class="small">We use what you send only to answer you and to plan classes. We delete it after 180 days. We don't share it. See our <a href="/beta/privacy">privacy page</a>.</p>
 
 </main>
