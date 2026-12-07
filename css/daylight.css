@@ -406,3 +406,10 @@ main[data-view="scroll"]>h2:nth-of-type(5n+2){background:var(--c-rose)}
 main[data-view="scroll"]>h2:nth-of-type(5n+3){background:var(--c-sky)}
 main[data-view="scroll"]>h2:nth-of-type(5n+4){background:var(--c-leaf)}
 main[data-view="scroll"]>h2:nth-of-type(5n+5){background:var(--c-violet)}
+
+/* ---- Deck view (6 Dec 2026): a sideways row of cards, one set at a time. Used for the six principles. ---- */
+main .cards.deck{display:flex;grid-template-columns:none;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 .5rem;padding:.4rem .4rem 1.2rem;margin-inline:-.4rem;overscroll-behavior-x:contain}
+main .cards.deck>.card{flex:0 0 min(84%,21rem);scroll-snap-align:start;grid-column:auto}
+@media (min-width:62rem){main .cards.deck>.card{flex-basis:calc((100% - 2rem)/3)}}
+main .cards.deck:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:no-preference){main .cards.deck{scroll-behavior:smooth}}
