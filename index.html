@@ -47,7 +47,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   <a class="brand" href="./"><svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M145 46.4A70 70 0 1 0 169.7 106.1" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/><circle cx="164.7" cy="73.2" r="11" fill="#F6BC3B"/></svg><span>Zen Privacy Collective</span></a>
   <nav aria-label="Site"><a href="./">Home</a><a href="curriculum.html">Curriculum</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="map.html">Find groups</a><a href="ask.html">Ask for a seat</a><a href="volunteer.html">Volunteer</a></nav>
 </div></header>
-<main id="content">
+<main id="content" data-pager="off">
 <script>
 /* Old links like /#quiz or /#news?v=archive go to the Learn pages. */
 if (location.hash.length > 1) location.replace("learn.html" + location.hash);
@@ -56,12 +56,12 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 <div class="hero">
 <span class="sticker">Pay what you can</span>
 <div>
-<h1>Your phone has been learning about you. Come learn about it.</h1>
-<p class="lede">We teach everyday privacy through practice, philosophy and projects, wherever people gather. A teacher from your community sits beside you, you bring your own phone, and you leave with something changed.</p>
+<h1>Privacy classes from your neighbors.</h1>
+<p class="lede">Technology sits between us and almost everything we do. We learn to live with it on purpose, together, through practice, philosophy and projects. Pay what you can. Starting in Richmond, Virginia, February 2027.</p>
 <div class="actions"><a class="btn" href="ask.html">Ask for a seat</a><a class="btn alt" href="#near-h">Find a class near you</a><a class="btn alt" href="learn.html#quiz">Take the quiz</a></div>
 <p class="small quiet"><a href="donate.html">Give</a> &middot; <a href="volunteer.html">Volunteer</a> &middot; <a lang="es" href="es.html">En español</a></p>
 </div>
-<svg class="ring" viewBox="0 0 200 200" role="img" aria-label="An open ring with a small point of light in its gap"><path d="M145 46.4A70 70 0 1 0 169.7 106.1" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><circle cx="164.7" cy="73.2" r="12" fill="#F5F8F7" stroke="#1F2A33" stroke-width="4"/></svg>
+<svg class="ring" viewBox="0 0 200 200" role="img" aria-label="An open ring with a small point of light in its gap"><path d="M145 46.4A70 70 0 1 0 169.7 106.1" fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round"/><circle cx="164.7" cy="73.2" r="12" fill="#F28CA8" stroke="#1F2A33" stroke-width="4"/></svg>
 </div>
 <p class="small"><span data-seat-count hidden></span></p>
 
@@ -71,19 +71,51 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 <div class="actions"><a class="btn" href="ask.html">Tell me when</a><a class="btn alt" href="city-richmond.html">See the room</a><a class="btn alt" href="learn.html#quiz">Try the quiz now</a></div>
 </section>
 
-<h2 class="first">A class, in three moves</h2>
-<ol class="steps">
-<li><svg class="draw" viewBox="0 0 120 80" role="img" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="42" y="6" width="36" height="66" rx="7"/><path d="M54 14h12"/><circle cx="60" cy="62" r="3"/><path d="M14 58c8-2 14 2 22 8M106 58c-8-2-14 2-22 8"/><circle cx="60" cy="38" r="6" fill="#F6BC3B" stroke="none"/></svg><strong>Bring your phone.</strong> Your own device, in your own hands.</li>
-<li><svg class="draw" viewBox="0 0 120 80" role="img" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="42" y="6" width="36" height="66" rx="7"/><rect x="50" y="30" width="20" height="10" rx="5"/><circle cx="65" cy="35" r="3.2" fill="#F6BC3B" stroke="none"/><path d="M14 22l8 8M106 22l-8 8M12 44h10M98 44h10"/></svg><strong>Change one thing.</strong> The teacher shows you a setting and you change it.</li>
-<li><svg class="draw" viewBox="0 0 120 80" role="img" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M78 14A32 32 0 1 0 90 44"/><circle cx="88" cy="26" r="6" fill="#F6BC3B" stroke="none"/><path d="M40 42l10 10 18-22"/></svg><strong>Go home lighter.</strong> It is done, and you know what it was.</li>
-</ol>
+<h2 id="philosophy">What we believe</h2>
+<p>Technology now sits between us and nearly everything we do. We do not think the answer is fear, and we do not think it is autopilot.</p>
+<div class="cards">
+<div class="card"><h3>Steady beats scared</h3><p>A calm, shared awareness of how we use technology works better than panic, and better than not looking.</p></div>
+<div class="card"><h3>Attention is scarce</h3><p>Technology multiplies. Our attention does not. We choose where it goes, on purpose.</p></div>
+<div class="card"><h3>We practice together</h3><p>Privacy is a team habit. We learn it beside neighbors, not alone with a settings menu.</p></div>
+</div>
+<p>We promise attention. We never promise safety.</p>
 
-<h2>How we teach</h2>
+<h2 id="problem">The problem</h2>
+<p>Your devices and accounts know more about you than you know about them. A whole economy runs on your data, and AI makes scams cheap and fast. The people with the least power get watched the most.</p>
+<p>The help out there is either too technical to follow or too frightening to trust. The defaults are built to keep you from looking: accept-all banners, endless prompts, a feeling that it is already too late. Nobody is the villain. It is just that nobody ever sat down beside you.</p>
+
+<h2 id="solution">What we do about it</h2>
+<p>A neighbor who lives in your city teaches you, and is paid to. Classes are pay what you can, and nobody is turned away. You work on your own things, with a person beside you.</p>
+<h3>Our approach</h3>
+<ul>
+<li><strong>Small rooms, shared places.</strong> Wherever people gather. Pay what you can. Nobody is turned away.</li>
+<li><strong>Paid neighbors teach.</strong> A local teacher in each city, a guest expert when a topic needs one, and a path from learner to teacher.</li>
+<li><strong>A catalog with levels.</strong> Drop-in clinics and courses, from beginner to advanced, so a new city does not start from nothing.</li>
+<li><strong>Each city decides.</strong> Neighbors say what gets taught next, and decide it together.</li>
+<li><strong>Private by design.</strong> No ads, no trackers, no cookies, no selling your data.</li>
+</ul>
+<h3>How we teach</h3>
 <div class="cards">
 <div class="card"><h3>Practice</h3><p>Your own phone and accounts, in your own hands. You change one thing, and you keep it.</p></div>
 <div class="card"><h3>Philosophy</h3><p>The questions under the settings. What is worth protecting, who decides, and what are we giving our attention to?</p></div>
 <div class="card"><h3>Projects</h3><p>Something real, made together: a family code word, a group agreement, a shared drive that only the right people can open.</p></div>
 </div>
+
+<h3>A class, in three moves</h3>
+<ol class="steps">
+<li><svg class="draw" viewBox="0 0 120 80" role="img" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="42" y="6" width="36" height="66" rx="7"/><path d="M54 14h12"/><circle cx="60" cy="62" r="3"/><path d="M14 58c8-2 14 2 22 8M106 58c-8-2-14 2-22 8"/><circle cx="60" cy="38" r="6" fill="#F6BC3B" stroke="none"/></svg><strong>Bring something real.</strong> A question, a worry, a device.</li>
+<li><svg class="draw" viewBox="0 0 120 80" role="img" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="42" y="6" width="36" height="66" rx="7"/><rect x="50" y="30" width="20" height="10" rx="5"/><circle cx="65" cy="35" r="3.2" fill="#F6BC3B" stroke="none"/><path d="M14 22l8 8M106 22l-8 8M12 44h10M98 44h10"/></svg><strong>Change one thing.</strong> The teacher shows you how, and you do it yourself.</li>
+<li><svg class="draw" viewBox="0 0 120 80" role="img" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M78 14A32 32 0 1 0 90 44"/><circle cx="88" cy="26" r="6" fill="#F6BC3B" stroke="none"/><path d="M40 42l10 10 18-22"/></svg><strong>Go home with it done.</strong> You know what changed, and why.</li>
+</ol>
+
+<p>Bringing a group? A family, a co-op, a team, a classroom. <a href="curriculum.html#party">Throw a learning party</a>, or <a href="curriculum.html">see all the classes</a>.</p>
+
+<h2 id="vision">Where this goes</h2>
+<p>A city of neighbors who look after each other's privacy, across languages and neighborhoods. Eight cities by 2030, each run by its own neighbors. The people who learn here become the people who teach here, and decide together what gets taught next.</p>
+<figure class="map"><svg viewBox="0 0 600 360" role="img" aria-label="Eight cities: Richmond is first, Washington, DC and Dorchester are next, and Los Angeles, Portland, Austin, Dallas and Mexico City are hoped for." font-family="Archivo,system-ui,sans-serif"><path d="M40 330H560" stroke="currentColor" stroke-width="2" stroke-dasharray="2 8" opacity=".5"/><circle cx="452.5" cy="153.6" r="11" fill="#F6BC3B" stroke="currentColor" stroke-width="3"/><text x="460.5" y="141.6" text-anchor="start" fill="currentColor" font-size="15" font-weight="700">Richmond</text><circle cx="456.0" cy="140.9" r="8" fill="#245D7C" stroke="currentColor" stroke-width="3"/><text x="466.0" y="118.9" text-anchor="start" fill="currentColor" font-size="15" font-weight="700">Washington, DC</text><circle cx="507.4" cy="110.0" r="8" fill="#245D7C" stroke="currentColor" stroke-width="3"/><text x="517.4" y="116.0" text-anchor="start" fill="currentColor" font-size="15" font-weight="700">Dorchester</text><circle cx="98.9" cy="185.5" r="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="88.9" y="173.5" text-anchor="end" fill="currentColor" font-size="15" font-weight="700">Los Angeles</text><circle cx="59.9" cy="80.9" r="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="69.9" y="72.9" text-anchor="start" fill="currentColor" font-size="15" font-weight="700">Portland</text><circle cx="276.6" cy="219.1" r="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="272.6" y="241.1" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">Austin</text><circle cx="284.4" cy="196.4" r="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="294.4" y="186.4" text-anchor="start" fill="currentColor" font-size="15" font-weight="700">Dallas</text><circle cx="264.5" cy="318.2" r="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="274.5" y="324.2" text-anchor="start" fill="currentColor" font-size="15" font-weight="700">Mexico City</text></svg>
+<figcaption class="small"><span class="key k1"></span> first &nbsp; <span class="key k2"></span> next &nbsp; <span class="key k3"></span> hoped for. Dots sit roughly where the cities are, not on a true map.</figcaption></figure>
+<p>We open a city when we have funding and local partners, such as a library or a community group. Richmond is first, Washington, DC and Dorchester are next, and we hope to reach eight cities by 2030. We are looking for people in Los Angeles, Portland, Austin, Dallas and Mexico City.</p>
+<div class="actions"><a class="btn alt" href="your-city.html">Tell us about your city</a><a class="btn alt" href="city-richmond.html">See Richmond</a><a class="btn alt" href="volunteer.html">Help us open one</a></div>
 
 <section class="near" aria-labelledby="near-h">
 <h2 id="near-h">Is there a class near you?</h2>
@@ -93,6 +125,12 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 </form>
 <div id="near-out" role="status" aria-live="polite"></div>
 <p class="small">Typing here sends nothing anywhere. We only receive something if you send the form that follows.</p>
+</section>
+
+<section class="next cta" aria-labelledby="cta-h">
+<h2 id="cta-h">Start where you are.</h2>
+<p>You do not need to know anything technical. Pick one way in.</p>
+<div class="actions"><a class="btn" href="ask.html">Ask for a seat</a><a class="btn alt" href="curriculum.html#party">Throw a learning party</a><a class="btn alt" href="donate.html">Give</a></div>
 </section>
 
 <h2>Three ways to begin</h2>
@@ -110,11 +148,6 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 
 <p class="name-line">Why "Zen"? The word comes from old Chinese and Japanese roots for steady, attentive presence. We borrow that one idea for a time when screens compete for our attention. <a href="about.html#why-zen">What we mean</a>.</p>
 
-<h2>Why we are doing this</h2>
-<p>A whole economy runs on your data, and AI makes scams cheap and fast. The people with the least power get watched the most. We teach a few good habits that fit your real risks, and a teacher who lives in your city is paid to teach them.</p>
-<p>Most of us feel that our phones and accounts know more about us than we know about them, and the help we find online is either too technical to follow or too frightening to trust. We sit beside you while you work on your own phone, and our teachers come from the community they teach in and are paid for it.</p>
-<p>We cannot promise that anyone will be safe, because nobody can. We can help you understand more of what is happening and have more say over it.</p>
-
 <h2>What a night costs</h2>
 <p>A class runs about 90 minutes. As an example, a night in Richmond costs about $1,560, and 20 seats at the suggested $20 bring in $400. Gifts cover the gap, and no one is turned away. <a href="funders.html">See how gifts are used</a>.</p>
 
@@ -130,12 +163,6 @@ if (location.hash.length > 1) location.replace("learn.html" + location.hash);
 <p>An invitation, not a lecture. Come share what is alive for you with technology, through a story, in the company of other people. The calls are live, and nothing is recorded or kept.</p>
 <div class="actions"><a class="btn" href="tech-confessional.html#stories">Read the stories</a><a class="btn alt" href="tech-confessional.html#how">How it works</a><a class="btn alt" href="tech-confessional.html#join">Join the first one</a></div>
 </div>
-
-<h2>Where we are going</h2>
-<figure class="map"><svg viewBox="0 0 600 360" role="img" aria-label="Eight cities: Richmond is first, Washington, DC and Dorchester are next, and Los Angeles, Portland, Austin, Dallas and Mexico City are hoped for." font-family="Archivo,system-ui,sans-serif"><path d="M40 330H560" stroke="currentColor" stroke-width="2" stroke-dasharray="2 8" opacity=".5"/><circle cx="452.5" cy="153.6" r="11" fill="#F6BC3B" stroke="currentColor" stroke-width="3"/><text x="460.5" y="141.6" text-anchor="start" fill="currentColor" font-size="15" font-weight="700">Richmond</text><circle cx="456.0" cy="140.9" r="8" fill="#245D7C" stroke="currentColor" stroke-width="3"/><text x="466.0" y="118.9" text-anchor="start" fill="currentColor" font-size="15" font-weight="700">Washington, DC</text><circle cx="507.4" cy="110.0" r="8" fill="#245D7C" stroke="currentColor" stroke-width="3"/><text x="517.4" y="116.0" text-anchor="start" fill="currentColor" font-size="15" font-weight="700">Dorchester</text><circle cx="98.9" cy="185.5" r="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="88.9" y="173.5" text-anchor="end" fill="currentColor" font-size="15" font-weight="700">Los Angeles</text><circle cx="59.9" cy="80.9" r="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="69.9" y="72.9" text-anchor="start" fill="currentColor" font-size="15" font-weight="700">Portland</text><circle cx="276.6" cy="219.1" r="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="272.6" y="241.1" text-anchor="middle" fill="currentColor" font-size="15" font-weight="700">Austin</text><circle cx="284.4" cy="196.4" r="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="294.4" y="186.4" text-anchor="start" fill="currentColor" font-size="15" font-weight="700">Dallas</text><circle cx="264.5" cy="318.2" r="8" fill="none" stroke="currentColor" stroke-width="3"/><text x="274.5" y="324.2" text-anchor="start" fill="currentColor" font-size="15" font-weight="700">Mexico City</text></svg>
-<figcaption class="small"><span class="key k1"></span> first &nbsp; <span class="key k2"></span> next &nbsp; <span class="key k3"></span> hoped for. Dots sit roughly where the cities are, not on a true map.</figcaption></figure>
-<p>We open a city when we have funding and local partners, such as a library or a community group. Richmond is first, Washington, DC and Dorchester are next, and we hope to reach eight cities by 2030. We are looking for people in Los Angeles, Portland, Austin, Dallas and Mexico City.</p>
-<div class="actions"><a class="btn alt" href="your-city.html">Tell us about your city</a><a class="btn alt" href="city-richmond.html">See Richmond</a><a class="btn alt" href="volunteer.html">Help us open one</a></div>
 
 <h2>Who is helping</h2>
 <p><strong>John Ulmschneider</strong>, Dean of VCU Libraries from 1999 to 2020 and ACRL's 2020 Academic/Research Librarian of the Year, is using his connections at libraries and other institutions to spread the word. Thank you, John.</p>
