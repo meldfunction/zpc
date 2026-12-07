@@ -33,6 +33,7 @@
 .pin{width:26px;height:26px;border-radius:50%;border:3px solid #1F2A33;padding:0;cursor:pointer;box-shadow:2px 2px 0 #1F2A33}
 .pin.starting{background:#F6BC3B}.pin.next{background:#F28CA8}.pin.soon{background:#8FC3E0}
 .gpin{width:12px;height:12px;border-radius:50%;border:2px solid #1F2A33;background:#fff;padding:0;cursor:pointer}
+[hidden]{display:none!important}
 .mapnote{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
 </style>
 <link rel="stylesheet" href="css/daylight.css">
@@ -211,7 +212,8 @@
       if (!real) {
         real = new maplibregl.Map({container:"realmap", style:"https://tiles.openfreemap.org/styles/liberty", center:[-96,38], zoom:3, attributionControl:{compact:true}});
         real.addControl(new maplibregl.NavigationControl({showCompass:false}), "top-right");
-        real.on("load", function(){ realReady = true; updateReal(); });
+        realReady = true; updateReal();
+        real.on("error", function(e){ statusEl.textContent = "Some map pictures did not load. The list below still works."; });
       } else { real.resize(); updateReal(); }
     });
   });
