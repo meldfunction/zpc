@@ -46,7 +46,7 @@ h3{font-weight:600;font-size:21px;line-height:1.3;margin:.2em 0 .4em}
 .hero .ring{width:clamp(110px,28vw,190px);height:auto;justify-self:start;color:var(--ink)}
 .hero h1{font-weight:600;font-size:clamp(34px,6.2vw,52px);line-height:1.12;letter-spacing:-.015em;margin:0 0 .45em}
 .hero .lede{font-size:clamp(18px,2.6vw,21px);line-height:1.6;color:var(--ink);margin:0}
-@media (min-width:44rem){.hero{grid-template-columns:1fr auto}.hero .ring{order:2;justify-self:end}}
+@media (min-width:44rem){.hero:has(>.ring){grid-template-columns:minmax(0,1fr) auto}.hero .ring{order:2;justify-self:end}}
 
 /* buttons: the lamp is the one action; others are quiet */
 .btn{font-family:var(--sans);font-weight:700;font-size:17px;min-height:46px;padding:.65rem 1.3rem;border:1.5px solid transparent;border-radius:999px;background:var(--lamp);color:var(--on-lamp);text-decoration:none;display:inline-flex;align-items:center;margin:.25rem .5rem .25rem 0}
@@ -377,3 +377,32 @@ main.paged{max-width:74rem}
 .principles .card h3{background:none;padding:0;margin:0 0 .7rem;font-size:30px;line-height:1.05;letter-spacing:-.02em;color:var(--fixed-ink)}
 .principles .card p{font-size:18px;line-height:1.45;color:var(--fixed-ink)}
 .principles .card p strong:first-child{display:inline-block;background:var(--fixed-ink);color:var(--fixed-paper);border-radius:5px;padding:0 8px;margin-right:6px;font-size:15px}
+
+/* ---- Layout rules (6 Dec 2026): see docs/design-rules.md. Never break these. ---- */
+/* 1. Text never stacks one letter per line: headings keep a readable width, hero columns can shrink but never collapse. */
+h1,h2,h3,h4{min-width:min(100%,12ch);overflow-wrap:break-word;hyphens:none;word-break:normal}
+.hero>*{min-width:0}
+.hero:not(:has(>.ring)){grid-template-columns:minmax(0,1fr)}
+main>h1{font-size:clamp(32px,5.6vw,52px);line-height:1.1;letter-spacing:-.02em;text-transform:none;font-stretch:100%;font-weight:800;margin:.2em 0 .4em}
+/* 2. A row of cards is always even: no auto-fill or auto-fit. Columns follow the count, an odd last card spans the row. */
+main :is(.cards,.facts,.samples){display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);align-items:stretch}
+@media (min-width:44rem){
+  main :is(.cards,.facts,.samples){grid-template-columns:repeat(2,minmax(0,1fr))}
+  main :is(.cards,.facts,.samples):has(>:nth-child(1):last-child){grid-template-columns:minmax(0,1fr)}
+  main :is(.cards,.facts,.samples):has(>:nth-child(3n):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  main :is(.cards,.facts,.samples):not(:has(>:nth-child(3n):last-child))>:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media (min-width:62rem){main :is(.cards,.facts,.samples):has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}main :is(.cards,.facts,.samples):has(>:nth-child(4):last-child)>:last-child{grid-column:auto}}
+/* 3. Things align: cards are columns, and the button or action row sits on the same line in every card of a row. */
+main :is(.card,.path,.door,.course,.evt){display:flex;flex-direction:column}
+main :is(.card,.path,.door)>:is(p,div):has(>.btn),main :is(.card,.path,.door)>.actions{margin-top:auto;padding-top:.8rem}
+main .card>p:has(>.btn)+p{margin-top:.6rem}
+.facts div{display:block}
+
+/* ---- Scroll view (6 Dec 2026): pages that read as one editorial scroll, with a colour tag on every heading ---- */
+main[data-view="scroll"]{max-width:56rem}
+main[data-view="scroll"]>h2{display:inline-block;margin-top:2.4rem;padding:2px 14px;border-radius:8px;border:3px solid var(--fixed-ink);background:var(--c-lamp);color:var(--fixed-ink);box-shadow:4px 4px 0 var(--edge)}
+main[data-view="scroll"]>h2:nth-of-type(5n+2){background:var(--c-rose)}
+main[data-view="scroll"]>h2:nth-of-type(5n+3){background:var(--c-sky)}
+main[data-view="scroll"]>h2:nth-of-type(5n+4){background:var(--c-leaf)}
+main[data-view="scroll"]>h2:nth-of-type(5n+5){background:var(--c-violet)}

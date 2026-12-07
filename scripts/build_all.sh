@@ -8,3 +8,4 @@ python3 scripts/postprocess_site.py
 python3 scripts/build_curriculum.py
 python3 scripts/build_ai.py
 python3 scripts/build_events.py
+python3 scripts/check_layout.py

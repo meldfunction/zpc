@@ -44,6 +44,7 @@ def frame(p,s):
     nav='<nav aria-label="Site">'+''.join(f'<a href="{h}"'+(' aria-current="page"' if h==p else '')+f'>{l}</a>' for h,l in NAV)+'</nav>'
     s=re.sub(r'<nav aria-label="Site">.*?</nav>',nav,s,count=1,flags=re.S)
     return re.sub(r'<footer class="pz">.*?</footer>',lambda m:FOOT,s,count=1,flags=re.S)
+VIEW={'donate.html':'scroll','consulting.html':'scroll','partners.html':'scroll','privacy.html':'scroll'}   # pages that read as one editorial scroll
 def inner(s): a=s.index('<main'); b=s.index('</main>'); m=s[a:b]; return m[m.index('>')+1:]
 def main():
     # merge wishes into funders (the generator still writes both)
@@ -59,6 +60,7 @@ def main():
         if p not in SKIP_SHELL and p!='tech-confessional.html' and not ('city-' in p or p in('donate.html','funders.html','thanks.html','map.html')): s=frame(p,s)
         if p not in SKIP_SHELL and ('city-' in p or p in('donate.html','funders.html','thanks.html','map.html')): s=shell(p,s)
         if p not in SKIP_SHELL and p!='tech-confessional.html' and 'pager.js' not in s: s=s.replace('</body>','<script src="pager.js" defer></script>\n</body>',1)
+        if p in VIEW and 'data-view=' not in s: s=s.replace('<main id="content">','<main id="content" data-pager="off" data-view="'+VIEW[p]+'">',1)
         for a,b in VOICE: s=s.replace(a,b)
         for a,b in LM.items(): s=s.replace(f'href="{a}"',f'href="{b}"')
         if s!=o: open(p,'w').write(s); print('updated',p)

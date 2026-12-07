@@ -21,7 +21,7 @@ head=re.sub(r'<meta name="description" content="[^"]*">','<meta name="descriptio
 head=re.sub(r'<link rel="canonical" href="[^"]*">','<link rel="canonical" href="https://zenprivacycollective.org/events">',head)
 sub=urllib.parse.quote('Event for the calendar'); body=urllib.parse.quote('Event name:\nDates:\nCity and state or country:\nWebsite:\n')
 n=len(ev)
-main=f'''<main id="content">
+main=f'''<main id="content" data-pager="off" data-view="scroll">
 <p class="eyebrow">Events</p>
 <h1>Where the people who do this gather.</h1>
 <p class="lede">Security and privacy events across the US, Canada and Europe, run by other people. Many are small, local and open to beginners. Go, listen, ask a question.</p>
