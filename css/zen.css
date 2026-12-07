@@ -84,3 +84,11 @@ body[data-scheme] .evl .plate::before,body[data-scheme] .evl .plate::after,body[
 .home2 section.next.cta .btn:not(.alt){background:var(--lamp);color:var(--fixed-ink)!important;border-color:var(--lamp)}
 .home2 section.next.cta .btn.alt{color:var(--ink)!important}
 .home2 section.next.cta a:not(.btn){color:var(--ink)!important;text-decoration:underline}
+
+/* partners: the stack in plain words, one row per layer */
+.stack{margin:1rem 0 1.4rem;border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.2fr);gap:8px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.srow b{display:block}.sl b{font-size:1.1rem}.sl span{color:var(--muted)}
+.sp b,.se b{font-size:.9rem;color:var(--muted);font-weight:700}
+.srow:nth-child(odd) .sl b{border-left:3px solid var(--z);padding-left:.6rem}.srow:nth-child(even) .sl b{border-left:3px solid var(--z2);padding-left:.6rem}
+@media (max-width:48rem){.srow{grid-template-columns:minmax(0,1fr)}}
