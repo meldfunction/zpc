@@ -383,7 +383,7 @@ main.paged{max-width:74rem}
 h1,h2,h3,h4{min-width:min(100%,12ch);overflow-wrap:break-word;hyphens:none;word-break:normal}
 .hero>*{min-width:0}
 .hero:not(:has(>.ring)){grid-template-columns:minmax(0,1fr)}
-main>h1{font-size:clamp(32px,5.6vw,52px);line-height:1.1;letter-spacing:-.02em;text-transform:none;font-stretch:100%;font-weight:800;margin:.2em 0 .4em}
+main h1{font-size:clamp(30px,7.2vw,52px);line-height:1.1;letter-spacing:-.02em;text-transform:none;font-stretch:100%;font-weight:800;margin:.2em 0 .4em}
 /* 2. A row of cards is always even: no auto-fill or auto-fit. Columns follow the count, an odd last card spans the row. */
 main :is(.cards,.facts,.samples){display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);align-items:stretch}
 @media (min-width:44rem){
@@ -430,3 +430,13 @@ main .tile .lvl{background:var(--tc,var(--c-lamp));color:var(--fixed-ink);border
 main .tile-leave{display:block;font-size:16px;line-height:1.4}
 main .tile-leave b{display:block;font-size:13px;font-weight:800;margin-bottom:.15rem;color:var(--muted)}
 main .tile-open{margin-top:auto;padding-top:.4rem;font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+
+/* phone bar: 7 links as two even rows (4 then 3 wide), never a hanging row */
+@media (max-width:40rem){
+  header.pz nav:has(>a:nth-child(7):last-child){grid-template-columns:repeat(12,minmax(0,1fr))}
+  header.pz nav:has(>a:nth-child(7):last-child)>a{order:0!important;display:flex!important;grid-column:span 4}
+  header.pz nav:has(>a:nth-child(7):last-child)>a:nth-child(-n+4){grid-column:span 3}
+  header.pz nav:has(>a:nth-child(7):last-child)>a:nth-child(5){border-left:0}
+  header.pz nav:has(>a:nth-child(7):last-child)>a:nth-child(n+5){border-top:1px solid var(--line)}
+  body{padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+}
