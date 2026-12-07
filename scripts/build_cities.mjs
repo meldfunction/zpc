@@ -131,8 +131,10 @@ for (const c of C.cities) {
   out.push(`<p class="eyebrow">${esc(label[c.status])}</p>\n<h1>${esc(c.name)}</h1>\n<p class="lede">${esc(c.blurb)}${c.facilitators ? " " + esc(c.facilitators) : ""}</p>\n`);
 
   const intro = INTRO.cities[c.slug];
+  let introHtml = "";
   if (intro) {
-    out.push(`<h2>${esc(intro.title)}</h2>\n${intro.paras.map(p => `<p>${esc(p)}</p>`).join("\n")}\n<p class="small">${esc(INTRO.reviewNote)} Sources: ${intro.sources.map(([l, u]) => `<a href="${esc(u)}" rel="noopener noreferrer">${esc(l)}</a>`).join(" · ")}.</p>\n`);
+    introHtml = `<details class="history"><summary>A short history of ${esc(c.name.split(",")[0])}, then and now</summary>
+${intro.paras.map(p => `<p>${esc(p)}</p>`).join("\n")}\n<p class="small">${esc(INTRO.reviewNote)} Sources: ${intro.sources.map(([l, u]) => `<a href="${esc(u)}" rel="noopener noreferrer">${esc(l)}</a>`).join(" · ")}.</p>\n\n</details>\n`;
   }
   const idn = (ID.cities[c.slug]) || { knownFor: [], hope: "" };
   if (idn.knownFor.length) {
@@ -141,6 +143,7 @@ for (const c of C.cities) {
   if (idn.hope) {
     out.push(`<h2>What we hope it's also known for</h2>\n<div class="box"><p>${esc(idn.hope)}</p><p class="small">This is our hope, not a claim about the city today. Peace, privacy and security should be part of how a place is known.</p></div>\n`);
   }
+  if (introHtml) out.push(introHtml);
 
   if (c.slug === "richmond") {
     const PL = read("data/places-richmond.json");
