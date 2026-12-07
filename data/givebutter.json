@@ -1,5 +1,5 @@
 {
   "_readme": "Links to Givebutter pages. Leave a value empty until the page exists; the site then shows the email option only. Add the link, then run python3 scripts/build_curriculum.py. Only link pages in the ISI Givebutter account.",
   "campaign": "https://givebutter.com/zen-privacy-collective-z5kjab",
-  "partyBookingUrl": "https://givebutter.com/zen-privacy-collective-z5kjab"
+  "partyBookingUrl": "https://givebutter.com/zen-privacy-collective-f3hs8r"
 }
