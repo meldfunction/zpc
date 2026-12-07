@@ -230,16 +230,23 @@ const html = `<!DOCTYPE html>
     });
     if (n) real.fitBounds(b, {padding:60, maxZoom: selected ? 11 : 5, duration: 600});
   }
+  function webglOk(){ try { var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
+  function backToSketch(msg){
+    document.getElementById("realmap").hidden = true; document.getElementById("sketchbox").hidden = false;
+    document.getElementById("showmap").hidden = false; document.getElementById("hidemap").hidden = true;
+    if (msg) statusEl.textContent = msg;
+  }
   document.getElementById("showmap").addEventListener("click", function(){
+    if (!webglOk()) { statusEl.textContent = "Your browser blocked WebGL, which the real map needs. This often happens with fingerprint protection or a privacy extension. The sketch and the list below still work."; return; }
     var box = document.getElementById("realmap"); box.hidden = false;
     document.getElementById("sketchbox").hidden = true;
     document.getElementById("showmap").hidden = true; document.getElementById("hidemap").hidden = false;
     loadReal(function(){
       if (!real) {
-        real = new maplibregl.Map({container:"realmap", style:"https://tiles.openfreemap.org/styles/liberty", center:[-96,38], zoom:3, attributionControl:{compact:true}});
+        try { real = new maplibregl.Map({container:"realmap", style:"https://tiles.openfreemap.org/styles/liberty", center:[-96,38], zoom:3, attributionControl:{compact:true}}); } catch (err) { real = null; backToSketch("The real map could not start in this browser. The sketch and the list below still work."); return; }
         real.addControl(new maplibregl.NavigationControl({showCompass:false}), "top-right");
         realReady = true; updateReal();
-        real.on("error", function(e){ statusEl.textContent = "Some map pictures did not load. The list below still works."; });
+        real.on("error", function(e){ statusEl.textContent = "Some map pictures did not load. A privacy extension may be blocking tiles.openfreemap.org. The list below still works."; });
       } else { real.resize(); updateReal(); }
     });
   });
