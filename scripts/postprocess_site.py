@@ -4,6 +4,11 @@
    python3 scripts/postprocess_site.py   (from the repo root)
    scripts/build_all.sh                  runs the generators and then this"""
 import re,glob,os
+def scheme(p):
+    if p.startswith('city-') or p in('map.html','es.html','pide.html','voluntariado.html','events.html'): return 'garden'
+    if p in('learn.html','curriculum.html','text.html','tech-confessional.html','conduct.html') or p.startswith('ai'): return 'water'
+    if p in('ask.html','your-city.html','donate.html','funders.html','volunteer.html','partners.html','consulting.html','thanks.html'): return 'lamp'
+    return 'dawn'
 SKIP_SHELL={'learn.html','text.html','es.html','pide.html','voluntariado.html','404.html','flyer.html'}
 LM={'host.html':'partners.html#room','art.html':'volunteer.html#art','wishes.html':'funders.html#wishes','press.html':'about.html#plain-facts','class.html':'ask.html#class'}
 NAV=[("./","Home"),("curriculum.html","Curriculum"),("donate.html","Support"),("funders.html","For funders"),("map.html","Find groups"),("ask.html","Ask for a seat"),("volunteer.html","Volunteer")]
@@ -62,6 +67,8 @@ def main():
         if p!='flyer.html' and 'css/accents.css' not in s and '</head>' in s: s=s.replace('</head>','<link rel="stylesheet" href="css/accents.css">\n</head>',1)
         if 'class="brand"' in s and 'gear-teeth' not in s: s=re.sub(r'(<a class="brand"[^>]*><svg[^>]*>)',lambda m:m.group(1)+'<circle class="gear-teeth" cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="10" stroke-dasharray="13 14" opacity=".55"/>',s,count=1)
         if '<body>' in s and p!='flyer.html': s=s.replace('<body>','<body data-tone="'+str(sum(map(ord,p))%5)+'">',1)
+        if '<body data-tone' in s and 'data-scheme' not in s: s=re.sub(r'<body data-tone="(\d)"',lambda m:'<body data-tone="'+m.group(1)+'" data-scheme="'+scheme(p)+'"',s,count=1)
+        if p!='flyer.html' and 'css/zen.css' not in s and 'css/steam.css' in s: s=s.replace('<link rel="stylesheet" href="css/steam.css">','<link rel="stylesheet" href="css/steam.css">\n<link rel="stylesheet" href="css/zen.css">',1)
         if p!='flyer.html' and 'css/steam.css' not in s and 'css/accents.css' in s: s=s.replace('<link rel="stylesheet" href="css/accents.css">','<link rel="stylesheet" href="css/accents.css">\n<link rel="stylesheet" href="css/steam.css">',1)
         if p not in SKIP_SHELL and p!='tech-confessional.html' and 'pager.js' not in s: s=s.replace('</body>','<script src="pager.js" defer></script>\n</body>',1)
         if p in VIEW and 'data-view=' not in s: s=s.replace('<main id="content">','<main id="content" data-pager="off" data-view="'+VIEW[p]+'">',1)
