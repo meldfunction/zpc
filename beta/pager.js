@@ -2,7 +2,7 @@
    Previous and Next, the left and right arrow keys, or a swipe. With no JavaScript the page is simply long. */
 (function () {
   var main = document.querySelector("main");
-  if (!main || main.getAttribute("data-pager") === "off") return;
+  if (!main || main.getAttribute("data-pager") !== "on") return;   // opt in per page; no page uses it right now
   var kids = Array.prototype.slice.call(main.children);
   function skip(el) { return /^(DIALOG|SCRIPT|STYLE|TEMPLATE)$/.test(el.tagName); }
   function head(el) { if (el.tagName === "H2") return el; var f = el.firstElementChild; return /^(SECTION|DIV)$/.test(el.tagName) && f && f.tagName === "H2" ? f : null; }
