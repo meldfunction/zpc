@@ -466,6 +466,209 @@
       "mental"
      ],
      "steady": "Older phone systems were built open, and new tools can feel confusing, so none of this is your doing. When you are ready, look up which of your regular calling or messaging apps say they encrypt, and make a short note of them."
+    },
+    {
+     "title": "The boarding pass photo",
+     "story": "A security worker in Australia, by their own account, saw a well-known former national leader post a photo of an airline boarding pass, and wondered whether that could do any harm. At that time the booking code was printed in plain text on the pass, and so was the last name. On the airline's manage-booking page those two items were all it asked for, and a booking code does not hide as you type, so it never feels like a password. By the writer's account, the page's hidden source held more than the screen showed: a passport number, a birth date and a phone number. The writer reported it to a national cyber line and to the airline. Airline pages may have changed since 2020.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 84 (transcript)",
+       "https://darknetdiaries.com/transcript/84/"
+      ]
+     ],
+     "practice": "Before you share a trip photo, wait until you are home and cover the booking code and barcode.",
+     "links": [
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ]
+     ],
+     "touches": [
+      "social",
+      "livelihood"
+     ],
+     "steady": "Nothing here was the traveller's doing, because the code is printed on the pass and the page never signals that it works like a password. A modest next step is to pick one document you often photograph and decide, once, which parts you would cover next time."
+    },
+    {
+     "title": "A police station, one shared login, and a backup nobody tried",
+     "story": "A small city's police department was hit by ransomware, which locks files until a payment is made. Staff restored from backups that nobody had tested, and the newest copy was ten months old. A week later the printers failed again, the same sign as before. A responder found several people logged into the main server as administrators, though only one person should have been. By the mayor's own account, officials and council members all used one shared administrator login from home, to reach the server and to open their webmail. She later heard that a phishing email had let an outsider into one official's home computer and that typing there had been recorded. The department then limited permissions and rebuilt its network.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 96 (transcript)",
+       "https://darknetdiaries.com/transcript/96/"
+      ]
+     ],
+     "practice": "Check that each person who needs administrator access has their own login, used only for administrator tasks and not for reading email, and try restoring one file from a backup.",
+     "links": [
+      [
+       "Tend it together",
+       "guide.html#level-4"
+      ]
+     ],
+     "touches": [
+      "livelihood",
+      "social"
+     ],
+     "steady": "Sharing one login and skipping backup tests is a common habit, and the people here were trying to get their work done. A modest next step is to pick one backup and try restoring a single file from it."
+    },
+    {
+     "title": "The order that would not ship",
+     "story": "By his own account, a security professional who explains phishing to others for a living was packing up his office for a conference, busy and stressed. An email that looked like an online shop's order notice said a recent order would not ship because a card had been declined. He clicked the link, and the page looked like the shop's sign-in. His browser usually fills in his username there, so when the username box was empty he stopped before pressing submit. He looked at the address bar and saw it ended in .ru. The page was a copy made to collect passwords. Later he noticed the email listed items he would never order. He changed his passwords as a precaution, and said stress had made him skip several chances to notice.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 69 (transcript)",
+       "https://darknetdiaries.com/transcript/69/"
+      ]
+     ],
+     "practice": "When a message says something is wrong with an account or a payment, close it, type the site's address yourself, and look there.",
+     "links": [
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ],
+      [
+       "Password managers",
+       "tech-shed.html#pw"
+      ]
+     ],
+     "touches": [
+      "mental",
+      "livelihood"
+     ],
+     "steady": "These messages are made to look real and to arrive when you are busy, and by his own account a person who explains this for a living nearly fell for it. A small next step is to pick one account you care about and decide to check it only by opening the site yourself."
+    },
+    {
+     "title": "The return that was already filed",
+     "story": "In February 2015, a man sat down to file his taxes online and was told a return had already been filed. By his own account, a tax-history request and a paper copy showed that someone had used the agency's Get Transcript tool. They had registered an email address against his number and answered multiple-choice questions about his past. Those questions drew on credit records, such as old streets and schools, and some answers can be guessed or found online. The thief read the old return, filed a copy for the new year, and about $8,900 was sent to another account. The agency later said hundreds of thousands of accounts were reached, and the count rose as it looked further. The refund reached him months later. This is a United States story.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 26 (transcript)",
+       "https://darknetdiaries.com/transcript/26/"
+      ]
+     ],
+     "practice": "Create your own account on your tax agency's website, tied to your own email, so nobody else registers one in your name first.",
+     "links": [
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ]
+     ],
+     "touches": [
+      "livelihood",
+      "social"
+     ],
+     "steady": "This was not his fault, because the questions leaned on facts already spread across earlier breaches and public pages. A small next step is to find out whether your own account exists, then decide on any further steps at your own pace."
+    },
+    {
+     "title": "A few lines on the checkout page",
+     "story": "In 2018 an airline said that bookings paid for on its website and app, over about two weeks in late August and early September, had been affected, around 380,000 people. A researcher who kept saved copies of web pages compared the site across that window. By his account, one shared file, among about a hundred, had a small script added at its end, roughly 22 lines. A browser treats such a script like any other, and it can read whatever is typed into a payment form. When someone pressed pay, it copied the details to another server and let the purchase go through. The airline never explained how the attackers got in.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 52 (transcript)",
+       "https://darknetdiaries.com/transcript/52/"
+      ]
+     ],
+     "practice": "After buying from a shop you do not know well, glance at your card statement within a few days.",
+     "links": [
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ],
+      [
+       "Tools to try",
+       "tech-shed.html"
+      ]
+     ],
+     "touches": [
+      "livelihood"
+     ],
+     "steady": "Nothing a shopper typed into a normal-looking page would have shown this, so it was not their doing. If a line on your statement looks wrong, you can ask your bank to reissue the card, which is a modest step."
+    },
+    {
+     "title": "Callers who knew your name and account number",
+     "story": "In late 2014, customers of the UK phone and internet company TalkTalk began to get calls from people who knew their name, address and account number. The callers said there was a fault and asked people to share their screen or send money, and some lost money. The company later found the details had come from a support centre run by an outside firm. According to the episode, three staff with wider access than most copied about 21,000 customer records and passed them to scammers. The callers were not guessing, and correct details sounded convincing. But correct details do not show who is calling. The company's own advert told customers to hang up, take time, and call the official number.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 4 (transcript)",
+       "https://darknetdiaries.com/transcript/4/"
+      ]
+     ],
+     "practice": "If a caller says they are from your provider, hang up and call back on the number printed on your bill.",
+     "links": [
+      [
+       "Tend it together",
+       "guide.html#level-4"
+      ]
+     ],
+     "touches": [
+      "social",
+      "livelihood"
+     ],
+     "steady": "Callers who know your details sound real, and falling for that is not your fault. A modest next step is to agree with the people close to you that hanging up and calling back is always fine."
+    },
+    {
+     "title": "A router that shipped open",
+     "story": "In 2013, a security tester, by his own account, bought a popular home router. It came with the login admin and admin, and he was never asked to change it. He plugged in a hard drive and turned on file sharing, then scanned his own address and found the drive open to anyone online, with no password. He says a plain file also held the router's password, reachable from outside when the cloud feature was on, and that tens of thousands of routers were exposed. He emailed the maker over several months and says he was eventually told the sharing was by design. Later, strangers left warning notes on over 10,000 routers. In 2016 a US regulator brought a case, and the company settled. This is one person's account of particular models.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 5 (transcript)",
+       "https://darknetdiaries.com/transcript/5/"
+      ]
+     ],
+     "practice": "Change your router's admin password, and switch off file sharing and remote access if you do not use them.",
+     "links": [
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ]
+     ],
+     "touches": [
+      "livelihood",
+      "social"
+     ],
+     "steady": "Settings that ship open, or with a shared default password, are the maker's doing and not yours. A modest next step is to open your router's settings page once and check whether a firmware update is waiting."
+    },
+    {
+     "title": "The forgotten little server",
+     "story": "By his own account, the host once ran a simple file-sharing site on a small computer at home. Files were deleted after about a week, and he never put anything sensitive on it. He forgot about it for years. Then he found a file that someone else had uploaded. A stranger had used a ready-made web script to get in. He stayed calm because he had set the device up on its own separate network, with no route to his other computers. The visitor looked through a few folders, found nothing, tried to reach other devices and failed, and left. He switched the device off and wiped its card. The weak point was an old, forgotten service still reachable from outside, and keeping it apart limited what anyone could reach.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 42 (transcript)",
+       "https://darknetdiaries.com/transcript/42/"
+      ]
+     ],
+     "practice": "List any old device or small service you no longer use but that is still switched on, and switch one of them off.",
+     "links": [
+      [
+       "Keep it going",
+       "guide.html#level-3"
+      ]
+     ],
+     "touches": [
+      "livelihood"
+     ],
+     "steady": "Forgetting something you set up long ago is ordinary, and an intruder finding it is not your fault. A modest next step is to choose one forgotten item this week and either update it or turn it off."
+    },
+    {
+     "title": "The update many people never installed",
+     "story": "By his own account, a security engineer at Microsoft was going through crash reports in 2008 when one looked different. With a colleague he confirmed a flaw that let a stranger run commands on a Windows computer over the internet, with no password, on every version then current. The company released the fix outside its usual schedule, and about 400 million machines were updated in the first week. Weeks later a worm began using the same flaw on computers that had not been updated. By January roughly 30 percent still lacked the fix, and the worm eventually reached about ten million. The engineer's lesson was that releasing a fix does not finish the job. Some organisations cannot update quickly, because patches can break other software.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 57 (transcript)",
+       "https://darknetdiaries.com/transcript/57/"
+      ]
+     ],
+     "practice": "Check that automatic updates are on for one device you use, and switch them on if they are not.",
+     "links": [
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ]
+     ],
+     "touches": [
+      "livelihood"
+     ],
+     "steady": "Not updating is rarely carelessness, since updates can break software people rely on. A modest next step is to check one device today and set a calendar reminder for the others."
     }
    ]
   }
