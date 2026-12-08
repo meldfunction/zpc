@@ -59,12 +59,11 @@ body=f'''<main id="content" data-pager="off" class="home2">
 <p class="big">Technology sits between you and almost everything you do, and nobody taught you how to look at it.</p>
 <p>Your devices and accounts know more about you than you know about them. A whole economy runs on your data, and AI makes scams cheap and fast. The help out there is either too technical to follow or too frightening to trust.</p>
 <div class="stats">
-<div class="stat s1"><b>81%</b><p>of U.S. adults are concerned about how companies use their data.</p><small><a href="https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/" rel="noopener">Pew Research Center, 2023</a></small></div>
-<div class="stat s2"><b>73%</b><p>feel they have little or no control over the data companies collect.</p><small><a href="https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/" rel="noopener">Pew Research Center, 2023</a></small></div>
-<div class="stat s4"><b>56%</b><p>say they frequently click "agree" on a privacy policy without reading it.</p><small><a href="https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/" rel="noopener">Pew Research Center, 2023</a></small></div>
-<div class="stat s3"><b>$21B</b><p>in internet-crime losses reported to the FBI in 2025, most of it fraud. People 60 and older reported about $7.7B.</p><small><a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" rel="noopener">FBI Internet Crime Complaint Center, 2025</a></small></div>
+<div class="stat s3"><h3>Scams and fake voices</h3><b>$21B</b><p>in internet-crime losses reported to the FBI in 2025, most of it fraud. People 60 and older reported about $7.7B.</p><small><a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" rel="noopener">FBI Internet Crime Complaint Center, 2025</a></small><a class="sl" href="curriculum.html">Practice spotting them</a></div>
+<div class="stat s2"><h3>My phone and accounts</h3><b>73%</b><p>feel they have little or no control over the data companies collect.</p><b>56%</b><p>frequently click "agree" on a privacy policy without reading it.</p><small><a href="https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/" rel="noopener">Pew Research Center, 2023</a></small><a class="sl" href="curriculum.html">Practice taking control</a></div>
+<div class="stat s1"><h3>My family or group</h3><b>81%</b><p>of U.S. adults are concerned about how companies use their data.</p><small><a href="https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/" rel="noopener">Pew Research Center, 2023</a></small><a class="sl" href="curriculum.html#party">Practice it together</a></div>
 </div>
-<p>Worry is high, control is low, and almost no one has time to read the fine print. That gap is what a practice closes: notice what your technology does, choose on purpose, keep less. Scams are where it costs most, so our first sessions start there.</p>
+<p>People care. The system is built so that caring cannot turn into action: the fine print goes unread, control feels out of reach, and scams use the gap. A practice group closes it, one real thing at a time.</p>
 <p class="small quiet">These are reported figures, so the real numbers are higher.</p></section>
 
 <section id="try"><h2>Try it now. Thirty seconds.</h2>

@@ -82,3 +82,9 @@
 #problem .small.quiet a{white-space:nowrap}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat.s4{border-top-color:var(--leaf)}
 @media (max-width:40rem){.stats{grid-template-columns:minmax(0,1fr)}}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat h3{margin:0 0 .6rem;font-size:1.05rem}
+.stat b+p+b{margin-top:.9rem}
+.stat .sl{display:block;margin-top:.8rem;font-weight:700}
+.stat.s4{border-top-color:var(--leaf)}
+@media (max-width:48rem){.stats{grid-template-columns:minmax(0,1fr)}}
