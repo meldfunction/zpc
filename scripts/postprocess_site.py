@@ -51,6 +51,7 @@ def frame(p,s):
     return re.sub(r'<footer class="pz">.*?</footer>',lambda m:FOOT,s,count=1,flags=re.S)
 VIEW={'about.html':'scroll','funders.html':'scroll','conduct.html':'scroll','accessibility.html':'scroll','city-richmond.html':'scroll','city-washington-dc.html':'scroll','city-dorchester.html':'scroll','city-los-angeles.html':'scroll','city-portland.html':'scroll','city-austin.html':'scroll','city-dallas.html':'scroll','city-mexico-city.html':'scroll','donate.html':'scroll','consulting.html':'scroll','partners.html':'scroll','tech-shed.html':'scroll','guide.html':'scroll','library.html':'scroll','privacy.html':'scroll'}   # pages that read as one editorial scroll
 def inner(s): a=s.index('<main'); b=s.index('</main>'); m=s[a:b]; return m[m.index('>')+1:]
+import voice_words
 def main():
     # merge wishes into funders (the generator still writes both)
     if os.path.exists('wishes.html') and os.path.exists('funders.html'):
@@ -73,6 +74,7 @@ def main():
         if p not in SKIP_SHELL and p!='tech-confessional.html' and 'pager.js' not in s: s=s.replace('</body>','<script src="pager.js" defer></script>\n</body>',1)
         if p in VIEW and 'data-view=' not in s: s=s.replace('<main id="content">','<main id="content" data-pager="off" data-view="'+VIEW[p]+'">',1)
         for a,b in VOICE: s=s.replace(a,b)
+        if p!='flyer.html': s=voice_words.page(s)
         for a,b in LM.items(): s=s.replace(f'href="{a}"',f'href="{b}"')
         if s!=o: open(p,'w').write(s); print('updated',p)
 if __name__=='__main__': main()

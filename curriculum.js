@@ -19,7 +19,7 @@
       h.hidden = h.nextElementSibling.hidden = list.hidden = !any;
     });
     cnone.hidden = shown > 0 || !(terms.length || filtering); enone.hidden = rshown > 0 || !terms.length;
-    status.textContent = filtering && !terms.length ? shown + " of " + cards.length + " classes match your filters." : terms.length ? shown + " of " + cards.length + " classes match, and " + rshown + " of " + res.length + " places to learn right now." : "";
+    status.textContent = filtering && !terms.length ? shown + " of " + cards.length + " sessions match your filters." : terms.length ? shown + " of " + cards.length + " sessions match, and " + rshown + " of " + res.length + " places to learn right now." : "";
   }
   q.addEventListener("input", filter);
   Array.prototype.forEach.call(document.querySelectorAll("[data-f]"), function (b) {
