@@ -64,3 +64,14 @@
 .habits b{display:block;font-size:1.08rem}.habits span{color:var(--muted);font-size:1rem;line-height:1.45}
 @media (max-width:48rem){.path4{grid-template-columns:repeat(2,minmax(0,1fr))}.habits{grid-template-columns:minmax(0,1fr)}}
 .founding{margin:.2rem 0 .4rem;font-size:1.05rem;border-left:3px solid var(--z);padding-left:.8rem;max-width:38rem}
+
+/* Home is one column: no side rails */
+.home2 .h2grid{display:block!important;max-width:52rem}
+.home2 .h2main>section{max-width:none}
+.slotrow{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.slotcard{border-radius:14px;padding:1.2rem 1.3rem;border-top:8px solid var(--z)}
+.slotcard.s-conf{border-top-color:var(--rose);background:color-mix(in srgb,var(--rose) 12%,transparent)}
+.slotcard.s-ev{border-top-color:var(--sky);background:color-mix(in srgb,var(--sky) 12%,transparent)}
+.slotcard h2{font-size:1.1rem;margin:0 0 .5rem}
+.slotcard .evl{list-style:none;margin:0 0 .5rem;padding:0}
+@media (max-width:48rem){.slotrow{grid-template-columns:1fr}}
