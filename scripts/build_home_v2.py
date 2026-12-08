@@ -65,6 +65,15 @@ body=f'''<main id="content" data-pager="off" class="home2">
 </div>
 <p class="small quiet">These are reported figures, so the real numbers are higher. Sources: <a href="https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/" rel="noopener">Pew 2023</a> &middot; <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" rel="noopener">FBI IC3 2025 report</a></p></section>
 
+<section id="try"><h2>Try it now. Thirty seconds.</h2>
+<p class="big">This is the whole practice, small. Nothing here is recorded, and you can stop at any step.</p>
+<ol class="steps">
+<li><strong>Take out your phone.</strong> Put it face up and look at it like a stranger would.</li>
+<li><strong>Pick one app.</strong> Ask what it can see: your location, photos, contacts, microphone.</li>
+<li><strong>Decide on purpose.</strong> Keep it, or turn one thing off. Either is a choice you made.</li>
+</ol>
+<p class="small quiet">That pause is presence. A practice group does it with other people, so it holds.</p></section>
+
 <section id="class"><h2>What we do about it</h2>
 <p class="big">We practice presence together, in a practice group. Each of us brings one real thing from our own phone or accounts, and a paid guide keeps the group calm and steady. Guiding is work, and know-how should pay the people who share it.</p>
 <p>Pay what you can. $5 is the least anyone pays, and nobody is turned away.</p>

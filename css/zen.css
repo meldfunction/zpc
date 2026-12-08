@@ -109,3 +109,5 @@ body[data-scheme] .evl .plate::before,body[data-scheme] .evl .plate::after,body[
 /* events: collapsed */
 .side.s-ev summary{cursor:pointer;font-weight:700;font-size:1.05rem}
 .side.s-ev[open] summary{margin-bottom:.5rem}
+
+.home2 #try{background:color-mix(in srgb,var(--lamp) 14%,transparent)!important}
