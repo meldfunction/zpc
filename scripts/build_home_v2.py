@@ -24,7 +24,7 @@ evs=''.join(f'<li><b class="plate">{fmt(e)}</b><span><a href="{html.escape(e["ur
 body=f'''<main id="content" data-pager="off" class="home2">
 <div class="h2grid">
 <nav class="h2rail" aria-label="On this page"><p class="h2k">On this page</p><ol>
-<li><a href="#open">Opening</a></li><li><a href="#problem">The problem</a></li><li><a href="#door">Start here</a></li><li><a href="#class">A class</a></li>
+<li><a href="#open">Opening</a></li><li><a href="#problem">The problem</a></li><li><a href="#class">What we do</a></li><li><a href="#door">Your first thing</a></li>
 <li><a href="#habits">Six habits</a></li><li><a href="#where">Where it goes</a></li>
 <li><a href="#ask">Join in</a></li></ol></nav>
 
@@ -32,7 +32,7 @@ body=f'''<main id="content" data-pager="off" class="home2">
 <section id="open" class="hero2">
 <div class="hero2-text">
 <h1>Privacy, practiced together.</h1>
-<p class="lede">Privacy is a shared practice of attention. Technology sits between us and almost everything we do, so we practice noticing it together, in classes taught by paid local teachers. Pay what you can. A city opens when people vote and funding lines up.</p>
+<p class="lede">Privacy is a shared practice of attention. Technology sits between us and almost everything we do, so we practice noticing it together, in sessions led by paid local guides. Pay what you can. A city opens when people vote and funding lines up.</p>
 <div class="actions"><a class="btn" href="your-city.html">Vote for your city</a></div>
 <p class="founding"><b>We are just starting.</b> No class has run yet, so the people who vote first help decide where we open.</p>
 <p class="small"><span data-seat-count hidden></span></p>
@@ -54,8 +54,8 @@ body=f'''<main id="content" data-pager="off" class="home2">
 </section>
 
 <section id="problem"><h2>The problem</h2>
-<p class="big">Your devices and accounts know more about you than you know about them. A whole economy runs on your data, and AI makes scams cheap and fast.</p>
-<p>The help out there is either too technical to follow or too frightening to trust. Nobody is the villain. Nobody ever sat down beside you.</p>
+<p class="big">Technology sits between you and almost everything you do, and nobody taught you how to look at it.</p>
+<p>Your devices and accounts know more about you than you know about them. A whole economy runs on your data, and AI makes scams cheap and fast. The help out there is either too technical to follow or too frightening to trust.</p>
 <div class="stats">
 <div class="stat s1"><b>81%</b><p>of U.S. adults are concerned about how companies use their data.</p><small>Pew Research Center, 2023</small></div>
 <div class="stat s2"><b>73%</b><p>feel they have little or no control over the data companies collect.</p><small>Pew Research Center, 2023</small></div>
@@ -63,32 +63,33 @@ body=f'''<main id="content" data-pager="off" class="home2">
 </div>
 <p class="small quiet">These are reported figures, so the real numbers are higher. Sources: <a href="https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/" rel="noopener">Pew 2023</a> &middot; <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" rel="noopener">FBI IC3 2025 report</a></p></section>
 
-<section id="door"><h2>Start with what is on your mind</h2>
+<section id="class"><h2>What we do about it</h2>
+<p class="big">We practice it together. A guide who lives in your city is paid to work with you, calmly, on your own phone and accounts. Guiding is work, and know-how should pay the people who share it.</p>
+<p>Pay what you can. $5 is the least anyone pays, and nobody is turned away.</p>
+<ol class="steps">
+<li><strong>Bring something real.</strong> A question, a worry, a device.</li>
+<li><strong>Change one thing.</strong> The guide shows you, and you do it yourself.</li>
+<li><strong>Go home with it done.</strong> You know what changed, and why.</li>
+</ol></section>
+
+<section id="door"><h2>Pick your first thing</h2>
 <div class="tiles">
 <a class="tile" href="curriculum.html"><b>Scams and fake voices</b><span>Spot them, and keep your family steady</span></a>
 <a class="tile" href="curriculum.html"><b>My phone and accounts</b><span>See who can see what, and change it</span></a>
 <a class="tile" href="curriculum.html#party"><b>My family or group</b><span>Throw a learning party together</span></a>
 <a class="tile" href="consulting.html"><b>My organization</b><span>Help for co-ops, nonprofits and libraries</span></a>
 </div></section>
-
-<section id="class"><h2>A teacher works with you</h2>
-<p class="big">A teacher who lives in your city is paid to help you with your own phone and accounts, because teaching is work and know-how should pay the people who share it. Pay what you can. $5 is the least anyone pays, and nobody is turned away.</p>
-<ol class="steps">
-<li><strong>Bring something real.</strong> A question, a worry, a device.</li>
-<li><strong>Change one thing.</strong> The teacher shows you, and you do it yourself.</li>
-<li><strong>Go home with it done.</strong> You know what changed, and why.</li>
-</ol>
-<h3>It keeps growing</h3>
+<section id="grow"><h2>It keeps growing</h2>
 <div class="path4">
 <div><b>Learn</b><p>Fix something that has been bothering you.</p></div>
 <div><b>Help</b><p>Show a friend or relative what you learned.</p></div>
-<div><b>Teach</b><p>Train with us and lead sessions in your neighborhood, paid.</p></div>
-<div><b>Work</b><p>Trained teachers can take paid consulting for co-ops, nonprofits and libraries.</p></div>
+<div><b>Guide</b><p>Train with us and lead sessions in your neighborhood, paid.</p></div>
+<div><b>Work</b><p>Trained guides can take paid consulting for co-ops, nonprofits and libraries.</p></div>
 </div>
-<p class="small quiet">Teachers are hired when a city opens. None are hired yet. <a href="curriculum.html">See every class</a>.</p></section>
+<p class="small quiet">Guides are hired when a city opens. None are hired yet. <a href="curriculum.html">See every session</a>.</p></section>
 
 <section id="habits"><h2>Six habits</h2>
-<p>We pay attention to our relationship with technology, and we tend it together. These six habits are how. Each class turns one into a small step you do yourself. They start from calm, not fear. We promise attention and never promise safety.</p>
+<p>We pay attention to our relationship with technology, and we tend it together. These six habits are how. Each session turns one into a small step you do yourself. They start from calm, not fear. We promise attention and never promise safety.</p>
 <ul class="habits">
 <li><b>Notice</b><span>Look at your digital life like you look at your home.</span></li>
 <li><b>Choose</b><span>Decide on purpose. A clicked "accept" is a choice you did not make.</span></li>
@@ -105,7 +106,7 @@ body=f'''<main id="content" data-pager="off" class="home2">
 <p class="small"><a href="map.html">Open the full map</a>: search groups near you.</p>
 <ol class="timeline">
 <li style="--tc:#F28CA8"><b class="plate">Vote</b><p>People say which city they want. <a href="your-city.html">Vote for your city</a>.</p></li>
-<li style="--tc:#F6BC3B"><b class="plate">Fund</b><p>Gifts cover the room, the teacher and the interpreter. <a href="donate.html">Fund a city</a>.</p></li>
+<li style="--tc:#F6BC3B"><b class="plate">Fund</b><p>Gifts cover the room, the guide and the interpreter. <a href="donate.html">Fund a city</a>.</p></li>
 <li style="--tc:#8FC3E0"><b class="plate">Open</b><p>A local lead and a partner room say yes, and we post the dates here first.</p></li>
 </ol></section>
 
