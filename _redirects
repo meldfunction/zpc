@@ -16,9 +16,6 @@
 /tech-stack.html /learn 301
 /security-fails /learn 301
 /security-fails.html /learn 301
-/beta / 301
-/beta/ / 301
-/beta/* /:splat 301
 /city-austin /your-city 301
 /city-austin.html /your-city 301
 /city-dallas /your-city 301

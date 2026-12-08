@@ -42,7 +42,6 @@
 <link rel="stylesheet" href="/beta/css/daylight.css">
 <link rel="stylesheet" href="/beta/css/accents.css">
 <link rel="stylesheet" href="/beta/css/steam.css">
-<link rel="stylesheet" href="/beta/css/zen.css">
 </head>
 <body data-tone="1" data-scheme="garden">
 <div class="betabar" role="note"><strong>Beta preview.</strong> A draft of the new Zen Privacy Collective site, shared for feedback. Things may change. <a href="/">See the live site</a></div>
@@ -65,8 +64,9 @@
 
 <div id="outlinemap" class="outlinemap" hidden></div>
 <p id="mapnote2" class="small" hidden>Your browser blocked the detailed map (WebGL), often by fingerprint protection or a privacy extension. This is a simple outline instead. It is not a survey, and the list below has everything.</p>
-<div id="realmap" class="realmap" role="region" aria-label="Map of the cities and groups"></div>
-<p class="small">Map pictures come from OpenFreeMap, a free service with no account or key, and the map software (MapLibre) is hosted on this site. When this page opens, your browser asks OpenFreeMap for the map pictures, and we do not control what they keep. If your browser blocks maps, the list below still works.</p>
+<p><button id="streets" type="button" class="btn" hidden>Show the street map</button></p>
+<div id="realmap" class="realmap" role="region" aria-label="Map of the cities and groups" hidden></div>
+<p class="small">Map pictures come from OpenFreeMap, a free service with no account or key, and the map software (MapLibre) is hosted on this site. The simple outline above makes no outside requests. If you press “Show the street map”, your browser then asks OpenFreeMap for the map pictures, and we do not control what they keep. The list below works either way.</p>
 
 
 <div id="cards" class="cards"></div>
@@ -207,17 +207,37 @@
   }
   function webglOk(){ try { var c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } }
   if(/[?&]embed=1/.test(location.search)) document.documentElement.classList.add("embed");
-  function startMap(){
+  function showOutline(why){
+    document.getElementById("realmap").hidden = true; fallback = true; drawOutline();
+    var n = document.getElementById("mapnote2");
+    n.textContent = why === "webgl" ? "Your browser blocked the detailed map (WebGL), often by fingerprint protection or a privacy extension. This is a simple outline instead. It is not a survey, and the list below has everything." : "This is a simple outline made on this page, with no outside requests. It is not a survey, and the list below has everything.";
+    n.hidden = false;
+  }
+  function startReal(){
     var box = document.getElementById("realmap");
-    if (!webglOk() || /[?&]outline=1/.test(location.search)) { box.hidden = true; fallback = true; drawOutline(); document.getElementById("mapnote2").hidden = false; return; }
     loadReal(function(){
       try {
         real = new maplibregl.Map({container:"realmap", style:"https://tiles.openfreemap.org/styles/liberty", center:[-96,38], zoom:3, attributionControl:{compact:true}});
-      } catch (err) { real = null; box.hidden = true; fallback = true; drawOutline(); document.getElementById("mapnote2").hidden = false; return; }
+      } catch (err) { real = null; showOutline("webgl"); return; }
       real.addControl(new maplibregl.NavigationControl({showCompass:false}), "top-right");
       realReady = true; updateReal();
       real.on("error", function(e){ statusEl.textContent = "Some map pictures did not load. A privacy extension may be blocking tiles.openfreemap.org. The list below still works."; });
     });
+  }
+  function startMap(){
+    var btn = document.getElementById("streets"), want = /[?&]streets=1/.test(location.search);
+    if (!webglOk()) { btn.hidden = true; showOutline("webgl"); return; }
+    if (!want) {
+      showOutline("");
+      btn.hidden = false;
+      btn.addEventListener("click", function(){
+        btn.hidden = true; fallback = false;
+        document.getElementById("outlinemap").hidden = true; document.getElementById("mapnote2").hidden = true;
+        document.getElementById("realmap").hidden = false; startReal();
+      });
+      return;
+    }
+    btn.hidden = true; startReal();
   }
   document.getElementById("suggest").href = mail("Suggest a group", "Hello ZPC,\n\nGroup name:\nCity:\nWebsite:\nWhy it fits:\n");
   q.addEventListener("input", function(){ selected = ""; render(); });
