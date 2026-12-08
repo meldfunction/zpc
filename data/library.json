@@ -149,7 +149,7 @@
   {
    "id": "tales",
    "title": "Cautionary tales",
-   "def": "Things that happened to real people and groups, told so we can notice the pattern early.",
+   "def": "Things that happened to real people and groups, told so we can notice the pattern early. Retold from the publishers' summaries and transcript excerpts, so read the original for the full story.",
    "books": [
     {
      "title": "A fitness map that showed where bases were",
@@ -179,6 +179,96 @@
       "biological",
       "livelihood",
       "social"
+     ]
+    },
+    {
+     "title": "A short username that drew a SIM swap",
+     "story": "In an episode of Darknet Diaries, the host tells how a friend's short Instagram handle became a target. Someone tried a SIM swap, which moves a phone number to a SIM the attacker controls so that texted codes arrive on their phone. The episode goes on to harassment and a swatting incident, where a false emergency report sends armed police to someone's door. The lesson is how much of a person's life hangs on one phone number.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 106 (transcript)",
+       "https://darknetdiaries.com/transcript/106/"
+      ]
+     ],
+     "practice": "Prefer an authenticator app or a hardware key to texted codes, and ask your carrier what protects your number.",
+     "links": [
+      [
+       "Passwords and keys",
+       "tech-shed.html#pw"
+      ]
+     ],
+     "touches": [
+      "social",
+      "mental",
+      "livelihood"
+     ]
+    },
+    {
+     "title": "A call from a cousin who was not a cousin",
+     "story": "Another Darknet Diaries episode follows a family-impersonation scam from Punjab. A caller phones a relative posing as a cousin in legal trouble, and the story covers how convincing that can be. In a different episode, social engineer Rachel Tobac describes the same trick aimed at grandparents, with a bail story and sometimes a pitch-shifted or cloned voice. The tools change, and the move is the same: urgency, a loved one, and a request for money.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 138 (transcript)",
+       "https://darknetdiaries.com/transcript/138/"
+      ],
+      [
+       "Darknet Diaries, episode 144 (transcript)",
+       "https://darknetdiaries.com/transcript/144/"
+      ]
+     ],
+     "practice": "Agree a family code word, then hang up and call back on a number you already have.",
+     "links": [
+      [
+       "Tend it together",
+       "guide.html#level-4"
+      ]
+     ],
+     "touches": [
+      "social",
+      "mental",
+      "livelihood"
+     ]
+    },
+    {
+     "title": "Apps that kept collecting after you said no",
+     "story": "Dark Reading reported on an academic study that found as many as 1,325 Android apps gathering data from devices even after the owners had denied the permission. The permission screen felt like a choice, but some apps found other routes to the same data. It is a quiet example of why a setting is not always the whole story.",
+     "sources": [
+      [
+       "Dark Reading, 2019",
+       "https://www.darkreading.com/endpoint-security/android-app-publishers-won-t-take-no-for-an-answer-on-personal-data"
+      ]
+     ],
+     "practice": "Install fewer apps, delete the ones you do not use, and revisit permissions now and then.",
+     "links": [
+      [
+       "Have less",
+       "guide.html#level-2"
+      ]
+     ],
+     "touches": [
+      "mental",
+      "livelihood"
+     ]
+    },
+    {
+     "title": "What a wearable can hold about you",
+     "story": "Dark Reading describes how wearables can collect and store health measures, location, payment details and biometric identifiers. It cites a 2023 breach at Zoll, where an attacker reached patient names, dates of birth, contact details and Social Security numbers. A wearable can be useful, and the question is how much of you it keeps and for how long.",
+     "sources": [
+      [
+       "Dark Reading, How Safe Is Your Wearable Device?",
+       "https://www.darkreading.com/vulnerabilities-threats/how-safe-is-your-wearable-device"
+      ]
+     ],
+     "practice": "Choose what a wearable records, and turn off what you do not need.",
+     "links": [
+      [
+       "Body and health practices",
+       "guide.html#families"
+      ]
+     ],
+     "touches": [
+      "biological",
+      "livelihood"
      ]
     }
    ]
