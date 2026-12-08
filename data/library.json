@@ -323,6 +323,76 @@
       "social",
       "livelihood"
      ]
+    },
+    {
+     "title": "A toy company's database, and the kids in it",
+     "story": "Dark Reading covered a breach at the toymaker VTech that touched close to 5 million parent accounts and more than 6 million children's profiles. The exposed data included names, birthdays, photos and chat logs for children, and weakly protected parent passwords. A toy that connects to an account is collecting a profile, and it was built by a company whose security you cannot see from the shelf.",
+     "sources": [
+      [
+       "Dark Reading, The Grinch Who Exposed Your Kids' Identities",
+       "https://www.darkreading.com/vulnerabilities-threats/the-grinch-who-exposed-your-kids-identities"
+      ]
+     ],
+     "practice": "When you register a toy or a kids' app, give it only what it needs to work, and use a password you do not use anywhere else.",
+     "steady": "You can still enjoy the toy. Choosing what to type into the sign-up form is the whole move.",
+     "links": [
+      [
+       "Family and care",
+       "guide.html#families"
+      ]
+     ],
+     "touches": [
+      "social",
+      "livelihood"
+     ]
+    },
+    {
+     "title": "Jeremy from Marketing, and the layers that slowed him",
+     "story": "In a Darknet Diaries episode, a security tester takes a permitted job to see how far an attacker could get from inside a company. He poses as a new hire named Jeremy from Marketing, with a deliberately limited laptop that stands in for someone who clicked a bad link. In the part we read, each step runs into another layer: sign-in protected by a second factor, and separate apps that ask again. By that point he had reached only his own workstation and some email. This is what layers are for. No single one has to be perfect.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 36 (transcript)",
+       "https://darknetdiaries.com/transcript/36/"
+      ]
+     ],
+     "practice": "Turn on a second factor wherever it is offered, starting with email, and expect it to feel like one more step.",
+     "steady": "A good defense is dull and layered. It does not need to be heroic, and one extra step already counts.",
+     "links": [
+      [
+       "Choose better tools",
+       "guide.html#level-3"
+      ]
+     ],
+     "touches": [
+      "livelihood",
+      "mental"
+     ]
+    },
+    {
+     "title": "Card skimmers at the pump",
+     "story": "An episode of Darknet Diaries tells the story of a crew that bought card skimmers, small devices that read the magnetic stripe, and fitted them to gas pumps. In the retelling, one pump gave them dozens of card numbers over a few days. The cards worked because they were fresh. What stands out is how ordinary the places were: a fuel pump, a counter, a drive-through.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 164 (transcript)",
+       "https://darknetdiaries.com/transcript/164/"
+      ]
+     ],
+     "practice": "Tap or use a phone wallet where you can, glance at the card reader, and read your statement now and then.",
+     "steady": "Card fraud is common and usually reversible. Noticing early and telling your bank is the calm answer.",
+     "links": [
+      [
+       "Money and identity",
+       "guide.html#families"
+      ],
+      [
+       "Help and reporting",
+       "tech-shed.html#help"
+      ]
+     ],
+     "touches": [
+      "livelihood",
+      "social"
+     ]
     }
    ]
   }
