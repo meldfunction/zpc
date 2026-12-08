@@ -39,7 +39,7 @@ body=f'''<main id="content" data-pager="off" data-view="scroll">
 
 <section class="next cta"><h2>Know a tool that belongs here?</h2>
 <p>Tell us what it is, who it is good for, and what it costs you. We list it with its trade-offs, the same as the rest.</p>
-<p><a class="btn" href="mailto:hello@zenprivacycollective.org?subject=Tech%20shed%20suggestion">Suggest a tool</a></p></section>
+<p><a class="btn" href="mailto:hello@zenprivacycollective.org?subject=Tech%20shed%20suggestion">Suggest a tool</a> <a class="btn alt" href="guide.html">Start where you are</a> <a class="btn alt" href="library.html">Read the library</a></p></section>
 </main>'''
 open('tech-shed.html','w').write(head+body+foot)
 print('tech-shed.html written;',sum(len(c['items']) for g in d['groups'] for c in g['cats']),'entries')

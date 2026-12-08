@@ -53,7 +53,7 @@ body=f'''<main id="content" data-pager="off" data-view="scroll">
 <table class="gtable"><thead><tr><th scope="col">Family</th><th scope="col">Examples</th><th scope="col">Complexity</th></tr></thead><tbody>{fam}</tbody></table>
 
 <section class="next cta"><h2>Not sure where you are?</h2><p>Take the five-minute quiz, or vote for a city so a practice group can open near you.</p>
-<div class="actions"><a class="btn" href="learn.html#quiz">Take the quiz</a><a class="btn alt" href="your-city.html">Vote for your city</a><a class="btn alt" href="tech-shed.html">Visit the tech shed</a></div></section>
+<div class="actions"><a class="btn" href="learn.html#quiz">Take the quiz</a><a class="btn alt" href="your-city.html">Vote for your city</a><a class="btn alt" href="tech-shed.html">Visit the tech shed</a><a class="btn alt" href="library.html">Read the library</a></div></section>
 </main>'''
 open('guide.html','w').write(head+body+foot)
 print('guide.html written')

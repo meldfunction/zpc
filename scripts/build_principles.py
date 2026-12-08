@@ -12,7 +12,8 @@ cards=re.findall(r'<div class="card">.*?</div>(?=<div class="card">|$)',m.group(
 inner=m.group(1) if m else ''
 main=f'''<main id="content" data-pager="off" data-view="scroll">
 <div class="hero"><h1>Think differently. Act differently.</h1>
-<p class="lede">Most technology is built to be used without thinking. These six habits are how we think and act around it. They start from calm, not fear, and they work with a phone, a laptop or a smart speaker.</p></div>
+<p class="lede">Most technology is built to be used without thinking. These six habits are how we think and act around it. They start from calm, not fear, and they work with a phone, a laptop or a smart speaker.</p>
+<p class="small">Not sure which to try first? <a href="guide.html">Start where you are</a>.</p></div>
 <div class="cards principles">{inner}</div>
 <h2>How we use them</h2>
 <p>Every class we teach turns one or more of these into a small step you do yourself, beside a teacher from your community. We promise attention and never promise safety.</p>
