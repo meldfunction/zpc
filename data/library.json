@@ -278,6 +278,50 @@
       "livelihood",
       "mental"
      ]
+    },
+    {
+     "title": "A food bank, a look-alike email, and a kind instinct",
+     "story": "In a Darknet Diaries episode, two security testers, hired to find the weak points in a company's overseas site, chose as their way in a small food bank that employees there had started. They sent an email from a look-alike web address, wrote warmly about the project, and said they were in the country only a few days, so the team needed to answer soon. The team's generosity was the lever, and the deadline was the push. They got in, and in the testers' words the project later gained attention and help from the company's headquarters. The team still runs the food bank, and now checks its guests a little more closely. The testers' advice: double-check the address, and treat pressure to act fast as a signal to slow down.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 41 (transcript)",
+       "https://darknetdiaries.com/transcript/41/"
+      ]
+     ],
+     "practice": "Read the web address letter by letter. When someone says there is only a short window, pause and check with a person you already know.",
+     "steady": "Being warm and trusting is a good thing to be. A quick check is how you keep it that way.",
+     "links": [
+      [
+       "Tend it together",
+       "guide.html#level-4"
+      ]
+     ],
+     "touches": [
+      "social",
+      "mental"
+     ]
+    },
+    {
+     "title": "Thirty-two million passwords, and what they showed",
+     "story": "In 2009 a hacker used a flaw called SQL injection on a website and, through it, reached the database of RockYou, a company that made social apps. About 32 million accounts were copied, and the passwords were stored as plain text. When the list spread, security researchers could see how people choose passwords: a small number of passwords were used by huge numbers of people, and the most common was used by about 290,000. Even adding a \"1\" to the end of a word was a popular move. A decade later, the host's guest notes, people were still choosing the same sorts of passwords. The list is still used by researchers and testers today.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 33 (transcript)",
+       "https://darknetdiaries.com/transcript/33/"
+      ]
+     ],
+     "practice": "Let a password manager invent a long, random password for each account, and start with your email.",
+     "steady": "The pattern is human, and nothing to be ashamed of. A manager does the remembering so you don't have to.",
+     "links": [
+      [
+       "Passwords and keys",
+       "tech-shed.html#pw"
+      ]
+     ],
+     "touches": [
+      "mental",
+      "livelihood"
+     ]
     }
    ]
   }
@@ -347,6 +391,31 @@
    "The swatting episode (Darknet Diaries, episode 106)",
    "Darknet Diaries (read; frightening, not for the shelf)",
    "https://darknetdiaries.com/transcript/106/"
+  ],
+  [
+   "Beirut bank job: being polite and firm at the door",
+   "Darknet Diaries, episode 6; read in outline, not in full",
+   "https://darknetdiaries.com/transcript/6/"
+  ],
+  [
+   "Crypto Wars: privacy as something we speak up for",
+   "Darknet Diaries, episode 12; read in outline, not in full",
+   "https://darknetdiaries.com/transcript/12/"
+  ],
+  [
+   "Mini-stories: trust, but verify the call",
+   "Darknet Diaries, episode 22; read in outline, not in full",
+   "https://darknetdiaries.com/transcript/22/"
+  ],
+  [
+   "Jordan: keep learning, however much you know",
+   "Darknet Diaries, episode 56; read in outline, not in full",
+   "https://darknetdiaries.com/transcript/56/"
+  ],
+  [
+   "The VTech hacker, who wanted children's data protected",
+   "Darknet Diaries, episode 2; read in outline, not in full",
+   "https://darknetdiaries.com/transcript/2/"
   ]
  ]
 }
