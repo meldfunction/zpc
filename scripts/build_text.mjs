@@ -99,7 +99,7 @@ ${out.join("\n\n")}
 </main>
 <footer class="pz"><div class="in">
   <span>Zen Privacy Collective · Protect each other.</span>
-  <span><a href="donate.html">Support</a> · <a href="funders.html">For funders</a> · <a href="wishes.html">Our wishes</a> · <a href="map.html">Find groups</a> · <a href="privacy.html">Privacy</a> · <a href="conduct.html">Code of conduct</a> · <a href="accessibility.html">Accessibility</a> · <a href="mailto:hello@zenprivacycollective.org">Contact</a></span>
+  <span><a href="donate.html">Support</a> · <a href="funders.html">For funders</a> · <a href="funders.html#wishes">Our wishes</a> · <a href="map.html">Find groups</a> · <a href="privacy.html">Privacy</a> · <a href="conduct.html">Code of conduct</a> · <a href="accessibility.html">Accessibility</a> · <a href="mailto:hello@zenprivacycollective.org">Contact</a></span>
 </div></footer>
 </body>
 </html>

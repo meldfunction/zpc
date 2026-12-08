@@ -54,7 +54,7 @@ body[data-scheme] .cards:not(.principles) .card{border-top:1px solid var(--line)
 body[data-scheme] .cards:not(.principles) .card h3{background:none!important;padding:0;margin:0 0 .4rem;display:block;color:var(--ink)!important;font-size:1.1rem;border-left:3px solid var(--z);padding-left:.6rem}
 body[data-scheme] .cards:not(.principles) .card:nth-child(2n) h3{border-left-color:var(--z2);background:none!important}
 body[data-scheme] .stat,body[data-scheme] .tile,body[data-scheme] .side{border-top:1px solid var(--line)!important;border-left:1px solid var(--line)!important}
-.stat b{color:var(--z);font-weight:800;font-size:2.6rem}
+.stat b{color:var(--ink);font-weight:800;font-size:2.6rem;border-bottom:5px solid var(--z);display:inline-block}
 body[data-scheme] .btn{box-shadow:none!important;border-width:2px;border-radius:999px}
 body[data-scheme] .btn:hover{box-shadow:none!important;transform:none;filter:brightness(1.06)}
 body[data-scheme] .btn.alt{background:transparent;border-color:var(--z2)}
@@ -70,14 +70,14 @@ body[data-scheme] .btn.alt{background:transparent;border-color:var(--z2)}
 .home2 .h2side .side{margin-bottom:1.2rem;padding:1.1rem 1.2rem}
 .home2 .h2side .side h2{font-size:1.05rem;margin:0 0 .5rem;font-weight:700}
 .home2 .h2rail a{font-weight:500;font-size:15px}
-.timeline .plate,.evl .plate{background:none!important;border:0;box-shadow:none;padding:0;font-weight:800;color:var(--z);text-transform:none}
+.timeline .plate,.evl .plate{background:none!important;border:0;box-shadow:none;padding:0;font-weight:800;color:var(--ink);border-bottom:3px solid var(--z);text-transform:none}
 .evl .plate{min-width:3.6rem;text-align:left}
 .sticker{display:none}
 body[data-scheme] main h2{border-image:none!important;border-top:0!important;padding-top:0!important}
 body[data-scheme] .steps li,body[data-scheme] .steps li:nth-child(n){background:transparent!important;box-shadow:none!important;border:0!important;border-top:2px solid var(--z)!important;border-radius:0;padding:14px 4px 0}
 body[data-scheme] .steps li:nth-child(2n){border-top-color:var(--z2)!important}
 body[data-scheme] .steps strong{font-size:1.1rem}
-body[data-scheme] .timeline .plate,body[data-scheme] .evl .plate{color:var(--z)!important;background:none!important;box-shadow:none!important;border:0!important}
+body[data-scheme] .timeline .plate,body[data-scheme] .evl .plate{color:var(--ink)!important;background:none!important;box-shadow:none!important;border:0!important;border-bottom:3px solid var(--z)!important}
 body[data-scheme] .evl .plate::before,body[data-scheme] .evl .plate::after,body[data-scheme] .timeline .plate::before,body[data-scheme] .timeline .plate::after{display:none!important}
 .home2 section.next.cta{box-shadow:none!important;border:0!important}
 .home2 section.next.cta h2,.home2 section.next.cta p,.home2 section.next.cta small{color:var(--ink)!important}
@@ -115,7 +115,13 @@ body[data-scheme] .evl .plate::before,body[data-scheme] .evl .plate::after,body[
 /* tech shed */
 .shed-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}
 .shed-chips .chip{display:inline-block;padding:.35rem .8rem;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600}
-.shed-chips .chip:hover,.shed-chips .chip:focus-visible{background:color-mix(in srgb,var(--z) 22%,transparent);border-color:var(--z)}
+.shed-chips .chip{background:var(--a1,#F28CA8);color:#16202a;border-color:#16202a}
+.shed-chips .chip:nth-child(5n+2){background:var(--a2,#8FC3E0)}.shed-chips .chip:nth-child(5n+3){background:var(--a3,#F6BC3B)}
+.shed-chips .chip:nth-child(5n+4){background:var(--a4,#9BD18B)}.shed-chips .chip:nth-child(5n+5){background:var(--a5,#B9A2FF)}
+.shed-chips .chip:hover,.shed-chips .chip:focus-visible{filter:brightness(1.08);outline:3px solid var(--focus,#16202a);outline-offset:2px}
+.shed-item{border-top:8px solid var(--a1,#F28CA8)}
+.shed-item:nth-child(5n+2){border-top-color:var(--a2,#8FC3E0)}.shed-item:nth-child(5n+3){border-top-color:var(--a3,#F6BC3B)}
+.shed-item:nth-child(5n+4){border-top-color:var(--a4,#9BD18B)}.shed-item:nth-child(5n+5){border-top-color:var(--a5,#B9A2FF)}
 .shed-group{margin:2.4rem 0;padding-top:1.6rem;border-top:1px solid var(--line)}
 .shed-note{margin:.2rem 0 1rem;color:color-mix(in srgb,var(--ink) 84%,transparent)}
 .shed-cat{margin:1.8rem 0}

@@ -64,7 +64,7 @@ window.__resources = {
 <link rel="stylesheet" href="css/zen.css">
 </head>
 <body data-tone="3" data-scheme="water">
-<noscript><div class="zpc-boot"><p><b>ZPC</b></p><h1>Zen Privacy Collective</h1><p>This site's guides, quiz, and search need JavaScript. It runs entirely on this site: no trackers, no third-party scripts, no cookies.</p><p><strong>Keeping JavaScript off? Good instinct.</strong> Read the <a href="text.html">text version</a>: workshops, the calendar, how to book, headlines, tools, and the library, as one plain page.</p><p><a href="text.html#calendar">Calendar</a> · <a href="text.html#book">How to book</a> · <a href="privacy.html">Privacy</a> · <a href="conduct.html">Code of conduct</a> · <a href="accessibility.html">Accessibility</a> · <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a></p></div></noscript>
+<noscript><div class="zpc-boot"><p><b>ZPC</b></p><h1>Zen Privacy Collective</h1><p>This site's guides, quiz, and search need JavaScript. It runs entirely on this site: no trackers, no third-party scripts, no cookies.</p><p><strong>Keeping JavaScript off? Good instinct.</strong> Read the <a href="text.html">text version</a>: workshops, the calendar, how to book, headlines, tools, and the library, as one plain page.</p><p><a href="text.html#workshops">Calendar</a> · <a href="text.html#book">How to book</a> · <a href="privacy.html">Privacy</a> · <a href="conduct.html">Code of conduct</a> · <a href="accessibility.html">Accessibility</a> · <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a></p></div></noscript>
 <x-dc>
 <helmet><style>*{margin:0;padding:0;box-sizing:border-box}body{background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}a{color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}a:hover{color:var(--ink);background:oklch(0.9 0.19 118)}button{font-family:inherit;cursor:pointer;color:inherit}input,textarea,select{font-family:inherit}@keyframes zpcTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}</style></helmet>
 <div data-screen-label="ZPC" style="min-height:100vh;background:var(--paper);display:flex;flex-direction:column;">
@@ -2558,7 +2558,7 @@ window.__resources = {
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;">
             <label style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center;">Speaks
-              <select value="{{ mem.lang }}" onChange="{{ mem.setLang }}" style="border:3px solid var(--ink);padding:7px 10px;font-size:15px;background:var(--surface);font-weight:700;font-family:Archivo,sans-serif;text-transform:none;">
+              <select aria-label="Language" value="{{ mem.lang }}" onChange="{{ mem.setLang }}" style="border:3px solid var(--ink);padding:7px 10px;font-size:15px;background:var(--surface);font-weight:700;font-family:Archivo,sans-serif;text-transform:none;">
                 <sc-for list="{{ mem.langOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
               </select>
             </label>
