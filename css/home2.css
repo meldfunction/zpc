@@ -88,3 +88,13 @@
 .stat .sl{display:block;margin-top:.8rem;font-weight:700}
 .stat.s4{border-top-color:var(--leaf)}
 @media (max-width:48rem){.stats{grid-template-columns:minmax(0,1fr)}}
+
+/* rotating figures */
+.figs{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin:1.4rem 0;padding:1rem 1.2rem;border-radius:14px;background:color-mix(in srgb,var(--sky) 20%,transparent)}
+.figs .fig{margin:0;flex:1 1 20rem;font-size:1.1rem;line-height:1.4}
+.figs b{font-size:2rem;font-weight:900;margin-right:.4rem}
+.figs.in .fig{animation:figin .5s ease both}
+@keyframes figin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.figpause{border:2px solid var(--ink);background:var(--surface);border-radius:999px;padding:.35rem .9rem;font-weight:800;cursor:pointer}
+.figpause:focus-visible{outline:3px solid var(--z2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.figs.in .fig{animation:none}}

@@ -1,18 +1,214 @@
-{"shelves":[
-{"id":"consent","title":"Consent","def":"What we agree to, and whether we ever really choose it.","books":[
- {"title":"Almost no one reads the fine print","story":"Pew has asked U.S. adults about privacy policies twice. In 2019, only 9% said they always read a company's policy, and 36% said they never do. In 2023, 56% said they frequently click \"agree\" without reading. Reading every policy is not how most people get through a day, and that is worth noticing.","sources":[["Pew Research Center, 2023","https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/"],["Pew Research Center, 2019","https://www.pewresearch.org/internet/2019/11/15/americans-attitudes-and-experiences-with-privacy-policies-and-laws/"]],"practice":"Notice the moment you are about to agree, and choose on purpose.","links":[["Start where you are","guide.html#level-1"]]}]},
-{"id":"scams","title":"Scams and fraud","def":"Where a rushed moment costs the most.","books":[
- {"title":"What a year of internet crime adds up to","story":"The FBI's Internet Crime Complaint Center received 1,008,597 complaints in 2025, with reported losses of $20.877 billion, up 26% from 2024. People 60 and older filed 201,266 of them, with $7.7 billion in losses. These are reported figures, so the real totals are higher. Most of these cases begin with a message or a call that creates urgency.","sources":[["FBI Internet Crime Complaint Center, 2025","https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf"]],"practice":"Pause, verify, and call back on a number you already know.","links":[["Help and reporting","tech-shed.html#help"]]}]},
-{"id":"philosophy","title":"Philosophy","def":"Older ways of thinking that help with a new problem.","books":[
- {"title":"Privacy as a skillful means","story":"Soraj Hongladarom, a philosophy professor in Bangkok, argues that privacy does not have to be treated as something you own, as the usual rights-based debate does. In his view, privacy is a skillful means: a way of acting that helps us build the kind of society we want. He says the usual debate assumes a Western idea of the self, and that a Buddhist view, which does not rest on a fixed self, offers another route. He also says that whether a privacy measure is skillful depends on the intention behind it.","sources":[["Tricycle interview, July 2021","https://tricycle.org/article/digital-privacy-buddhism/"]],"practice":"Match the care to the need, and ask what a measure is for.","links":[["Principles","principles.html"]]}]},
-{"id":"tools","title":"Our relationship with tools","def":"How other cultures look after what they make and use.","books":[
- {"title":"Thanking the tools","story":"At Imamiya Shrine in Kyoto, makers bring a tool they use every day, such as a drill bit, a pair of pliers or an iPad, and offer it in a Shinto ritual of gratitude called Monozukuri Shinji. The word monozukuri means making things, with a sense of craft and pride in the process. The event has been run each year since 2024 by DESIGN KYOTO. It is a small, concrete picture of looking after a tool instead of just using it up.","sources":[["Zenbird (Roger Ong), October 2026","https://zenbird.media/monozukuri-shinji-the-ritual-of-giving-gratitude-to-tools/"]],"practice":"Tend what you own. Repair, keep, and use less.","links":[["Repair and reuse","tech-shed.html#repair"]]}]},
-{"id":"lowtech","title":"Low-end and resilient tech","def":"Technology built to keep working with very little.","books":[
- {"title":"An operating system for after the collapse","story":"Software developer Virgil Dupras is building Collapse OS, a system meant to be rebuilt from scavenged parts and to keep microcontrollers programmable if supply chains fail. It targets the old Z80 chip because so many machines used it, and it runs on a homebrew computer called the RC2014. Dupras told Vice the risk is \"not inevitable, but likely enough to warrant a modest effort.\" It is a volunteer project for experts, and a vivid way to ask how much of our tech depends on a long, fragile chain.","sources":[["Vice (Matthew Gault), October 2019","https://www.vice.com/en/article/collapse-os-is-an-open-source-operating-system-for-the-post-apocalypse/"]],"practice":"Know your fallback. Rehearse a day offline.","links":[["Low-end and collapse tech","tech-shed.html#low"]]}]}
-],
-"unread":[
- ["Red Hook Wi-Fi: a community network after Hurricane Sandy","New America case study","https://www.newamerica.org/oti/blog/case-study-red-hook-initiative-wifi-tidepools"],
- ["Mesh networks and resilience","Next City","https://nextcity.org/forefront/view/internet-connection-mesh-networks-resilience"],
- ["A Japanese city asks residents to limit screen time","Japan Times, September 2025","https://www.japantimes.co.jp/news/2025/09/23/japan/japan-city-2-hours-screen-time-ordinance/"],
- ["An android Buddhist figure at Kodaiji temple, Kyoto","Walker Plus (Japanese)","https://www.walkerplus.com/article/180566/"],
- ["Apparatgeist: the spirit of the machine","Wikipedia","https://en.wikipedia.org/wiki/Apparatgeist"]]}
+{
+ "shelves": [
+  {
+   "id": "consent",
+   "title": "Consent",
+   "def": "What we agree to, and whether we ever really choose it.",
+   "books": [
+    {
+     "title": "Almost no one reads the fine print",
+     "story": "Pew has asked U.S. adults about privacy policies twice. In 2019, only 9% said they always read a company's policy, and 36% said they never do. In 2023, 56% said they frequently click \"agree\" without reading. Reading every policy is not how most people get through a day, and that is worth noticing.",
+     "sources": [
+      [
+       "Pew Research Center, 2023",
+       "https://www.pewresearch.org/internet/2023/10/18/how-americans-view-data-privacy/"
+      ],
+      [
+       "Pew Research Center, 2019",
+       "https://www.pewresearch.org/internet/2019/11/15/americans-attitudes-and-experiences-with-privacy-policies-and-laws/"
+      ]
+     ],
+     "practice": "Notice the moment you are about to agree, and choose on purpose.",
+     "links": [
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ]
+     ],
+     "touches": [
+      "mental",
+      "social"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scams",
+   "title": "Scams and fraud",
+   "def": "Where a rushed moment costs the most.",
+   "books": [
+    {
+     "title": "What a year of internet crime adds up to",
+     "story": "The FBI's Internet Crime Complaint Center received 1,008,597 complaints in 2025, with reported losses of $20.877 billion, up 26% from 2024. People 60 and older filed 201,266 of them, with $7.7 billion in losses. These are reported figures, so the real totals are higher. Most of these cases begin with a message or a call that creates urgency.",
+     "sources": [
+      [
+       "FBI Internet Crime Complaint Center, 2025",
+       "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf"
+      ]
+     ],
+     "practice": "Pause, verify, and call back on a number you already know.",
+     "links": [
+      [
+       "Help and reporting",
+       "tech-shed.html#help"
+      ]
+     ],
+     "touches": [
+      "livelihood",
+      "social",
+      "mental"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "philosophy",
+   "title": "Philosophy",
+   "def": "Older ways of thinking that help with a new problem.",
+   "books": [
+    {
+     "title": "Privacy as a skillful means",
+     "story": "Soraj Hongladarom, a philosophy professor in Bangkok, argues that privacy does not have to be treated as something you own, as the usual rights-based debate does. In his view, privacy is a skillful means: a way of acting that helps us build the kind of society we want. He says the usual debate assumes a Western idea of the self, and that a Buddhist view, which does not rest on a fixed self, offers another route. He also says that whether a privacy measure is skillful depends on the intention behind it.",
+     "sources": [
+      [
+       "Tricycle interview, July 2021",
+       "https://tricycle.org/article/digital-privacy-buddhism/"
+      ]
+     ],
+     "practice": "Match the care to the need, and ask what a measure is for.",
+     "links": [
+      [
+       "Principles",
+       "principles.html"
+      ]
+     ],
+     "touches": [
+      "culture",
+      "mental",
+      "social"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tools",
+   "title": "Our relationship with tools",
+   "def": "How other cultures look after what they make and use.",
+   "books": [
+    {
+     "title": "Thanking the tools",
+     "story": "At Imamiya Shrine in Kyoto, makers bring a tool they use every day, such as a drill bit, a pair of pliers or an iPad, and offer it in a Shinto ritual of gratitude called Monozukuri Shinji. The word monozukuri means making things, with a sense of craft and pride in the process. The event has been run each year since 2024 by DESIGN KYOTO. It is a small, concrete picture of looking after a tool instead of just using it up.",
+     "sources": [
+      [
+       "Zenbird (Roger Ong), October 2026",
+       "https://zenbird.media/monozukuri-shinji-the-ritual-of-giving-gratitude-to-tools/"
+      ]
+     ],
+     "practice": "Tend what you own. Repair, keep, and use less.",
+     "links": [
+      [
+       "Repair and reuse",
+       "tech-shed.html#repair"
+      ]
+     ],
+     "touches": [
+      "culture",
+      "livelihood"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lowtech",
+   "title": "Low-end and resilient tech",
+   "def": "Technology built to keep working with very little.",
+   "books": [
+    {
+     "title": "An operating system for after the collapse",
+     "story": "Software developer Virgil Dupras is building Collapse OS, a system meant to be rebuilt from scavenged parts and to keep microcontrollers programmable if supply chains fail. It targets the old Z80 chip because so many machines used it, and it runs on a homebrew computer called the RC2014. Dupras told Vice the risk is \"not inevitable, but likely enough to warrant a modest effort.\" It is a volunteer project for experts, and a vivid way to ask how much of our tech depends on a long, fragile chain.",
+     "sources": [
+      [
+       "Vice (Matthew Gault), October 2019",
+       "https://www.vice.com/en/article/collapse-os-is-an-open-source-operating-system-for-the-post-apocalypse/"
+      ]
+     ],
+     "practice": "Know your fallback. Rehearse a day offline.",
+     "links": [
+      [
+       "Low-end and collapse tech",
+       "tech-shed.html#low"
+      ]
+     ],
+     "touches": [
+      "livelihood",
+      "culture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tales",
+   "title": "Cautionary tales",
+   "def": "Things that happened to real people and groups, told so we can notice the pattern early.",
+   "books": [
+    {
+     "title": "A fitness map that showed where bases were",
+     "story": "In January 2018, reporters found that Strava's public global heatmap, drawn from the exercise routes of its users, lit up the locations of military bases, including in Syria and Afghanistan, where almost all of the activity came from visiting personnel. People appeared in the map by default, and opting out meant finding and changing a setting. The U.S. Defense Department reviewed its policies on GPS devices afterward. Nobody meant to share a secret. Each person shared one jog.",
+     "sources": [
+      [
+       "NPR, January 2018",
+       "https://www.npr.org/sections/thetwo-way/2018/01/29/581597949/pentagon-reviews-gps-data-after-soldiers-strava-tracks-are-seemingly-exposed"
+      ],
+      [
+       "TechCrunch, January 2018",
+       "https://techcrunch.com/2018/01/28/strava-exposes-military-bases/"
+      ]
+     ],
+     "practice": "Check what a tracking app shares by default, and who can see it, before the first run.",
+     "links": [
+      [
+       "Body and health practices",
+       "guide.html#families"
+      ],
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ]
+     ],
+     "touches": [
+      "biological",
+      "livelihood",
+      "social"
+     ]
+    }
+   ]
+  }
+ ],
+ "unread": [
+  [
+   "Red Hook Wi-Fi: a community network after Hurricane Sandy",
+   "New America case study",
+   "https://www.newamerica.org/oti/blog/case-study-red-hook-initiative-wifi-tidepools"
+  ],
+  [
+   "Mesh networks and resilience",
+   "Next City",
+   "https://nextcity.org/forefront/view/internet-connection-mesh-networks-resilience"
+  ],
+  [
+   "A Japanese city asks residents to limit screen time",
+   "Japan Times, September 2025",
+   "https://www.japantimes.co.jp/news/2025/09/23/japan/japan-city-2-hours-screen-time-ordinance/"
+  ],
+  [
+   "An android Buddhist figure at Kodaiji temple, Kyoto",
+   "Walker Plus (Japanese)",
+   "https://www.walkerplus.com/article/180566/"
+  ],
+  [
+   "Apparatgeist: the spirit of the machine",
+   "Wikipedia",
+   "https://en.wikipedia.org/wiki/Apparatgeist"
+  ]
+ ]
+}

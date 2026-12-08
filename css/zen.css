@@ -154,3 +154,18 @@ body[data-scheme] .evl .plate::before,body[data-scheme] .evl .plate::after,body[
 .gicon:focus-visible{outline:3px solid var(--z2);outline-offset:3px}
 .gicon canvas{width:100%;height:100%;display:block}
 .glevel h3{margin:0 0 .3rem}.glevel p{margin:.3rem 0}
+
+/* library bookshelf */
+.visually{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.spines{display:flex;align-items:flex-end;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:1rem .5rem 0}
+.spine{display:flex;flex-direction:column;justify-content:space-between;width:64px;min-width:64px;height:var(--h);padding:.8rem .4rem;border-radius:6px 6px 0 0;text-decoration:none;color:#1f2a33;border:2px solid var(--ink);border-bottom:0;transition:transform .25s ease}
+.spine span{writing-mode:vertical-rl;font-weight:800;font-size:.9rem;line-height:1.2;max-height:100%;overflow:hidden}
+.spine:hover,.spine:focus-visible{transform:translateY(-14px)}
+.spine:focus-visible{outline:3px solid var(--z2);outline-offset:3px}
+.c-rose{background:#F28CA8}.c-sky{background:#8FC3E0}.c-lamp{background:#F6BC3B}.c-leaf{background:#9ACF8A}
+.plank{height:12px;background:#7a5c3e;border-radius:0 0 6px 6px;margin:0 0 .6rem}
+.dims{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .6rem}
+.dim{font-size:.8rem;font-weight:700;padding:.15rem .6rem;border-radius:999px;border:1.5px solid var(--ink);background:color-mix(in srgb,var(--sky) 25%,transparent)}
+.d-mental{background:color-mix(in srgb,var(--rose) 30%,transparent)}.d-livelihood{background:color-mix(in srgb,var(--lamp) 35%,transparent)}.d-culture{background:color-mix(in srgb,var(--leaf) 35%,transparent)}
+.shed-item:target{outline:3px solid var(--z2);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.spine{transition:none}}
