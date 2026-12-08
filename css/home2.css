@@ -80,3 +80,5 @@
 .stat p{flex:1 1 auto}
 .stat small{display:block;margin-top:.7rem;line-height:1.35}
 #problem .small.quiet a{white-space:nowrap}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat.s4{border-top-color:var(--leaf)}
+@media (max-width:40rem){.stats{grid-template-columns:minmax(0,1fr)}}
