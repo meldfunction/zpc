@@ -75,3 +75,8 @@
 .slotcard h2{font-size:1.1rem;margin:0 0 .5rem}
 .slotcard .evl{list-style:none;margin:0 0 .5rem;padding:0}
 @media (max-width:48rem){.slotrow{grid-template-columns:1fr}}
+/* stat cards: source pinned to the bottom, no dead space or loose line gaps */
+.stat{display:flex;flex-direction:column}
+.stat p{flex:1 1 auto}
+.stat small{display:block;margin-top:.7rem;line-height:1.35}
+#problem .small.quiet a{white-space:nowrap}
