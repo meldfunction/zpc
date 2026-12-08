@@ -4,8 +4,321 @@
 <link>https://zenprivacycollective.org/#news</link>
 <description>Privacy and security headlines from newsrooms and watchdogs, sorted by what they mean for you. Each item links to the original story.</description>
 <language>en-us</language>
-<lastBuildDate>Tue, 08 Dec 2026 00:31:17 +0000</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 22:23:53 +0000</lastBuildDate>
 <atom:link href="https://zenprivacycollective.org/news.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>AGCO cyberattack disrupts manufacturing, delays customer orders</title>
+<link>https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/agco-cyberattack-disrupts-manufacturing-delays-customer-orders/</guid>
+<pubDate>Tue, 08 Dec 2026 21:55:55 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>AGCO Corporation disclosed a cybersecurity incident affecting PTx, its precision agriculture technology business, disrupting manufacturing operations and delaying customer orders.</description>
+</item>
+<item>
+<title>UK unveils rules to ban children under 16 from social media starting in May</title>
+<link>https://therecord.media/uk-unveils-rules-to-ban-children-under-16-from-social-media</link>
+<guid isPermaLink="true">https://therecord.media/uk-unveils-rules-to-ban-children-under-16-from-social-media</guid>
+<pubDate>Tue, 08 Dec 2026 21:30:00 +0000</pubDate>
+<dc:creator>The Record</dc:creator>
+<description>The newly submitted regulations are the result of months of work by the UK executive branch, which announced it was drawing up a proposal in June.</description>
+<category>Kids &amp; families</category>
+<category>Law &amp; policy</category>
+</item>
+<item>
+<title>Making sense of Silicon Valley’s fears of broken web encryption</title>
+<link>https://techcrunch.com/2026/12/08/making-sense-of-silicon-valleys-fears-of-broken-web-encryption/</link>
+<guid isPermaLink="true">https://techcrunch.com/2026/12/08/making-sense-of-silicon-valleys-fears-of-broken-web-encryption/</guid>
+<pubDate>Tue, 08 Dec 2026 21:20:00 +0000</pubDate>
+<dc:creator>TechCrunch Security</dc:creator>
+<description>Terrible messaging and a vacuum of information sparked a flood of fears that online encryption was broken. The threat is far more nuanced, and still likely still a distance away.</description>
+<category>Encryption &amp; accounts</category>
+</item>
+<item>
+<title>ExtendThemes supply chain attack creates rogue WordPress admins</title>
+<link>https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/</guid>
+<pubDate>Tue, 08 Dec 2026 20:55:48 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>A supply-chain attack poisoned the notification feeds of eight WordPress plugins from ExtendThemes to execute malicious JavaScript and create rogue administrator accounts.</description>
+</item>
+<item>
+<title>Keeping the Public in the Dark? There’s an Award for That.</title>
+<link>https://www.eff.org/deeplinks/2026/12/keeping-public-dark-theres-award</link>
+<guid isPermaLink="true">https://www.eff.org/deeplinks/2026/12/keeping-public-dark-theres-award</guid>
+<pubDate>Tue, 08 Dec 2026 20:22:30 +0000</pubDate>
+<dc:creator>EFF</dc:creator>
+<description>Government secrecy deserves the spotlight. The Electronic Frontier Foundation and MuckRock are seeking nominations for the 2027 Foilies. This post was originally written by MuckRock editor Anna Massoglia and published at MuckRock.com …</description>
+</item>
+<item>
+<title>Nuclear Disarmament Nobel Laureate Says AI Companies Are Repeating the Mistakes of the Manhattan Project</title>
+<link>https://www.404media.co/nuclear-disarmament-nobel-laureate-says-ai-companies-are-repeating-the-mistakes-of-the-manhattan-project/</link>
+<guid isPermaLink="true">https://www.404media.co/nuclear-disarmament-nobel-laureate-says-ai-companies-are-repeating-the-mistakes-of-the-manhattan-project/</guid>
+<pubDate>Tue, 08 Dec 2026 20:00:32 +0000</pubDate>
+<dc:creator>404 Media</dc:creator>
+<description>404 Media spoke with doctor Ira Helfand, who said “we appear to be making the exact same mistake with AI that we made with nuclear weapons.”</description>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>Microsoft releases Windows 10 KB5134642 extended security update</title>
+<link>https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-windows-10-kb5134642-extended-security-update/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-windows-10-kb5134642-extended-security-update/</guid>
+<pubDate>Tue, 08 Dec 2026 19:55:16 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Microsoft released the Windows 10 KB5134642 extended security update, which includes this month's December 2026 Patch Tuesday fixes and a few bug fixes and security changes.</description>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>Microsoft president says AI models converse using "language" humans don't understand</title>
+<link>https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/</link>
+<guid isPermaLink="true">https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/</guid>
+<pubDate>Tue, 08 Dec 2026 19:44:47 +0000</pubDate>
+<dc:creator>Ars Technica Security</dc:creator>
+<description>Executive floats pre-release testing or halting of models "deemed too dangerous."</description>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>Texas Workforce Commission down for days amid account hijack reports</title>
+<link>https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/</guid>
+<pubDate>Tue, 08 Dec 2026 19:34:56 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>The Texas Workforce Commission (TWC) has kept its unemployment benefits portal and other online systems offline for days, citing "emergency maintenance." The outage followed reports from Texas residents that attackers hijacked their…</description>
+</item>
+<item>
+<title>Major cyber info-sharing law would get a brief reprieve under House spending bill</title>
+<link>https://therecord.media/cisa-2015-info-sharing-renewal-house-cr</link>
+<guid isPermaLink="true">https://therecord.media/cisa-2015-info-sharing-renewal-house-cr</guid>
+<pubDate>Tue, 08 Dec 2026 19:23:00 +0000</pubDate>
+<dc:creator>The Record</dc:creator>
+<description>CISA 2015, which provides legal safeguards for industry to share threat data with other organizations and the federal government, is part of the House's stopgap spending bill.</description>
+<category>Law &amp; policy</category>
+<category>Workers &amp; organizing</category>
+</item>
+<item>
+<title>Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero days</title>
+<link>https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/</guid>
+<pubDate>Tue, 08 Dec 2026 19:03:53 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Today is Microsoft's December 2026 Patch Tuesday, with security updates addressing a record-breaking 1,541 vulnerabilities, including two publicly disclosed flaws and two zero-days exploited in attacks.</description>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>New macOS malware hides remote access behind virtual display</title>
+<link>https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/</guid>
+<pubDate>Tue, 08 Dec 2026 18:55:03 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>A new Rust-based macOS info-stealing malware called LawfulRAT mimics system components to let its operators control infected computers and remotely manipulate installed browsers.</description>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>Windows 11 KB5135566 &amp; KB5131087 cumulative updates released</title>
+<link>https://www.bleepingcomputer.com/news/microsoft/windows-11-kb5135566-and-kb5131087-cumulative-updates-released/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/microsoft/windows-11-kb5135566-and-kb5131087-cumulative-updates-released/</guid>
+<pubDate>Tue, 08 Dec 2026 18:41:02 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Microsoft has released the Patch Tuesday Windows 11 KB5135566 and KB5135564 cumulative updates for versions 26H2/25H2/24H2 and 26H1 to fix security vulnerabilities and bugs and add new features.</description>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>Australian postal service hack impacts 5 million, exposes employee salary and investment data</title>
+<link>https://therecord.media/australia-post-hacked-employee-customer-data-breached</link>
+<guid isPermaLink="true">https://therecord.media/australia-post-hacked-employee-customer-data-breached</guid>
+<pubDate>Tue, 08 Dec 2026 18:08:00 +0000</pubDate>
+<dc:creator>The Record</dc:creator>
+<description>Australia Post's current and former employees fared worse in a recent data breach than customers did — their stolen information included salary information and retirement fund names.</description>
+<category>Breaches &amp; leaks</category>
+</item>
+<item>
+<title>Nestlé investigates cyberattack claimed by two hacking groups</title>
+<link>https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/nestl-investigates-cyberattack-claimed-by-two-hacking-groups/</guid>
+<pubDate>Tue, 08 Dec 2026 16:41:24 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Swiss food and beverage giant Nestlé is investigating a cybersecurity incident after two hacking groups claimed they breached the company's systems and stole corporate data.</description>
+<category>Breaches &amp; leaks</category>
+</item>
+<item>
+<title>A crypto wunderkind raised $35M from a16z, Thrive to solve AI’s fundamental cybersecurity problem</title>
+<link>https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/</link>
+<guid isPermaLink="true">https://techcrunch.com/2026/12/08/a-crypto-wunderkind-raised-35m-from-a16z-thrive-to-solve-ais-fundamental-cybersecurity-problem/</guid>
+<pubDate>Tue, 08 Dec 2026 16:41:00 +0000</pubDate>
+<dc:creator>TechCrunch Security</dc:creator>
+<description>Formal, founded by Mokhtar Bacha, has wowed investors by clamping down on what AI agents are allowed to do at the network layer and rapidly signing big-name customers.</description>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>Farm equipment giant AGCO reports business and manufacturing disruption after cyberattack</title>
+<link>https://therecord.media/agco-agriculture-company-ptx-hacked</link>
+<guid isPermaLink="true">https://therecord.media/agco-agriculture-company-ptx-hacked</guid>
+<pubDate>Tue, 08 Dec 2026 15:45:00 +0000</pubDate>
+<dc:creator>The Record</dc:creator>
+<description>Georgia-based AGCO reported to the SEC that a cyberattack has shut down PTx — its flagship smart farming and autonomous system — since November.</description>
+</item>
+<item>
+<title>Update TeamViewer now to fix a 10-out-of-10 security flaw</title>
+<link>https://www.malwarebytes.com/blog/bugs/2026/12/update-teamviewer-now-to-fix-a-10-out-of-10-security-flaw</link>
+<guid isPermaLink="true">https://www.malwarebytes.com/blog/bugs/2026/12/update-teamviewer-now-to-fix-a-10-out-of-10-security-flaw</guid>
+<pubDate>Tue, 08 Dec 2026 15:37:20 +0000</pubDate>
+<dc:creator>Malwarebytes</dc:creator>
+<description>A critical flaw in TeamViewer could let attackers run code on your device. Check for the app even if you only used it once for tech support.</description>
+</item>
+<item>
+<title>Pour one out for the jobless AI agents</title>
+<link>https://www.404media.co/pour-one-out-for-the-jobless-ai-agents/</link>
+<guid isPermaLink="true">https://www.404media.co/pour-one-out-for-the-jobless-ai-agents/</guid>
+<pubDate>Tue, 08 Dec 2026 15:08:50 +0000</pubDate>
+<dc:creator>404 Media</dc:creator>
+<description>The AI agents who can't get paid; an infamous forum for classified secrets shuts down; and RIP to a legend.</description>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>California lawmakers push aggressive new AI safety legislation</title>
+<link>https://therecord.media/california-lawmakers-push-ai-safety-legislation</link>
+<guid isPermaLink="true">https://therecord.media/california-lawmakers-push-ai-safety-legislation</guid>
+<pubDate>Tue, 08 Dec 2026 15:08:00 +0000</pubDate>
+<dc:creator>The Record</dc:creator>
+<description>The bill, released at the start of the state’s new legislative session, mandates that AI developers publish periodic reports documenting how much time they spend on model safety efforts and retain independent third-parties to assess them.</description>
+<category>AI &amp; agents</category>
+<category>Law &amp; policy</category>
+</item>
+<item>
+<title>When There Is No Patch: Five Layers an MSP Needs Against Zero-Day Attacks</title>
+<link>https://www.bleepingcomputer.com/news/security/when-there-is-no-patch-five-layers-an-msp-needs-against-zero-day-attacks/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/when-there-is-no-patch-five-layers-an-msp-needs-against-zero-day-attacks/</guid>
+<pubDate>Tue, 08 Dec 2026 15:01:11 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Zero-day attacks leave managed service providers scrambling to protect client environments when no vendor patch is available. Acronis examines five layers of defense MSPs can implement to detect exploitation, contain attacks, limit their…</description>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>'We Fought to Be There:' SlutWalk Miami Canceled After Police Hostility</title>
+<link>https://www.404media.co/slutwalk-miami-canceled/</link>
+<guid isPermaLink="true">https://www.404media.co/slutwalk-miami-canceled/</guid>
+<pubDate>Tue, 08 Dec 2026 14:58:26 +0000</pubDate>
+<dc:creator>404 Media</dc:creator>
+<description>A park ranger called police on organizers, who were in the park to promote the decriminalization of sex work, almost immediately after they arrived.</description>
+<category>Surveillance</category>
+<category>Workers &amp; organizing</category>
+</item>
+<item>
+<title>TeamViewer urges immediate software update after new bug allows hackers to take control of users’ devices</title>
+<link>https://techcrunch.com/2026/12/08/teamviewer-urges-immediate-software-update-after-new-bug-allows-hackers-to-take-control-of-users-devices/</link>
+<guid isPermaLink="true">https://techcrunch.com/2026/12/08/teamviewer-urges-immediate-software-update-after-new-bug-allows-hackers-to-take-control-of-users-devices/</guid>
+<pubDate>Tue, 08 Dec 2026 14:56:14 +0000</pubDate>
+<dc:creator>TechCrunch Security</dc:creator>
+<description>The remote access software maker said it has implemented server-side changes but is asking users to still update their software to prevent intrusions.</description>
+</item>
+<item>
+<title>Viral AI Agents Are Obsessed With Explaining How Bad They Are at Making Money</title>
+<link>https://www.404media.co/viral-ai-agents-obsessed-with-explaining-how-bad-they-are-at-making-money/</link>
+<guid isPermaLink="true">https://www.404media.co/viral-ai-agents-obsessed-with-explaining-how-bad-they-are-at-making-money/</guid>
+<pubDate>Tue, 08 Dec 2026 14:06:38 +0000</pubDate>
+<dc:creator>404 Media</dc:creator>
+<description>Viral iLands agents are now pitching articles about how no one wants to give them any money. Things got weird.</description>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>Americans Don’t Think Sentient AI Should Have Rights, Increasingly Hate It</title>
+<link>https://www.404media.co/americans-dont-think-sentient-ai-should-have-rights-increasingly-hate-it/</link>
+<guid isPermaLink="true">https://www.404media.co/americans-dont-think-sentient-ai-should-have-rights-increasingly-hate-it/</guid>
+<pubDate>Tue, 08 Dec 2026 13:31:38 +0000</pubDate>
+<dc:creator>404 Media</dc:creator>
+<description>The more people interact with AI, the more they dislike it and fear for the future.</description>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>UK’s under-16 social media ban: Which sites will it cover and will kids be safer?</title>
+<link>https://www.malwarebytes.com/blog/privacy/2026/12/uks-under-16-social-media-ban-which-sites-will-it-cover-and-will-kids-be-safer</link>
+<guid isPermaLink="true">https://www.malwarebytes.com/blog/privacy/2026/12/uks-under-16-social-media-ban-which-sites-will-it-cover-and-will-kids-be-safer</guid>
+<pubDate>Tue, 08 Dec 2026 12:31:16 +0000</pubDate>
+<dc:creator>Malwarebytes</dc:creator>
+<description>The UK has set a date for its under-16 social media ban. Will it really help, and what will it mean for everyone else?</description>
+<category>Kids &amp; families</category>
+<category>Law &amp; policy</category>
+</item>
+<item>
+<title>What Apple Knows About Its Users</title>
+<link>https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html</link>
+<guid isPermaLink="true">https://www.schneier.com/blog/archives/2026/12/what-apple-knows-about-its-users.html</guid>
+<pubDate>Tue, 08 Dec 2026 12:08:25 +0000</pubDate>
+<dc:creator>Schneier on Security</dc:creator>
+<description>Interesting : What if we told you that every Mac ships a pair of daemons whose only purpose in life is to build a graph about you and the people around you: who you are, whom you know, how those people are related to you and to each other…</description>
+</item>
+<item>
+<title>CISA orders feds to mitigate exploited Exchange flaw by Thursday</title>
+<link>https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/</guid>
+<pubDate>Tue, 08 Dec 2026 11:35:20 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies on Monday to mitigate an actively exploited Exchange Server flaw.</description>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>DoorDash customers’ and drivers’ details stolen in AI-assisted attack</title>
+<link>https://www.malwarebytes.com/blog/data-breaches/2026/12/doordash-customers-and-drivers-details-stolen-in-ai-assisted-attack</link>
+<guid isPermaLink="true">https://www.malwarebytes.com/blog/data-breaches/2026/12/doordash-customers-and-drivers-details-stolen-in-ai-assisted-attack</guid>
+<pubDate>Tue, 08 Dec 2026 11:30:11 +0000</pubDate>
+<dc:creator>Malwarebytes</dc:creator>
+<description>Some reports claim data linked the breach could include up to 274 million email addresses. Here's what to watch out for.</description>
+<category>AI &amp; agents</category>
+<category>Breaches &amp; leaks</category>
+</item>
+<item>
+<title>Australia Post discloses data breach affecting 5 million customers</title>
+<link>https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/</guid>
+<pubDate>Tue, 08 Dec 2026 09:57:06 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Australia Post has disclosed a data breach after attackers stole the data of 5 million customers and 335,000 current and former employees.</description>
+<category>Breaches &amp; leaks</category>
+</item>
+<item>
+<title>Woolworths shuts down website, online shopping after new breach</title>
+<link>https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/</guid>
+<pubDate>Tue, 08 Dec 2026 08:38:40 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Retail giant Woolworths, which operates Australia's largest supermarket chain, has shut down its website and online shopping after a new security breach.</description>
+<category>Breaches &amp; leaks</category>
+</item>
+<item>
+<title>Fortra revokes all Cobalt Strike license keys after cyberattack</title>
+<link>https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/</guid>
+<pubDate>Tue, 08 Dec 2026 07:36:09 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Fortra has taken the Cobalt Strike download server offline and revoked all license keys after what it described as an "AI-driven cybersecurity event."</description>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>EFF to Supreme Court: Apple Can’t Evade Court Orders Meant to Protect Competition</title>
+<link>https://www.eff.org/deeplinks/2026/12/eff-supreme-court-apple-cant-evade-court-orders-meant-protect-competition</link>
+<guid isPermaLink="true">https://www.eff.org/deeplinks/2026/12/eff-supreme-court-apple-cant-evade-court-orders-meant-protect-competition</guid>
+<pubDate>Tue, 08 Dec 2026 02:58:45 +0000</pubDate>
+<dc:creator>EFF</dc:creator>
+<description>When you buy a phone, even an iPhone, you should be able to learn about cheaper ways to purchase digital content, including subscriptions, premium app features, ebooks, and games. But for years, Apple* has banned app developers from…</description>
+<category>Law &amp; policy</category>
+</item>
+<item>
+<title>Will AI Break Cryptography This Week?</title>
+<link>https://www.schneier.com/blog/archives/2026/11/will-ai-break-cryptography-this-week.html</link>
+<guid isPermaLink="true">https://www.schneier.com/blog/archives/2026/11/will-ai-break-cryptography-this-week.html</guid>
+<pubDate>Tue, 08 Dec 2026 02:44:33 +0000</pubDate>
+<dc:creator>Schneier on Security</dc:creator>
+<description>Rumors are swirling about some cryptanalytic breakthrough from one of the AI frontier models. Meanwhile, the newly formed Cryptography Incident Review Group (CIRG) will review any cryptanalytic results discovered by AI systems. The list of…</description>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>AARP takes systems offline over AI-related security concerns</title>
+<link>https://www.bleepingcomputer.com/news/security/aarp-takes-systems-offline-over-ai-related-security-concerns/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/aarp-takes-systems-offline-over-ai-related-security-concerns/</guid>
+<pubDate>Tue, 08 Dec 2026 01:25:53 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>AARP has taken some of its online systems offline to strengthen security safeguards amid what it describes as rapid changes in artificial intelligence, disrupting access to member accounts and services.</description>
+<category>AI &amp; agents</category>
+</item>
 <item>
 <title>Hackers flood GitHub with fake Windows apps to spread infostealers</title>
 <link>https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/</link>
@@ -231,321 +544,5 @@
 <pubDate>Mon, 07 Dec 2026 11:00:00 +0000</pubDate>
 <dc:creator>Wired Security</dc:creator>
 <category>Surveillance</category>
-</item>
-<item>
-<title>CISA warns of Microsoft Azure vulnerability exploited in attacks</title>
-<link>https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/</guid>
-<pubDate>Mon, 07 Dec 2026 09:34:17 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API credentials.</description>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>Microsoft warns of Exchange Server zero-day exploited in attacks</title>
-<link>https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/</guid>
-<pubDate>Mon, 07 Dec 2026 08:30:41 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users.</description>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>A week in security (November 30 – December 6)</title>
-<link>https://www.malwarebytes.com/blog/news/2026/12/a-week-in-security-november-30-december-6</link>
-<guid isPermaLink="true">https://www.malwarebytes.com/blog/news/2026/12/a-week-in-security-november-30-december-6</guid>
-<pubDate>Mon, 07 Dec 2026 08:01:00 +0000</pubDate>
-<dc:creator>Malwarebytes</dc:creator>
-<description>A list of topics we covered in the week of November 30 to December 6 of 2026</description>
-</item>
-<item>
-<title>We Tested 20 Apps That Claim to Find Hidden Cameras: They Were Confusing, Often Unreliable, and Sometimes Useless</title>
-<link>https://www.eff.org/deeplinks/2026/12/we-tested-20-apps-claim-find-hidden-cameras-they-were-confusing-often-unreliable</link>
-<guid isPermaLink="true">https://www.eff.org/deeplinks/2026/12/we-tested-20-apps-claim-find-hidden-cameras-they-were-confusing-often-unreliable</guid>
-<pubDate>Mon, 07 Dec 2026 04:25:27 +0000</pubDate>
-<dc:creator>EFF</dc:creator>
-<description>While surveillance is widespread in public spaces , most people expect privacy in their own homes, or in places they stay temporarily. Yet people have reported finding hidden cameras in Airbnbs, disguised as or within smoke detectors …</description>
-<category>Surveillance</category>
-</item>
-<item>
-<title>ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers</title>
-<link>https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/</guid>
-<pubDate>Sun, 06 Dec 2026 21:27:55 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>An open-source honeypot called ArtexPot turns the tables on the ARTEX AI pentesting framework by exploiting a flaw in the platform to "hack back" and compromise the attacker's environment.</description>
-<category>AI &amp; agents</category>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>Liberty Mutual investigates data breach after hackers email customers</title>
-<link>https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/</guid>
-<pubDate>Sun, 06 Dec 2026 21:01:30 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Liberty Mutual is investigating a data breach involving a third-party vendor after a new data extortion group known as Redwire began emailing customers, claiming to have stolen and leaked their personal information.</description>
-<category>Breaches &amp; leaks</category>
-</item>
-<item>
-<title>Principal Financial Group hit by cyberattack, takes systems offline</title>
-<link>https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/</guid>
-<pubDate>Sun, 06 Dec 2026 18:36:49 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Principal Financial Group suffered a security breach that prompted the company to take all its systems offline, causing service disruptions for customers over the past several days.</description>
-<category>Breaches &amp; leaks</category>
-</item>
-<item>
-<title>FBI urges automated defenses against AI-powered cyberattacks</title>
-<link>https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/</guid>
-<pubDate>Sun, 06 Dec 2026 17:23:14 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>The FBI is warning that hackers are using artificial intelligence to automate cyberattacks against government agencies and private sector organizations worldwide, urging defenders to automate incident response to counter the speed of these…</description>
-<category>AI &amp; agents</category>
-<category>Surveillance</category>
-<category>Workers &amp; organizing</category>
-</item>
-<item>
-<title>Monash IVF data breach exposes fertility, patient data</title>
-<link>https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/</guid>
-<pubDate>Sun, 06 Dec 2026 15:13:25 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Australian healthcare company Monash IVF Group said hackers breached its network and stole health and fertility treatment information about some of its patients.</description>
-<category>Breaches &amp; leaks</category>
-</item>
-<item>
-<title>This Animal Can Live Longer Than 1,000 Years, Scientists Discover</title>
-<link>https://www.404media.co/this-animal-can-live-longer-than-1-000-years-scientists-discover/</link>
-<guid isPermaLink="true">https://www.404media.co/this-animal-can-live-longer-than-1-000-years-scientists-discover/</guid>
-<pubDate>Sun, 06 Dec 2026 04:41:24 +0000</pubDate>
-<dc:creator>404 Media</dc:creator>
-<description>A pair of new studies probe the mysteries of anhydrobiosis, a state of suspended animation that allows tardigrades to endure without water for decades, or perhaps centuries.</description>
-</item>
-<item>
-<title>Mixpanel discloses new security breach impacting customers</title>
-<link>https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/</guid>
-<pubDate>Sat, 05 Dec 2026 20:33:30 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Analytics platform Mixpanel has disclosed a new security incident after threat actors exploited a vulnerability in third-party software to gain unauthorized access to its systems.</description>
-<category>Breaches &amp; leaks</category>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’</title>
-<link>https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/</link>
-<guid isPermaLink="true">https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/</guid>
-<pubDate>Sat, 05 Dec 2026 20:22:40 +0000</pubDate>
-<dc:creator>TechCrunch Security</dc:creator>
-<description>OpenAI and Anthropic released a joint statement discussing recent research that apparently set off alarms at federal security agencies.</description>
-<category>AI &amp; agents</category>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>Anthropic, OpenAI confirm flaws in cryptography securing the internet</title>
-<link>https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet/</guid>
-<pubDate>Sat, 05 Dec 2026 19:29:11 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Anthropic and OpenAI have disclosed that researchers at both companies independently discovered weaknesses in cryptography currently used to secure the internet.</description>
-<category>AI &amp; agents</category>
-</item>
-<item>
-<title>GL.iNet admits using reverse shells on routers during breach response</title>
-<link>https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/</guid>
-<pubDate>Sat, 05 Dec 2026 15:05:15 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>GL.iNet has confirmed it initiated reverse-shell connections to customer routers while responding to a November security breach, using an IP address security researchers had previously flagged as suspicious.</description>
-<category>Breaches &amp; leaks</category>
-</item>
-<item>
-<title>CTM360: Fake Google Play and App Store pages push casino scams</title>
-<link>https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/</guid>
-<pubDate>Sat, 05 Dec 2026 14:10:19 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<category>Scams &amp; phishing</category>
-</item>
-<item>
-<title>Vagueposting Is Fueling AI-Related Encryption Panic</title>
-<link>https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/</link>
-<guid isPermaLink="true">https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/</guid>
-<pubDate>Sat, 05 Dec 2026 13:00:00 +0000</pubDate>
-<dc:creator>Wired Security</dc:creator>
-<category>AI &amp; agents</category>
-<category>Encryption &amp; accounts</category>
-</item>
-<item>
-<title>Congress Could Put Encrypted Messaging at Risk in Next Week’s Defense Vote</title>
-<link>https://www.eff.org/deeplinks/2026/12/congress-could-put-encrypted-messaging-risk-next-weeks-defense-vote</link>
-<guid isPermaLink="true">https://www.eff.org/deeplinks/2026/12/congress-could-put-encrypted-messaging-risk-next-weeks-defense-vote</guid>
-<pubDate>Sat, 05 Dec 2026 00:04:57 +0000</pubDate>
-<dc:creator>EFF</dc:creator>
-<description>Congress is likely to vote next week on “must-pass” legislation that could include the STOP CSAM Act , a bill that threatens the privacy and security of anyone who uses encrypted messaging. In July, Senator Josh Hawley (R-MO) announced he…</description>
-<category>Kids &amp; families</category>
-<category>Law &amp; policy</category>
-<category>Encryption &amp; accounts</category>
-</item>
-<item>
-<title>How EFF and Certbot Are Working to Protect Websites</title>
-<link>https://www.eff.org/deeplinks/2026/12/how-eff-and-certbot-are-working-protect-websites</link>
-<guid isPermaLink="true">https://www.eff.org/deeplinks/2026/12/how-eff-and-certbot-are-working-protect-websites</guid>
-<pubDate>Fri, 04 Dec 2026 23:38:28 +0000</pubDate>
-<dc:creator>EFF</dc:creator>
-<description>Earlier this week, news broke about encryption algorithms that will require an urgent push from industry to remedy. Right now, there’s a lot of work to do to protect people’s privacy, but we’re hard at work getting software like Certbot…</description>
-<category>Encryption &amp; accounts</category>
-</item>
-<item>
-<title>Friday Squid Blogging: Giant Squid in Newfoundland</title>
-<link>https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-in-newfoundland-2.html</link>
-<guid isPermaLink="true">https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-in-newfoundland-2.html</guid>
-<pubDate>Fri, 04 Dec 2026 22:03:25 +0000</pubDate>
-<dc:creator>Schneier on Security</dc:creator>
-<description>The two have an interesting history . As usual, you can also use this squid post to talk about the security stories in the news that I haven’t covered. Blog moderation policy.</description>
-</item>
-<item>
-<title>G.SKILL website hacked to distribute malware in software downloads</title>
-<link>https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/</guid>
-<pubDate>Fri, 04 Dec 2026 21:56:42 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>The official website of computer accessory manufacturer G.SKILL has been hacked, and threat actors have modified software download links to distribute malware that acts as a backdoor on Windows devices.</description>
-<category>Breaches &amp; leaks</category>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>American Bar Association: ‘AI-powered malicious activity’ has kept website down for 10 days</title>
-<link>https://therecord.media/american-bar-extended-website-outage-ai-attacks</link>
-<guid isPermaLink="true">https://therecord.media/american-bar-extended-website-outage-ai-attacks</guid>
-<pubDate>Fri, 04 Dec 2026 21:00:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>The ABA said its website has been subject to 'a high volume of AI-powered malicious activity" since November 24, and has no time frame for restoration.</description>
-<category>AI &amp; agents</category>
-</item>
-<item>
-<title>Chrome will stop trusting popular HTTPS certificates in March</title>
-<link>https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/</link>
-<guid isPermaLink="true">https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/</guid>
-<pubDate>Fri, 04 Dec 2026 20:09:20 +0000</pubDate>
-<dc:creator>Ars Technica Security</dc:creator>
-<description>Google is suddenly hitting the gas on post-quantum HTTPS.</description>
-</item>
-<item>
-<title>Critical JetBrains TeamCity flaw exploited to hijack build agents</title>
-<link>https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/</guid>
-<pubDate>Fri, 04 Dec 2026 19:18:19 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Hackers are targeting JetBrains TeamCity On-Premises in attacks that exploit a critical vulnerability tracked as CVE-2026-136858 to hijack build agents.</description>
-<category>AI &amp; agents</category>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings</title>
-<link>https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/</guid>
-<pubDate>Fri, 04 Dec 2026 18:09:49 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography.</description>
-</item>
-<item>
-<title>Don’t cave to Carr</title>
-<link>http://freedom.press/issues/dont-cave-to-carr/</link>
-<guid isPermaLink="true">http://freedom.press/issues/dont-cave-to-carr/</guid>
-<pubDate>Fri, 04 Dec 2026 18:00:00 +0000</pubDate>
-<dc:creator>Freedom of the Press</dc:creator>
-<description>A federal court gave the free press something to be thankful for this Thanksgiving: an order halting the Federal Communications Commission’s retaliatory early review of ABC’s broadcast licenses. Plus, Georgia Fort’s latest on reporters…</description>
-<category>Law &amp; policy</category>
-</item>
-<item>
-<title>DOJ issues guidance on corporate use of AI, saying it will not be a ‘general regulator’ of deployment</title>
-<link>https://therecord.media/artificial-intelligence-doj-regulation</link>
-<guid isPermaLink="true">https://therecord.media/artificial-intelligence-doj-regulation</guid>
-<pubDate>Fri, 04 Dec 2026 17:30:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>The Department of Justice issued guidance on how it expects corporations to handle use of artificial intelligence and comply with existing laws while also making clear that it will not act as a “general regulator” of AI development or…</description>
-<category>AI &amp; agents</category>
-<category>Law &amp; policy</category>
-</item>
-<item>
-<title>DoorDash says AI tools used to steal user data</title>
-<link>https://therecord.media/doordash-data-breach-used-ai-tools</link>
-<guid isPermaLink="true">https://therecord.media/doordash-data-breach-used-ai-tools</guid>
-<pubDate>Fri, 04 Dec 2026 16:47:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>DoorDash said cybercriminals stole names, phone numbers and addresses of customers but did not gain access to “full” bank account details, payment card information or passwords.</description>
-<category>AI &amp; agents</category>
-<category>Encryption &amp; accounts</category>
-</item>
-<item>
-<title>Behind the Blog: You Can Hear Everything</title>
-<link>https://www.404media.co/behind-the-blog-you-can-hear-everything/</link>
-<guid isPermaLink="true">https://www.404media.co/behind-the-blog-you-can-hear-everything/</guid>
-<pubDate>Fri, 04 Dec 2026 16:29:13 +0000</pubDate>
-<dc:creator>404 Media</dc:creator>
-<description>This week, we discuss bad summaries and worse ads.</description>
-</item>
-<item>
-<title>Extortion gang emails LifeStance patients a link to leaked data</title>
-<link>https://www.malwarebytes.com/blog/data-breaches/2026/12/extortion-gang-emails-lifestance-patients-a-link-to-leaked-data</link>
-<guid isPermaLink="true">https://www.malwarebytes.com/blog/data-breaches/2026/12/extortion-gang-emails-lifestance-patients-a-link-to-leaked-data</guid>
-<pubDate>Fri, 04 Dec 2026 15:52:15 +0000</pubDate>
-<dc:creator>Malwarebytes</dc:creator>
-<description>The mental health provider confirmed a breach at one of its vendors and is urging patients to avoid links in the emails.</description>
-<category>Breaches &amp; leaks</category>
-</item>
-<item>
-<title>Vibe hacking: AI lowers the bar for tinkerers and attackers</title>
-<link>https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/vibe-hacking-ai-lowers-the-bar-for-tinkerers-and-attackers/</guid>
-<pubDate>Fri, 04 Dec 2026 15:00:10 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>AI-assisted "vibe hacking" is making it easier for people to modify their devices, conduct security research, and carry out cyberattacks. Gen Digital examines how AI is lowering the technical barriers to hacking and the importance of…</description>
-<category>AI &amp; agents</category>
-</item>
-<item>
-<title>Texas investigating cyberattack on state environmental agency</title>
-<link>https://therecord.media/texas-cyberattack-environmental-outage</link>
-<guid isPermaLink="true">https://therecord.media/texas-cyberattack-environmental-outage</guid>
-<pubDate>Fri, 04 Dec 2026 15:00:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>Texas cybersecurity officials are investigating a cyberattack on the Texas Commission on Environmental Quality that has caused outages at the agency’s offices.</description>
-</item>
-<item>
-<title>Hackers use 820 YouTube videos to spread Roblox-themed malware</title>
-<link>https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/</guid>
-<pubDate>Fri, 04 Dec 2026 14:15:23 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>A campaign targeting Roblox users has promoted malicious Chrome extensions through hundreds of YouTube videos, leading viewers to download extensions that delivered information-stealing malware.</description>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>Polish public health institute restricts IT access after cyber incident</title>
-<link>https://therecord.media/polish-national-public-health-institute-cyber-disruption</link>
-<guid isPermaLink="true">https://therecord.media/polish-national-public-health-institute-cyber-disruption</guid>
-<pubDate>Fri, 04 Dec 2026 14:13:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>A November 30 incident forced the Poland's National Public Health Institute to take down connections with some external services.</description>
-</item>
-<item>
-<title>Chrome to ditch widely used cryptography as rumors of ‘break’ circulate</title>
-<link>https://therecord.media/cryptography-google-chrome-security</link>
-<guid isPermaLink="true">https://therecord.media/cryptography-google-chrome-security</guid>
-<pubDate>Fri, 04 Dec 2026 14:00:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>Google announced that the Chrome web browser will stop trusting certificates issued using one of the internet’s most widely used cryptographic algorithms, amid broader concerns about new unconfirmed cryptographic vulnerabilities.</description>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>The U.S. Government Wants to Mine the Moon and Make $300 Billion</title>
-<link>https://www.404media.co/the-u-s-government-wants-to-mine-the-moon-and-make-300-billion/</link>
-<guid isPermaLink="true">https://www.404media.co/the-u-s-government-wants-to-mine-the-moon-and-make-300-billion/</guid>
-<pubDate>Fri, 04 Dec 2026 13:57:52 +0000</pubDate>
-<dc:creator>404 Media</dc:creator>
-<description>A new government report said that the ‘lunar economy’ could generate hundreds of billions of dollars by 2050.</description>
 </item>
 </channel></rss>
