@@ -811,6 +811,113 @@
       "livelihood"
      ],
      "steady": "Badges and rankings look like a crowd's choice, and it is reasonable to lean on them, so being swayed is no one's failing. A small next step is to ask one person you trust what they actually use."
+    },
+    {
+     "title": "A video call where nobody was real",
+     "story": "As CNN Business reported and Fortune repeated, an employee in the Hong Kong office of the engineering firm Arup was invited to a video call with what looked like the company's chief financial officer and other staff. They were deepfakes, made to look and sound like real colleagues. The employee had been suspicious at first, then set that aside, and over 15 transactions sent about $25.6 million. He learned it was a fraud after checking with the firm's head office in the UK. About a week passed between the first contact and the firm looking into it. Arup said fake voices and images were used, and that its systems were not compromised. Police were still investigating.",
+     "sources": [
+      [
+       "Fortune, May 2024",
+       "https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/"
+      ]
+     ],
+     "practice": "If a call or video chat asks you to move money or share access, end it and confirm through a different channel you already trust, even when every face looks familiar.",
+     "links": [
+      [
+       "Tend it together",
+       "guide.html#level-4"
+      ],
+      [
+       "AI and your data",
+       "ai.html"
+      ]
+     ],
+     "touches": [
+      "livelihood",
+      "mental"
+     ],
+     "steady": "He did notice something was off. Faces and voices we know are easy to trust, and checking afterwards is how it came to light.",
+     "beta": true
+    },
+    {
+     "title": "What you paste leaves your hands",
+     "story": "In spring 2023, Korean media reported that Samsung engineers had put internal material into ChatGPT on at least three occasions: source code from a faulty chip database, code for defective equipment, and a whole meeting to be turned into minutes. Samsung reportedly limited each prompt to 1,024 bytes as an emergency measure, three weeks after it had lifted an earlier ban, and began building its own tool. Gizmodo noted that OpenAI said it may use data from its consumer services to improve its models, could not delete specific prompts, and warned people not to share sensitive information. Samsung had not replied to Gizmodo when it published. Settings and policies may have changed since 2023.",
+     "sources": [
+      [
+       "Gizmodo, 2023",
+       "https://gizmodo.com/chatgpt-ai-samsung-employees-leak-data-1850307376"
+      ]
+     ],
+     "practice": "Before you paste something into an AI chat, ask whether you would be fine with it being kept, and look at the tool's setting for using your chats to train its models.",
+     "links": [
+      [
+       "AI and your data",
+       "ai.html"
+      ],
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ]
+     ],
+     "touches": [
+      "livelihood",
+      "mental"
+     ],
+     "steady": "A chat box feels like a private notepad, so this is an easy mistake. One look at the settings is a small, real step.",
+     "beta": true
+    },
+    {
+     "title": "A chatbot said yes, and the airline said no",
+     "story": "The day their grandmother died in November 2022, a customer asked Air Canada's website chatbot about bereavement fares. It said they could buy now and apply for the reduced rate within 90 days. They bought full-price tickets for $1,630.36. The airline then told him the reduced rate did not cover travel already taken, which another page of its site explained. An airline representative admitted the chatbot had given \"misleading words\". The airline argued the chatbot was a separate legal entity. A small-claims tribunal in British Columbia disagreed, saying the airline answers for everything on its site, and ordered it to pay about $812. CBC found it to be the first such case it could see.",
+     "sources": [
+      [
+       "CBC News, February 2024",
+       "https://www.cbc.ca/amp/1.7116416"
+      ]
+     ],
+     "practice": "When money or travel depends on what a chatbot told you, take a screenshot and check the company's official page before you commit.",
+     "links": [
+      [
+       "AI and your data",
+       "ai.html"
+      ],
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ]
+     ],
+     "touches": [
+      "livelihood",
+      "mental"
+     ],
+     "steady": "Trusting a company's own help tool is reasonable. The screenshot is what made this case provable.",
+     "beta": true
+    },
+    {
+     "title": "A flood made of home cameras",
+     "story": "In 2016, a program called Mirai took over home routers, cameras and other connected devices by trying a fixed list of 64 well-known factory logins. Researchers from Cloudflare, Google and several universities found it began on 1 August, doubled in size every 76 minutes at first, and at its peak held over 600,000 devices. Its owners pointed the devices at websites. One attack on 21 October 2016, on the name service Dyn, briefly cut off users from sites such as Amazon, GitHub, Netflix and Twitter. The researchers believe those sites were collateral damage in a feud among gamers. The authors argue that connected devices should update themselves automatically. Several people behind Mirai later pleaded guilty.",
+     "sources": [
+      [
+       "Cloudflare blog: Inside Mirai (retrospective analysis)",
+       "https://blog.cloudflare.com/inside-mirai-the-infamous-iot-botnet-a-retrospective-analysis"
+      ]
+     ],
+     "practice": "Change the factory password on any camera or router you set up, and turn on automatic updates if the device offers them.",
+     "links": [
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ],
+      [
+       "Keep it going",
+       "guide.html#level-3"
+      ]
+     ],
+     "touches": [
+      "livelihood"
+     ],
+     "steady": "Nobody who bought a camera chose this. A changed password is a small step that still counts.",
+     "beta": true
     }
    ]
   }

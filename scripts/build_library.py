@@ -11,7 +11,7 @@ import os
 d=json.load(open('data/library.json'))
 # Darknet Diaries retellings are beta-only: left out of the live page unless LIB_BETA=1 (build_beta.py sets it).
 BETA=os.environ.get('LIB_BETA')=='1'
-def beta_only(b): return any('darknetdiaries.com' in u for _,u in b['sources'])
+def beta_only(b): return b.get('beta') or any('darknetdiaries.com' in u for _,u in b['sources'])
 if not BETA:
     for sh in d['shelves']: sh['books']=[b for b in sh['books'] if not beta_only(b)]
     d['shelves']=[sh for sh in d['shelves'] if sh['books']]
