@@ -149,7 +149,7 @@
   {
    "id": "tales",
    "title": "Cautionary tales",
-   "def": "Things that happened to real people and groups, told so we can notice the pattern early. Retold from the publishers' summaries and transcript excerpts, so read the original for the full story.",
+   "def": "We tell these to understand how things work, not to scare anyone. Each one ends with something small and steady you can do. Retold from the publishers' summaries and transcript excerpts, so read the original for the full story.",
    "books": [
     {
      "title": "A fitness map that showed where bases were",
@@ -179,11 +179,12 @@
       "biological",
       "livelihood",
       "social"
-     ]
+     ],
+     "steady": "Nobody here was careless on purpose. A default did the sharing. Looking at a setting once is enough to begin."
     },
     {
      "title": "A short username that drew a SIM swap",
-     "story": "In an episode of Darknet Diaries, the host tells how a friend's short Instagram handle became a target. Someone tried a SIM swap, which moves a phone number to a SIM the attacker controls so that texted codes arrive on their phone. The episode goes on to harassment and a swatting incident, where a false emergency report sends armed police to someone's door. The lesson is how much of a person's life hangs on one phone number.",
+     "story": "In an episode of Darknet Diaries, the host tells how a friend's short Instagram handle became a target. Someone tried a SIM swap, which moves a phone number to a SIM the attacker controls so that texted codes arrive on their phone. The episode goes on to harassment and a swatting incident, where a false emergency report sends armed police to someone's door. It shows how many accounts lean on one phone number, which is a useful thing to know.",
      "sources": [
       [
        "Darknet Diaries, episode 106 (transcript)",
@@ -201,7 +202,8 @@
       "social",
       "mental",
       "livelihood"
-     ]
+     ],
+     "steady": "This is rare, and it is understandable. Moving codes to an app takes a few minutes."
     },
     {
      "title": "A call from a cousin who was not a cousin",
@@ -227,7 +229,8 @@
       "social",
       "mental",
       "livelihood"
-     ]
+     ],
+     "steady": "Calls like this work by rushing you. Slowing down is the whole defense, and a code word makes slowing down easy."
     },
     {
      "title": "Apps that kept collecting after you said no",
@@ -248,7 +251,8 @@
      "touches": [
       "mental",
       "livelihood"
-     ]
+     ],
+     "steady": "You do not need to audit everything. Removing one app you never use is a good start."
     },
     {
      "title": "What a wearable can hold about you",
@@ -268,6 +272,55 @@
      ],
      "touches": [
       "biological",
+      "livelihood"
+     ],
+     "steady": "Wearables can be worth having. Knowing what one records lets you decide on purpose."
+    },
+    {
+     "title": "Hackers who warned people instead",
+     "story": "After the 2012 LinkedIn breach, a group of hackers described in Darknet Diaries used the leaked data in an unusual way. They contacted people whose old passwords were exposed and told them to change those passwords anywhere else they had used them. The episodes also show how a reused password can keep working years later. The host closes with plain advice: use a different password for every account, and let a password manager remember them.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 86 (transcript)",
+       "https://darknetdiaries.com/transcript/86/"
+      ],
+      [
+       "Darknet Diaries, episode 87 (transcript)",
+       "https://darknetdiaries.com/transcript/87/"
+      ]
+     ],
+     "practice": "Let a password manager make a different password for each account, starting with email.",
+     "steady": "Some people who know this world are on your side. The fix is one habit, started once, on one account.",
+     "links": [
+      [
+       "Passwords and keys",
+       "tech-shed.html#pw"
+      ]
+     ],
+     "touches": [
+      "mental",
+      "livelihood"
+     ]
+    },
+    {
+     "title": "Security questions anyone can look up",
+     "story": "In an episode with social engineer Rachel Tobac, she says people-search and data broker sites hold contact details on almost everyone, and that the \"what was your first street\" kind of question is weak because the answers are easy to find. She describes using such details in a permitted test of a bank's defenses. It is a good way to see why a question can be answered by a stranger.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 144 (transcript)",
+       "https://darknetdiaries.com/transcript/144/"
+      ]
+     ],
+     "practice": "Where a site asks a security question, give an answer that is not a fact about you, and keep it in your password manager.",
+     "steady": "A small change closes a big gap. You also do not need to remove yourself from every list to be sensible.",
+     "links": [
+      [
+       "Start where you are",
+       "guide.html#level-3"
+      ]
+     ],
+     "touches": [
+      "social",
       "livelihood"
      ]
     }

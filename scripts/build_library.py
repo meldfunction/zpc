@@ -13,9 +13,10 @@ def slug(t): return re.sub(r'[^a-z0-9]+','-',t.lower()).strip('-')
 def book(b):
     s=' &middot; '.join(f'<a href="{e(u)}" rel="noopener">{e(n)}</a>' for n,u in b['sources'])
     l=' &middot; '.join(f'<a href="{e(u)}">{e(n)}</a>' for n,u in b['links'])
+    st=f'<p><b>Staying steady:</b> {e(b["steady"])}</p>' if b.get('steady') else ''
     chips=''.join(f'<span class="dim d-{k}">{DIMS[k]}</span>' for k in b.get('touches',[]))
     return (f'<li class="shed-item" id="{slug(b["title"])}"><h4>{e(b["title"])}</h4><p class="dims" aria-label="Touches">{chips}</p><p>{e(b["story"])}</p>'
-            f'<p><b>Read the original:</b> {s}</p><p><b>In practice:</b> {e(b["practice"])}</p><p class="small">{l}</p></li>')
+            f'<p><b>Read the original:</b> {s}</p><p><b>In practice:</b> {e(b["practice"])}</p>'+st+f'<p class="small">{l}</p></li>')
 def shelf(s):
     return (f'<section class="shed-cat" id="{s["id"]}"><h3>{e(s["title"])}</h3><p class="shed-def">{e(s["def"])}</p>'
             f'<ul class="shed-list" style="--n:1">{"".join(book(b) for b in s["books"])}</ul></section>')
