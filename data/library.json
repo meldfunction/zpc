@@ -440,6 +440,32 @@
       "mental"
      ],
      "steady": "A familiar number on a screen can look real to anyone, so being convinced is nothing to be ashamed of. One call back on a known number is a modest step to try."
+    },
+    {
+     "title": "Open lines, and a teenager with a scanner",
+     "story": "In the early 1990s, a teenager in Detroit got curious about phones. By his own telling, mobile calls then were sent as analog radio and nothing was encrypted, so a scanner tuned to the right channel let him hear one side of a conversation. He later listened to neighbours' landline calls for hours at a stretch, using a telephone worker's test handset. Most of what he heard was dull: dinner plans, errands, a man going through a divorce. What stayed with him was that the adults on the line seemed like real people. The mechanism is plain. A call that is not scrambled can be heard by anyone who can reach the wire or tune the channel. This is one person's memory of it, told decades later.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 56 (transcript)",
+       "https://darknetdiaries.com/transcript/56/"
+      ]
+     ],
+     "practice": "Choose one sensitive conversation and have it on a calling app that says it encrypts calls.",
+     "links": [
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ],
+      [
+       "Tools to try",
+       "tech-shed.html"
+      ]
+     ],
+     "touches": [
+      "social",
+      "mental"
+     ],
+     "steady": "Older phone systems were built open, and new tools can feel confusing, so none of this is your doing. When you are ready, look up which of your regular calling or messaging apps say they encrypt, and make a short note of them."
     }
    ]
   }
