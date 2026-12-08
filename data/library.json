@@ -226,7 +226,7 @@
    "books": [
     {
      "title": "A fitness map that showed where bases were",
-     "story": "In January 2018, reporters noticed that Strava's public heatmap, drawn from billions of GPS points that users had shared, lit up the outposts of military and aid personnel. In countries with few local Strava users, bases stood out as bright lines against dark backgrounds, including in Afghanistan and Syria. Strava offers an option to keep your data out of the map, and the U.S. Defense Department said it was reviewing its policies on GPS devices afterward. Nobody meant to share a secret. Each person shared one run.",
+     "story": "In January 2018, reporters noticed that Strava's public heatmap, drawn from more than a billion activities that users had shared, lit up the outposts of military and aid personnel. In countries with few local Strava users, bases stood out as bright lines against dark backgrounds, including in Afghanistan and Syria. Strava offers an option to keep your data out of the map, and the U.S. Defense Department said it was reviewing its policies on GPS devices afterward. Nobody meant to share a secret. Each person shared one run.",
      "sources": [
       [
        "NPR, January 2018",

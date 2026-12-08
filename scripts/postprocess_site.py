@@ -52,6 +52,22 @@ def frame(p,s):
 VIEW={'about.html':'scroll','funders.html':'scroll','conduct.html':'scroll','accessibility.html':'scroll','city-richmond.html':'scroll','city-washington-dc.html':'scroll','city-dorchester.html':'scroll','city-los-angeles.html':'scroll','city-portland.html':'scroll','city-austin.html':'scroll','city-dallas.html':'scroll','city-mexico-city.html':'scroll','donate.html':'scroll','consulting.html':'scroll','partners.html':'scroll','tech-shed.html':'scroll','guide.html':'scroll','library.html':'scroll','privacy.html':'scroll'}   # pages that read as one editorial scroll
 def inner(s): a=s.index('<main'); b=s.index('</main>'); m=s[a:b]; return m[m.index('>')+1:]
 import voice_words
+def fix_levels(s):
+    """Where a heading jumps more than one level (h1 straight to h3), tell assistive tech the right level and keep the look."""
+    st={'prev':0,'n0':9,'d':0}
+    def f(m):
+        n=int(m.group(1)); a=m.group(0)
+        if 'aria-level' in a: return a
+        if n<st['n0']: st['n0']=9; st['d']=0
+        eff=n-st['d'] if n>=st['n0'] else n
+        if st['prev'] and eff>st['prev']+1:
+            st['d']=eff-(st['prev']+1); st['n0']=n; eff=st['prev']+1
+            st['prev']=eff
+            return f'<h{n} role="heading" aria-level="{eff}"{m.group(2)}'
+        st['prev']=eff
+        if n>=st['n0'] and st['d']: return f'<h{n} role="heading" aria-level="{eff}"{m.group(2)}'
+        return a
+    return re.sub(r'<h([1-6])((?:\s[^>]*)?>)',f,s)
 def main():
     # merge wishes into funders (the generator still writes both)
     if os.path.exists('wishes.html') and os.path.exists('funders.html'):
@@ -73,6 +89,7 @@ def main():
         if p!='flyer.html' and 'css/steam.css' not in s and 'css/accents.css' in s: s=s.replace('<link rel="stylesheet" href="css/accents.css">','<link rel="stylesheet" href="css/accents.css">\n<link rel="stylesheet" href="css/steam.css">',1)
         if p not in SKIP_SHELL and p!='tech-confessional.html' and 'pager.js' not in s: s=s.replace('</body>','<script src="pager.js" defer></script>\n</body>',1)
         if p in VIEW and 'data-view=' not in s: s=s.replace('<main id="content">','<main id="content" data-pager="off" data-view="'+VIEW[p]+'">',1)
+        if p not in ('learn.html','flyer.html') and '<main' in s: s=fix_levels(s)
         for a,b in VOICE: s=s.replace(a,b)
         if p!='flyer.html': s=voice_words.page(s)
         for a,b in LM.items(): s=s.replace(f'href="{a}"',f'href="{b}"')
