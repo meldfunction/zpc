@@ -111,3 +111,22 @@ body[data-scheme] .evl .plate::before,body[data-scheme] .evl .plate::after,body[
 .side.s-ev[open] summary{margin-bottom:.5rem}
 
 .home2 #try{background:color-mix(in srgb,var(--lamp) 14%,transparent)!important}
+
+/* tech shed */
+.shed-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}
+.shed-chips .chip{display:inline-block;padding:.35rem .8rem;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600}
+.shed-chips .chip:hover,.shed-chips .chip:focus-visible{background:color-mix(in srgb,var(--z) 22%,transparent);border-color:var(--z)}
+.shed-group{margin:2.4rem 0;padding-top:1.6rem;border-top:1px solid var(--line)}
+.shed-note{margin:.2rem 0 1rem;color:color-mix(in srgb,var(--ink) 84%,transparent)}
+.shed-cat{margin:1.8rem 0}
+.shed-cat h3{margin:0 0 .3rem}
+.shed-def{margin:.1rem 0 .8rem;max-width:44rem}
+.shed-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:14px}
+@media (max-width:48rem){.shed-list{grid-template-columns:minmax(0,1fr)}}
+.shed-item{border:1px solid var(--line);border-top:6px solid var(--z);border-radius:10px;padding:14px 16px;background:var(--surface)}
+.shed-cat:nth-of-type(even) .shed-item{border-top-color:var(--z2)}
+.shed-item h4{margin:0 0 .4rem;font-size:1.1rem}
+.shed-item p{margin:.35rem 0;font-size:1rem}
+.shed-meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.shed-meta span{font-size:.9rem;font-weight:700;padding:.1rem .6rem;border-radius:999px;background:color-mix(in srgb,var(--z2) 22%,transparent)}
+.shed-calm{margin:2rem 0;padding:1.4rem 1.6rem;border-radius:14px;background:color-mix(in srgb,var(--lamp) 14%,transparent)}
