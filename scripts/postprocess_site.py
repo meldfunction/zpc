@@ -6,7 +6,7 @@
 import re,glob,os
 def scheme(p):
     if p.startswith('city-') or p in('map.html','es.html','pide.html','voluntariado.html','events.html'): return 'garden'
-    if p in('learn.html','curriculum.html','text.html','tech-confessional.html','conduct.html','tech-shed.html') or p.startswith('ai'): return 'water'
+    if p in('learn.html','curriculum.html','text.html','tech-confessional.html','conduct.html','tech-shed.html','guide.html') or p.startswith('ai'): return 'water'
     if p in('ask.html','your-city.html','donate.html','funders.html','volunteer.html','partners.html','consulting.html','thanks.html'): return 'lamp'
     return 'dawn'
 SKIP_SHELL={'learn.html','text.html','es.html','pide.html','voluntariado.html','404.html','flyer.html'}
@@ -15,7 +15,7 @@ NAV=[("./","Home"),("curriculum.html","Curriculum"),("donate.html","Support"),("
 def col(h,items): return f'<div class="fc"><p class="fh">{h}</p><ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in items)+'</ul></div>'
 FOOT=('<footer class="pz"><div class="in foot">\n<div class="cols">'
  +col('Learn',[('curriculum.html','Curriculum'),('ai.html','AI'),('principles.html','Principles'),('map.html','Find groups'),('events.html','Events'),('learn.html#quiz','Take the quiz')])
- +col('Take part',[('volunteer.html','Volunteer'),('partners.html#room','Offer a room'),('consulting.html','For groups'),('partners.html#tech','Tech partners'),('tech-shed.html','Tech shed'),('donate.html','Give')])
+ +col('Take part',[('volunteer.html','Volunteer'),('partners.html#room','Offer a room'),('consulting.html','For groups'),('partners.html#tech','Tech partners'),('tech-shed.html','Tech shed'),('guide.html','Start where you are'),('donate.html','Give')])
  +col('About',[('about.html','About'),('about.html#plain-facts','Press'),('funders.html','For funders'),('tech-confessional.html','Tech Confessional')])
  +col('Fine print',[('privacy.html','Privacy'),('conduct.html','Conduct'),('accessibility.html','Accessibility'),('text.html','Text version')])
  +'</div>\n<p class="legal">Zen Privacy Collective works through Inquiring Systems, Inc. (ISI), a 501(c)(3) public charity (EIN 94-2524840). Gifts go to ISI. Questions about the organization: <a href="https://limicelia.org">limicelia.org</a>. <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a></p>\n</div></footer>')
@@ -49,7 +49,7 @@ def frame(p,s):
     nav='<nav aria-label="Site">'+''.join(f'<a href="{h}"'+(' aria-current="page"' if h==p else '')+f'>{l}</a>' for h,l in NAV)+'</nav>'
     s=re.sub(r'<nav aria-label="Site">.*?</nav>',nav,s,count=1,flags=re.S)
     return re.sub(r'<footer class="pz">.*?</footer>',lambda m:FOOT,s,count=1,flags=re.S)
-VIEW={'about.html':'scroll','funders.html':'scroll','conduct.html':'scroll','accessibility.html':'scroll','city-richmond.html':'scroll','city-washington-dc.html':'scroll','city-dorchester.html':'scroll','city-los-angeles.html':'scroll','city-portland.html':'scroll','city-austin.html':'scroll','city-dallas.html':'scroll','city-mexico-city.html':'scroll','donate.html':'scroll','consulting.html':'scroll','partners.html':'scroll','tech-shed.html':'scroll','privacy.html':'scroll'}   # pages that read as one editorial scroll
+VIEW={'about.html':'scroll','funders.html':'scroll','conduct.html':'scroll','accessibility.html':'scroll','city-richmond.html':'scroll','city-washington-dc.html':'scroll','city-dorchester.html':'scroll','city-los-angeles.html':'scroll','city-portland.html':'scroll','city-austin.html':'scroll','city-dallas.html':'scroll','city-mexico-city.html':'scroll','donate.html':'scroll','consulting.html':'scroll','partners.html':'scroll','tech-shed.html':'scroll','guide.html':'scroll','privacy.html':'scroll'}   # pages that read as one editorial scroll
 def inner(s): a=s.index('<main'); b=s.index('</main>'); m=s[a:b]; return m[m.index('>')+1:]
 def main():
     # merge wishes into funders (the generator still writes both)

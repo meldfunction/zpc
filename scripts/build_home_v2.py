@@ -92,7 +92,8 @@ body=f'''<main id="content" data-pager="off" class="home2">
 <a class="tile" href="curriculum.html"><b>My phone and accounts</b><span>See who can see what, and change it</span></a>
 <a class="tile" href="curriculum.html#party"><b>My family or group</b><span>Start a practice group together</span></a>
 <a class="tile" href="consulting.html"><b>My organization</b><span>Help for co-ops, nonprofits and libraries</span></a>
-</div></section>
+</div>
+<p class="small quiet">Not sure where to start? <a href="learn.html#quiz">Take the five-minute quiz</a>, or <a href="guide.html">see the whole path</a>.</p></section>
 <section id="grow"><h2>It keeps growing</h2>
 <div class="path4">
 <div><b>Learn</b><p>Fix something that has been bothering you.</p></div>
