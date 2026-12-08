@@ -7,7 +7,15 @@ src=open('partners.html').read()
 head=src[:src.index('<main')]; foot=src[src.index('</main>')+len('</main>'):]
 head=re.sub(r'<title>.*?</title>','<title>The Library: Zen Privacy Collective</title>',head,count=1,flags=re.S)
 head=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Short retellings of reports, stories and ideas that shape how we practice, each with a link to the original.">',head,count=1)
+import os
 d=json.load(open('data/library.json'))
+# Darknet Diaries retellings are beta-only: left out of the live page unless LIB_BETA=1 (build_beta.py sets it).
+BETA=os.environ.get('LIB_BETA')=='1'
+def beta_only(b): return any('darknetdiaries.com' in u for _,u in b['sources'])
+if not BETA:
+    for sh in d['shelves']: sh['books']=[b for b in sh['books'] if not beta_only(b)]
+    d['shelves']=[sh for sh in d['shelves'] if sh['books']]
+    d['unread']=[u for u in d['unread'] if 'darknetdiaries.com' not in u[2]]
 DIMS={'social':'Social','culture':'Cultural','mental':'Mental','biological':'Body','livelihood':'Livelihood'}
 def slug(t): return re.sub(r'[^a-z0-9]+','-',t.lower()).strip('-')
 def book(b):

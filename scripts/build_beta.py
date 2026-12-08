@@ -10,6 +10,13 @@ SKIP_HTML={'404.html'}          # big or generated; beta links to the live copy
 COPY_ASSETS=['css/zen.css','css/accents.css','css/steam.css','vendor/maplibre/maplibre-gl.js','vendor/maplibre/maplibre-gl.css','css/fonts.css','css/plain.css','css/daylight.css','forms.js','pager.js','curriculum.js','img/og-card.png']
 pages=sorted(p for p in glob.glob('*.html') if p not in SKIP_HTML)
 copied=set(pages)|set(COPY_ASSETS)
+# Beta shows the full library, including Darknet Diaries retellings that the live page leaves out.
+import subprocess
+LIVE_LIB=open('library.html','rb').read()
+subprocess.run(['python3','scripts/build_library.py'],env={**os.environ,'LIB_BETA':'1'},check=True,stdout=subprocess.DEVNULL)
+subprocess.run(['python3','scripts/postprocess_site.py'],check=True,stdout=subprocess.DEVNULL)
+BETA_LIB=open('library.html').read()
+open('library.html','wb').write(LIVE_LIB)
 if os.path.exists(out): shutil.rmtree(out)
 os.makedirs(out)
 BAR='<div class="betabar" role="note"><strong>Beta preview.</strong> A draft of the new Zen Privacy Collective site, shared for feedback. Things may change. <a href="/">See the live site</a></div>'
@@ -26,7 +33,7 @@ def fix(m):
     new='/'+(path[:-5] if path.endswith('.html') else path)
     return f'{attr}="{new}{f}"'
 for p in pages:
-    s=open(p).read()
+    s=BETA_LIB if p=='library.html' else open(p).read()
     s=re.sub(r'<link rel="canonical"[^>]*>\n?','',s)
     s=re.sub(r'<meta name="robots"[^>]*>\n?','',s)
     s=s.replace('<head>','<head>\n<meta name="robots" content="noindex, nofollow">',1)
