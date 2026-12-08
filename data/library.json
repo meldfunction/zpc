@@ -669,6 +669,75 @@
       "livelihood"
      ],
      "steady": "Not updating is rarely carelessness, since updates can break software people rely on. A modest next step is to check one device today and set a calendar reminder for the others."
+    },
+    {
+     "title": "Twenty thousand ID numbers in a search result",
+     "story": "By his own account, a French researcher set himself a challenge: find India's national ID numbers sitting in public search results. He says he found about 20,000 in three hours. Such numbers end up on ordinary web pages, and search engines index those pages like any others. A number with a made-up card is enough to pose as its owner, because phone lines, banks and other services are tied to it. He also points to a news report of someone using a fake card with another person's number to open a phone line or a credit card. By his account, officials removed the exposed data within days. These figures are his own claims, and the episode itself treats his methods as a grey area.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 49 (transcript)",
+       "https://darknetdiaries.com/transcript/49/"
+      ]
+     ],
+     "practice": "Treat your national ID number like a social security number: never post it or a photo of your card in public, and search your own name now and then to see what shows up.",
+     "links": [
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ]
+     ],
+     "touches": [
+      "livelihood",
+      "social"
+     ],
+     "steady": "Numbers like this get copied onto pages by the organisations that hold them, so their spreading is not the owner's doing. A small next step is to look through what you have shared publicly and take down any photo of an ID card."
+    },
+    {
+     "title": "A laptop that came back changed",
+     "story": "By his own account, a Finnish poker player's laptop disappeared and then reappeared in his hotel room. He says a security firm later found a remote-access tool on it that sent screenshots to someone watching. He describes another player who, he says, installed an odds calculator recommended by a rival and used it for about a year, and it carried hidden remote-control software. In both cases a device that handled real money was treated like any other computer. Someone with physical access, or a helpful recommended tool, can put hidden software on a machine, and the owner loses money slowly and quietly. The hotel break-in is his account and is not proven.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 74 (transcript)",
+       "https://darknetdiaries.com/transcript/74/"
+      ]
+     ],
+     "practice": "Keep one device or profile for money-critical or sensitive work, install nothing on it that you did not choose and check yourself, and be wary of a tool recommended by someone with a stake in your results.",
+     "links": [
+      [
+       "Keep it going",
+       "guide.html#level-3"
+      ]
+     ],
+     "touches": [
+      "livelihood"
+     ],
+     "steady": "Treating every computer the same is what nearly everyone does, so none of this is carelessness. A modest next step is to decide which one device or profile you would keep for the things that matter most."
+    },
+    {
+     "title": "A badge that said \"top\"",
+     "story": "By the host's own account, he noticed unknown podcasts with no reviews briefly reaching the top of Apple's charts. A producer says he paid five dollars and his tiny show reached the top 55 overall for about three days. The host concludes, by his own reasoning and not proven, that the chart mostly counts new subscribers per day, so a few dozen fake accounts a day can move it. The same pattern shows in a bestseller list that counts books sold at reporting stores, where bulk buying can move a title. A chart that counts one simple signal can be pushed by buying that signal cheaply. The result looks like popularity and is not. The host did not find the shows removed, and the point about Apple fixing it is his opinion.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 27 (transcript)",
+       "https://darknetdiaries.com/transcript/27/"
+      ]
+     ],
+     "practice": "Before you trust a \"top\" or \"bestseller\" badge, check it against one independent source, such as a friend's direct recommendation, and read what an app says it collects before you install it, whatever its rank.",
+     "links": [
+      [
+       "Keep it going",
+       "guide.html#level-3"
+      ],
+      [
+       "Tools to try",
+       "tech-shed.html"
+      ]
+     ],
+     "touches": [
+      "mental",
+      "livelihood"
+     ],
+     "steady": "Badges and rankings look like a crowd's choice, and it is reasonable to lean on them, so being swayed is no one's failing. A small next step is to ask one person you trust what they actually use."
     }
    ]
   }
