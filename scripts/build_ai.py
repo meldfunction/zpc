@@ -144,5 +144,5 @@ page('ai.html','AI: three ways in','Three things people mean by AI safety, how w
 </script>''')
 # the old addresses now send people to the matching door
 for k,n,_,_ in KEYS:
-    open(f'ai-{k}.html','w').write(f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=ai.html#{k}"><link rel="canonical" href="https://zenprivacycollective.org/ai.html"><title>{e(n)}: Zen Privacy Collective</title></head><body><p>This page moved. <a href="ai.html#{k}">Go to {e(n)}</a>.</p></body></html>\n')
+    open(f'ai-{k}.html','w').write(f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=ai.html#{k}"><link rel="canonical" href="https://zenprivacycollective.org/ai.html"><title>{e(n)}: Zen Privacy Collective</title></head><body><p>This page moved. <a href="ai.html#{k}">Go to {e(n)}</a>.</p></body></html>\n')
     print(f'ai-{k}.html (redirect)')
