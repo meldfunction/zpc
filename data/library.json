@@ -147,6 +147,79 @@
    ]
   },
   {
+   "id": "lore",
+   "title": "Lore",
+   "def": "Big stories from the history of the internet. They sit outside our four areas, and they are worth knowing anyway.",
+   "books": [
+    {
+     "title": "A worm that went where it was not aimed",
+     "story": "Stuxnet is among the best-studied programs ever found. In journalist Kim Zetter's account, it was built to damage machines at one Iranian site whose computers were kept off the internet. To reach a closed network, its makers put it on the computers of contractors who went inside, and the episode says they then made it spread more aggressively. It got loose, reached computers far from its target, and that is how researchers found it. While it worked, it showed the operators normal readings. No government has publicly claimed it, and the episode treats Zetter's reporting, not an admission, as the basis for who built it.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 29 (transcript)",
+       "https://darknetdiaries.com/transcript/29/"
+      ]
+     ],
+     "practice": "Treat a USB stick you were handed or found like an unknown attachment, and plug in only the ones you know.",
+     "links": [
+      [
+       "Tend it together",
+       "guide.html#level-4"
+      ]
+     ],
+     "touches": [
+      "livelihood",
+      "social"
+     ]
+    },
+    {
+     "title": "Who vouches for the padlock",
+     "story": "Your browser trusts a website when a certificate authority, a company on the browser's short list, has vouched for it. In 2011 the Dutch company DigiNotar was on that list. As the episode tells it, an intruder got in through out-of-date software on its public servers, found a key card meant to guard the certificate server left in the machine, and issued 531 fake certificates, including one for google.com. A person in Iran saw a certificate warning on Gmail and posted about it, and Google, which knew its own real certificate, spotted the fake. Browsers removed DigiNotar from their lists, and the company closed within about three months. Who did it is still unknown.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 3 (transcript)",
+       "https://darknetdiaries.com/transcript/3/"
+      ]
+     ],
+     "practice": "If your browser shows a certificate warning on a site you normally use, do not click through. Try another network, or the site's own app.",
+     "links": [
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ],
+      [
+       "Tools to try",
+       "tech-shed.html"
+      ]
+     ],
+     "touches": [
+      "social",
+      "livelihood"
+     ]
+    },
+    {
+     "title": "One update, one office, one shipping giant",
+     "story": "In June 2017, attackers took over the update server of a small Ukrainian company whose accounting program many local businesses used, and sent out their own program in place of an update. It spread by borrowing saved passwords and through a flaw Microsoft had already fixed, and it locked every computer it reached. Journalist Andy Greenberg says the shipping firm Maersk was reached through one computer in its Odessa office that had the program installed. Its worldwide network went down, and every backup was lost except one server in Ghana that a power cut had left switched off. After about nine days of round-the-clock work, the network was running again. The episode puts the cost at about $350 million.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 54 (transcript)",
+       "https://darknetdiaries.com/transcript/54/"
+      ]
+     ],
+     "practice": "Keep one backup copy that is not connected to your computer or network, and keep automatic updates on.",
+     "links": [
+      [
+       "Keep it going",
+       "guide.html#level-3"
+      ]
+     ],
+     "touches": [
+      "livelihood"
+     ]
+    }
+   ]
+  },
+  {
    "id": "tales",
    "title": "Getting unstuck",
    "def": "Patterns that catch people, told so you can see them, with the small step that loosens each one. Seeing a pattern is the first loosening. Retold from the full transcripts and articles named, so read the original for the whole story.",
