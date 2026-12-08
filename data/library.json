@@ -211,7 +211,7 @@
     },
     {
      "title": "Hackers who whispered \"your password is out there\"",
-     "story": "After the 2012 LinkedIn breach, the leaked data went public in 2016. That year three Dutch hackers, who describe their hobby as \"the guys who inform you that your zipper is open just before you go onstage\", found that a leaked password still worked on the Twitter account of a very high-profile politician. They reported it instead of using it. The host adds that a longer, unique password and two-factor sign-in would have prevented it, and in the episode on the breach itself he says: use a complex, unique password for every account, and let a password manager remember them.",
+     "story": "After the 2012 LinkedIn breach, the leaked data went public in 2016. That year three Dutch hackers, who describe their hobby as \"the guys who inform you that your zipper is open just before you go onstage\", found that a leaked password still worked on the Twitter account of a very high-profile politician. They reported it instead of using it. The host adds that a longer, unique password and two-factor sign-in would have made it much harder, and in the episode on the breach itself he says: use a complex, unique password for every account, and let a password manager remember them.",
      "sources": [
       [
        "Darknet Diaries, episode 86 (transcript)",
@@ -421,7 +421,7 @@
     },
     {
      "title": "The call that sounded right",
-     "story": "A consultant was hired to test the security of a new headquarters. Her first visit failed, because the lobby receptionist sent her out. So she found the phone number of a vice president at another office and made her own call appear to come from it, which is called spoofing a number. She told the building staff that an investor-relations manager was visiting and asked them to prepare a guest pass. The next morning she arrived in a suit with a badge and a clipboard, was walked to the upper floors and was given a tour by the facility manager. The call felt trustworthy only because the number on the screen looked familiar. It was an authorised test.",
+     "story": "A consultant was hired to test the security of a new headquarters. Her first visit failed, because the lobby receptionist sent her out. So she found the phone number of a vice president at another office and made her own call appear to come from it, which is called spoofing a number. She told the building staff that an investor-relations manager was visiting and asked them to prepare a guest pass. The next morning she arrived in a suit with a badge and a clipboard, was walked to the upper floors and was given a tour by the facility manager. The call felt trustworthy only because the number on the screen looked familiar. It was an authorized test.",
      "sources": [
       [
        "Darknet Diaries, episode 22 (transcript)",
@@ -443,7 +443,7 @@
     },
     {
      "title": "Open lines, and a teenager with a scanner",
-     "story": "In the early 1990s, a teenager in Detroit got curious about phones. By his own telling, mobile calls then were sent as analog radio and nothing was encrypted, so a scanner tuned to the right channel let him hear one side of a conversation. He later listened to neighbours' landline calls for hours at a stretch, using a telephone worker's test handset. Most of what he heard was dull: dinner plans, errands, a man going through a divorce. What stayed with him was that the adults on the line seemed like real people. The mechanism is plain. A call that is not scrambled can be heard by anyone who can reach the wire or tune the channel. This is one person's memory of it, told decades later.",
+     "story": "In the early 1990s, a teenager in Detroit got curious about phones. By his own telling, mobile calls then were sent as analog radio and nothing was encrypted, so a scanner tuned to the right channel let him hear one side of a conversation. He later listened to landline calls on his street for hours at a stretch, using a telephone worker's test handset. Most of what he heard was dull: dinner plans, errands, a man going through a divorce. What stayed with him was that the adults on the line seemed like real people. The mechanism is plain. A call that is not scrambled can be heard by anyone who can reach the wire or tune the channel. This is one person's memory of it, told decades later.",
      "sources": [
       [
        "Darknet Diaries, episode 56 (transcript)",
@@ -487,7 +487,7 @@
       "social",
       "livelihood"
      ],
-     "steady": "Nothing here was the traveller's doing, because the code is printed on the pass and the page never signals that it works like a password. A modest next step is to pick one document you often photograph and decide, once, which parts you would cover next time."
+     "steady": "Nothing here was the traveler's doing, because the code is printed on the pass and the page never signals that it works like a password. A modest next step is to pick one document you often photograph and decide, once, which parts you would cover next time."
     },
     {
      "title": "A police station, one shared login, and a backup nobody tried",
@@ -651,7 +651,7 @@
     },
     {
      "title": "The update many people never installed",
-     "story": "By his own account, a security engineer at Microsoft was going through crash reports in 2008 when one looked different. With a colleague he confirmed a flaw that let a stranger run commands on a Windows computer over the internet, with no password, on every version then current. The company released the fix outside its usual schedule, and about 400 million machines were updated in the first week. Weeks later a worm began using the same flaw on computers that had not been updated. By January roughly 30 percent still lacked the fix, and the worm eventually reached about ten million. The engineer's lesson was that releasing a fix does not finish the job. Some organisations cannot update quickly, because patches can break other software.",
+     "story": "By his own account, a security engineer at Microsoft was going through crash reports in 2008 when one looked different. With a colleague he confirmed a flaw that let a stranger run commands on a Windows computer over the internet, with no password, on every version then current. The company released the fix outside its usual schedule, and about 400 million machines were updated in the first week. Weeks later a worm began using the same flaw on computers that had not been updated. By January roughly 30 percent still lacked the fix, and the worm eventually reached about ten million. The engineer's lesson was that releasing a fix does not finish the job. Some organizations cannot update quickly, because patches can break other software.",
      "sources": [
       [
        "Darknet Diaries, episode 57 (transcript)",
@@ -690,7 +690,7 @@
       "livelihood",
       "social"
      ],
-     "steady": "Numbers like this get copied onto pages by the organisations that hold them, so their spreading is not the owner's doing. A small next step is to look through what you have shared publicly and take down any photo of an ID card."
+     "steady": "Numbers like this get copied onto pages by the organizations that hold them, so their spreading is not the owner's doing. A small next step is to look through what you have shared publicly and take down any photo of an ID card."
     },
     {
      "title": "A laptop that came back changed",

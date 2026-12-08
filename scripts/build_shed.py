@@ -27,7 +27,7 @@ body=f'''<main id="content" data-pager="off" data-view="scroll">
 <div class="hero">
 <h1>The tech shed.</h1>
 <p class="lede">Tools to pick up, try and put back. Some are on the shelf in the room, and the rest are in the list below, grouped by where technology touches your life.</p>
-<p class="small"><strong>Things to try. Not an endorsement.</strong> Each entry says what it is, what it is good for and what it costs you. There is more than one option where we know of one, no one pays to be listed, and we use no affiliate links. Descriptions were last reviewed {today}, so check a tool's own site before you rely on it.</p>
+<p class="small"><strong>Things to try. Not an endorsement.</strong> Each entry says what it is, what it is good for and what it costs you. There is more than one option where we know of one, no one pays to be listed, and we use no affiliate links. These are short descriptions from each tool's own pages. We have not tested every one, so check a tool's own site before you rely on it.</p>
 <p class="shed-chips">{chips}<a class="chip" href="#calm">Calm tech</a></p>
 </div>
 

@@ -33,7 +33,7 @@
  {"id":"repair","title":"Repair and reuse","def":"Keeping a device going instead of replacing it. You do not always need the newest gadget.","items":[
   {"name":"iFixit","what":"Free repair guides for phones, laptops and more.","good":"Fixing a cracked screen or a dying battery.","trade":"Repair needs tools and patience, and some devices are built to resist it.","level":"Easy to medium","cost":"Free guides","url":"https://www.ifixit.com"},
   {"name":"Fairphone","what":"A phone built to be repaired and updated for years.","good":"People who want a phone designed to last.","trade":"Costs more than many phones. Sold directly in Europe and the United States, and through partners in some other places.","level":"Easy","cost":"Paid","url":"https://www.fairphone.com"}]},
- {"id":"rights","title":"Rights and law","def":"What you can ask for and what protects you. We are not lawyers, so these are starting points.","items":[
+ {"id":"rights","title":"Rights and law","def":"What you can ask for, and what the law gives you. We are not lawyers, so these are starting points.","items":[
   {"name":"Surveillance Self-Defense (EFF)","what":"Free plain-language guides to protecting yourself from surveillance.","good":"A reliable place to start on many topics.","trade":"General guidance, not legal advice.","level":"Easy","cost":"Free","url":"https://ssd.eff.org"}]}
 ]},
 {"id":"fail","title":"When things go wrong","note":"A calm plan for outages, scams and the unexpected.","cats":[

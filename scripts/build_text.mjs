@@ -31,7 +31,7 @@ const h = s => out.push(s);
 
 h(`<p class="eyebrow">Text version · no JavaScript needed</p>
 <h1>Zen Privacy Collective, in plain text.</h1>
-<p class="lede">Pay-what-you-can privacy and security education for families, co-ops, organizers, and anyone being targeted. This page has the site's core content without the app: the classes, headlines, and our guides. <a href="./">The full site</a> has the quiz, search, and interactive guides.</p>
+<p class="lede">Pay-what-you-can privacy and security education for families, co-ops, organizers, and anyone being targeted. This page has the site's core content without the app: the sessions, headlines, and our guides. <a href="./">The full site</a> has the quiz, search, and interactive guides.</p>
 <nav class="box" aria-label="On this page"><strong>On this page:</strong> <a href="#workshops">Workshops</a> · <a href="#book">How to ask for a seat</a> · <a href="#news">Headlines</a> · <a href="#fails">Common fails</a> · <a href="#tools">Tools</a> · <a href="#commons">Gear</a> · <a href="#library">Library</a></nav>`);
 
 h(`<h2 id="workshops">Five nights, once a city opens</h2>
