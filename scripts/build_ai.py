@@ -16,7 +16,7 @@ def speakers(area,asks):
     sub=urllib.parse.quote(f'Speaker idea: {area}')
     body=urllib.parse.quote(f'Who I am:\nWhat I could talk about:\nWho it is for (families, groups, workplaces, a general room):\nHow long, and in person or online:\n')
     return (f'<h2 id="speakers">Speakers wanted: {e(area)}</h2>'
-      f'<p>Things change fast here. We are looking for people who work in this area and can explain it to a room of neighbors, to keep our communities up to speed. Guest experts are paid.</p>'
+      f'<p>Things change fast here. We are looking for people who work in this area and can explain it to a room of people, to keep our communities up to speed. Guest experts are paid.</p>'
       f'<ul>{"".join(f"<li>{e(x)}</li>" for x in asks)}</ul>'
       f'<p>No jargon and no sales pitch. Tell us who you are and what you would talk about, and a person will write back. Nothing is promised until we have agreed it together. The button opens an email draft for you to read and send.</p>'
       f'<div class="actions"><a class="btn uv" href="mailto:hello@zenprivacycollective.org?subject={sub}&amp;body={body}">Suggest a talk</a><a class="btn alt" href="volunteer.html">Volunteer another way</a><a class="btn alt" href="ai.html">All three AI areas</a></div>')
@@ -24,7 +24,7 @@ def page(path,title,desc,eyebrow,h1,lede,inner):
     out=shell(path,title,desc)+f'<main id="content" data-pager="off" data-view="doors">\n<p class="eyebrow">{e(eyebrow)}</p>\n<h1>{e(h1)}</h1>\n<p class="lede">{lede}</p>\n{inner}\n</main>'+F
     open(path,'w').write(out); print(path)
 doors='<div class="actions"><a class="btn uv" href="ai-personal.html">Personal AI safety</a><a class="btn alt" href="ai-data.html">AI and your data</a><a class="btn alt" href="ai-safety.html">AI safety, the field</a></div>'
-HONEST='<p class="small">We promise attention, not safety. We are a school and a set of neighbors, not an emergency service. Some classes here are drafts while we test them with neighbors.</p>'
+HONEST='<p class="small">We promise attention, not safety. We are a school and a set of people, not an emergency service. Some classes here are drafts while we test them with people.</p>'
 
 AREA={}
 
@@ -72,7 +72,7 @@ AREA['data']=('AI and your data: decide what you hand over.','Every prompt is a 
 '''+speakers('AI and your data',['Privacy law and your rights over data held by AI companies','Running models locally, in plain words','AI tools in workplaces, schools and clinics: what to ask before adopting one','Anything else that helps people keep a say']))
 
 # ---- field
-AREA['safety']=('AI safety, the field: we are neighbors of it, not part of it.','AI safety is a research and policy field with its own people, journals and arguments. We are a school for everyday privacy. This page says where we sit, and points you to the people who work there.','''<h2 id="what">What the field is</h2>
+AREA['safety']=('AI safety, the field: we study it closely, but we are not part of it.','AI safety is a research and policy field with its own people, journals and arguments. We are a school for everyday privacy. This page says where we sit, and points you to the people who work there.','''<h2 id="what">What the field is</h2>
 <p>People in the field work on how to test AI systems and find where they fail. They work on making systems behave as intended, and on the wider risks to society. They disagree about a lot, including how big the risks are. We do not settle those arguments.</p>
 
 <h2 id="sit">Where we sit</h2>
@@ -92,12 +92,12 @@ AREA['safety']=('AI safety, the field: we are neighbors of it, not part of it.',
 <li><a href="https://aivillage.org/" rel="noopener"><strong>AI Village</strong></a>, part of the DEF CON security conference. It runs public red-team events where thousands of people try to trick AI systems, and it shares talks and write-ups.</li>
 </ul>
 <p class="small">We will add more places as we check them. Know a good one? Tell us below.</p>
-'''+speakers('AI safety, the field',['Researchers or practitioners who can explain testing and red teaming to non-specialists','People who work on AI policy, standards or auditing','Voices who disagree with each other, in the same room','Anything else that helps neighbors follow a fast-moving field']))
+'''+speakers('AI safety, the field',['Researchers or practitioners who can explain testing and red teaming to non-specialists','People who work on AI policy, standards or auditing','Voices who disagree with each other, in the same room','Anything else that helps people follow a fast-moving field']))
 
 
 KEYS=[('personal','Personal AI safety','Fakes, scams, kids and chatbots, and assistants that get tricked.','who else needs to agree on a plan?'),
       ('data','AI and your data','What you hand to the tools, who keeps it, and how to keep a say.','what is worth keeping?'),
-      ('safety','AI safety, the field','The research and policy world. We are neighbors of it, not part of it.','whose work should we follow?')]
+      ('safety','AI safety, the field','The research and policy world. We study it closely, but we are not part of it.','whose work should we follow?')]
 def door(k):
     h1,lede,inner=AREA[k]
     inner=re.sub(r'id="([a-z]+)"',lambda m:f'id="{k}-{m.group(1)}"',inner)

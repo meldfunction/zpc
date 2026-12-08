@@ -24,9 +24,9 @@ VOICE=[("What you could take here","What we could teach here"),("Who we wish wer
  ("and our fiscal sponsor makes the final call","and ISI makes the final call"),
  ("Teach each other how to stay safe.","Learn what your tech is doing. Teach each other."),
  ("We cover staying safe once you are, including","We cover living with it once you are, including"),
- ("You just helped a neighbor stay safer.","You just helped a neighbor learn."),
+ ("You just helped someone stay safer.","You just helped someone learn."),
  ("will leave with their phone and accounts safer than they arrived.","will leave knowing more about what their phone and accounts are doing."),
- ("A city of neighbors who know how to be safe together across languages and neighborhoods.","A city of neighbors who look after each other's privacy across languages and neighborhoods."),
+ ("A city of people who know how to be safe together across languages and neighborhoods.","A city of people who look after each other's privacy across languages and neighborhoods."),
  ("Privacy is a team effort, and plenty of groups are already at it. ",""),("Search by city, a group's name or a topic. If a group","Privacy is a team effort, and plenty of groups are already at it. Search by city, a group's name or a topic. If a group")]
 THIRD={'funders':'<a class="btn alt" href="donate.html">Give</a>','city':'<a class="btn alt" href="map.html">Find groups</a>','donate':'<a class="btn alt" href="partners.html#room">Offer a room</a>'}
 BTNP=re.compile(r'<p>((?:\s*<a class="btn[^"]*"[^>]*>[^<]*</a>\s*){2,3})</p>')

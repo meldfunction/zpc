@@ -7,7 +7,7 @@ if 'class="slices"' in s: raise SystemExit('already sliced')
 a=s.index('<h2>The problem</h2>'); mend=s.index('</main>')
 # where each slice starts, by heading text
 def at(t): return re.search(r'<h2(?: [^>]*)?>'+re.escape(t)+r'</h2>',s).start()
-c2=at('Where we have a few advocates'); c3=at('What each level of funding makes possible'); end=at('If you are a neighbor, not a funder')
+c2=at('Where we have a few advocates'); c3=at('What each level of funding makes possible'); end=at('If you are giving as yourself, not as a funder')
 def dials(h):
     for amt,v in(('250,000',100),('150,000',60),('100,000',40),('45,000',18)):
         h=re.sub(r'(<h2[^>]*>\$'+amt+r':[^<]*</h2>)',lambda m:m.group(1)+f'<div class="dial" style="--v:{v}"><i role="img" aria-label="Gauge at {v} percent of the full build"></i><span>${amt}<small>{v}% of the full build, biggest version first</small></span></div>',h,count=1)

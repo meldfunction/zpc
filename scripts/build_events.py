@@ -17,7 +17,7 @@ def item(x):
 def block(areas): return '<ul class="events">'+''.join(item(x) for x in ev if x['area'] in areas)+'</ul>'
 a=open('about.html').read(); head=a[:a.index('<main')]; foot=a[a.index('</main>')+7:]
 head=re.sub(r'<title>.*?</title>','<title>Events: Zen Privacy Collective</title>',head,count=1,flags=re.S)
-head=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Security and privacy events near you, from BSides to DEF CON, across the US, Canada and Europe. Run by other people, listed so neighbors can find them.">',head,count=1)
+head=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Security and privacy events near you, from BSides to DEF CON, across the US, Canada and Europe. Run by other people, listed so people can find them.">',head,count=1)
 head=re.sub(r'<link rel="canonical" href="[^"]*">','<link rel="canonical" href="https://zenprivacycollective.org/events">',head)
 sub=urllib.parse.quote('Event for the calendar'); body=urllib.parse.quote('Event name:\nDates:\nCity and state or country:\nWebsite:\n')
 n=len(ev)
@@ -43,7 +43,7 @@ main=f'''<main id="content" data-pager="off" data-view="scroll">
 
 <h2 id="more">Missing one, or want us there?</h2>
 <p>Know an event we should list? Tell us the name, dates, place and website, and a person will check it. The button opens an email draft for you to read and send.</p>
-<p>We do not run events like these yet. Our own classes are on the <a href="curriculum.html">curriculum</a>, and dates are posted when enough neighbors ask. Interested in speaking at or helping with an event? <a href="volunteer.html">Volunteer</a>.</p>
+<p>We do not run events like these yet. Our own classes are on the <a href="curriculum.html">curriculum</a>, and dates are posted when enough people ask. Interested in speaking at or helping with an event? <a href="volunteer.html">Volunteer</a>.</p>
 <div class="actions"><a class="btn" href="mailto:hello@zenprivacycollective.org?subject={sub}&amp;body={body}">Suggest an event</a><a class="btn alt" href="curriculum.html">See our classes</a><a class="btn alt" href="ai.html">AI, three ways in</a></div>
 </main>'''
 open('events.html','w').write(head+main+foot); print('events.html',n,'events')

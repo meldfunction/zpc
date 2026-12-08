@@ -79,7 +79,7 @@ export const projects = [
     now: "Handed off. Building captains run the Signal groups and rotate admins monthly.",
     next: "90-day check-in on December 10.",
     act: "Nobody. This one's done.",
-    log: [["2026-07-08", 0, "Asked after the landlord's lawyer quoted a message from the public group chat."], ["2026-07-15", 1, "Threat model: landlord, management company, and one very online neighbor."], ["2026-08-01", 2, "Moved 3 groups to Signal with usernames, not phone numbers."], ["2026-08-29", 3, "Lost-phone drill with all building captains."], ["2026-09-12", 4, "Playbook in English, Kriolu, and Haitian Creole."]] },
+    log: [["2026-07-08", 0, "Asked after the landlord's lawyer quoted a message from the public group chat."], ["2026-07-15", 1, "Threat model: landlord, management company, and one very online person."], ["2026-08-01", 2, "Moved 3 groups to Signal with usernames, not phone numbers."], ["2026-08-29", 3, "Lost-phone drill with all building captains."], ["2026-09-12", 4, "Playbook in English, Kriolu, and Haitian Creole."]] },
   { code: "ZPC-DC-011", org: "Immigrant legal clinic", size: "12 staff · 30 volunteers", city: "DC", foundation: "Computer Use Security & OPSEC", kind: "Audit + fixes", lead: "L M",
     started: "2026-08-04", eta: "2026-09-25", stage: 2, health: "late",
     now: "Waiting on the clinic's outside IT vendor to hand over admin access to the shared drive.",
@@ -134,7 +134,7 @@ export const chapters = [
   { k: "DC", name: "Washington", region: "District of Columbia", status: "Founding chapter", meets: "Every other Thursday, online and in person",
     blurb: "Journalists, immigrant service groups, and policy nerds who read the bill so you don't have to." },
   { k: "DOR", name: "Dorchester", region: "Boston, Massachusetts", status: "Founding chapter", meets: "First Thursdays, a community room near Fields Corner",
-    blurb: "Triple-deckers, corner stores, and neighbors who speak Haitian Creole, Vietnamese, Cape Verdean Kriolu, and English." }
+    blurb: "Triple-deckers, corner stores, and people who speak Haitian Creole, Vietnamese, Cape Verdean Kriolu, and English." }
 ];
 export const members = [
   { i: "M D", c: "DOR", role: "Facilitator", since: 2025, langs: ["Haitian Creole", "English"], focus: ["Scams", "Families"],
@@ -209,7 +209,7 @@ export const events = [
     title: "Phone clinic: lock it down in ten minutes", blurb: "Drop in with your phone. We go through the eleven switches on our phone checklist with you, one person at a time." },
 
   { d: "2026-11-05", t: ["18:30", "20:00"], kind: "Community night", topic: "Scams", status: "proposed", page: "fails",
-    title: "Scam-proof your parents: voice clones and fake invoices", blurb: "Bring a parent, grandparent, or neighbor. We practice spotting AI voice clones, fake invoices, and \u201curgent\u201d texts, and set up a family code word." },
+    title: "Scam-proof your parents: voice clones and fake invoices", blurb: "Bring a parent, grandparent, or person. We practice spotting AI voice clones, fake invoices, and \u201curgent\u201d texts, and set up a family code word." },
   { d: "2026-11-12", t: ["18:30", "20:00"], kind: "Workshop", topic: "Data & exposure", status: "proposed", page: "stack",
     title: "Data broker opt-out night", blurb: "Search yourself like an attacker would, then work through the big people-search sites and LexisNexis opt-outs together." },
   { d: "2026-11-18", t: ["18:30", "20:00"], kind: "Workshop", topic: "Organizing", status: "proposed", page: "guide",

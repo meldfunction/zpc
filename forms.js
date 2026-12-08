@@ -44,8 +44,8 @@
     fetch(API + "/api/interest").then(function (r) { return r.json(); }).then(function (j) {
       var t = "";
       var es = document.documentElement.lang === "es";
-      if (j && j.reached) t = es ? "Ya pidieron lugar suficientes vecinos. Estamos fijando las fechas." : "Enough neighbors have asked. We are setting the dates.";
-      else if (j && j.count >= 1) t = es ? j.count + " de " + j.threshold + " vecinos han pedido lugar. Fijamos las fechas al llegar a " + j.threshold + "." : j.count + " of " + j.threshold + " neighbors have asked. We set dates at " + j.threshold + ".";
+      if (j && j.reached) t = es ? "Ya pidieron lugar suficientes personas. Estamos fijando las fechas." : "Enough people have asked. We are setting the dates.";
+      else if (j && j.count >= 1) t = es ? j.count + " de " + j.threshold + " personas han pedido lugar. Fijamos las fechas al llegar a " + j.threshold + "." : j.count + " of " + j.threshold + " people have asked. We set dates at " + j.threshold + ".";
       if (t) spots.forEach(function (s) { s.textContent = t; s.hidden = false; });
       var dl = document.querySelector("[data-seat-dial]");
       if (dl && j && j.threshold && (j.count >= 1 || j.reached)) { var pc = Math.min(100, Math.round(100 * j.count / j.threshold)); dl.style.setProperty("--v", pc); dl.querySelector("i").setAttribute("aria-label", j.count + " of " + j.threshold + " seats asked"); dl.querySelector("[data-seat-dial-text]").textContent = j.count + " of " + j.threshold; dl.hidden = false; }

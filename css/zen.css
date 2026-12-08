@@ -95,3 +95,17 @@ body[data-scheme] .evl .plate::before,body[data-scheme] .evl .plate::after,body[
 
 .sgroup{margin:1.6rem 0 .2rem;font-size:1.05rem;color:var(--muted)}
 .sgroup+.stack{margin-top:.4rem}
+
+/* home: one soft wash per section, rotating the four scheme colours (BK, 7 Dec 2026) */
+.home2 .h2main>section:not(.hero2):not(.next){border-top:0!important;border-radius:16px;padding:2rem 1.6rem 1.6rem;margin:1.4rem 0}
+.home2 #problem{background:color-mix(in srgb,#F28CA8 10%,transparent)!important}
+.home2 #door{background:color-mix(in srgb,#8FC3E0 13%,transparent)!important}
+.home2 #class{background:color-mix(in srgb,#F6BC3B 13%,transparent)!important}
+.home2 #habits{background:color-mix(in srgb,#9BD18B 13%,transparent)!important}
+.home2 #where{background:color-mix(in srgb,#B9A2FF 12%,transparent)!important}
+/* small grey text: larger and darker */
+.habits span,.path4 p,.tile span{font-size:1.06rem;color:color-mix(in srgb,var(--ink) 84%,transparent)}
+.stat small,.quiet{font-size:.95rem}
+/* events: collapsed */
+.side.s-ev summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.side.s-ev[open] summary{margin-bottom:.5rem}

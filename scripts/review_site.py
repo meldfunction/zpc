@@ -72,7 +72,7 @@ def review(url,h):
     if 'http-equiv="refresh"' in h[:3000]: return [],0,'',P()   # redirect stub, nothing to review
     p=P(); p.feed(h); text=re.sub(r' *\n[\n ]*','\n',re.sub(r'[ \t]+',' ',html.unescape(' '.join(p.t)))).strip(); out=[]
     words=len(text.split())
-    if words<80 and 'redirect' not in h[:2000].lower(): out.append(('thin','Page has about %d words in <main>.'%words,'Add what the visitor needs to decide or do, or fold it into a neighbor page.'))
+    if words<80 and 'redirect' not in h[:2000].lower(): out.append(('thin','Page has about %d words in <main>.'%words,'Add what the visitor needs to decide or do, or fold it into a person page.'))
     h1=[x for x in p.h if x[0]=='h1']
     if len(h1)!=1 and len(h1)<6: out.append(('structure','%d h1 headings.'%len(h1),'Use exactly one h1.'))
     elif len(h1[0][1].split())>14: out.append(('headline','h1 is %d words: "%s"'%(len(h1[0][1].split()),h1[0][1].strip()[:70]),'Cut to a short, plain line (under 10 words).'))
