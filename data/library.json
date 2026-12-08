@@ -153,7 +153,7 @@
    "books": [
     {
      "title": "A fitness map that showed where bases were",
-     "story": "In January 2018, reporters found that Strava's public global heatmap, drawn from the exercise routes of its users, lit up the locations of military bases, including in Syria and Afghanistan, where almost all of the activity came from visiting personnel. People appeared in the map by default, and opting out meant finding and changing a setting. The U.S. Defense Department reviewed its policies on GPS devices afterward. Nobody meant to share a secret. Each person shared one jog.",
+     "story": "In January 2018, reporters noticed that Strava's public heatmap, drawn from billions of GPS points that users had shared, lit up the outposts of military and aid personnel. In countries with few local Strava users, bases stood out as bright lines against dark backgrounds, including in Afghanistan and Syria. Strava offers an option to keep your data out of the map, and the U.S. Defense Department said it was reviewing its policies on GPS devices afterward. Nobody meant to share a secret. Each person shared one run.",
      "sources": [
       [
        "NPR, January 2018",
@@ -164,7 +164,7 @@
        "https://techcrunch.com/2018/01/28/strava-exposes-military-bases/"
       ]
      ],
-     "practice": "Check what a tracking app shares by default, and who can see it, before the first run.",
+     "practice": "Look at what a tracking app shares, and who can see it, before your first run.",
      "links": [
       [
        "Body and health practices",
@@ -180,34 +180,11 @@
       "livelihood",
       "social"
      ],
-     "steady": "Nobody here was careless on purpose. A default did the sharing. Looking at a setting once is enough to begin."
-    },
-    {
-     "title": "A short username that drew a SIM swap",
-     "story": "In an episode of Darknet Diaries, the host tells how a friend's short Instagram handle became a target. Someone tried a SIM swap, which moves a phone number to a SIM the attacker controls so that texted codes arrive on their phone. The episode goes on to harassment and a swatting incident, where a false emergency report sends armed police to someone's door. It shows how many accounts lean on one phone number, which is a useful thing to know.",
-     "sources": [
-      [
-       "Darknet Diaries, episode 106 (transcript)",
-       "https://darknetdiaries.com/transcript/106/"
-      ]
-     ],
-     "practice": "Prefer an authenticator app or a hardware key to texted codes, and ask your carrier what protects your number.",
-     "links": [
-      [
-       "Passwords and keys",
-       "tech-shed.html#pw"
-      ]
-     ],
-     "touches": [
-      "social",
-      "mental",
-      "livelihood"
-     ],
-     "steady": "This is rare, and it is understandable. Moving codes to an app takes a few minutes."
+     "steady": "Nobody here was careless on purpose. A shared setting did the sharing. Looking at it once is enough to begin."
     },
     {
      "title": "A call from a cousin who was not a cousin",
-     "story": "Another Darknet Diaries episode follows a family-impersonation scam from Punjab. A caller phones a relative posing as a cousin in legal trouble, and the story covers how convincing that can be. In a different episode, social engineer Rachel Tobac describes the same trick aimed at grandparents, with a bail story and sometimes a pitch-shifted or cloned voice. The tools change, and the move is the same: urgency, a loved one, and a request for money.",
+     "story": "One Darknet Diaries episode plays a recorded scam call. A man in Punjab gets a warm call from a \"cousin\" in Canada, who asks about the farm and the family, then says he was arrested after a fight at a club and needs the relative to speak to a lawyer, and not to tell his father, who has had a heart attack. In another episode, social engineer Rachel Tobac describes the same trick aimed at grandparents: a caller posing as a grandson, sometimes with a spoofed number or a changed or cloned voice, saying they need bail money. The tools change, and the move is the same: a loved one, urgency, secrecy and a request for money.",
      "sources": [
       [
        "Darknet Diaries, episode 138 (transcript)",
@@ -218,7 +195,7 @@
        "https://darknetdiaries.com/transcript/144/"
       ]
      ],
-     "practice": "Agree a family code word, then hang up and call back on a number you already have.",
+     "practice": "Agree a family code word. If a call asks for secrecy and money, hang up and call back on a number you already have.",
      "links": [
       [
        "Tend it together",
@@ -233,52 +210,8 @@
      "steady": "Calls like this work by rushing you. Slowing down is the whole defense, and a code word makes slowing down easy."
     },
     {
-     "title": "Apps that kept collecting after you said no",
-     "story": "Dark Reading reported on an academic study that found as many as 1,325 Android apps gathering data from devices even after the owners had denied the permission. The permission screen felt like a choice, but some apps found other routes to the same data. It is a quiet example of why a setting is not always the whole story.",
-     "sources": [
-      [
-       "Dark Reading, 2019",
-       "https://www.darkreading.com/endpoint-security/android-app-publishers-won-t-take-no-for-an-answer-on-personal-data"
-      ]
-     ],
-     "practice": "Install fewer apps, delete the ones you do not use, and revisit permissions now and then.",
-     "links": [
-      [
-       "Have less",
-       "guide.html#level-2"
-      ]
-     ],
-     "touches": [
-      "mental",
-      "livelihood"
-     ],
-     "steady": "You do not need to audit everything. Removing one app you never use is a good start."
-    },
-    {
-     "title": "What a wearable can hold about you",
-     "story": "Dark Reading describes how wearables can collect and store health measures, location, payment details and biometric identifiers. It cites a 2023 breach at Zoll, where an attacker reached patient names, dates of birth, contact details and Social Security numbers. A wearable can be useful, and the question is how much of you it keeps and for how long.",
-     "sources": [
-      [
-       "Dark Reading, How Safe Is Your Wearable Device?",
-       "https://www.darkreading.com/vulnerabilities-threats/how-safe-is-your-wearable-device"
-      ]
-     ],
-     "practice": "Choose what a wearable records, and turn off what you do not need.",
-     "links": [
-      [
-       "Body and health practices",
-       "guide.html#families"
-      ]
-     ],
-     "touches": [
-      "biological",
-      "livelihood"
-     ],
-     "steady": "Wearables can be worth having. Knowing what one records lets you decide on purpose."
-    },
-    {
-     "title": "Hackers who warned people instead",
-     "story": "After the 2012 LinkedIn breach, a group of hackers described in Darknet Diaries used the leaked data in an unusual way. They contacted people whose old passwords were exposed and told them to change those passwords anywhere else they had used them. The episodes also show how a reused password can keep working years later. The host closes with plain advice: use a different password for every account, and let a password manager remember them.",
+     "title": "Hackers who whispered \"your password is out there\"",
+     "story": "After the 2012 LinkedIn breach, the leaked data went public in 2016. That year three Dutch hackers, who describe their hobby as \"the guys who inform you that your zipper is open just before you go onstage\", found that a leaked password still worked on the Twitter account of a very high-profile politician. They reported it instead of using it. The host adds that a longer, unique password and two-factor sign-in would have prevented it, and in the episode on the breach itself he says: use a complex, unique password for every account, and let a password manager remember them.",
      "sources": [
       [
        "Darknet Diaries, episode 86 (transcript)",
@@ -289,7 +222,7 @@
        "https://darknetdiaries.com/transcript/87/"
       ]
      ],
-     "practice": "Let a password manager make a different password for each account, starting with email.",
+     "practice": "Let a password manager make a different password for each account, starting with email, and turn on two-factor sign-in.",
      "steady": "Some people who know this world are on your side. The fix is one habit, started once, on one account.",
      "links": [
       [
@@ -303,42 +236,20 @@
      ]
     },
     {
-     "title": "Security questions anyone can look up",
-     "story": "In an episode with social engineer Rachel Tobac, she says people-search and data broker sites hold contact details on almost everyone, and that the \"what was your first street\" kind of question is weak because the answers are easy to find. She describes using such details in a permitted test of a bank's defenses. It is a good way to see why a question can be answered by a stranger.",
+     "title": "Questions a stranger could answer",
+     "story": "In a Darknet Diaries episode, social engineer Rachel Tobac explains how, in a test she was hired to run, she spoofed a customer's phone number, which she could usually find on a data broker site within a minute or two. She says details like your address or the last four digits of your phone number are easy to find online, so a company that checks them is checking things a stranger can know. The bank in that story was stronger: it sent a code to the email address on file, which she could not read. It is a clear picture of why a code you receive beats a fact about you.",
      "sources": [
       [
        "Darknet Diaries, episode 144 (transcript)",
        "https://darknetdiaries.com/transcript/144/"
       ]
      ],
-     "practice": "Where a site asks a security question, give an answer that is not a fact about you, and keep it in your password manager.",
+     "practice": "Where a site gives you the choice, use a code or an app over \"security questions\", and if you must answer a question, give an answer that is not a fact about you.",
      "steady": "A small change closes a big gap. You also do not need to remove yourself from every list to be sensible.",
      "links": [
       [
-       "Start where you are",
-       "guide.html#level-3"
-      ]
-     ],
-     "touches": [
-      "social",
-      "livelihood"
-     ]
-    },
-    {
-     "title": "A toy company's database, and the kids in it",
-     "story": "Dark Reading covered a breach at the toymaker VTech that touched close to 5 million parent accounts and more than 6 million children's profiles. The exposed data included names, birthdays, photos and chat logs for children, and weakly protected parent passwords. A toy that connects to an account is collecting a profile, and it was built by a company whose security you cannot see from the shelf.",
-     "sources": [
-      [
-       "Dark Reading, The Grinch Who Exposed Your Kids' Identities",
-       "https://www.darkreading.com/vulnerabilities-threats/the-grinch-who-exposed-your-kids-identities"
-      ]
-     ],
-     "practice": "When you register a toy or a kids' app, give it only what it needs to work, and use a password you do not use anywhere else.",
-     "steady": "You can still enjoy the toy. Choosing what to type into the sign-up form is the whole move.",
-     "links": [
-      [
-       "Family and care",
-       "guide.html#families"
+       "Passwords and keys",
+       "tech-shed.html#pw"
       ]
      ],
      "touches": [
@@ -348,7 +259,7 @@
     },
     {
      "title": "Jeremy from Marketing, and the layers that slowed him",
-     "story": "In a Darknet Diaries episode, a security tester takes a permitted job to see how far an attacker could get from inside a company. He poses as a new hire named Jeremy from Marketing, with a deliberately limited laptop that stands in for someone who clicked a bad link. In the part we read, each step runs into another layer: sign-in protected by a second factor, and separate apps that ask again. By that point he had reached only his own workstation and some email. This is what layers are for. No single one has to be perfect.",
+     "story": "In a Darknet Diaries episode, a security tester takes a permitted job to see how far an attacker could get from inside a company. He poses as a new hire named Jeremy from Marketing, with a deliberately limited laptop that stands in for someone who clicked a bad link. By the end, the company had held. The host's recap: several layers of defense, passwords of at least twelve characters, two-factor sign-in almost everywhere, limited access for each user, and logging that spotted the tester within minutes of his first exploit. Making it hard is a defense, because attackers who find it too hard tend to move on.",
      "sources": [
       [
        "Darknet Diaries, episode 36 (transcript)",
@@ -366,32 +277,6 @@
      "touches": [
       "livelihood",
       "mental"
-     ]
-    },
-    {
-     "title": "Card skimmers at the pump",
-     "story": "An episode of Darknet Diaries tells the story of a crew that bought card skimmers, small devices that read the magnetic stripe, and fitted them to gas pumps. In the retelling, one pump gave them dozens of card numbers over a few days. The cards worked because they were fresh. What stands out is how ordinary the places were: a fuel pump, a counter, a drive-through.",
-     "sources": [
-      [
-       "Darknet Diaries, episode 164 (transcript)",
-       "https://darknetdiaries.com/transcript/164/"
-      ]
-     ],
-     "practice": "Tap or use a phone wallet where you can, glance at the card reader, and read your statement now and then.",
-     "steady": "Card fraud is common and usually reversible. Noticing early and telling your bank is the calm answer.",
-     "links": [
-      [
-       "Money and identity",
-       "guide.html#families"
-      ],
-      [
-       "Help and reporting",
-       "tech-shed.html#help"
-      ]
-     ],
-     "touches": [
-      "livelihood",
-      "social"
      ]
     }
    ]
@@ -422,6 +307,26 @@
    "Apparatgeist: the spirit of the machine",
    "Wikipedia",
    "https://en.wikipedia.org/wiki/Apparatgeist"
+  ],
+  [
+   "Android apps that gathered data after permission was denied",
+   "Dark Reading, 2019",
+   "https://www.darkreading.com/endpoint-security/android-app-publishers-won-t-take-no-for-an-answer-on-personal-data"
+  ],
+  [
+   "What a wearable can hold about you",
+   "Dark Reading",
+   "https://www.darkreading.com/vulnerabilities-threats/how-safe-is-your-wearable-device"
+  ],
+  [
+   "A toymaker's breach and the children's profiles in it",
+   "Dark Reading",
+   "https://www.darkreading.com/vulnerabilities-threats/the-grinch-who-exposed-your-kids-identities"
+  ],
+  [
+   "A card-skimming crew, in its own words",
+   "Darknet Diaries, episode 164 (long, with violence and prison)",
+   "https://darknetdiaries.com/transcript/164/"
   ]
  ]
 }
