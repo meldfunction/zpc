@@ -1,0 +1,177 @@
+/* Zen layer: one structure on every page, a different colour pair per page type.
+   Unity = the same borders, bands, spacing and thin five-colour stripe everywhere.
+   Variety = the two main colours change with the kind of page (data-scheme on <body>).
+   Pink and blue always stay present (stripe, links, buttons). Loaded last. */
+:root{--z:#F28CA8;--z2:#8FC3E0}
+body[data-scheme="dawn"]{--z:#F28CA8;--z2:#8FC3E0}   /* story: home, about, principles  - rose + sky */
+body[data-scheme="water"]{--z:#8FC3E0;--z2:#9BD18B}  /* learning: guides, classes, AI   - sky + leaf */
+body[data-scheme="lamp"]{--z:#F6BC3B;--z2:#F28CA8}   /* act: vote, ask, give, help      - lamp + rose */
+body[data-scheme="garden"]{--z:#9BD18B;--z2:#B9A2FF} /* places: cities, map, Spanish    - leaf + violet */
+/* quieter stripe, one thin rule */
+header.pz,footer.pz{background-size:100% 4px}
+h1::after{height:5px;width:min(180px,45%)}
+/* one highlight colour per page, not five */
+main h2{--hc:var(--z)!important;background-size:100% .14em}
+main li::marker{color:var(--z)!important}
+main p a:not(.btn),main li a:not(.btn){text-decoration-color:var(--z2)}
+main .lede{border-left-color:var(--z)}
+.facts div,.facts div:nth-child(n){border-top-color:var(--z)}
+.cards:not(.principles) .card,.cards:not(.principles) .card:nth-child(n){border-top:6px solid var(--z);border-top-color:var(--z)}
+.cards:not(.principles) .card:nth-child(2n){border-top-color:var(--z2)}
+.cards:not(.principles) .card h3{background:color-mix(in srgb,var(--z) 26%,transparent)!important;color:var(--ink)!important}
+.cards:not(.principles) .card:nth-child(2n) h3{background:color-mix(in srgb,var(--z2) 26%,transparent)!important}
+.btn.alt,.btn.alt:nth-child(n){border-color:var(--z2)}
+/* bands: bigger fields with a border and a light wash */
+.zband,.h2main>section,.next,.band{border:3px solid var(--edge);border-radius:12px;background:color-mix(in srgb,var(--z) 12%,transparent)}
+.h2main>section{padding:1.6rem 1.8rem}
+.h2main>section:nth-of-type(even){background:color-mix(in srgb,var(--z2) 14%,transparent)}
+.h2main>section.hero2{background:none;border:0;padding-left:0}
+.h2main>section.closer{border-top:3px solid var(--edge)}
+.h2main>section>h2{margin-top:0}
+.h2main>section.next.cta{background:color-mix(in srgb,var(--z) 22%,transparent)}
+.next.cta{color:var(--ink)}
+.home2 .cta a:not(.btn){color:var(--ink)}
+.stat{border-top:10px solid var(--z)!important}.stat.s2{border-top-color:var(--z2)!important}.stat.s3{border-top-color:var(--z)!important}
+.tile,.tile:nth-child(n){border-left:10px solid var(--z)}.tile:nth-child(2n){border-left-color:var(--z2)}
+.side.s-ev,.side.s-conf,.side.s-quiz{border-top:8px solid var(--z)}.side.s-conf{border-top-color:var(--z2)}
+.timeline .plate{background:color-mix(in srgb,var(--z) 30%,transparent);color:var(--ink)}
+/* city pages: one wash plate colour for headings instead of a rotating rainbow */
+body[data-scheme="garden"] main h2{background-color:color-mix(in srgb,var(--z) 30%,transparent)!important;color:var(--ink)!important;box-shadow:none!important;border-color:var(--z)!important}
+body[data-scheme="garden"] main h2:nth-of-type(even){background-color:color-mix(in srgb,var(--z2) 30%,transparent)!important;border-color:var(--z2)!important}
+/* rail: current section is a wash, not a solid block */
+.h2rail a:hover,.h2rail a[aria-current="location"]{background:color-mix(in srgb,var(--z) 24%,transparent)!important;color:var(--ink)!important;border-left-color:var(--z)!important}
+
+/* ===== Calm pass (BK: "a little busy, not as zen") =====
+   Less ink: no pipe ornaments, no hard shadows, hairline borders, plain headings, air between sections. */
+body[data-scheme] main h2::before,body[data-scheme] main h2::after{display:none!important;content:none!important}
+body[data-scheme] main h2{background-image:none!important;padding-bottom:0;margin-top:3.2rem;font-weight:700;letter-spacing:-.01em;border-top:0}
+body[data-scheme] main h2:first-child{margin-top:0}
+body[data-scheme] h1::after{height:3px;width:56px;margin-top:.7em;background:var(--z);border-radius:2px}
+header.pz,footer.pz{background-size:100% 3px}
+body[data-scheme] main .lede{border-left:0;padding-left:0;font-size:1.2rem;line-height:1.6}
+body[data-scheme] .cards .card,body[data-scheme] .stat,body[data-scheme] .tile,body[data-scheme] .side,body[data-scheme] .facts div{box-shadow:none!important;border:1px solid var(--line)!important;border-radius:10px;background:transparent}
+body[data-scheme] .cards:not(.principles) .card{border-top:1px solid var(--line)!important}
+body[data-scheme] .cards:not(.principles) .card h3{background:none!important;padding:0;margin:0 0 .4rem;display:block;color:var(--ink)!important;font-size:1.1rem;border-left:3px solid var(--z);padding-left:.6rem}
+body[data-scheme] .cards:not(.principles) .card:nth-child(2n) h3{border-left-color:var(--z2);background:none!important}
+body[data-scheme] .stat,body[data-scheme] .tile,body[data-scheme] .side{border-top:1px solid var(--line)!important;border-left:1px solid var(--line)!important}
+.stat b{color:var(--ink);font-weight:800;font-size:2.6rem;border-bottom:5px solid var(--z);display:inline-block}
+body[data-scheme] .btn{box-shadow:none!important;border-width:2px;border-radius:999px}
+body[data-scheme] .btn:hover{box-shadow:none!important;transform:none;filter:brightness(1.06)}
+body[data-scheme] .btn.alt{background:transparent;border-color:var(--z2)}
+/* home: sections are open space separated by a hairline, not boxes; only the call to action gets a wash */
+.home2 .h2main>section{border:0!important;border-radius:0;background:none!important;padding:0 0 .5rem;margin-bottom:0;border-top:1px solid var(--line)!important;padding-top:3rem}
+.home2 .h2main>section.hero2{border-top:0!important;padding-top:.5rem}
+.home2 .h2main>section.next.cta{background:color-mix(in srgb,var(--z) 14%,transparent)!important;border:0!important;border-radius:14px;padding:2.2rem 2rem;margin-top:3rem}
+.home2 .h2main>section.closer{border-top:1px solid var(--line)!important}
+.home2 .h2main>section>h2{margin-top:0}
+.home2 .big{font-weight:500;font-size:1.35rem;line-height:1.5}
+.home2 .steps,.home2 .timeline{margin-top:1.6rem}
+.home2 .hero2 h1{font-weight:800;margin-bottom:.4em}
+.home2 .h2side .side{margin-bottom:1.2rem;padding:1.1rem 1.2rem}
+.home2 .h2side .side h2{font-size:1.05rem;margin:0 0 .5rem;font-weight:700}
+.home2 .h2rail a{font-weight:500;font-size:15px}
+.timeline .plate,.evl .plate{background:none!important;border:0;box-shadow:none;padding:0;font-weight:800;color:var(--ink);border-bottom:3px solid var(--z);text-transform:none}
+.evl .plate{min-width:3.6rem;text-align:left}
+.sticker{display:none}
+body[data-scheme] main h2{border-image:none!important;border-top:0!important;padding-top:0!important}
+body[data-scheme] .steps li,body[data-scheme] .steps li:nth-child(n){background:transparent!important;box-shadow:none!important;border:0!important;border-top:2px solid var(--z)!important;border-radius:0;padding:14px 4px 0}
+body[data-scheme] .steps li:nth-child(2n){border-top-color:var(--z2)!important}
+body[data-scheme] .steps strong{font-size:1.1rem}
+body[data-scheme] .timeline .plate,body[data-scheme] .evl .plate{color:var(--ink)!important;background:none!important;box-shadow:none!important;border:0!important;border-bottom:3px solid var(--z)!important}
+body[data-scheme] .evl .plate::before,body[data-scheme] .evl .plate::after,body[data-scheme] .timeline .plate::before,body[data-scheme] .timeline .plate::after{display:none!important}
+.home2 section.next.cta{box-shadow:none!important;border:0!important}
+.home2 section.next.cta h2,.home2 section.next.cta p,.home2 section.next.cta small{color:var(--ink)!important}
+.home2 section.next.cta .btn:not(.alt){background:var(--lamp);color:var(--fixed-ink)!important;border-color:var(--lamp)}
+.home2 section.next.cta .btn.alt{color:var(--ink)!important}
+.home2 section.next.cta a:not(.btn){color:var(--ink)!important;text-decoration:underline}
+
+/* partners: the stack in plain words, one row per layer */
+.stack{margin:1rem 0 1.4rem;border-top:1px solid var(--line)}
+.srow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.2fr);gap:8px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.srow b{display:block}.sl b{font-size:1.1rem}.sl span{color:var(--muted)}
+.sp b,.se b{font-size:.9rem;color:var(--muted);font-weight:700}
+.srow:nth-child(odd) .sl b{border-left:3px solid var(--z);padding-left:.6rem}.srow:nth-child(even) .sl b{border-left:3px solid var(--z2);padding-left:.6rem}
+@media (max-width:48rem){.srow{grid-template-columns:minmax(0,1fr)}}
+
+.sgroup{margin:1.6rem 0 .2rem;font-size:1.05rem;color:var(--muted)}
+.sgroup+.stack{margin-top:.4rem}
+
+/* home: one soft wash per section, rotating the four scheme colours (BK, 7 Dec 2026) */
+.home2 .h2main>section:not(.hero2):not(.next){border-top:0!important;border-radius:16px;padding:2rem 1.6rem 1.6rem;margin:1.4rem 0}
+.home2 #problem{background:color-mix(in srgb,#F28CA8 10%,transparent)!important}
+.home2 #door{background:color-mix(in srgb,#8FC3E0 13%,transparent)!important}
+.home2 #class{background:color-mix(in srgb,#F6BC3B 13%,transparent)!important}
+.home2 #habits{background:color-mix(in srgb,#9BD18B 13%,transparent)!important}
+.home2 #where{background:color-mix(in srgb,#B9A2FF 12%,transparent)!important}
+/* small grey text: larger and darker */
+.habits span,.path4 p,.tile span{font-size:1.06rem;color:color-mix(in srgb,var(--ink) 84%,transparent)}
+.stat small,.quiet{font-size:.95rem}
+/* events: collapsed */
+.side.s-ev summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+.side.s-ev[open] summary{margin-bottom:.5rem}
+
+.home2 #try{background:color-mix(in srgb,var(--lamp) 14%,transparent)!important}
+
+/* tech shed */
+.shed-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}
+.shed-chips .chip{display:inline-block;padding:.35rem .8rem;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600}
+.shed-chips .chip{background:var(--a1,#F28CA8);color:#16202a;border-color:#16202a}
+.shed-chips .chip:nth-child(5n+2){background:var(--a2,#8FC3E0)}.shed-chips .chip:nth-child(5n+3){background:var(--a3,#F6BC3B)}
+.shed-chips .chip:nth-child(5n+4){background:var(--a4,#9BD18B)}.shed-chips .chip:nth-child(5n+5){background:var(--a5,#B9A2FF)}
+.shed-chips .chip:hover,.shed-chips .chip:focus-visible{filter:brightness(1.08);outline:3px solid var(--focus,#16202a);outline-offset:2px}
+.shed-item{border-top:8px solid var(--a1,#F28CA8)}
+.shed-item:nth-child(5n+2){border-top-color:var(--a2,#8FC3E0)}.shed-item:nth-child(5n+3){border-top-color:var(--a3,#F6BC3B)}
+.shed-item:nth-child(5n+4){border-top-color:var(--a4,#9BD18B)}.shed-item:nth-child(5n+5){border-top-color:var(--a5,#B9A2FF)}
+.shed-group{margin:2.4rem 0;padding-top:1.6rem;border-top:1px solid var(--line)}
+.shed-note{margin:.2rem 0 1rem;color:color-mix(in srgb,var(--ink) 84%,transparent)}
+.shed-cat{margin:1.8rem 0}
+.shed-cat h3{margin:0 0 .3rem}
+.shed-def{margin:.1rem 0 .8rem;max-width:44rem}
+.shed-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:14px}
+@media (max-width:48rem){.shed-list{grid-template-columns:minmax(0,1fr)}}
+.shed-item{border:1px solid var(--line);border-top:6px solid var(--z);border-radius:10px;padding:14px 16px;background:var(--surface)}
+.shed-cat:nth-of-type(even) .shed-item{border-top-color:var(--z2)}
+.shed-item h4{margin:0 0 .4rem;font-size:1.1rem}
+.shed-item p{margin:.35rem 0;font-size:1rem}
+.shed-meta{display:flex;gap:.5rem;flex-wrap:wrap}
+.shed-meta span{font-size:.9rem;font-weight:700;padding:.1rem .6rem;border-radius:999px;background:color-mix(in srgb,var(--z2) 22%,transparent)}
+.shed-calm{margin:2rem 0;padding:1.4rem 1.6rem;border-radius:14px;background:color-mix(in srgb,var(--lamp) 14%,transparent)}
+
+/* guide: start where you are */
+.ghero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:1.5rem;align-items:center}
+@media (max-width:48rem){.ghero{grid-template-columns:minmax(0,1fr)}.gscene{display:none}}
+.gscene{perspective:900px;display:grid;place-items:center;min-height:250px;cursor:grab;touch-action:none}
+.gph{position:relative;width:110px;height:210px;transform-style:preserve-3d}
+.gph>div{position:absolute;backface-visibility:hidden}
+.gph .f,.gph .b{width:110px;height:210px;border-radius:20px;left:0;top:0}
+.gph .f{background:#1f2a33;transform:translateZ(7px);display:grid;place-items:start center}
+.gph .f i{display:block;width:92px;height:150px;margin-top:22px;border-radius:8px;background:linear-gradient(160deg,#8FC3E0,#F28CA8)}
+.gph .b{background:#d8dde1;transform:rotateY(180deg) translateZ(7px)}
+.gph .l,.gph .r{width:14px;height:170px;top:20px;background:#2d3a45}
+.gph .l{left:-7px;transform:rotateY(-90deg)}.gph .r{right:-7px;transform:rotateY(90deg)}
+.gph .t,.gph .m{width:90px;height:14px;left:10px;background:#2d3a45}
+.gph .t{top:-7px;transform:rotateX(90deg)}.gph .m{bottom:-7px;transform:rotateX(-90deg)}
+.gtable{border-collapse:collapse;width:100%;margin:.8rem 0 1.4rem}
+.gtable th,.gtable td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}
+.gtable thead th{background:color-mix(in srgb,var(--z) 16%,transparent)}
+.glevel{display:grid;grid-template-columns:150px minmax(0,1fr);gap:1.2rem;align-items:center;padding:1rem 0;border-top:1px solid var(--line)}
+@media (max-width:40rem){.glevel{grid-template-columns:minmax(0,1fr)}}
+.gicon{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0;cursor:pointer;width:150px;height:150px}
+.gicon:focus-visible{outline:3px solid var(--z2);outline-offset:3px}
+.gicon canvas{width:100%;height:100%;display:block}
+.glevel h3{margin:0 0 .3rem}.glevel p{margin:.3rem 0}
+
+/* library bookshelf */
+.visually{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.spines{display:flex;align-items:flex-end;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:1rem .5rem 0}
+.spine{display:flex;flex-direction:column;justify-content:space-between;width:64px;min-width:64px;height:var(--h);padding:.8rem .4rem;border-radius:6px 6px 0 0;text-decoration:none;color:#1f2a33;border:2px solid var(--ink);border-bottom:0;transition:transform .25s ease}
+.spine span{writing-mode:vertical-rl;font-weight:800;font-size:.9rem;line-height:1.2;max-height:100%;overflow:hidden}
+.spine:hover,.spine:focus-visible{transform:translateY(-14px)}
+.spine:focus-visible{outline:3px solid var(--z2);outline-offset:3px}
+.c-rose{background:#F28CA8}.c-sky{background:#8FC3E0}.c-lamp{background:#F6BC3B}.c-leaf{background:#9ACF8A}
+.plank{height:12px;background:#7a5c3e;border-radius:0 0 6px 6px;margin:0 0 .6rem}
+.dims{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .6rem}
+.dim{font-size:.8rem;font-weight:700;padding:.15rem .6rem;border-radius:999px;border:1.5px solid var(--ink);background:color-mix(in srgb,var(--sky) 25%,transparent)}
+.d-mental{background:color-mix(in srgb,var(--rose) 30%,transparent)}.d-livelihood{background:color-mix(in srgb,var(--lamp) 35%,transparent)}.d-culture{background:color-mix(in srgb,var(--leaf) 35%,transparent)}
+.shed-item:target{outline:3px solid var(--z2);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.spine{transition:none}}

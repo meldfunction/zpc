@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you: Zen Privacy Collective</title>
+<meta name="description" content="Thank you for supporting the Zen Privacy Collective.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/beta/css/fonts.css">
+<link rel="stylesheet" href="/beta/css/plain.css">
+<style>
+.btn{font:inherit;padding:.5rem .9rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;text-decoration:none;display:inline-block;margin:.2rem .4rem .2rem 0}
+.btn.alt{background:var(--surface);color:var(--ink)}
+.cards{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr);margin:1rem 0}
+.card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.8rem}
+.card h3{margin:.1rem 0 .3rem}
+.samples{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr);align-items:start}
+.tile{border:2px solid var(--ink);border-radius:8px;background:var(--surface)}
+.tile-btn{all:unset;box-sizing:border-box;display:block;width:100%;padding:.75rem .85rem;cursor:pointer}
+.tile-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+.tile-name{display:block;font-weight:700;line-height:1.25}
+.tile-meta{display:block;font-size:.85rem;opacity:.8;margin-top:.25rem}
+.lvl{display:inline-block;font-weight:700;font-size:.78rem;border:1.5px solid var(--ink);border-radius:4px;padding:0 .35rem;margin-right:.3rem}
+.lvl-intermediate{background:var(--ink);color:var(--paper)}
+.lvl-advanced{background:repeating-linear-gradient(135deg,var(--ink) 0 4px,var(--paper) 4px 8px);color:var(--ink);text-shadow:0 0 3px var(--paper),0 0 3px var(--paper),0 0 2px var(--paper)}
+.tile-more{display:none;padding:0 .85rem .8rem;border-top:2px dashed var(--ink);margin:0 .5rem}
+.tile-more p{margin:.6rem 0 0}
+.tile:hover .tile-more,.tile:has(.tile-btn:focus-visible) .tile-more,.tile.open .tile-more{display:block}
+@media (hover:hover){.tile:hover{box-shadow:4px 4px 0 var(--ink)}}
+.chip{display:inline-block;font-size:.8rem;border:1px solid var(--ink);border-radius:999px;padding:0 .5rem}
+</style>
+<link rel="stylesheet" href="/beta/css/daylight.css">
+<link rel="stylesheet" href="/beta/css/accents.css">
+<link rel="stylesheet" href="/beta/css/steam.css">
+<link rel="stylesheet" href="/beta/css/zen.css">
+</head>
+<body data-tone="2" data-scheme="lamp">
+<div class="betabar" role="note"><strong>Beta preview.</strong> A draft of the new Zen Privacy Collective site, shared for feedback. Things may change. <a href="/">See the live site</a></div>
+<a class="skip" href="#content">Skip to content</a>
+<header class="pz"><div class="in">
+  <a class="brand" href="/beta/"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
+  <nav aria-label="Site"><a href="/beta/">Home</a><a href="/beta/curriculum">Curriculum</a><a href="/beta/donate">Support</a><a href="/beta/funders">For funders</a><a href="/beta/map">Find groups</a><a href="/beta/ask">Ask for a seat</a><a href="/beta/volunteer">Volunteer</a><a href="/beta/partners">Partners</a></nav>
+</div></header>
+<main id="content">
+<p class="eyebrow">Thank you</p>
+<h1>You just helped someone learn.</h1>
+<p class="lede">Because of you, someone in a neighborhood room will leave knowing more about what their phone and accounts are doing. We are grateful.</p>
+<h2>What happens next</h2>
+<ul>
+<li><strong>Your receipt.</strong> Givebutter emails it to you. Keep it for your records. If you need something different for your taxes, write to us.</li>
+<li><strong>Our first update.</strong> We will write when a city opens, and tell you plainly how the money is used, including what did not work.</li>
+<li><strong>No list-selling, ever.</strong> We do not sell or trade your details, and this site uses no trackers or cookies.</li>
+</ul>
+<h2>Help us a little more</h2>
+<div class="cards">
+<div class="card"><h3>Tell us what to practice</h3><p>A session you wish existed, or a question your family keeps asking.</p><p><a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Thank%20you%20page%3A%20what%20to%20teach">Send an idea</a></p></div>
+<div class="card"><h3>Know a room or a person?</h3><p>A library, a community space, a guide, a group already doing this work.</p><p><a class="btn alt" href="mailto:hello@zenprivacycollective.org?subject=Thank%20you%20page%3A%20an%20introduction">Make an introduction</a></p></div>
+<div class="card"><h3>Know a funder?</h3><p>Foundations and companies can read what it would take to scale.</p><p><a class="btn alt" href="/beta/funders">For funders</a></p></div>
+</div>
+<h2>See where we are going</h2>
+<p><a href="/beta/donate">Support our work</a> · <a href="/beta/map">Find groups near you</a> · <a href="/beta/">Home</a></p>
+<p class="small">This page does not read your gift or your name. We never put donation details in a web address.</p>
+</main>
+<script>
+// Tap or press to open a class tile (hover and keyboard focus open it with CSS alone).
+document.addEventListener("click", function (e) {
+  var b = e.target.closest ? e.target.closest(".tile-btn") : null;
+  if (!b) return;
+  var tile = b.parentNode, open = !tile.classList.contains("open");
+  tile.classList.toggle("open", open);
+  b.setAttribute("aria-expanded", open ? "true" : "false");
+});
+</script>
+<footer class="pz"><div class="in foot">
+<div class="cols"><div class="fc"><p class="fh">Learn</p><ul><li><a href="/beta/curriculum">Curriculum</a></li><li><a href="/beta/ai">AI</a></li><li><a href="/beta/principles">Principles</a></li><li><a href="/beta/map">Find groups</a></li><li><a href="/beta/events">Events</a></li><li><a href="/beta/learn#quiz">Take the quiz</a></li></ul></div><div class="fc"><p class="fh">Take part</p><ul><li><a href="/beta/volunteer">Volunteer</a></li><li><a href="/beta/partners#room">Offer a room</a></li><li><a href="/beta/consulting">For groups</a></li><li><a href="/beta/partners#tech">Tech partners</a></li><li><a href="/beta/tech-shed">Tech shed</a></li><li><a href="/beta/guide">Start where you are</a></li><li><a href="/beta/library">Library</a></li><li><a href="/beta/donate">Give</a></li></ul></div><div class="fc"><p class="fh">About</p><ul><li><a href="/beta/about">About</a></li><li><a href="/beta/about#plain-facts">Press</a></li><li><a href="/beta/funders">For funders</a></li><li><a href="/beta/tech-confessional">Tech Confessional</a></li></ul></div><div class="fc"><p class="fh">Fine print</p><ul><li><a href="/beta/privacy">Privacy</a></li><li><a href="/beta/conduct">Conduct</a></li><li><a href="/beta/accessibility">Accessibility</a></li><li><a href="/beta/text">Text version</a></li></ul></div></div>
+<p class="legal">Zen Privacy Collective works through Inquiring Systems, Inc. (ISI), a 501(c)(3) public charity (EIN 94-2524840). Gifts go to ISI. Questions about the organization: <a href="https://limicelia.org">limicelia.org</a>. <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a></p>
+</div></footer>
+<script src="/beta/pager.js" defer></script>
+</body>
+</html>

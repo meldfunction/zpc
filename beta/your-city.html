@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tell us about your city: Zen Privacy Collective</title>
+<meta name="description" content="Vote for the city you want classes in. Votes decide where we open first.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f3f0e8">
+<link rel="alternate" type="application/rss+xml" title="ZPC privacy and security news" href="/news.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/beta/css/fonts.css">
+<link rel="stylesheet" href="/beta/css/plain.css">
+<style>
+.btn{font:inherit;font-weight:700;padding:.7rem 1.1rem;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:6px;text-decoration:none;display:inline-block;margin:.2rem .4rem .2rem 0;cursor:pointer}
+.btn.alt{background:var(--surface);color:var(--ink)}
+.cards{display:grid;gap:.8rem;grid-template-columns:minmax(0,1fr);margin:1rem 0}
+.card{background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:.9rem}
+.card h3{margin:.1rem 0 .3rem}
+.band{border:3px solid var(--ink);border-radius:8px;padding:1rem 1.2rem;margin:1.6rem 0;background:var(--surface)}
+label.f{display:block;margin:.8rem 0 .2rem;font-weight:700}
+input[type=text],input[type=email],select,textarea{font:inherit;width:100%;box-sizing:border-box;padding:.6rem;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink)}
+fieldset{border:2px solid var(--ink);border-radius:8px;margin:1rem 0;padding:.6rem .9rem}
+fieldset label{display:block;margin:.3rem 0;font-weight:400}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.msg{margin-top:1rem;padding:.7rem 1rem;border:2px solid var(--ink);border-radius:8px;background:var(--surface)}
+dialog{max-width:36rem;width:calc(100% - 2rem);border:3px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);padding:1.2rem}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+</style>
+<link rel="stylesheet" href="/beta/css/daylight.css">
+<link rel="stylesheet" href="/beta/css/accents.css">
+<link rel="stylesheet" href="/beta/css/steam.css">
+<link rel="stylesheet" href="/beta/css/zen.css">
+</head>
+<body data-tone="2" data-scheme="lamp">
+<div class="betabar" role="note"><strong>Beta preview.</strong> A draft of the new Zen Privacy Collective site, shared for feedback. Things may change. <a href="/">See the live site</a></div>
+<a class="skip" href="#content">Skip to content</a>
+<header class="pz"><div class="in">
+  <a class="brand" href="/beta/"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
+  <nav aria-label="Site"><a href="/beta/">Home</a><a href="/beta/curriculum">Curriculum</a><a href="/beta/donate">Support</a><a href="/beta/funders">For funders</a><a href="/beta/map">Find groups</a><a href="/beta/ask">Ask for a seat</a><a href="/beta/volunteer">Volunteer</a><a href="/beta/partners">Partners</a></nav>
+</div></header>
+<main id="content">
+<div class="hero">
+<h1>Vote for the next city</h1>
+<p class="lede">This is our poll. Pick the city you want sessions in, or write your own, and we count it. New York City is on the list because people asked. A city opens when funding and local partners line up, such as a library, a co-op or a community group. We hope to reach eight cities by 2030, and we would like to hear from yours.</p>
+<p class="small">No city has a date yet. Votes and funding decide the order. We have a few advocates in Austin, Dallas, Dorchester, Los Angeles, Mexico City, Portland, Richmond and Washington, DC. Want your city, like New York City? Vote for it too.</p>
+</div>
+<form data-kind="city" novalidate>
+<label class="f" for="name">Name or nickname</label><input type="text" id="name" name="name" maxlength="80" required autocomplete="off">
+<label class="f" for="contact">How can we reach you? (email or phone)</label><input type="text" id="contact" name="contact" maxlength="120" required autocomplete="off">
+<label class="f" for="city">Your city, and your state or country</label>
+<input type="text" id="city" name="city" maxlength="80" required autocomplete="off" list="citylist" placeholder="Start typing, or write your own">
+<datalist id="citylist"><option value="New York City, NY"><option value="Richmond, VA"><option value="Washington, DC"><option value="Dorchester (Boston), MA"><option value="Los Angeles, CA"><option value="Portland, OR"><option value="Austin, TX"><option value="Dallas, TX"><option value="Mexico City, Mexico"></datalist>
+<fieldset><legend>How would you like to help? (pick any)</legend>
+<label><input type="checkbox" name="roles" value="host"> Host a room</label>
+<label><input type="checkbox" name="roles" value="teach"> Share</label>
+<label><input type="checkbox" name="roles" value="partner"> My organization could partner</label>
+<label><input type="checkbox" name="roles" value="interpret"> Interpret or translate</label>
+<label><input type="checkbox" name="roles" value="other"> Something else</label></fieldset>
+<label class="f" for="note">Anything else we should know? (optional)</label><textarea id="note" name="note" rows="3" maxlength="1000"></textarea>
+<div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<p><button class="btn" type="submit">Send</button></p>
+<div class="msg" role="status" hidden></div>
+<p class="small">Votes decide where we open first, and gifts help decide when. <a href="/beta/donate">Give</a>, or <a href="/beta/partners#tech">partner with us</a> if you run a company or tool.</p>
+</form>
+<h2>What happens next</h2>
+<p>A person reads it and writes back. We keep a list of where people are asking, and who could host a room, share or partner. A city opens when that list and the funding meet, so this does not promise a session. It does put you on the map.</p>
+<p class="small">We use what you send only to answer you and to plan sessions. We delete it after 180 days. We don't share it. See our <a href="/beta/privacy">privacy page</a>.</p>
+
+</main>
+<footer class="pz"><div class="in foot">
+<div class="cols"><div class="fc"><p class="fh">Learn</p><ul><li><a href="/beta/curriculum">Curriculum</a></li><li><a href="/beta/ai">AI</a></li><li><a href="/beta/principles">Principles</a></li><li><a href="/beta/map">Find groups</a></li><li><a href="/beta/events">Events</a></li><li><a href="/beta/learn#quiz">Take the quiz</a></li></ul></div><div class="fc"><p class="fh">Take part</p><ul><li><a href="/beta/volunteer">Volunteer</a></li><li><a href="/beta/partners#room">Offer a room</a></li><li><a href="/beta/consulting">For groups</a></li><li><a href="/beta/partners#tech">Tech partners</a></li><li><a href="/beta/tech-shed">Tech shed</a></li><li><a href="/beta/guide">Start where you are</a></li><li><a href="/beta/library">Library</a></li><li><a href="/beta/donate">Give</a></li></ul></div><div class="fc"><p class="fh">About</p><ul><li><a href="/beta/about">About</a></li><li><a href="/beta/about#plain-facts">Press</a></li><li><a href="/beta/funders">For funders</a></li><li><a href="/beta/tech-confessional">Tech Confessional</a></li></ul></div><div class="fc"><p class="fh">Fine print</p><ul><li><a href="/beta/privacy">Privacy</a></li><li><a href="/beta/conduct">Conduct</a></li><li><a href="/beta/accessibility">Accessibility</a></li><li><a href="/beta/text">Text version</a></li></ul></div></div>
+<p class="legal">Zen Privacy Collective works through Inquiring Systems, Inc. (ISI), a 501(c)(3) public charity (EIN 94-2524840). Gifts go to ISI. Questions about the organization: <a href="https://limicelia.org">limicelia.org</a>. <a href="mailto:hello@zenprivacycollective.org">hello@zenprivacycollective.org</a></p>
+</div></footer>
+<script src="/beta/forms.js" defer></script>
+<script src="/beta/pager.js" defer></script>
+</body>
+</html>
