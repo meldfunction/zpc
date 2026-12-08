@@ -207,7 +207,7 @@
       "mental",
       "livelihood"
      ],
-     "steady": "Calls like this work by rushing you. Slowing down is the whole defense, and a code word makes slowing down easy."
+     "steady": "Calls like this work by rushing you. Slowing down helps a great deal, and a code word makes slowing down easier."
     },
     {
      "title": "Hackers who whispered \"your password is out there\"",
@@ -223,7 +223,7 @@
       ]
      ],
      "practice": "Let a password manager make a different password for each account, starting with email, and turn on two-factor sign-in.",
-     "steady": "Some people who know this world are on your side. The fix is one habit, started once, on one account.",
+     "steady": "Some people who know this world are on your side. One habit, started once on one account, is a real help.",
      "links": [
       [
        "Passwords and keys",
@@ -245,7 +245,7 @@
       ]
      ],
      "practice": "Where a site gives you the choice, use a code or an app over \"security questions\", and if you must answer a question, give an answer that is not a fact about you.",
-     "steady": "A small change closes a big gap. You also do not need to remove yourself from every list to be sensible.",
+     "steady": "A small change makes a big gap much narrower. You also do not need to remove yourself from every list to be sensible.",
      "links": [
       [
        "Passwords and keys",
@@ -289,7 +289,7 @@
       ]
      ],
      "practice": "Read the web address letter by letter. When someone says there is only a short window, pause and check with a person you already know.",
-     "steady": "Being warm and trusting is a good thing to be. A quick check is how you keep it that way.",
+     "steady": "Being warm and trusting is a good thing to be. A quick check lets you stay that way with less worry.",
      "links": [
       [
        "Tend it together",
@@ -322,6 +322,124 @@
       "mental",
       "livelihood"
      ]
+    },
+    {
+     "title": "A toy tablet, a registration form, and an open database",
+     "story": "In late 2015, the toy company VTech sold tablets for young children. To register one, a parent gave a name, home address and email, plus the child's name and birthday. Someone outside the company found that a website the tablets talked to could be fooled by specially written text, called SQL injection, into handing over what its database held. About 4.8 million parent accounts and roughly 200,000 child profiles were copied, counts the company later raised. Passwords were kept with a weak method that can be cracked quickly, and the site did not use HTTPS. The data went to a reporter, and the company took its sites offline. In 2018 the US Federal Trade Commission fined VTech $650,000 and required security audits.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 2 (transcript)",
+       "https://darknetdiaries.com/transcript/2/"
+      ]
+     ],
+     "practice": "Pick one account made for a child's device or app, and see whether an optional detail, such as a photo or a full birthday, can be left blank or made less exact.",
+     "links": [
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ],
+      [
+       "Password managers",
+       "tech-shed.html#pw"
+      ]
+     ],
+     "touches": [
+      "social",
+      "livelihood"
+     ],
+     "steady": "Filling in a registration form for a toy is ordinary, and what a company did with that form was never the parent's doing. A small next step is to change a password you have used in more than one place."
+    },
+    {
+     "title": "The wrong door, by one digit",
+     "story": "A security team was hired to test one company's systems. The client's contact gave them a list of network addresses and had mistyped one digit. The addresses belonged to a different company with a very similar name that made similar products. The team worked for about two weeks, found their way in, read a good deal, and never found the product they were hunting for. When they finally checked the list with the client, the mistake came out. The team and their lawyers spent a weekend working through what it meant. The other company's security lead was glad to receive the report, though others there were less pleased. An address range is only a string of numbers, so one wrong digit points all the work at someone else.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 22 (transcript)",
+       "https://darknetdiaries.com/transcript/22/"
+      ]
+     ],
+     "practice": "Before acting on a list of numbers or names, read it back once to the person who gave it to you.",
+     "links": [
+      [
+       "Tend it together",
+       "guide.html#level-4"
+      ]
+     ],
+     "touches": [
+      "livelihood",
+      "mental"
+     ],
+     "steady": "A typo like this is not the fault of anyone who trusted the list. One calm read-back is a small step to try next time."
+    },
+    {
+     "title": "A visitor everyone assumed someone else had checked",
+     "story": "A bank in Beirut hired a security tester, Jason E. Street, to see how far a stranger could get inside its branches. By his own account he walked in as if he knew the way, waited outside the manager's office so it looked as though he had just come out of it, and told a senior employee he was there for an audit. She let him use her computer, and others followed her lead. When the manager arrived, he assumed someone else had already checked the visitor. Each person relied on another person's yes, so nobody checked. The episode calls this crosstalk. In the end a branch employee grew suspicious of an email and stopped him. It was a paid test, and staff were told afterward.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 6 (transcript)",
+       "https://darknetdiaries.com/transcript/6/"
+      ]
+     ],
+     "practice": "If someone you do not know asks to use a computer or enter a staff area, ask them to wait while you confirm with the person they name, using a number you already have.",
+     "links": [
+      [
+       "Tend it together",
+       "guide.html#level-4"
+      ]
+     ],
+     "touches": [
+      "social",
+      "livelihood"
+     ],
+     "steady": "A calm, friendly stranger who seems to belong is hard for anyone to question, and that feeling is what the approach relies on. A modest next step is to agree with the people you work with that quick checking is normal and polite."
+    },
+    {
+     "title": "The short key",
+     "story": "In the 1990s, United States rules treated strong encryption like a military export, and only a weaker kind could be licensed. Encryption scrambles a message so that only someone holding the key can read it. Key length is how many possible keys there are, and a short one can be tried one after another. As the episode tells it, in 1997 a group cracked a message scrambled with the older standard, DES, in 39 days. A machine built by the Electronic Frontier Foundation later did it in 56 hours, and a joint effort in 22. Afterward a stronger standard, AES, was released, and by 2000 the licensing and key-length limits were gone. Much of this account comes from the EFF's own lawyer.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 12 (transcript)",
+       "https://darknetdiaries.com/transcript/12/"
+      ]
+     ],
+     "practice": "Look at one app you use and see whether it says it encrypts your messages.",
+     "links": [
+      [
+       "Start where you are",
+       "guide.html#level-1"
+      ],
+      [
+       "Tools to try",
+       "tech-shed.html"
+      ]
+     ],
+     "touches": [
+      "social",
+      "livelihood"
+     ],
+     "steady": "Weak locks were once the only ones allowed on everyday messages, so none of this was anyone's fault. When you like, look at one app and note what it says about encryption."
+    },
+    {
+     "title": "The call that sounded right",
+     "story": "A consultant was hired to test the security of a new headquarters. Her first visit failed, because the lobby receptionist sent her out. So she found the phone number of a vice president at another office and made her own call appear to come from it, which is called spoofing a number. She told the building staff that an investor-relations manager was visiting and asked them to prepare a guest pass. The next morning she arrived in a suit with a badge and a clipboard, was walked to the upper floors and was given a tour by the facility manager. The call felt trustworthy only because the number on the screen looked familiar. It was an authorised test.",
+     "sources": [
+      [
+       "Darknet Diaries, episode 22 (transcript)",
+       "https://darknetdiaries.com/transcript/22/"
+      ]
+     ],
+     "practice": "When an unexpected call asks you to prepare access or share something, hang up and call back on a number you already have.",
+     "links": [
+      [
+       "Tend it together",
+       "guide.html#level-4"
+      ]
+     ],
+     "touches": [
+      "social",
+      "mental"
+     ],
+     "steady": "A familiar number on a screen can look real to anyone, so being convinced is nothing to be ashamed of. One call back on a known number is a modest step to try."
     }
    ]
   }
