@@ -7,7 +7,7 @@ so beta holds only what the branch adds or changes. Nothing outside beta/ and _h
 import sys,re,os,shutil,glob
 root=os.getcwd(); target=sys.argv[1]; out=os.path.join(target,'beta')
 SKIP_HTML={'404.html'}          # big or generated; beta links to the live copy
-COPY_ASSETS=['css/accents.css','css/steam.css','vendor/maplibre/maplibre-gl.js','vendor/maplibre/maplibre-gl.css','css/fonts.css','css/plain.css','css/daylight.css','forms.js','pager.js','curriculum.js','img/og-card.png']
+COPY_ASSETS=['css/zen.css','css/accents.css','css/steam.css','vendor/maplibre/maplibre-gl.js','vendor/maplibre/maplibre-gl.css','css/fonts.css','css/plain.css','css/daylight.css','forms.js','pager.js','curriculum.js','img/og-card.png']
 pages=sorted(p for p in glob.glob('*.html') if p not in SKIP_HTML)
 copied=set(pages)|set(COPY_ASSETS)
 if os.path.exists(out): shutil.rmtree(out)
