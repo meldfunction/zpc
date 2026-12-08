@@ -148,8 +148,8 @@
   },
   {
    "id": "tales",
-   "title": "Cautionary tales",
-   "def": "We tell these to understand how things work, not to scare anyone. Each one ends with something small and steady you can do. Retold from the publishers' summaries and transcript excerpts, so read the original for the full story.",
+   "title": "Getting unstuck",
+   "def": "Patterns that catch people, told so you can see them, with the small step that loosens each one. Seeing a pattern is the first loosening. Retold from the full transcripts and articles named, so read the original for the whole story.",
    "books": [
     {
      "title": "A fitness map that showed where bases were",
@@ -327,6 +327,26 @@
    "A card-skimming crew, in its own words",
    "Darknet Diaries, episode 164 (long, with violence and prison)",
    "https://darknetdiaries.com/transcript/164/"
+  ],
+  [
+   "A Japanese city's screen-time ordinance (The Register's coverage)",
+   "The Register, September 2025 (page asks you to verify you are human, so we have not read it)",
+   "https://www.theregister.com/2025/09/24/japan_toyoake_smartphone_limitation_ordinance/"
+  ],
+  [
+   "An account taken and resold, and a harassment case (Darknet Diaries, episode 97)",
+   "Darknet Diaries (read; harassment story with a hard ending, not for the shelf)",
+   "https://darknetdiaries.com/transcript/97/"
+  ],
+  [
+   "A SIM-swapping crew (Darknet Diaries, episode 154)",
+   "Darknet Diaries, not yet read",
+   "https://darknetdiaries.com/transcript/154/"
+  ],
+  [
+   "The swatting episode (Darknet Diaries, episode 106)",
+   "Darknet Diaries (read; frightening, not for the shelf)",
+   "https://darknetdiaries.com/transcript/106/"
   ]
  ]
 }
