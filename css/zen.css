@@ -49,7 +49,7 @@ body[data-scheme] main h2:first-child{margin-top:0}
 body[data-scheme] h1::after{height:3px;width:56px;margin-top:.7em;background:var(--z);border-radius:2px}
 header.pz,footer.pz{background-size:100% 3px}
 body[data-scheme] main .lede{border-left:0;padding-left:0;font-size:1.2rem;line-height:1.6}
-body[data-scheme] .cards .card,body[data-scheme] .stat,body[data-scheme] .tile,body[data-scheme] .side,body[data-scheme] .facts div{box-shadow:none!important;border:1px solid var(--line)!important;border-radius:10px;background:transparent}
+body[data-scheme] .cards:not(.principles) .card,body[data-scheme] .stat,body[data-scheme] .tile,body[data-scheme] .side,body[data-scheme] .facts div{box-shadow:none!important;border:1px solid var(--line)!important;border-radius:10px;background:transparent}
 body[data-scheme] .cards:not(.principles) .card{border-top:1px solid var(--line)!important}
 body[data-scheme] .cards:not(.principles) .card h3{background:none!important;padding:0;margin:0 0 .4rem;display:block;color:var(--ink)!important;font-size:1.1rem;border-left:3px solid var(--z);padding-left:.6rem}
 body[data-scheme] .cards:not(.principles) .card:nth-child(2n) h3{border-left-color:var(--z2);background:none!important}
