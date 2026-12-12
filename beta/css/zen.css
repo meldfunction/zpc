@@ -176,10 +176,10 @@ body[data-scheme] .evl .plate::before,body[data-scheme] .evl .plate::after,body[
 .shed-item:target{outline:3px solid var(--z2);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.spine{transition:none}}
 
-/* Brand (12 Dec 2026): old-site tilted ZPC box over the enso, and the all-caps name. CSS only, so every page's header picks it up. */
-header.pz .brand{position:relative;gap:12px}
-header.pz .brand svg{width:48px;height:48px}
-header.pz .brand::after{content:"ZPC"/"";position:absolute;left:24px;top:50%;transform:translate(-50%,-50%) rotate(-4deg);background:var(--ink);color:var(--paper);font-family:Archivo,system-ui,sans-serif;font-weight:900;font-stretch:75%;font-size:14px;line-height:1;padding:3px 5px;pointer-events:none}
+/* Brand (12 Dec 2026, v2): a larger enso with soft tilted ZPC letters laid over it, no box. CSS only, so every page's header picks it up. */
+header.pz .brand{position:relative;gap:14px}
+header.pz .brand svg,header.pz .brand b{width:56px;height:56px;flex:none}
+header.pz .brand::after{content:"ZPC"/"";position:absolute;left:28px;top:50%;transform:translate(-50%,-50%) rotate(-6deg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-weight:900;font-stretch:75%;font-size:17px;line-height:1;letter-spacing:.01em;text-shadow:0 0 3px var(--paper),0 0 6px var(--paper),0 0 9px var(--paper);pointer-events:none}
 header.pz .brand span{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:80%;font-size:16px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
 
 /* Vibrant cards (12 Dec 2026): a bold colour band and top edge per card, rotating the five site colours. Keeps the calm layout, brings back the colour. */

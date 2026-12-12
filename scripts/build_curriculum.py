@@ -89,7 +89,6 @@ book_html=(f'<p class="book"><a class="btn" href="{e(book)}" rel="noopener noref
 send_cls=' alt' if book else ''
 ext_html=''.join(f'<li class="res" data-search="{e((r["name"]+" "+r["what"]+" "+r["tags"]).lower())}"><a href="{e(r["url"])}" rel="noopener"><strong>{e(r["name"])}</strong></a> <span class="chip">{e(r["kind"].capitalize())}</span><br>{e(r["what"])}</li>' for r in ext)
 main=f'''<main id="content" data-pager="off" data-view="list">
-<p class="eyebrow">Curriculum</p>
 <h1>What we teach</h1>
 <p class="lede">{n} classes, grouped by what you want to do. Start with one that fits what has been bothering you. Every class is pay what you can, and no one is turned away.</p>
 <p class="small">These are examples of what could run, not a schedule. Dates are posted when enough people ask. <a href="ask.html">Ask for a seat</a>.</p>

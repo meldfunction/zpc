@@ -68,7 +68,7 @@ const html = `<!DOCTYPE html>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="pz"><div class="in">
-  <a class="brand" href="./"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
+  <a class="brand" href="./"><b>ZPC</b><span>Zen Privacy Collective</span></a>
   <nav aria-label="Site"><a href="./">Home</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="wishes.html">Our wishes</a><a href="map.html">Find groups</a><a href="ask.html">Ask for a seat</a><a href="volunteer.html">Volunteer</a><a href="text.html">Text version</a></nav>
 </div></header>
 <main id="content">
