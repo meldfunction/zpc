@@ -10,3 +10,7 @@ def wire(head,foot):
     head=head.replace('</head>','<link rel="stylesheet" href="css/metro.css">\n</head>',1) if 'css/metro.css' not in head else head
     foot=foot.replace('</body>','<script src="metro.js" defer></script>\n</body>',1) if 'metro.js' not in foot else foot
     return head,foot
+def wire_views(head,foot):
+    head=head.replace('</head>','<link rel="stylesheet" href="css/views.css">\n</head>',1) if 'css/views.css' not in head else head
+    foot=foot.replace('</body>','<script src="views.js" defer></script>\n</body>',1) if 'views.js' not in foot else foot
+    return head,foot

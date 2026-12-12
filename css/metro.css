@@ -1,30 +1,44 @@
-/* Metro map (12 Dec 2026): pathways as coloured lines. Uses the site's five colours and ink/paper, so it follows dark mode. */
-.metro{margin:1.6rem 0}
-.mm-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 .8rem}
-.mm-chip{font:inherit;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:.5rem;min-height:40px;padding:.3rem .9rem;border:2px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
-.mm-chip i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
-.mm-chip[aria-pressed=true],.mm-chip.all[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.mm-chip:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* Metro map v2 (12 Dec 2026): thick even lines, numbered line badges, white stops with a dark ring, double-stroked links. Follows the site's colours and dark mode. */
+.metro .mm-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.2rem 0 1rem}
+.mm-chip{font:inherit;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:.5rem;min-height:40px;padding:.25rem .9rem .25rem .35rem;border:2px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.mm-chip.all{padding-left:.9rem}
+.mm-chip i{width:26px;height:26px;border-radius:7px;display:inline-grid;place-items:center;font-style:normal;font-weight:800;font-size:14px;color:var(--fixed-ink)}
+.mm-chip:hover{border-color:var(--z2)}
+.mm-chip[aria-pressed=true],.mm-chip.all[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mm-chip:focus-visible,.mm-back:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .mm-chip[hidden]{display:none}
-.mm-stage{overflow-x:auto;border:2px solid var(--line);border-radius:10px;background:var(--surface);padding:.3rem}
+.mm-head{display:flex;align-items:center;gap:1rem;margin:0 0 1rem}
+.mm-head[hidden]{display:none}
+.mm-head h3{margin:0;font-size:1.35rem}.mm-head p{margin:.1rem 0 0}
+.mm-badge{width:42px;height:42px;border-radius:10px;display:inline-grid;place-items:center;font-style:normal;font-weight:800;font-size:20px;color:var(--fixed-ink);flex:none}
+.mm-back{margin-left:auto;min-height:40px;padding:.3rem 1rem;font-size:15px}
+.mm-body{display:block}
+.metro.focus .mm-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.6rem;align-items:start}
+@media (max-width:52rem){.metro.focus .mm-body{display:block}}
+.mm-stage{overflow-x:auto;border-radius:12px;background:var(--surface);padding:.4rem}
 .mm-svg{display:block;max-width:none;font-family:Archivo,system-ui,sans-serif}
 .mm-svg text{fill:var(--ink)}
-.mm-lb{font-size:12.5px;font-weight:600}
+.mm-lb{font-size:13px;font-weight:600}
+.mm-lb.big{font-size:16px;font-weight:700}
 .mm-rl{font-size:15px;font-weight:800}
+.mm-svg .mm-bn{font-size:15px;font-weight:800;fill:var(--fixed-ink)}
 .mm-ln{stroke-linecap:round;stroke-linejoin:round;transition:opacity .15s}
-.mm-ln.dash{stroke-dasharray:2 12}
-.mm-link{stroke:var(--ink);stroke-width:3;stroke-dasharray:1 6;stroke-linecap:round}
+.mm-ln.dash{stroke-dasharray:1 14}
+.mm-link{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mm-link.out{stroke:var(--ink);stroke-width:10}
+.mm-link.in{stroke:var(--surface);stroke-width:4}
 .mm-st{cursor:pointer;transition:opacity .15s}
-.mm-dot{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+.mm-dot{fill:var(--surface);stroke:var(--ink);stroke-width:3.5}
 .mm-core{fill:var(--ink)}
-.mm-st:hover .mm-dot{stroke-width:5}
-.mm-st.sel .mm-dot{stroke-width:5;fill:var(--c-lamp)}
+.mm-st:hover .mm-dot{stroke-width:5.5}
+.mm-st.sel .mm-dot{stroke-width:5.5;fill:var(--c-lamp)}
 .mm-st:focus{outline:none}
 .mm-st:focus-visible .mm-dot{stroke:var(--focus);stroke-width:6}
-.mm-st.off,.mm-ln.off,.mm-rl.off{opacity:.16}
-.mm-panel{margin:.8rem 0 .4rem;padding:.8rem 1rem 1rem;border:2px solid var(--line);border-left:10px solid var(--z,var(--c-lamp));border-radius:10px;min-height:7.5rem;background:var(--surface)}
-.mm-panel h3{margin:0 0 .2rem;font-size:1.2rem}
-.mm-panel p{margin:.35rem 0}
+.mm-st.off,.mm-ln.off,.mm-bd.off{opacity:.14}
+.mm-panel{margin:1rem 0 .4rem;padding:.9rem 1.1rem 1.1rem;border-left:8px solid var(--z,var(--c-lamp));border-radius:4px 12px 12px 4px;min-height:7.5rem;background:var(--surface)}
+.metro.focus .mm-panel{margin:0;position:sticky;top:1rem}
+.mm-panel h3{margin:0 0 .2rem;font-size:1.25rem}
+.mm-panel p{margin:.4rem 0}
 .mm-empty{color:var(--muted)}
-.mm-key{margin:.3rem 0 0}
+.mm-key{margin:.6rem 0 0;max-width:46rem}
 @media (prefers-reduced-motion:reduce){.mm-ln,.mm-st{transition:none}}

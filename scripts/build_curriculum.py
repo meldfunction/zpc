@@ -93,7 +93,8 @@ main=f'''<main id="content" data-pager="off" data-view="list">
 <h1>What we teach</h1>
 <p class="lede">{n} classes, grouped by what you want to do. Start with one that fits what has been bothering you. Every class is pay what you can, and no one is turned away.</p>
 <p class="small">These are examples of what could run, not a schedule. Dates are posted when enough people ask. <a href="ask.html">Ask for a seat</a>.</p>
-{metro_html.section('map-h','Map of the pathways','Each line is a pathway. Each stop is a class, and bigger rings are deeper. Press a line to follow it, or pick a stop to see what it is.',metro_data())}
+{metro_html.section('map-h','See where each pathway leads','See every pathway at once. Press a line to follow it on its own, or pick a stop to see what it is.',metro_data())}
+<div class="gh"><h2 id="narrow-h">Narrow the list</h2><p>Search, or press the buttons below. The list underneath updates as you go.</p></div>
 <section class="tools" aria-label="Find a class">
 <label class="f" for="cq">Search the classes</label>
 <input type="search" id="cq" placeholder="Try passkeys, scams, Signal, kids, AI" autocomplete="off" maxlength="60">
@@ -108,6 +109,7 @@ main=f'''<main id="content" data-pager="off" data-view="list">
 <div class="flt flt4"><button type="button" class="btn alt" data-f="kind" data-v="drop-in" aria-pressed="false">Drop-in</button><button type="button" class="btn alt" data-f="kind" data-v="course" aria-pressed="false">Course</button><button type="button" class="btn alt" id="exp-all">Open every class</button><button type="button" class="btn alt" id="col-all">Close every class</button></div>
 </section>
 <p class="small">Planning for a group? Press "Add to learning party" on any class, then <a href="#party">plan your party</a>.</p>
+<div class="gh"><h2 id="pick-h">Pick a session</h2><p>Open a row to see what it covers and what you leave with. Press Add to start a learning party.</p></div>
 {body}
 <section class="party" id="party" aria-labelledby="party-h">
 <h2 id="party-h">Plan a learning party</h2>
@@ -127,4 +129,5 @@ main=f'''<main id="content" data-pager="off" data-view="list">
 <script src="curriculum.js" defer></script>
 '''
 head,foot=metro_html.wire(head,foot)
+head,foot=metro_html.wire_views(head,foot)
 open('curriculum.html','w').write(head+main+foot); print(n,'courses',[(p,len(i)) for p,_,i in sections])
