@@ -209,3 +209,12 @@ body[data-scheme] .cards:not(.principles) .card h3,body[data-scheme] .cards:not(
 .mnames .dn{display:inline-block;min-width:2.6rem;font-weight:800;font-size:14px}
 .mnames a{font-weight:700}
 .mnone{margin:0}
+
+/* Readable pressed buttons, calmer filters, section dividers (12 Dec 2026) */
+body[data-scheme] .btn.alt[aria-pressed="true"]{background:var(--lamp);color:var(--fixed-ink);border-color:var(--fixed-ink)}
+body[data-scheme] .flt .btn.alt:not([aria-pressed="true"]){border-color:var(--line)}
+body[data-scheme] .flt .btn.alt:not([aria-pressed="true"]):hover{border-color:var(--z2)}
+.gh,.metro{position:relative;margin:2.6rem 0 1.1rem;padding-top:1.1rem;border-top:2px solid var(--line)}
+.gh::before,.metro::before{content:"";position:absolute;top:-2px;left:0;width:84px;height:6px;border-radius:3px;background:var(--z)}
+.gh h2,.metro>h2{margin:0 0 .3rem;padding:0;border:0;background:none}
+.gh p,.metro>p{margin:0 0 .9rem;color:var(--muted);max-width:44rem}
