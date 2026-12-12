@@ -10,6 +10,7 @@ foot=re.sub(r'<script>\s*/\* City check.*?</script>','',foot,count=1,flags=re.S)
 head=re.sub(r'<title>.*?</title>','<title>Zen Privacy Collective: privacy, practiced together</title>',head,count=1,flags=re.S)
 head=head.replace('everyday privacy through practice, philosophy and projects','privacy, practiced together')
 if 'css/home2.css' not in head: head=head.replace('</head>','<link rel="stylesheet" href="css/home2.css">\n</head>',1)
+if 'css/oldtop.css' not in head: head=head.replace('</head>','<link rel="stylesheet" href="css/oldtop.css">\n</head>',1)
 # keep the near-me and add-city dialog scripts/markup from Home
 m=src[src.index('<main'):src.index('</main>')]
 dlg=re.search(r'<dialog id="addcity".*?</dialog>',m,re.S)
@@ -25,6 +26,12 @@ body=f'''<main id="content" data-pager="off" class="home2">
 <div class="h2grid">
 
 <div class="h2main">
+<div class="callout" role="note">
+<p class="eyebrow">Zen Privacy Collective</p>
+<h2 class="lead">Your tech should protect your privacy, but it often doesn&rsquo;t.</h2>
+<p>We help people adopt privacy-preserving practices to protect not only their places of work, but also their families and themselves.</p>
+<p class="right"><b>Privacy should be a right, not an option.</b></p>
+</div>
 <section id="open" class="hero2">
 <div class="hero2-text">
 <h1>Privacy, practiced together.</h1>
