@@ -1,0 +1,30 @@
+/* Metro map (12 Dec 2026): pathways as coloured lines. Uses the site's five colours and ink/paper, so it follows dark mode. */
+.metro{margin:1.6rem 0}
+.mm-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 .8rem}
+.mm-chip{font:inherit;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:.5rem;min-height:40px;padding:.3rem .9rem;border:2px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+.mm-chip i{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.mm-chip[aria-pressed=true],.mm-chip.all[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.mm-chip:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.mm-chip[hidden]{display:none}
+.mm-stage{overflow-x:auto;border:2px solid var(--line);border-radius:10px;background:var(--surface);padding:.3rem}
+.mm-svg{display:block;max-width:none;font-family:Archivo,system-ui,sans-serif}
+.mm-svg text{fill:var(--ink)}
+.mm-lb{font-size:12.5px;font-weight:600}
+.mm-rl{font-size:15px;font-weight:800}
+.mm-ln{stroke-linecap:round;stroke-linejoin:round;transition:opacity .15s}
+.mm-ln.dash{stroke-dasharray:2 12}
+.mm-link{stroke:var(--ink);stroke-width:3;stroke-dasharray:1 6;stroke-linecap:round}
+.mm-st{cursor:pointer;transition:opacity .15s}
+.mm-dot{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+.mm-core{fill:var(--ink)}
+.mm-st:hover .mm-dot{stroke-width:5}
+.mm-st.sel .mm-dot{stroke-width:5;fill:var(--c-lamp)}
+.mm-st:focus{outline:none}
+.mm-st:focus-visible .mm-dot{stroke:var(--focus);stroke-width:6}
+.mm-st.off,.mm-ln.off,.mm-rl.off{opacity:.16}
+.mm-panel{margin:.8rem 0 .4rem;padding:.8rem 1rem 1rem;border:2px solid var(--line);border-left:10px solid var(--z,var(--c-lamp));border-radius:10px;min-height:7.5rem;background:var(--surface)}
+.mm-panel h3{margin:0 0 .2rem;font-size:1.2rem}
+.mm-panel p{margin:.35rem 0}
+.mm-empty{color:var(--muted)}
+.mm-key{margin:.3rem 0 0}
+@media (prefers-reduced-motion:reduce){.mm-ln,.mm-st{transition:none}}

@@ -51,6 +51,32 @@ for pid,pname in paths.items():
 rest=[i for i in courses if i not in used]
 sections.append(('single','Stand-alone sessions',rest))
 intro={'foundations':'Start here. Each step builds on the one before, and you can come to just one.','family':'For the people you live with: parents, teens, kids and gifts.','groups':'For organizers, co-ops and teams who share tools and information.','ai':'What chatbots, deepfakes and AI tools do with what you give them. <a href="ai.html">What we think about AI</a>.','higher-risk':'For people whose work or situation puts them at more risk. These move faster and often have a guest expert.','single':'Useful on their own, with no prerequisite. Come once, or try several.'}
+
+import sys; sys.path.insert(0,'scripts')
+import metro_html
+def metro_data():
+    order=['foundations','family','ai','groups','higher-risk']; cols=['sky','rose','violet','leaf','lamp']
+    lvn={'beginner':1,'intermediate':2,'advanced':3}
+    lines=[];stops={};row=0
+    for k,pid in enumerate(order):
+        ids=[i for _,i in sorted((x['order'],i) for i,x in lv['courses'].items() if x.get('path')==pid and i in courses)]
+        if not ids: continue
+        lines.append({'id':pid,'name':paths[pid],'color':cols[k],'stops':ids})
+        for n,i in enumerate(ids):
+            c=courses[i]; nm=tit['names'].get(i,c['title'])
+            stops[i]={'t':nm,'s':nm,'x':n,'y':row,'lv':lvn.get(lv['courses'][i].get('level'),1),'m':hrs(c['hrs']),'href':'#'+i,'cta':'See this class'}
+        row+=1
+    solo=[i for i in courses if i not in stops]
+    if solo:
+        lines.append({'id':'single','name':'Single sessions','color':'grey','dash':True,'stops':solo})
+        for n,i in enumerate(solo):
+            c=courses[i]; nm=tit['names'].get(i,c['title'])
+            stops[i]={'t':nm,'s':nm,'x':n,'y':row,'lv':lvn.get(lv['courses'].get(i,{}).get('level'),1),'m':hrs(c['hrs']),'href':'#'+i,'cta':'See this class'}
+        row+=1
+    LINKS=[['a-scam-parents','a-cloned-voice'],['a-teens-phones','phone-clinic'],['a-ai-tool-check','a-ai-agents']]   # editorial: classes that also fit a neighbouring line
+    links=[k for k in LINKS if k[0] in stops and k[1] in stops]
+    return {'lines':lines,'stops':stops,'links':links,'cols':max(len(l['stops']) for l in lines),'rows':row,'rowLabels':True,'lv':True,'lvNames':['','Beginner','Intermediate','Advanced'],'label':'Map of the curriculum: each line is a pathway, each stop a class','empty':'Pick a stop to see the class, then open it in the list below.'}
+
 pathbtns=''.join(f'<button type="button" class="btn alt" data-f="path" data-v="{p}" aria-pressed="false">{e(n)}</button>' for p,n,_ in sections)
 body=''.join(f'<h2 id="{p}">{e(n)}</h2><p>{intro.get(p,"")}</p><ol class="courses">'+''.join(card(i,n) for i in ids)+'</ol>' for p,n,ids in sections if ids)
 a=open('about.html').read(); head=a[:a.index('<main')]; foot=a[a.index('</main>'):]
@@ -67,6 +93,7 @@ main=f'''<main id="content" data-pager="off" data-view="list">
 <h1>What we teach</h1>
 <p class="lede">{n} classes, grouped by what you want to do. Start with one that fits what has been bothering you. Every class is pay what you can, and no one is turned away.</p>
 <p class="small">These are examples of what could run, not a schedule. Dates are posted when enough people ask. <a href="ask.html">Ask for a seat</a>.</p>
+{metro_html.section('map-h','Map of the pathways','Each line is a pathway. Each stop is a class, and bigger rings are deeper. Press a line to follow it, or pick a stop to see what it is.',metro_data())}
 <section class="tools" aria-label="Find a class">
 <label class="f" for="cq">Search the classes</label>
 <input type="search" id="cq" placeholder="Try passkeys, scams, Signal, kids, AI" autocomplete="off" maxlength="60">
@@ -99,4 +126,5 @@ main=f'''<main id="content" data-pager="off" data-view="list">
 <div class="actions"><a class="btn" href="ask.html">Ask for a seat</a><a class="btn alt" href="learn.html#quiz">Take the quiz</a><a class="btn alt" href="your-city.html">Tell us what to teach</a></div>
 <script src="curriculum.js" defer></script>
 '''
+head,foot=metro_html.wire(head,foot)
 open('curriculum.html','w').write(head+main+foot); print(n,'courses',[(p,len(i)) for p,_,i in sections])
