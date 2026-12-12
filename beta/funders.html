@@ -252,8 +252,9 @@
   document.getElementById("sl-next").addEventListener("click",function(){show(i+1,true)});
   var x0=null;box.addEventListener("touchstart",function(e){var t=e.target;x0=(e.touches.length===1&&!t.closest("table,.tablewrap,input,textarea"))?e.touches[0].clientX:null},{passive:true});
   box.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>80)show(i+(dx<0?1:-1),true)});
-  var h=decodeURIComponent(location.hash.slice(1));if(h){var el=document.getElementById(h);var pn=el&&el.closest(".slice");if(pn){show(panels.indexOf(pn),false);el.scrollIntoView()}}
-  show(0,false);
+  function fromHash(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return false;var el=document.getElementById(h);var pn=el&&el.closest(".slice");if(!pn)return false;show(panels.indexOf(pn),false);el.scrollIntoView();return true}
+  if(!fromHash())show(0,false);
+  window.addEventListener("hashchange",fromHash);
 })();
 </script><h2 id="neighbors">If you are giving as yourself, not as a funder</h2>
 <p>You do not need to read the tables above. Our first public step is one campaign on Givebutter for $31,000, to open the first three cities, in the order people vote for them. See <a href="/beta/donate">Support our work</a>. You can also sponsor a seat, volunteer, or tell us what to share.</p>

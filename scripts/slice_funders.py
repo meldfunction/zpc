@@ -28,8 +28,9 @@ js='''<script>
   document.getElementById("sl-next").addEventListener("click",function(){show(i+1,true)});
   var x0=null;box.addEventListener("touchstart",function(e){var t=e.target;x0=(e.touches.length===1&&!t.closest("table,.tablewrap,input,textarea"))?e.touches[0].clientX:null},{passive:true});
   box.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>80)show(i+(dx<0?1:-1),true)});
-  var h=decodeURIComponent(location.hash.slice(1));if(h){var el=document.getElementById(h);var pn=el&&el.closest(".slice");if(pn){show(panels.indexOf(pn),false);el.scrollIntoView()}}
-  show(0,false);
+  function fromHash(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return false;var el=document.getElementById(h);var pn=el&&el.closest(".slice");if(!pn)return false;show(panels.indexOf(pn),false);el.scrollIntoView();return true}
+  if(!fromHash())show(0,false);
+  window.addEventListener("hashchange",fromHash);
 })();
 </script>'''
 block=f'<section class="slices" aria-label="This page in three slices"><div class="slice-tabs" role="tablist">{tabs}</div>{slice_(0,case)}{slice_(1,plan)}{slice_(2,money)}{nav}</section>\n'
