@@ -42,3 +42,6 @@
 .mm-empty{color:var(--muted)}
 .mm-key{margin:.6rem 0 0;max-width:46rem}
 @media (prefers-reduced-motion:reduce){.mm-ln,.mm-st{transition:none}}
+.mm-pill{fill:var(--c-lamp)}
+.mm-svg .mm-pt{font-size:11.5px;font-weight:800;fill:var(--fixed-ink)}
+.mm-start{font-weight:700;margin:.4rem 0}

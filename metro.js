@@ -88,7 +88,8 @@
         shape.setAttribute("class", "mm-dot");
         if (o.lv === 3) el("circle", { cx: P.x + c[0], cy: P.y + c[1], r: 4, class: "mm-core" }, g);
         var lbl = vertical ? el("text", { x: P.x + 30, y: P.y + 5, class: "mm-lb big" }, g) : el("text", { transform: "translate(" + (P.x + 4) + "," + (P.y + lo - r - 9) + ") rotate(-25)", class: "mm-lb" }, g);
-        lbl.textContent = cut(o.s || o.t, vertical ? 44 : 20);
+        lbl.textContent = cut(o.s || o.t, vertical ? 44 : 24);
+        if (vertical && focusLine && byId[focusLine].start === sid) { var pl = el("rect", { x: P.x + 30, y: P.y - 31, width: 78, height: 18, rx: 9, class: "mm-pill" }, g); var pt = el("text", { x: P.x + 69, y: P.y - 18, "text-anchor": "middle", class: "mm-pt" }, g); pt.textContent = "Start here"; }
         var tt = el("title", {}, g); tt.textContent = o.t;
         g.addEventListener("mouseenter", function () { hover = sid; if (!focusLine) refreshHL(); });
         g.addEventListener("mouseleave", function () { hover = null; if (!focusLine) refreshHL(); });
@@ -123,6 +124,7 @@
       h("p", "mm-meta small", panel, [o.lv ? data.lvNames[o.lv] : "", names, o.m || ""].filter(Boolean).join(" · "));
       if (o.d) h("p", "", panel, o.d);
       o.lines.forEach(function (L) { if (L.note && !focusLine) { var p = h("p", "small", panel); h("b", "", p, L.name + ": "); p.appendChild(document.createTextNode(L.note)); } });
+      o.lines.forEach(function (L) { if (L.start === sel && L.who) h("p", "mm-start", panel, "Start here if " + L.who + "."); });
       (data.links || []).filter(function (k) { return k[0] === sel || k[1] === sel; }).forEach(function (k) { var a = stops[k[0] === sel ? k[1] : k[0]]; h("p", "small", panel, "Also fits: " + a.t + " (" + a.lines[0].name + ")."); });
       if (o.href) { var a = h("a", "btn", panel, o.cta || "Read more"); a.href = o.href; }
     }

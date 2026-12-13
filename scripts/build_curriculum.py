@@ -55,6 +55,7 @@ intro={'foundations':'Start here. Each step builds on the one before, and you ca
 import sys; sys.path.insert(0,'scripts')
 import metro_html
 def metro_data():
+    ml=R('map-labels.json'); SH=ml['short']; LM=ml['lines']
     order=['foundations','family','ai','groups','higher-risk']; cols=['sky','rose','violet','leaf','lamp']
     lvn={'beginner':1,'intermediate':2,'advanced':3}
     lines=[];stops={};row=0
@@ -64,14 +65,17 @@ def metro_data():
         lines.append({'id':pid,'name':paths[pid],'color':cols[k],'stops':ids})
         for n,i in enumerate(ids):
             c=courses[i]; nm=tit['names'].get(i,c['title'])
-            stops[i]={'t':nm,'s':nm,'x':n,'y':row,'lv':lvn.get(lv['courses'][i].get('level'),1),'m':hrs(c['hrs']),'href':'#'+i,'cta':'See this class'}
+            stops[i]={'t':nm,'s':SH.get(i,nm),'x':n,'y':row,'lv':lvn.get(lv['courses'][i].get('level'),1),'m':hrs(c['hrs']),'href':'#'+i,'cta':'See this class'}
+        tot=sum(courses[j]['hrs'] for j in ids); lvs=[k for k in ('beginner','intermediate','advanced') if any(lv['courses'][j].get('level')==k for j in ids)]
+        span='all '+lvs[0] if len(lvs)==1 else lvs[0]+' to '+lvs[-1]
+        lines[-1].update({'start':LM[pid]['start'],'who':LM[pid]['who'],'note':f"{len(ids)} sessions, about {tot:g} hours, {span}. Start here if {LM[pid]['who']}."+(' '+LM[pid]['extra'] if LM[pid].get('extra') else '')})
         row+=1
     solo=[i for i in courses if i not in stops]
     if solo:
-        lines.append({'id':'single','name':'Single sessions','color':'grey','dash':True,'stops':solo})
+        lines.append({'id':'single','name':'Single sessions','color':'grey','dash':True,'stops':solo,'note':f'{len(solo)} single sessions. Come to one, no path needed.'})
         for n,i in enumerate(solo):
             c=courses[i]; nm=tit['names'].get(i,c['title'])
-            stops[i]={'t':nm,'s':nm,'x':n,'y':row,'lv':lvn.get(lv['courses'].get(i,{}).get('level'),1),'m':hrs(c['hrs']),'href':'#'+i,'cta':'See this class'}
+            stops[i]={'t':nm,'s':SH.get(i,nm),'x':n,'y':row,'lv':lvn.get(lv['courses'].get(i,{}).get('level'),1),'m':hrs(c['hrs']),'href':'#'+i,'cta':'See this class'}
         row+=1
     LINKS=[['a-scam-parents','a-cloned-voice'],['a-teens-phones','phone-clinic'],['a-ai-tool-check','a-ai-agents']]   # editorial: classes that also fit a neighbouring line
     links=[k for k in LINKS if k[0] in stops and k[1] in stops]
