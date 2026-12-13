@@ -123,7 +123,7 @@ h2.title{border-top:4px solid var(--edge);padding-top:.6em;font-size:clamp(28px,
 .path h3{font-size:24px;margin:.7em 0 .3em}
 .path p{font-size:17.5px}
 
-details{border:3px solid var(--edge);border-radius:8px;background:var(--surface);margin:12px 0;padding:0 18px}
+details{border:3px solid var(--edge);border-radius:8px;background:var(--surface);margin:12px 0;padding:0 18px;max-width:calc(42rem + 42px)}
 summary{font-weight:800;font-size:20px;cursor:pointer;padding:14px 0;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";float:right;font-size:26px;line-height:1}
@@ -175,6 +175,12 @@ fieldset label{display:block;margin:.35rem 0;font-weight:400}
 .card .more .more{}
 .step{display:flex;justify-content:space-between;gap:12px;margin:1.4rem 0 0}
 .next-step{font-weight:700}
+
+/* shorter top: less space around the hero and the question */
+.hero{margin:1.2rem 0 1rem;padding:clamp(20px,3.2vw,36px)}
+.question{padding:clamp(20px,3.2vw,36px)}
+.question blockquote{font-size:clamp(26px,4.2vw,42px);max-width:30ch}
+@media (min-width:48.01rem){.tabs{margin:1.4rem 0 1rem}}
 </style>
 <link rel="stylesheet" href="/beta/css/accents.css">
 <link rel="stylesheet" href="/beta/css/steam.css">
