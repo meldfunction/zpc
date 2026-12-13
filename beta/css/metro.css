@@ -102,3 +102,11 @@
 .mm-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0 .8rem}
 .mm-tag{font-size:13px;font-weight:700;border:2px solid var(--line);border-radius:999px;padding:.05rem .65rem}
 .mm-tag.dim{font-weight:600;color:var(--muted);border-style:dashed}
+/* v3.5: the map breaks out of the text column so labels stay readable */
+@media (min-width:62rem){.mm-stage:has(.mm-grid){width:min(1160px,calc(100vw - 3rem));margin-left:50%;transform:translateX(-50%)}}
+.mm-svg.mm-grid{max-height:80vh}
+.mm-ideas>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1rem}
+.mm-ideas>summary::-webkit-details-marker{display:none}
+.mm-ideas>summary::after{content:"Open";margin-left:auto;font-weight:700;font-size:15px;border:2px solid var(--line);border-radius:999px;padding:.15rem .9rem}
+.mm-ideas[open]>summary::after{content:"Close"}
+.mm-ideas>summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}

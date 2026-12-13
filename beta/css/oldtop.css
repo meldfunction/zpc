@@ -11,3 +11,4 @@ header.pz nav a:hover,header.pz nav a:focus-visible,header.pz nav a[aria-current
 .callout p{color:#121212;font-size:clamp(18px,2.6vw,22px);line-height:1.45;margin:0 0 .6em;max-width:44rem}
 .callout .right{font-weight:800;margin:0}
 .callout .right b{background:#121212;color:#d6f23a;padding:0 .3em;border-radius:4px}
+header.pz nav a:hover,header.pz nav a:focus-visible,header.pz nav a[aria-current],header.pz nav a[aria-current="page"]{background:var(--c-lamp);color:var(--fixed-ink);border-color:var(--fixed-ink)}

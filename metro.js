@@ -40,7 +40,7 @@
     }
     var ideaBox = null, ideasById = {};
     if (data.ideas && data.ideas.length) {
-      ideaBox = h("div", "mm-tray mm-ideas", root); h("h3", "", ideaBox, "Ideas we could teach"); h("p", "small", ideaBox, "Not scheduled. Press one, then tell us if you want it.");
+      ideaBox = h("details", "mm-tray mm-ideas", root); var isum = h("summary", "", ideaBox); h("h3", "", isum, "Ideas we could teach"); h("span", "small", isum, " Not scheduled. Open to see them, then tell us if you want one.");
       var il = h("div", "mm-tray-list", ideaBox);
       data.ideas.forEach(function (q) { ideasById[q.id] = q; var b = h("button", "btn alt mm-idea", il, q.t); b.type = "button"; b.addEventListener("click", function () { focusLine = null; sel = "idea:" + q.id; sync(); panel.scrollIntoView({ block: "nearest" }); }); });
     }
