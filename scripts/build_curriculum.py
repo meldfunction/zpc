@@ -162,8 +162,8 @@ main=f'''<main id="content" data-pager="off" data-view="list">
 <p>Don't want to wait for a live class? These are good places to start today. They are run by other people, so check each site's own privacy practices, and a link here is not a partnership.</p>
 <ul class="elsewhere">{ext_html}</ul>
 <p id="enone" class="small" hidden>Nothing outside matches that search.</p></details>
-<p id="cnone" class="small" hidden>No class matches that. <a href="your-city.html">Tell us what to teach</a>.</p>
-<div class="actions"><a class="btn" href="ask.html">Ask for a seat</a><a class="btn alt" href="learn.html#quiz">Take the quiz</a><a class="btn alt" href="your-city.html">Tell us what to teach</a></div>
+<p id="cnone" class="small" hidden>No class matches that. <a href="ask.html#pollform">Tell us what to teach</a>.</p>
+<div class="actions"><a class="btn" href="ask.html">Ask for a seat</a><a class="btn alt" href="learn.html#quiz">Take the quiz</a><a class="btn alt" href="ask.html#pollform">Tell us what to teach</a></div>
 <script src="curriculum.js" defer></script>
 '''
 head,foot=metro_html.wire(head,foot)

@@ -35,6 +35,7 @@
     var picked = rows.filter(function (r) { return r.querySelector(".pick").checked; });
     var name = txt("name"), contact = txt("contact");
     if (!name || !contact || !picked.length) { show(MSG.need); return; }
+    var roles = [].map.call(form.querySelectorAll('[name="roles"]:checked'), function (e) { return e.value; });
     var jobs = picked.map(function (r) {
       var s = sub(r), city = r.getAttribute("data-city"), el = s.querySelector('[data-g="else"]'), where = el ? el.value.trim() : "";
       if (el && !where) return null;
@@ -44,7 +45,7 @@
       if (days.length) note.push("Days: " + days.join(", "));
       if (times.length) note.push("Times: " + times.join(", "));
       if (txt("note")) note.push(txt("note"));
-      return { kind: "seat", name: name, contact: contact, city: city, note: note.join("\n"), website: txt("website"), nights: nights, needs: needs, roles: [] };
+      return { kind: "seat", name: name, contact: contact, city: city, note: note.join("\n"), website: txt("website"), nights: nights, needs: needs, roles: roles };
     });
     if (jobs.indexOf(null) !== -1) { show("Please say which city you mean for \"Somewhere else\"."); return; }
     var btn = form.querySelector('button[type="submit"]'); btn.disabled = true;

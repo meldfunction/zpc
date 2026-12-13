@@ -45,7 +45,7 @@ for (const w of ws) {
 
 h(`<h2 id="book">How to ask for a seat</h2>
 <p>Use the <a href="ask.html">Ask for a seat</a> page, or email <a href="mailto:hello@zenprivacycollective.org?subject=Ask%20for%20a%20seat">hello@zenprivacycollective.org</a> with your name (a nickname is fine), how to reach you, which nights you want, and any access needs (ASL, captions, anything else). Pay what you can; no one is turned away.</p>
-<p>Want a session for your group, or to bring us to your city? <a href="your-city.html">Tell us about your city</a>, or <a href="mailto:hello@zenprivacycollective.org?subject=Session%20for%20my%20group">email us</a>.</p>`);
+<p>Want a session for your group, or to bring us to your city? <a href="ask.html#pollform">Tell us about your city</a>, or <a href="mailto:hello@zenprivacycollective.org?subject=Session%20for%20my%20group">email us</a>.</p>`);
 
 const items = (news.items || []).slice(0, 30);
 h(`<h2 id="news">Latest privacy &amp; security headlines</h2>
