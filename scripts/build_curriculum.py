@@ -77,9 +77,26 @@ def metro_data():
             c=courses[i]; nm=tit['names'].get(i,c['title'])
             stops[i]={'t':nm,'s':SH.get(i,nm),'x':n,'y':row,'lv':lvn.get(lv['courses'].get(i,{}).get('level'),1),'m':hrs(c['hrs']),'href':'#'+i,'cta':'See this class'}
         row+=1
-    LINKS=[['a-scam-parents','a-cloned-voice'],['a-teens-phones','phone-clinic'],['a-ai-tool-check','a-ai-agents']]   # editorial: classes that also fit a neighbouring line
-    links=[k for k in LINKS if k[0] in stops and k[1] in stops]
-    return {'lines':lines,'stops':stops,'links':links,'cols':max(len(l['stops']) for l in lines),'rows':row,'rowLabels':True,'lv':True,'lvNames':['','Beginner','Intermediate','Advanced'],'label':'Map of the curriculum: each line is a pathway, each stop a class','empty':'Pick a stop to see the class, then open it in the list below.'}
+    ML=R('map-layout.json')
+    links=[k for k in ML['crossings'] if k[0] in stops and k[1] in stops]   # editorial (data/map-layout.json): classes that also fit another line, with the reason
+    inx={x for k in links for x in k[:2]}; lvk={'beginner':1,'intermediate':2,'advanced':3}
+    nodes={}
+    for nid,nd in ML['nodes'].items():
+        ss=nd['sessions']; one=nd['t'].startswith('@')
+        nodes[nid]={'t':tit['names'].get(ss[0],courses[ss[0]]['title']) if one else nd['t'],'s':SH.get(ss[0],tit['names'].get(ss[0],'')) if one else nd['s'],'sessions':ss,'pos':nd['pos'],'lab':nd['lab'],'line':nd['line'],
+          'lv':max(lvn.get(lv['courses'][i].get('level'),1) for i in ss)}
+        if any(i in inx for i in ss): nodes[nid]['also']=1
+    for L in lines:
+        if L['id'] in ML['lines']: L.update({k:ML['lines'][L['id']][k] for k in ('pts','badge','nodes')})
+    lib=json.load(open('data/library.json')); smap={}
+    for sh in lib['shelves']:
+        for bk in sh['books']:
+            for key,sid in ML['stories'].items():
+                if bk['title'].startswith(key): smap.setdefault(sid,[]).append({'t':bk['title'],'href':'library.html#'+re.sub(r'[^a-z0-9]+','-',bk['title'].lower()).strip('-')})
+    miss=[k for k in ML['stories'] if not any(b['title'].startswith(k) for sh in lib['shelves'] for b in sh['books'])]
+    if miss: print('STORY NOT FOUND',miss)
+    res={'layout':ML['layout'],'nodes':nodes,'joins':ML['joins'],'tray':ML['tray'],'stories':smap,'lines':lines,'stops':stops,'links':links,'cols':max(len(l['stops']) for l in lines),'rows':row,'rowLabels':True,'lv':True,'lvNames':['','Beginner','Intermediate','Advanced'],'label':'Map of the curriculum: each line is a pathway, each stop a stage or class'}
+    return {**res,'lines':lines,'stops':stops,'links':links,'cols':max(len(l['stops']) for l in lines),'rows':row,'rowLabels':True,'lv':True,'lvNames':['','Beginner','Intermediate','Advanced'],'label':'Map of the curriculum: each line is a pathway, each stop a stage or class','empty':'Pick a stop to see the class, then open it in the list below.'}
 
 pathbtns=''.join(f'<button type="button" class="btn alt" data-f="path" data-v="{p}" aria-pressed="false">{e(n)}</button>' for p,n,_ in sections)
 body=''.join(f'<h2 id="{p}">{e(n)}</h2><p>{intro.get(p,"")}</p><ol class="courses">'+''.join(card(i,n) for i in ids)+'</ol>' for p,n,ids in sections if ids)

@@ -31,7 +31,7 @@
     "a-shared-drives":    { "level": "intermediate", "kind": "path", "path": "groups", "order": 2 },
     "a-year-end":         { "level": "intermediate", "kind": "path", "path": "groups", "order": 3 },
     "s5-org":             { "level": "intermediate", "kind": "path", "path": "groups", "order": 4 },
-    "a-governance":       { "level": "advanced",     "kind": "path", "path": "groups", "order": 5 },
+    "a-governance":       { "level": "advanced",     "kind": "path", "path": "groups", "order": 6 },
     "a-ai-literacy":      { "level": "beginner",     "kind": "path", "path": "ai", "order": 1 },
     "s3-local-ai":        { "level": "intermediate", "kind": "path", "path": "ai", "order": 4 },
     "a-local-ai-afternoon": { "level": "intermediate", "kind": "path", "path": "ai", "order": 5 },
@@ -48,6 +48,6 @@
     "a-cloned-voice": {"level": "beginner", "kind": "path", "path": "ai", "order": 2},
     "a-break-chatbot": {"level": "intermediate", "kind": "path", "path": "ai", "order": 3},
     "a-kids-chatbots": {"level": "beginner", "kind": "path", "path": "family", "order": 5},
-    "a-ai-tool-check": {"level": "intermediate", "kind": "path", "path": "groups", "order": 6}
+    "a-ai-tool-check": {"level": "intermediate", "kind": "path", "path": "groups", "order": 5}
   }
 }

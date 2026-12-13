@@ -45,3 +45,18 @@
 .mm-pill{fill:var(--c-lamp)}
 .mm-svg .mm-pt{font-size:11.5px;font-weight:800;fill:var(--fixed-ink)}
 .mm-start{font-weight:700;margin:.4rem 0}
+/* v3: grid view, stage stops, drop-in tray, classes list in the panel */
+.mm-ring{fill:var(--surface);stroke:var(--ink);stroke-width:3.5}
+.mm-also{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:3 3}
+.mm-svg .mm-sg{font-size:14px;font-weight:800}
+.mm-sub{margin:.8rem 0 .2rem;font-weight:700}
+.mm-classes,.mm-stories{margin:.2rem 0 .4rem;padding-left:1.1rem}
+.mm-classes li,.mm-stories li{margin:.25rem 0}
+.mm-cls{font:inherit;font-weight:700;background:none;border:0;padding:.15rem 0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.mm-cls:hover{color:var(--z2)}
+.mm-cls:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.mm-tray{margin:1.4rem 0 .4rem;padding-top:1rem;border-top:2px solid var(--line)}
+.mm-tray[hidden]{display:none}
+.mm-tray h3{margin:0 0 .1rem;font-size:1.15rem}
+.mm-tray-list{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.7rem}
+.mm-tray-list .btn{min-height:40px;padding:.3rem 1rem;font-size:15px}

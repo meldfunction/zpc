@@ -1,0 +1,499 @@
+{
+ "_readme": "Layout and links for the curriculum map. Proposed 12 Dec 2026: stage names, crossings and story matches are drafts for BK to confirm. pos/pts are grid coordinates in a 1160x700 frame (45 and 90 degree lines only). Edit here, then run python3 scripts/build_curriculum.py and python3 scripts/postprocess_site.py.",
+ "layout": {
+  "w": 1160,
+  "h": 700
+ },
+ "nodes": {
+  "n-fo1": {
+   "t": "Lock your devices",
+   "s": "Lock your devices",
+   "sessions": [
+    "phone-clinic",
+    "password-party",
+    "laptop-clinic",
+    "s1-hygiene"
+   ],
+   "pos": [
+    380,
+    320
+   ],
+   "lab": [
+    16,
+    -14,
+    "start"
+   ],
+   "line": "foundations"
+  },
+  "n-fo2": {
+   "t": "Protect your accounts and messages",
+   "s": "Accounts and messages",
+   "sessions": [
+    "security-keys",
+    "s2-comms",
+    "lab-secure-email"
+   ],
+   "pos": [
+    380,
+    200
+   ],
+   "lab": [
+    16,
+    5,
+    "start"
+   ],
+   "line": "foundations"
+  },
+  "n-fo3": {
+   "t": "Understand and defend",
+   "s": "Understand and defend",
+   "sessions": [
+    "lab-network",
+    "s4-opsec"
+   ],
+   "pos": [
+    380,
+    80
+   ],
+   "lab": [
+    16,
+    5,
+    "start"
+   ],
+   "line": "foundations"
+  },
+  "n-a-scam-parents": {
+   "t": "@a-scam-parents",
+   "s": "@a-scam-parents",
+   "sessions": [
+    "a-scam-parents"
+   ],
+   "pos": [
+    180,
+    320
+   ],
+   "lab": [
+    16,
+    -14,
+    "start"
+   ],
+   "line": "family"
+  },
+  "n-a-teens-phones": {
+   "t": "@a-teens-phones",
+   "s": "@a-teens-phones",
+   "sessions": [
+    "a-teens-phones"
+   ],
+   "pos": [
+    380,
+    320
+   ],
+   "lab": [
+    -16,
+    34,
+    "end"
+   ],
+   "line": "family"
+  },
+  "n-a-holiday-gadgets": {
+   "t": "@a-holiday-gadgets",
+   "s": "@a-holiday-gadgets",
+   "sessions": [
+    "a-holiday-gadgets"
+   ],
+   "pos": [
+    580,
+    320
+   ],
+   "lab": [
+    0,
+    34,
+    "middle"
+   ],
+   "line": "family"
+  },
+  "n-lab-smart-home": {
+   "t": "@lab-smart-home",
+   "s": "@lab-smart-home",
+   "sessions": [
+    "lab-smart-home"
+   ],
+   "pos": [
+    780,
+    320
+   ],
+   "lab": [
+    0,
+    -26,
+    "middle"
+   ],
+   "line": "family"
+  },
+  "n-a-kids-chatbots": {
+   "t": "@a-kids-chatbots",
+   "s": "@a-kids-chatbots",
+   "sessions": [
+    "a-kids-chatbots"
+   ],
+   "pos": [
+    980,
+    320
+   ],
+   "lab": [
+    0,
+    -26,
+    "middle"
+   ],
+   "line": "family"
+  },
+  "n-ai1": {
+   "t": "Know the basics",
+   "s": "Know the basics",
+   "sessions": [
+    "a-ai-literacy",
+    "a-cloned-voice"
+   ],
+   "pos": [
+    180,
+    320
+   ],
+   "lab": [
+    -20,
+    40,
+    "end"
+   ],
+   "line": "ai"
+  },
+  "n-ai2": {
+   "t": "Try it safely",
+   "s": "Try it safely",
+   "sessions": [
+    "a-break-chatbot",
+    "s3-local-ai",
+    "a-local-ai-afternoon"
+   ],
+   "pos": [
+    180,
+    450
+   ],
+   "lab": [
+    -20,
+    5,
+    "end"
+   ],
+   "line": "ai"
+  },
+  "n-ai3": {
+   "t": "Defend against tricks",
+   "s": "Defend",
+   "sessions": [
+    "a-ai-agents"
+   ],
+   "pos": [
+    980,
+    520
+   ],
+   "lab": [
+    0,
+    -26,
+    "middle"
+   ],
+   "line": "ai"
+  },
+  "n-gr1": {
+   "t": "Chats and files",
+   "s": "Chats and files",
+   "sessions": [
+    "a-group-chats",
+    "a-shared-drives",
+    "a-year-end"
+   ],
+   "pos": [
+    420,
+    620
+   ],
+   "lab": [
+    0,
+    32,
+    "middle"
+   ],
+   "line": "groups"
+  },
+  "n-gr2": {
+   "t": "Rules and decisions",
+   "s": "Rules and decisions",
+   "sessions": [
+    "s5-org",
+    "a-governance"
+   ],
+   "pos": [
+    700,
+    620
+   ],
+   "lab": [
+    0,
+    32,
+    "middle"
+   ],
+   "line": "groups"
+  },
+  "n-gr3": {
+   "t": "Choose your tools",
+   "s": "Choose tools",
+   "sessions": [
+    "a-ai-tool-check"
+   ],
+   "pos": [
+    980,
+    620
+   ],
+   "lab": [
+    0,
+    32,
+    "middle"
+   ],
+   "line": "groups"
+  },
+  "n-a-cloak": {
+   "t": "@a-cloak",
+   "s": "@a-cloak",
+   "sessions": [
+    "a-cloak"
+   ],
+   "pos": [
+    620,
+    140
+   ],
+   "lab": [
+    0,
+    -26,
+    "middle"
+   ],
+   "line": "higher-risk"
+  },
+  "n-lab-carrier": {
+   "t": "@lab-carrier",
+   "s": "@lab-carrier",
+   "sessions": [
+    "lab-carrier"
+   ],
+   "pos": [
+    800,
+    140
+   ],
+   "lab": [
+    0,
+    -26,
+    "middle"
+   ],
+   "line": "higher-risk"
+  },
+  "n-lab-tails": {
+   "t": "@lab-tails",
+   "s": "@lab-tails",
+   "sessions": [
+    "lab-tails"
+   ],
+   "pos": [
+    980,
+    140
+   ],
+   "lab": [
+    0,
+    -26,
+    "middle"
+   ],
+   "line": "higher-risk"
+  }
+ },
+ "lines": {
+  "foundations": {
+   "pts": [
+    [
+     380,
+     430
+    ],
+    [
+     380,
+     60
+    ]
+   ],
+   "badge": [
+    380,
+    440
+   ],
+   "nodes": [
+    "n-fo1",
+    "n-fo2",
+    "n-fo3"
+   ]
+  },
+  "family": {
+   "pts": [
+    [
+     140,
+     320
+    ],
+    [
+     980,
+     320
+    ]
+   ],
+   "badge": [
+    120,
+    320
+   ],
+   "nodes": [
+    "n-a-scam-parents",
+    "n-a-teens-phones",
+    "n-a-holiday-gadgets",
+    "n-lab-smart-home",
+    "n-a-kids-chatbots"
+   ]
+  },
+  "ai": {
+   "pts": [
+    [
+     180,
+     284
+    ],
+    [
+     180,
+     450
+    ],
+    [
+     250,
+     520
+    ],
+    [
+     980,
+     520
+    ]
+   ],
+   "badge": [
+    180,
+    268
+   ],
+   "nodes": [
+    "n-ai1",
+    "n-ai2",
+    "n-ai3"
+   ]
+  },
+  "groups": {
+   "pts": [
+    [
+     350,
+     620
+    ],
+    [
+     980,
+     620
+    ]
+   ],
+   "badge": [
+    330,
+    620
+   ],
+   "nodes": [
+    "n-gr1",
+    "n-gr2",
+    "n-gr3"
+   ]
+  },
+  "higher-risk": {
+   "pts": [
+    [
+     570,
+     140
+    ],
+    [
+     980,
+     140
+    ]
+   ],
+   "badge": [
+    550,
+    140
+   ],
+   "nodes": [
+    "n-a-cloak",
+    "n-lab-carrier",
+    "n-lab-tails"
+   ]
+  }
+ },
+ "joins": [
+  [
+   "n-ai3",
+   "n-gr3"
+  ]
+ ],
+ "crossings": [
+  [
+   "phone-clinic",
+   "a-teens-phones",
+   "A phone lock-down and a family phone agreement start from the same steps."
+  ],
+  [
+   "a-scam-parents",
+   "a-cloned-voice",
+   "A cloned voice is how many scams on parents work."
+  ],
+  [
+   "a-ai-agents",
+   "a-ai-tool-check",
+   "Checking an AI tool means knowing how it can be tricked."
+  ],
+  [
+   "s2-comms",
+   "a-group-chats",
+   "Group chats run on the same private messaging tools."
+  ],
+  [
+   "a-kids-chatbots",
+   "a-ai-literacy",
+   "What kids tell a chatbot follows the same rules as what adults tell one."
+  ],
+  [
+   "a-cloak",
+   "a-cloned-voice",
+   "Hiding your face and voice is the other side of fake voices and faces."
+  ],
+  [
+   "s4-opsec",
+   "lab-carrier",
+   "A tougher setup is the doorway to the higher-risk line."
+  ]
+ ],
+ "tray": [
+  "office-hours",
+  "data-broker",
+  "device-clinic",
+  "lab-graphene",
+  "a-journalists",
+  "a-protests-borders",
+  "a-worker-data"
+ ],
+ "stories": {
+  "A call from a cousin": "a-scam-parents",
+  "The call that sounded right": "a-scam-parents",
+  "A toy tablet": "a-holiday-gadgets",
+  "A flood made of home cameras": "lab-smart-home",
+  "A video call where nobody was real": "a-cloned-voice",
+  "What you paste leaves your hands": "a-ai-literacy",
+  "A chatbot said yes": "a-ai-literacy",
+  "Thirty-two million passwords": "password-party",
+  "Hackers who whispered": "password-party",
+  "Questions a stranger could answer": "password-party",
+  "The update many people never installed": "laptop-clinic",
+  "Open lines, and a teenager": "s2-comms",
+  "A router that shipped open": "lab-network",
+  "A police station, one shared login": "a-shared-drives",
+  "A visitor everyone assumed": "s5-org",
+  "Jeremy from Marketing": "a-year-end",
+  "A food bank, a look-alike email": "a-group-chats",
+  "A laptop that came back changed": "lab-tails"
+ }
+}

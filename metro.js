@@ -1,6 +1,8 @@
-/* Metro map v2: pathways as coloured lines, classes or steps as stops. Reads <script class="metro-data"> inside .metro. No outside requests.
-   Two views: all lines at once, or one line on its own (less noise). Conventions follow transit maps: thick even lines, white stops with a dark ring,
-   a numbered badge where each line starts, and a double-stroked link where a stop also fits another line. */
+/* Metro map v3: pathways as coloured lines, stages or classes as stops. Reads <script class="metro-data"> inside .metro. No outside requests.
+   Three views: (1) every line on a grid, lines meeting where a class also fits another line (when data.layout exists);
+   (2) one line on its own, grouped into stages (less noise); (3) a plain row layout for maps without a layout (the Guide).
+   Transit conventions: thick even lines at 45 and 90 degrees, white stops with a dark ring, a numbered badge where each line starts,
+   a double outline where two lines meet, a double stroke where a class also fits another line. */
 (function () {
   var NS = "http://www.w3.org/2000/svg";
   var COL = { lamp: "var(--c-lamp)", rose: "var(--c-rose)", sky: "var(--c-sky)", leaf: "var(--c-leaf)", violet: "var(--c-violet)", ink: "var(--ink)", grey: "var(--muted)" };
@@ -10,15 +12,29 @@
 
   function init(root) {
     var data = JSON.parse(root.querySelector("script.metro-data").textContent);
-    var stops = data.stops, lines = data.lines, byId = {}, order = [];
-    lines.forEach(function (L, n) { L.n = n + 1; byId[L.id] = L; L.stops.forEach(function (s) { var o = stops[s]; (o.lines = o.lines || []).push(L); if (order.indexOf(s) < 0) order.push(s); }); });
-    var focusLine = null, hover = null, sel = null, rove = order[0], small = false;
+    var stops = data.stops, lines = data.lines, nodes = data.nodes || {}, layout = data.layout || null, byId = {}, order = [];
+    lines.forEach(function (L, n) {
+      L.n = n + 1; byId[L.id] = L;
+      L.stops.forEach(function (s) { var o = stops[s]; (o.lines = o.lines || []).push(L); if (order.indexOf(s) < 0) order.push(s); });
+      (L.nodes || []).forEach(function (s) { var o = nodes[s]; (o.lines = o.lines || []).push(L); });
+    });
+    var at = {};   /* stops sharing one place are an interchange: each belongs to every line there */
+    Object.keys(nodes).forEach(function (k) { var o = nodes[k], key = o.pos.join(","); (at[key] = at[key] || []).push(k); });
+    Object.keys(at).forEach(function (key) { var g = at[key]; if (g.length < 2) return; g.forEach(function (k) { nodes[k].mates = g.filter(function (j) { return j !== k; }); g.forEach(function (j) { nodes[j].lines.forEach(function (L) { if (nodes[k].lines.indexOf(L) < 0) nodes[k].lines.push(L); }); }); }); });
+    function info(id) { return stops[id] || nodes[id]; }
+    var focusLine = null, hover = null, sel = null, rove = layout ? Object.keys(nodes)[0] : order[0], small = false;
 
     var tools = h("div", "mm-tools", root), chips = h("div", "mm-chips", tools); chips.setAttribute("role", "group"); chips.setAttribute("aria-label", "Choose a line");
     var head = h("div", "mm-head", root); head.hidden = true;
     var body = h("div", "mm-body", root), stage = h("div", "mm-stage", body), panel = h("div", "mm-panel", body); panel.setAttribute("aria-live", "polite");
+    var tray = null;
+    if (data.tray && data.tray.length) {
+      tray = h("div", "mm-tray", root); h("h3", "", tray, "Drop-in help"); h("p", "small", tray, "Single sessions. Come to one, no path needed.");
+      var tl = h("div", "mm-tray-list", tray);
+      data.tray.forEach(function (s) { var b = h("button", "btn alt", tl, stops[s].s || stops[s].t); b.type = "button"; b.addEventListener("click", function () { focusLine = null; sel = s; sync(); panel.scrollIntoView({ block: "nearest" }); }); });
+    }
     var legend = h("p", "mm-key small", root);
-    legend.textContent = (data.lv ? "A small stop is a beginner session, a larger ring is intermediate, and the largest ring with a centre is advanced. " : "A tall stop is where lines meet. ") + (data.links && data.links.length ? "A double line joins a session that also fits another line." : "");
+    legend.textContent = (data.lv ? (layout ? "Each stop is a stage. A small ring is beginner, a larger ring is intermediate, and the largest ring with a centre is advanced. Press a stop to see its classes. " : "A small stop is a beginner session, a larger ring is intermediate, and the largest ring with a centre is advanced. ") : "A tall stop is where lines meet. ") + (layout ? "A double outline is where two lines meet. A dashed ring marks a class that also fits another line." : data.links && data.links.length ? "A double line joins a session that also fits another line." : "");
 
     var allChip = h("button", "mm-chip all", chips); allChip.type = "button"; allChip.textContent = "All lines";
     var chipEls = {};
@@ -29,13 +45,14 @@
     });
     allChip.addEventListener("click", function () { focusLine = null; sel = null; sync(); });
 
-    function activeSet() { if (focusLine) return [focusLine]; if (hover) return stops[hover].lines.map(function (L) { return L.id; }); return null; }
+    function activeSet() { if (focusLine) return [focusLine]; if (hover) return info(hover).lines.map(function (L) { return L.id; }); return null; }
     function sync(move) {
       small = root.clientWidth < 640; if (small && !focusLine && data.rowLabels) focusLine = lines[0].id;
-      if (focusLine && (!sel || stops[sel].lines.every(function (L) { return L.id !== focusLine; })) && data.rowLabels) sel = byId[focusLine].stops[0];
+      if (focusLine && data.rowLabels && (!sel || !stops[sel] || stops[sel].lines.every(function (L) { return L.id !== focusLine; }))) sel = byId[focusLine].stops[0];
       root.classList.toggle("focus", !!focusLine);
       allChip.hidden = small && data.rowLabels; allChip.setAttribute("aria-pressed", focusLine ? "false" : "true");
       lines.forEach(function (L) { chipEls[L.id].setAttribute("aria-pressed", focusLine === L.id ? "true" : "false"); });
+      if (tray) tray.hidden = !!focusLine;
       head.textContent = ""; head.hidden = !focusLine;
       if (focusLine) {
         var L = byId[focusLine], b = h("i", "mm-badge", head, String(L.n)); b.style.background = COL[L.color] || COL.grey;
@@ -45,19 +62,63 @@
       draw(); showPanel();
     }
 
-    function draw() {
+    function stageOf(L, sid) { var f = null; (L.nodes || []).forEach(function (k) { if (nodes[k].sessions.indexOf(sid) >= 0) f = nodes[k]; }); return f; }
+
+    function draw() { if (layout && !focusLine && !small) drawGrid(); else drawRows(); }
+
+    function drawGrid() {
+      stage.textContent = "";
+      var svg = el("svg", { viewBox: "0 0 " + layout.w + " " + layout.h, width: layout.w, height: layout.h, role: "group", "aria-label": data.label || "Map of pathways", focusable: "false", class: "mm-svg" }, stage);
+      var act = activeSet();
+      (data.joins || []).forEach(function (j) { var a = nodes[j[0]].pos, b = nodes[j[1]].pos, d = "M" + a[0] + "," + a[1] + " L" + b[0] + "," + b[1]; el("path", { d: d, class: "mm-link out" }, svg); el("path", { d: d, class: "mm-link in" }, svg); });
+      lines.forEach(function (L) {
+        if (!L.pts) return;
+        var p = el("polyline", { points: L.pts.map(function (q) { return q.join(","); }).join(" "), fill: "none", "stroke-width": 10, class: "mm-ln" + (act && act.indexOf(L.id) < 0 ? " off" : ""), "data-line": L.id }, svg);
+        p.style.stroke = COL[L.color] || COL.grey;
+        var g = el("g", { class: "mm-bd" + (act && act.indexOf(L.id) < 0 ? " off" : ""), "data-line": L.id }, svg);
+        var r = el("rect", { x: L.badge[0] - 14, y: L.badge[1] - 14, width: 28, height: 28, rx: 7 }, g); r.style.fill = COL[L.color] || COL.grey;
+        var n = el("text", { x: L.badge[0], y: L.badge[1] + 5, "text-anchor": "middle", class: "mm-bn" }, g); n.textContent = L.n;
+      });
+      Object.keys(nodes).forEach(function (id) {
+        var o = nodes[id], P = { x: o.pos[0], y: o.pos[1] }, on = !act || o.lines.some(function (L) { return act.indexOf(L.id) >= 0; });
+        var g = el("g", { class: "mm-st" + (on ? "" : " off") + (sel === id ? " sel" : ""), tabindex: id === rove ? "0" : "-1", role: "button", "data-id": id, "aria-label": o.t + (o.lv ? ", " + data.lvNames[o.lv] : "") + ", " + o.sessions.length + (o.sessions.length === 1 ? " class" : " classes") + ", on " + o.lines.map(function (L) { return L.name; }).join(" and ") }, svg);
+        var r = o.lv === 1 ? 8 : o.lv === 3 ? 12 : 10, second = o.mates && at[o.pos.join(",")].indexOf(id) > 0;
+        if (o.mates && !second) el("circle", { cx: P.x, cy: P.y, r: r + 7, class: "mm-ring" }, g);
+        el("circle", { cx: P.x, cy: P.y, r: r, class: "mm-dot" }, g);
+        if (o.lv === 3) el("circle", { cx: P.x, cy: P.y, r: 4, class: "mm-core" }, g);
+        if (o.also) el("circle", { cx: P.x, cy: P.y, r: r + 5, class: "mm-also" }, g);
+        var lb = o.lab, t = el("text", { x: P.x + lb[0], y: P.y + lb[1], "text-anchor": lb[2], class: "mm-lb big" }, g); t.textContent = o.s;
+        var tt = el("title", {}, g); tt.textContent = o.t;
+        g.addEventListener("mouseenter", function () { hover = id; refreshHL(); });
+        g.addEventListener("mouseleave", function () { hover = null; refreshHL(); });
+        g.addEventListener("focus", function () { rove = id; hover = id; refreshHL(); });
+        g.addEventListener("blur", function () { hover = null; refreshHL(); });
+        g.addEventListener("click", function () { choose(id); });
+        g.addEventListener("keydown", function (e) { keys(e, id); });
+      });
+    }
+
+    function drawRows() {
       stage.textContent = "";
       var vertical = small || !!focusLine;
       var colW = data.cols > 8 ? 88 : 112, rowH = 92, padL = data.rowLabels && !vertical ? 196 : 44, padT = vertical ? 34 : 88, padR = 120, step = vertical ? 66 : 0;
       var list = order;
       if (vertical) list = data.rowLabels ? byId[focusLine].stops : order.slice().sort(function (a, b) { return stops[a].x - stops[b].x; });
-      var pos = {};
-      list.forEach(function (s, i) { var o = stops[s]; pos[s] = vertical ? { x: 46, y: padT + i * step } : { x: padL + o.x * colW, y: padT + o.y * rowH }; });
-      var W = vertical ? Math.max(300, stage.clientWidth || root.clientWidth - 8) : padL + (data.cols - 1) * colW + padR, H = vertical ? padT + (list.length - 1) * step + 40 : padT + (data.rows - 1) * rowH + 56;
+      var pos = {}, heads = [], y = padT, lastStage = null;
+      list.forEach(function (s, i) {
+        var o = stops[s];
+        if (vertical) {
+          var sg = focusLine && layout ? stageOf(byId[focusLine], s) : null;
+          if (sg && sg !== lastStage) { if (i > 0) y += 18; heads.push({ y: y, t: sg.t, k: sg.sessions.length }); y += 36; lastStage = sg; }
+          pos[s] = { x: 46, y: y }; y += step;
+        } else pos[s] = { x: padL + o.x * colW, y: padT + o.y * rowH };
+      });
+      var W = vertical ? Math.max(300, stage.clientWidth || root.clientWidth - 8) : padL + (data.cols - 1) * colW + padR, H = vertical ? y - step + 40 : padT + (data.rows - 1) * rowH + 56;
       var svg = el("svg", { viewBox: "0 0 " + W + " " + H, width: vertical ? "100%" : W, height: H, role: "group", "aria-label": data.label || "Map of pathways", focusable: "false", class: "mm-svg" }, stage);
       var act = activeSet(), SW = vertical && focusLine ? 10 : (data.w || 10);
       function ldy(L) { return vertical && focusLine ? 0 : (L.dy || 0); }
       function off(dy) { return vertical ? [dy, 0] : [0, dy]; }
+      heads.forEach(function (hd) { var t = el("text", { x: 20, y: hd.y, class: "mm-sg" }, svg); t.textContent = hd.t + " (" + hd.k + (hd.k === 1 ? " class)" : " classes)"); });
       if (!vertical) (data.links || []).forEach(function (k) {
         var a = pos[k[0]], b = pos[k[1]]; if (!a || !b) return;
         var dx = b.x - a.x, dy = b.y - a.y, sx = dx < 0 ? -1 : 1, mid = { x: a.x + sx * Math.abs(dy), y: b.y }, d = Math.abs(dx) >= Math.abs(dy) ? "M" + a.x + "," + a.y + " L" + mid.x + "," + mid.y + " L" + b.x + "," + b.y : "M" + a.x + "," + a.y + " L" + b.x + "," + b.y;
@@ -89,7 +150,7 @@
         if (o.lv === 3) el("circle", { cx: P.x + c[0], cy: P.y + c[1], r: 4, class: "mm-core" }, g);
         var lbl = vertical ? el("text", { x: P.x + 30, y: P.y + 5, class: "mm-lb big" }, g) : el("text", { transform: "translate(" + (P.x + 4) + "," + (P.y + lo - r - 9) + ") rotate(-25)", class: "mm-lb" }, g);
         lbl.textContent = cut(o.s || o.t, vertical ? 44 : 24);
-        if (vertical && focusLine && byId[focusLine].start === sid) { var pl = el("rect", { x: P.x + 30, y: P.y - 31, width: 78, height: 18, rx: 9, class: "mm-pill" }, g); var pt = el("text", { x: P.x + 69, y: P.y - 18, "text-anchor": "middle", class: "mm-pt" }, g); pt.textContent = "Start here"; }
+        if (vertical && focusLine && byId[focusLine].start === sid) { el("rect", { x: P.x + 30, y: P.y - 31, width: 78, height: 18, rx: 9, class: "mm-pill" }, g); var pt = el("text", { x: P.x + 69, y: P.y - 18, "text-anchor": "middle", class: "mm-pt" }, g); pt.textContent = "Start here"; }
         var tt = el("title", {}, g); tt.textContent = o.t;
         g.addEventListener("mouseenter", function () { hover = sid; if (!focusLine) refreshHL(); });
         g.addEventListener("mouseleave", function () { hover = null; if (!focusLine) refreshHL(); });
@@ -101,32 +162,49 @@
     }
     function refreshHL() {
       var act = activeSet();
-      [].forEach.call(stage.querySelectorAll(".mm-st"), function (g) { var o = stops[g.getAttribute("data-id")]; g.classList.toggle("off", !!act && !o.lines.some(function (L) { return act.indexOf(L.id) >= 0; })); });
+      [].forEach.call(stage.querySelectorAll(".mm-st"), function (g) { var o = info(g.getAttribute("data-id")); g.classList.toggle("off", !!act && !o.lines.some(function (L) { return act.indexOf(L.id) >= 0; })); });
       [].forEach.call(stage.querySelectorAll("[data-line]"), function (p) { p.classList.toggle("off", !!act && act.indexOf(p.getAttribute("data-line")) < 0); });
     }
     function choose(sid) { sel = sid; rove = sid; showPanel(); [].forEach.call(stage.querySelectorAll(".mm-st"), function (g) { var m = g.getAttribute("data-id") === sid; g.classList.toggle("sel", m); g.setAttribute("tabindex", m ? "0" : "-1"); }); }
     function go(sid) { rove = sid; [].forEach.call(stage.querySelectorAll(".mm-st"), function (g) { var m = g.getAttribute("data-id") === sid; g.setAttribute("tabindex", m ? "0" : "-1"); if (m) g.focus(); }); }
     function keys(e, sid) {
-      var k = e.key, o = stops[sid], L = focusLine ? byId[focusLine] : o.lines[0], i = L.stops.indexOf(sid), vert = small || !!focusLine, nx = null;
+      var k = e.key, o = info(sid), isNode = !!nodes[sid] && !stops[sid], L = focusLine ? byId[focusLine] : o.lines[0], seq = isNode ? L.nodes : L.stops, i = seq.indexOf(sid), vert = small || !!focusLine, nx = null;
       if (k === "Enter" || k === " ") { e.preventDefault(); choose(sid); return; }
       if (k === "Escape") { sel = null; focusLine = small && data.rowLabels ? lines[0].id : null; sync(); return; }
-      if (k === "ArrowRight" || (k === "ArrowDown" && vert)) nx = L.stops[i + 1];
-      else if (k === "ArrowLeft" || (k === "ArrowUp" && vert)) nx = L.stops[i - 1];
-      else if ((k === "ArrowDown" || k === "ArrowUp") && data.rowLabels) { var T = lines[lines.indexOf(L) + (k === "ArrowDown" ? 1 : -1)]; if (T) nx = T.stops.slice().sort(function (a, b) { return Math.abs(stops[a].x - o.x) - Math.abs(stops[b].x - o.x); })[0]; }
-      else if (k === "Home") nx = L.stops[0]; else if (k === "End") nx = L.stops[L.stops.length - 1];
+      if (k === "ArrowRight" || (k === "ArrowDown" && (vert || isNode))) nx = seq[i + 1];
+      else if (k === "ArrowLeft" || (k === "ArrowUp" && (vert || isNode))) nx = seq[i - 1];
+      else if ((k === "ArrowDown" || k === "ArrowUp") && data.rowLabels && !isNode) { var T = lines[lines.indexOf(L) + (k === "ArrowDown" ? 1 : -1)]; if (T) nx = T.stops.slice().sort(function (a, b) { return Math.abs(stops[a].x - o.x) - Math.abs(stops[b].x - o.x); })[0]; }
+      else if (k === "Home") nx = seq[0]; else if (k === "End") nx = seq[seq.length - 1];
       if (nx) { e.preventDefault(); go(nx); }
+    }
+    function levelWord(o) { return o.lv ? data.lvNames[o.lv] : ""; }
+    function storiesBlock(list) {
+      if (!list.length) return;
+      h("p", "mm-sub", panel, list.length === 1 ? "A story that goes with this" : "Stories that go with this");
+      var u = h("ul", "mm-stories", panel); list.forEach(function (x) { var li = h("li", "", u), a = h("a", "", li, x.t); a.href = x.href; });
     }
     function showPanel() {
       panel.textContent = "";
       if (!sel) { h("p", "mm-empty", panel, data.empty || "Pick a stop to see what it is."); return; }
-      var o = stops[sel], names = o.lines.map(function (L) { return L.name; }).join(", ");
+      var o = info(sel), names = o.lines.map(function (L) { return L.name; }).join(", ");
       h("h3", "", panel, o.t);
-      h("p", "mm-meta small", panel, [o.lv ? data.lvNames[o.lv] : "", names, o.m || ""].filter(Boolean).join(" · "));
+      if (nodes[sel] && !stops[sel]) {
+        h("p", "mm-meta small", panel, [levelWord(o), names, o.sessions.length + (o.sessions.length === 1 ? " class" : " classes")].filter(Boolean).join(" · "));
+        h("p", "mm-sub", panel, "Classes in this stop. Press one to follow its line.");
+        var ul = h("ul", "mm-classes", panel);
+        o.sessions.forEach(function (s) { var li = h("li", "", ul), b = h("button", "mm-cls", li, stops[s].t); b.type = "button"; h("span", "small", li, " " + [data.lvNames[stops[s].lv], stops[s].m].filter(Boolean).join(", ")); b.addEventListener("click", function () { focusLine = o.line && byId[o.line] ? o.line : stops[s].lines[0].id; sel = s; sync(true); }); });
+        (data.links || []).forEach(function (k) { o.sessions.forEach(function (s) { if (k[0] === s || k[1] === s) { var other = stops[k[0] === s ? k[1] : k[0]], p = h("p", "small", panel); h("b", "", p, "Also fits: "); p.appendChild(document.createTextNode(other.t + " (" + other.lines[0].name + ")." + (k[2] ? " " + k[2] : ""))); } }); });
+        var st = []; o.sessions.forEach(function (s) { (data.stories && data.stories[s] || []).forEach(function (x) { st.push(x); }); });
+        storiesBlock(st);
+        return;
+      }
+      h("p", "mm-meta small", panel, [levelWord(o), names, o.m || ""].filter(Boolean).join(" · "));
       if (o.d) h("p", "", panel, o.d);
       o.lines.forEach(function (L) { if (L.note && !focusLine) { var p = h("p", "small", panel); h("b", "", p, L.name + ": "); p.appendChild(document.createTextNode(L.note)); } });
       o.lines.forEach(function (L) { if (L.start === sel && L.who) h("p", "mm-start", panel, "Start here if " + L.who + "."); });
-      (data.links || []).filter(function (k) { return k[0] === sel || k[1] === sel; }).forEach(function (k) { var a = stops[k[0] === sel ? k[1] : k[0]]; h("p", "small", panel, "Also fits: " + a.t + " (" + a.lines[0].name + ")."); });
-      if (o.href) { var a = h("a", "btn", panel, o.cta || "Read more"); a.href = o.href; }
+      (data.links || []).filter(function (k) { return k[0] === sel || k[1] === sel; }).forEach(function (k) { var a = stops[k[0] === sel ? k[1] : k[0]]; h("p", "small", panel, "Also fits: " + a.t + " (" + a.lines[0].name + ")." + (k[2] ? " " + k[2] : "")); });
+      storiesBlock(data.stories && data.stories[sel] || []);
+      if (o.href) { var a2 = h("a", "btn", panel, o.cta || "Read more"); a2.href = o.href; }
     }
     var w = root.clientWidth;
     window.addEventListener("resize", function () { var n = root.clientWidth; if ((n < 640) !== (w < 640)) { w = n; sync(); } w = n; });
