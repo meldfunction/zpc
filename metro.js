@@ -38,6 +38,12 @@
       var tl = h("div", "mm-tray-list", tray);
       data.tray.forEach(function (s) { var b = h("button", "btn alt", tl, stops[s].s || stops[s].t); b.type = "button"; b.addEventListener("click", function () { focusLine = null; sel = s; sync(); panel.scrollIntoView({ block: "nearest" }); }); });
     }
+    var ideaBox = null, ideasById = {};
+    if (data.ideas && data.ideas.length) {
+      ideaBox = h("div", "mm-tray mm-ideas", root); h("h3", "", ideaBox, "Ideas we could teach"); h("p", "small", ideaBox, "Not scheduled. Press one, then tell us if you want it.");
+      var il = h("div", "mm-tray-list", ideaBox);
+      data.ideas.forEach(function (q) { ideasById[q.id] = q; var b = h("button", "btn alt mm-idea", il, q.t); b.type = "button"; b.addEventListener("click", function () { focusLine = null; sel = "idea:" + q.id; sync(); panel.scrollIntoView({ block: "nearest" }); }); });
+    }
     var legend = h("p", "mm-key small", root);
     if (layout) legend.hidden = true;
     legend.textContent = (data.lv ? (layout ? "Each stop is a stage. A small ring is beginner, a larger ring is intermediate, and the largest ring with a centre is advanced. Press a stop to see its classes. " : "A small stop is a beginner session, a larger ring is intermediate, and the largest ring with a centre is advanced. ") : "A tall stop is where lines meet. ") + (layout ? "A double outline is where two lines meet. A dashed ring marks a class that also fits another line." : data.links && data.links.length ? "A double line joins a session that also fits another line." : "");
@@ -59,6 +65,7 @@
       allChip.hidden = small && data.rowLabels; allChip.setAttribute("aria-pressed", focusLine ? "false" : "true");
       lines.forEach(function (L) { chipEls[L.id].setAttribute("aria-pressed", focusLine === L.id ? "true" : "false"); });
       if (tray) tray.hidden = !!focusLine;
+      if (ideaBox) ideaBox.hidden = !!focusLine;
       if (startBox) [].forEach.call(startBox.querySelectorAll(".mm-sb"), function (b) { b.setAttribute("aria-pressed", route && route.id === b.getAttribute("data-s") ? "true" : "false"); });
       head.textContent = ""; head.hidden = !focusLine;
       if (focusLine) {
@@ -112,6 +119,7 @@
         var g = el("g", { class: "mm-bd" + (act && act.indexOf(L.id) < 0 ? " off" : ""), "data-line": L.id }, svg);
         var r = el("rect", { x: L.badge[0] - 14, y: L.badge[1] - 14, width: 28, height: 28, rx: 7 }, g); r.style.fill = COL[L.color] || COL.grey;
         var n = el("text", { x: L.badge[0], y: L.badge[1] + 5, "text-anchor": "middle", class: "mm-bn" }, g); n.textContent = L.n;
+        if (L.tag) { var tg = el("text", { x: L.tag[1], y: L.tag[2], "text-anchor": L.tag[3], class: "mm-tg" }, g); tg.textContent = L.tag[0]; }
       });
       Object.keys(nodes).forEach(function (id) {
         var o = nodes[id], P = { x: o.pos[0], y: o.pos[1] }, on = !act || o.lines.some(function (L) { return act.indexOf(L.id) >= 0; });
@@ -195,12 +203,19 @@
         g.addEventListener("keydown", function (e) { keys(e, sid); });
       });
     }
+    function partnersOf(id) {
+      var out = [], o = nodes[id]; if (!o || stops[id]) return out;
+      (data.links || []).forEach(function (k) { o.sessions.forEach(function (s) { var other = k[0] === s ? k[1] : k[1] === s ? k[0] : null; if (other) Object.keys(nodes).forEach(function (n) { if (n !== id && nodes[n].sessions.indexOf(other) >= 0 && out.indexOf(n) < 0 && !(nodes[id].mates || []).some(function (m) { return m === n; })) out.push(n); }); }); });
+      return out;
+    }
+    function markPartners(id) { var ps = id ? partnersOf(id) : []; [].forEach.call(stage.querySelectorAll(".mm-st"), function (g) { g.classList.toggle("partner", ps.indexOf(g.getAttribute("data-id")) >= 0); }); }
     function refreshHL() {
       var act = activeSet();
       [].forEach.call(stage.querySelectorAll(".mm-st"), function (g) { var o = info(g.getAttribute("data-id")); g.classList.toggle("off", !!act && !o.lines.some(function (L) { return act.indexOf(L.id) >= 0; })); });
       [].forEach.call(stage.querySelectorAll("[data-line]"), function (p) { p.classList.toggle("off", !!act && act.indexOf(p.getAttribute("data-line")) < 0); });
+      markPartners(hover || (sel && nodes[sel] ? sel : null));
     }
-    function choose(sid) { sel = sid; rove = sid; showPanel(); [].forEach.call(stage.querySelectorAll(".mm-st"), function (g) { var m = g.getAttribute("data-id") === sid; g.classList.toggle("sel", m); g.setAttribute("tabindex", m ? "0" : "-1"); }); }
+    function choose(sid) { sel = sid; rove = sid; showPanel(); markPartners(nodes[sid] ? sid : null); [].forEach.call(stage.querySelectorAll(".mm-st"), function (g) { var m = g.getAttribute("data-id") === sid; g.classList.toggle("sel", m); g.setAttribute("tabindex", m ? "0" : "-1"); }); }
     function go(sid) { rove = sid; [].forEach.call(stage.querySelectorAll(".mm-st"), function (g) { var m = g.getAttribute("data-id") === sid; g.setAttribute("tabindex", m ? "0" : "-1"); if (m) g.focus(); }); }
     function keys(e, sid) {
       var k = e.key, o = info(sid), isNode = !!nodes[sid] && !stops[sid], L = focusLine ? byId[focusLine] : o.lines[0], seq = isNode ? L.nodes : L.stops, i = seq.indexOf(sid), vert = small || !!focusLine, nx = null;
@@ -213,6 +228,21 @@
       if (nx) { e.preventDefault(); go(nx); }
     }
     function levelWord(o) { return o.lv ? data.lvNames[o.lv] : ""; }
+    function chipsBlock(o) {
+      if (!o.habits || !o.habits.length) return;
+      var p = h("p", "mm-tags", panel); o.habits.forEach(function (x) { h("span", "mm-tag", p, x); }); (o.dims || []).forEach(function (x) { h("span", "mm-tag dim", p, x); });
+    }
+    function journeyBlock(o, id) {
+      var j = o.journey; if (!j) return;
+      h("p", "mm-sub", panel, "A journey through this stop");
+      var ol = h("ol", "mm-journey", panel);
+      function step(k, v) { var li = h("li", "", ol); h("b", "", li, k + ": "); if (typeof v === "string") li.appendChild(document.createTextNode(v)); else { var a = h("a", "", li, v.t); a.href = v.href; } }
+      if (j.notice) step("Notice", j.notice);
+      if (j.try) step("Try", j.try);
+      if (j.keep) step("Keep", j.keep);
+      if (j.deeper && j.deeper.length) { var li = h("li", "", ol); h("b", "", li, "Go deeper: "); j.deeper.forEach(function (d, i) { if (i) li.appendChild(document.createTextNode(", ")); var a = h("a", "", li, d.t); a.href = d.href; a.rel = "noopener"; }); }
+      var L = o.lines && byId[o.line] || o.lines[0], i = L.nodes ? L.nodes.indexOf(id) : -1; if (i >= 0 && L.nodes[i + 1]) step("Next stop", nodes[L.nodes[i + 1]].t);
+    }
     function storiesBlock(list) {
       if (!list.length) return;
       h("p", "mm-sub", panel, list.length === 1 ? "A story that goes with this" : "Stories that go with this");
@@ -228,16 +258,24 @@
         return;
       }
       if (!sel) { h("p", "mm-empty", panel, data.empty || "Pick a stop to see what it is."); return; }
+      if (sel.indexOf("idea:") === 0) {
+        var iq = ideasById[sel.slice(5)]; h("h3", "", panel, iq.t); h("p", "mm-meta small", panel, "Idea · not scheduled"); h("p", "", panel, iq.note);
+        var ia = h("a", "btn", panel, "Tell us you want this"); ia.href = "ask.html"; return;
+      }
       var o = info(sel), names = o.lines.map(function (L) { return L.name; }).join(", ");
       h("h3", "", panel, o.t);
+      if (nodes[sel] && !stops[sel] && o.kind === "habit") {
+        h("p", "mm-meta small", panel, "The last stop of " + o.lines[0].name + " · a habit, not a class"); h("p", "", panel, o.note); chipsBlock(o); return;
+      }
       if (nodes[sel] && !stops[sel]) {
-        h("p", "mm-meta small", panel, [levelWord(o), names, o.sessions.length + (o.sessions.length === 1 ? " class" : " classes")].filter(Boolean).join(" · "));
+        h("p", "mm-meta small", panel, [levelWord(o), names, o.sessions.length + (o.sessions.length === 1 ? " class" : " classes"), "Ask for it"].filter(Boolean).join(" · "));
         h("p", "mm-sub", panel, "Classes in this stop. Press one to follow its line.");
         var ul = h("ul", "mm-classes", panel);
         o.sessions.forEach(function (s) { var li = h("li", "", ul), b = h("button", "mm-cls", li, stops[s].t); b.type = "button"; h("span", "small", li, " " + [data.lvNames[stops[s].lv], stops[s].m].filter(Boolean).join(", ")); b.addEventListener("click", function () { focusLine = o.line && byId[o.line] ? o.line : stops[s].lines[0].id; sel = s; sync(true); }); });
         (data.links || []).forEach(function (k) { o.sessions.forEach(function (s) { if (k[0] === s || k[1] === s) { var other = stops[k[0] === s ? k[1] : k[0]], p = h("p", "small", panel); h("b", "", p, "Also fits: "); p.appendChild(document.createTextNode(other.t + " (" + other.lines[0].name + ")." + (k[2] ? " " + k[2] : ""))); } }); });
         var st = []; o.sessions.forEach(function (s) { (data.stories && data.stories[s] || []).forEach(function (x) { st.push(x); }); });
-        storiesBlock(st);
+        storiesBlock(st); journeyBlock(o, sel); chipsBlock(o);
+        var ab = h("a", "btn", panel, "Ask for a seat"); ab.href = "ask.html";
         return;
       }
       h("p", "mm-meta small", panel, [levelWord(o), names, o.m || ""].filter(Boolean).join(" · "));

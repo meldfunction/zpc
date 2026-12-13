@@ -93,3 +93,12 @@
 .mm-svg .mm-rnt{font-size:14px;font-weight:800;fill:var(--fixed-ink)}
 .mm-st.route{opacity:1}
 .mm-rp{margin:.5rem 0}
+/* v3.4: line names, partner highlight, journeys, tags, ideas */
+.mm-svg .mm-tg{font-size:15px;font-weight:800}
+.mm-st.partner .mm-dot{fill:var(--c-lamp);stroke-width:5.5}
+.mm-ideas .mm-idea{border-style:dashed}
+.mm-journey{margin:.2rem 0 .6rem;padding-left:1.2rem}.mm-journey li{margin:.3rem 0}
+.mm-journey a{color:var(--ink);text-underline-offset:3px}
+.mm-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.6rem 0 .8rem}
+.mm-tag{font-size:13px;font-weight:700;border:2px solid var(--line);border-radius:999px;padding:.05rem .65rem}
+.mm-tag.dim{font-weight:600;color:var(--muted);border-style:dashed}

@@ -1,5 +1,5 @@
 {
- "_readme": "Layout and links for the curriculum map. Proposed 12 Dec 2026: stage names, crossings and story matches are drafts for BK to confirm. pos/pts are grid coordinates in a 1160x700 frame (45 and 90 degree lines only). Edit here, then run python3 scripts/build_curriculum.py and python3 scripts/postprocess_site.py. starts: six 'I...' starting points (first and next class); drafts for BK, merged from the Guide's five and the map's topic lines. The Guide's Tinkerer and Tech-immersed are not shown here; they map to Understand and defend.",
+ "_readme": "Layout and links for the curriculum map. Proposed 12 Dec 2026: stage names, crossings and story matches are drafts for BK to confirm. pos/pts are grid coordinates in a 1160x700 frame (45 and 90 degree lines only). Edit here, then run python3 scripts/build_curriculum.py and python3 scripts/postprocess_site.py. starts: six 'I...' starting points (first and next class); drafts for BK, merged from the Guide's five and the map's topic lines. The Guide's Tinkerer and Tech-immersed are not shown here; they map to Understand and defend. nodes: habits/dims tag each stop with the principles page's six habits and the dimensions; journey = notice (story), try, keep, deeper (outside guide); kind=habit marks the Pass it on stops; ideas = topics we could teach (not scheduled). status: every class is 'Ask for it' until it is scheduled.",
  "layout": {
   "w": 1160,
   "h": 700
@@ -23,7 +23,23 @@
     -22,
     "start"
    ],
-   "line": "foundations"
+   "line": "foundations",
+   "habits": [
+    "Notice",
+    "Choose"
+   ],
+   "dims": [
+    "livelihood",
+    "mental"
+   ],
+   "journey": {
+    "notice": "The update many people never installed",
+    "try": "Run the phone checklist, set up a password manager, update one laptop.",
+    "keep": "A monthly update day.",
+    "deeper": [
+     "Surveillance Self-Defense"
+    ]
+   }
   },
   "n-fo2": {
    "t": "Protect your accounts and messages",
@@ -35,14 +51,29 @@
    ],
    "pos": [
     380,
-    200
+    210
    ],
    "lab": [
     26,
     5,
     "start"
    ],
-   "line": "foundations"
+   "line": "foundations",
+   "habits": [
+    "Choose"
+   ],
+   "dims": [
+    "social",
+    "livelihood"
+   ],
+   "journey": {
+    "notice": "Open lines, and a teenager",
+    "try": "Move one chat to a private messenger with a friend and put a passkey on one account.",
+    "keep": "Passkeys on every new account.",
+    "deeper": [
+     "Security in a Box"
+    ]
+   }
   },
   "n-fo3": {
    "t": "Understand and defend",
@@ -60,7 +91,22 @@
     -34,
     "start"
    ],
-   "line": "foundations"
+   "line": "foundations",
+   "habits": [
+    "Match the care to the need"
+   ],
+   "dims": [
+    "livelihood"
+   ],
+   "journey": {
+    "notice": "A router that shipped open",
+    "try": "Check your router settings and learn what a VPN does and does not do.",
+    "keep": "Turn the care up for a real risk, then back down afterward.",
+    "deeper": [
+     "Surveillance Self-Defense",
+     "Security Planner"
+    ]
+   }
   },
   "n-a-scam-parents": {
    "t": "@a-scam-parents",
@@ -73,11 +119,18 @@
     320
    ],
    "lab": [
-    20,
+    30,
     36,
     "start"
    ],
-   "line": "family"
+   "line": "family",
+   "habits": [
+    "Tend it together"
+   ],
+   "dims": [
+    "social",
+    "mental"
+   ]
   },
   "n-a-teens-phones": {
    "t": "@a-teens-phones",
@@ -94,7 +147,15 @@
     36,
     "start"
    ],
-   "line": "family"
+   "line": "family",
+   "habits": [
+    "Tend it together",
+    "Choose"
+   ],
+   "dims": [
+    "social",
+    "mental"
+   ]
   },
   "n-a-holiday-gadgets": {
    "t": "@a-holiday-gadgets",
@@ -111,7 +172,15 @@
     36,
     "middle"
    ],
-   "line": "family"
+   "line": "family",
+   "habits": [
+    "Keep less",
+    "Choose"
+   ],
+   "dims": [
+    "social",
+    "livelihood"
+   ]
   },
   "n-lab-smart-home": {
    "t": "@lab-smart-home",
@@ -120,7 +189,7 @@
     "lab-smart-home"
    ],
    "pos": [
-    800,
+    780,
     320
    ],
    "lab": [
@@ -128,7 +197,15 @@
     36,
     "middle"
    ],
-   "line": "family"
+   "line": "family",
+   "habits": [
+    "Notice",
+    "Keep less"
+   ],
+   "dims": [
+    "livelihood",
+    "social"
+   ]
   },
   "n-a-kids-chatbots": {
    "t": "@a-kids-chatbots",
@@ -137,7 +214,7 @@
     "a-kids-chatbots"
    ],
    "pos": [
-    980,
+    940,
     320
    ],
    "lab": [
@@ -145,7 +222,15 @@
     36,
     "middle"
    ],
-   "line": "family"
+   "line": "family",
+   "habits": [
+    "Tend it together",
+    "Notice"
+   ],
+   "dims": [
+    "mental",
+    "social"
+   ]
   },
   "n-ai1": {
    "t": "Know the basics",
@@ -163,7 +248,23 @@
     40,
     "end"
    ],
-   "line": "ai"
+   "line": "ai",
+   "habits": [
+    "Notice",
+    "Choose"
+   ],
+   "dims": [
+    "mental",
+    "livelihood"
+   ],
+   "journey": {
+    "notice": "What you paste leaves your hands",
+    "try": "Redact a realistic message before you paste it into a chatbot.",
+    "keep": "Three questions before you paste anything.",
+    "deeper": [
+     "Privacy Guides"
+    ]
+   }
   },
   "n-ai2": {
    "t": "Try it safely",
@@ -175,14 +276,28 @@
    ],
    "pos": [
     180,
-    450
+    430
    ],
    "lab": [
     -26,
     5,
     "end"
    ],
-   "line": "ai"
+   "line": "ai",
+   "habits": [
+    "Notice"
+   ],
+   "dims": [
+    "mental"
+   ],
+   "journey": {
+    "notice": null,
+    "try": "Try to trick a chatbot safely, and run a small model on your own machine.",
+    "keep": "Know what stays on your device and what leaves it.",
+    "deeper": [
+     "Privacy Guides"
+    ]
+   }
   },
   "n-ai3": {
    "t": "Defend against tricks",
@@ -191,7 +306,7 @@
     "a-ai-agents"
    ],
    "pos": [
-    980,
+    940,
     520
    ],
    "lab": [
@@ -199,7 +314,21 @@
     -30,
     "middle"
    ],
-   "line": "ai"
+   "line": "ai",
+   "habits": [
+    "Match the care to the need"
+   ],
+   "dims": [
+    "livelihood"
+   ],
+   "journey": {
+    "notice": null,
+    "try": "Practice spotting a prompt that tricks an AI tool into leaking or acting.",
+    "keep": "Ask how a tool can be tricked before you trust it.",
+    "deeper": [
+     "Privacy Guides"
+    ]
+   }
   },
   "n-gr1": {
    "t": "Chats and files",
@@ -210,7 +339,7 @@
     "a-year-end"
    ],
    "pos": [
-    420,
+    460,
     620
    ],
    "lab": [
@@ -218,7 +347,23 @@
     36,
     "middle"
    ],
-   "line": "groups"
+   "line": "groups",
+   "habits": [
+    "Tend it together",
+    "Choose"
+   ],
+   "dims": [
+    "social",
+    "livelihood"
+   ],
+   "journey": {
+    "notice": "A police station, one shared login",
+    "try": "Audit who can open one shared folder and tighten it.",
+    "keep": "A yearly checkup date on the group calendar.",
+    "deeper": [
+     "Security in a Box"
+    ]
+   }
   },
   "n-gr2": {
    "t": "Rules and decisions",
@@ -236,7 +381,21 @@
     36,
     "middle"
    ],
-   "line": "groups"
+   "line": "groups",
+   "habits": [
+    "Tend it together"
+   ],
+   "dims": [
+    "social"
+   ],
+   "journey": {
+    "notice": "A visitor everyone assumed",
+    "try": "Write three privacy rules your group will keep.",
+    "keep": "Read the rules aloud twice a year.",
+    "deeper": [
+     "Library Freedom Project"
+    ]
+   }
   },
   "n-gr3": {
    "t": "Choose your tools",
@@ -245,7 +404,7 @@
     "a-ai-tool-check"
    ],
    "pos": [
-    980,
+    940,
     620
    ],
    "lab": [
@@ -253,7 +412,22 @@
     36,
     "middle"
    ],
-   "line": "groups"
+   "line": "groups",
+   "habits": [
+    "Choose",
+    "Match the care to the need"
+   ],
+   "dims": [
+    "livelihood"
+   ],
+   "journey": {
+    "notice": null,
+    "try": "Check one AI tool against your group rules.",
+    "keep": "Say no to a tool that does not fit.",
+    "deeper": [
+     "Privacy Guides"
+    ]
+   }
   },
   "n-a-cloak": {
    "t": "@a-cloak",
@@ -270,7 +444,14 @@
     34,
     "start"
    ],
-   "line": "higher-risk"
+   "line": "higher-risk",
+   "habits": [
+    "Match the care to the need"
+   ],
+   "dims": [
+    "biological",
+    "social"
+   ]
   },
   "n-lab-carrier": {
    "t": "@lab-carrier",
@@ -287,7 +468,13 @@
     36,
     "middle"
    ],
-   "line": "higher-risk"
+   "line": "higher-risk",
+   "habits": [
+    "Match the care to the need"
+   ],
+   "dims": [
+    "livelihood"
+   ]
   },
   "n-lab-tails": {
    "t": "@lab-tails",
@@ -296,7 +483,7 @@
     "lab-tails"
    ],
    "pos": [
-    980,
+    890,
     140
    ],
    "lab": [
@@ -304,7 +491,128 @@
     36,
     "middle"
    ],
-   "line": "higher-risk"
+   "line": "higher-risk",
+   "habits": [
+    "Match the care to the need"
+   ],
+   "dims": [
+    "livelihood"
+   ]
+  },
+  "n-pass-foundations": {
+   "t": "Pass it on",
+   "s": "Pass it on",
+   "sessions": [],
+   "pos": [
+    380,
+    70
+   ],
+   "lab": [
+    26,
+    5,
+    "start"
+   ],
+   "line": "foundations",
+   "kind": "habit",
+   "habits": [
+    "Pass it on"
+   ],
+   "dims": [
+    "social"
+   ],
+   "note": "Show one other person how you did it. Bring them to a session, or teach them one step this week. Not a class: it is how the know-how stays in the neighborhood."
+  },
+  "n-pass-family": {
+   "t": "Pass it on",
+   "s": "Pass it on",
+   "sessions": [],
+   "pos": [
+    1100,
+    320
+   ],
+   "lab": [
+    0,
+    36,
+    "middle"
+   ],
+   "line": "family",
+   "kind": "habit",
+   "habits": [
+    "Pass it on"
+   ],
+   "dims": [
+    "social"
+   ],
+   "note": "Show one other person how you did it. Bring them to a session, or teach them one step this week. Not a class: it is how the know-how stays in the neighborhood."
+  },
+  "n-pass-ai": {
+   "t": "Pass it on",
+   "s": "Pass it on",
+   "sessions": [],
+   "pos": [
+    1100,
+    520
+   ],
+   "lab": [
+    0,
+    -30,
+    "middle"
+   ],
+   "line": "ai",
+   "kind": "habit",
+   "habits": [
+    "Pass it on"
+   ],
+   "dims": [
+    "social"
+   ],
+   "note": "Show one other person how you did it. Bring them to a session, or teach them one step this week. Not a class: it is how the know-how stays in the neighborhood."
+  },
+  "n-pass-groups": {
+   "t": "Pass it on",
+   "s": "Pass it on",
+   "sessions": [],
+   "pos": [
+    1100,
+    620
+   ],
+   "lab": [
+    0,
+    36,
+    "middle"
+   ],
+   "line": "groups",
+   "kind": "habit",
+   "habits": [
+    "Pass it on"
+   ],
+   "dims": [
+    "social"
+   ],
+   "note": "Show one other person how you did it. Bring them to a session, or teach them one step this week. Not a class: it is how the know-how stays in the neighborhood."
+  },
+  "n-pass-higher-risk": {
+   "t": "Pass it on",
+   "s": "Pass it on",
+   "sessions": [],
+   "pos": [
+    1100,
+    140
+   ],
+   "lab": [
+    0,
+    36,
+    "middle"
+   ],
+   "line": "higher-risk",
+   "kind": "habit",
+   "habits": [
+    "Pass it on"
+   ],
+   "dims": [
+    "social"
+   ],
+   "note": "Show one other person how you did it. Bring them to a session, or teach them one step this week. Not a class: it is how the know-how stays in the neighborhood."
   }
  },
  "lines": {
@@ -316,17 +624,24 @@
     ],
     [
      380,
-     100
+     70
     ]
    ],
    "badge": [
     380,
-    440
+    448
    ],
    "nodes": [
     "n-fo1",
     "n-fo2",
-    "n-fo3"
+    "n-fo3",
+    "n-pass-foundations"
+   ],
+   "tag": [
+    "Foundations",
+    380,
+    480,
+    "middle"
    ]
   },
   "family": {
@@ -336,12 +651,12 @@
      320
     ],
     [
-     980,
+     1100,
      320
     ]
    ],
    "badge": [
-    120,
+    112,
     320
    ],
    "nodes": [
@@ -349,7 +664,14 @@
     "n-a-teens-phones",
     "n-a-holiday-gadgets",
     "n-lab-smart-home",
-    "n-a-kids-chatbots"
+    "n-a-kids-chatbots",
+    "n-pass-family"
+   ],
+   "tag": [
+    "Families",
+    112,
+    290,
+    "middle"
    ]
   },
   "ai": {
@@ -360,46 +682,60 @@
     ],
     [
      180,
-     450
+     430
     ],
     [
-     250,
+     270,
      520
     ],
     [
-     980,
+     1100,
      520
     ]
    ],
    "badge": [
     180,
-    268
+    266
    ],
    "nodes": [
     "n-ai1",
     "n-ai2",
-    "n-ai3"
+    "n-ai3",
+    "n-pass-ai"
+   ],
+   "tag": [
+    "AI and data",
+    180,
+    236,
+    "middle"
    ]
   },
   "groups": {
    "pts": [
     [
-     350,
+     360,
      620
     ],
     [
-     980,
+     1100,
      620
     ]
    ],
    "badge": [
-    330,
+    340,
     620
    ],
    "nodes": [
     "n-gr1",
     "n-gr2",
-    "n-gr3"
+    "n-gr3",
+    "n-pass-groups"
+   ],
+   "tag": [
+    "Groups",
+    340,
+    654,
+    "middle"
    ]
   },
   "higher-risk": {
@@ -409,7 +745,7 @@
      140
     ],
     [
-     980,
+     1100,
      140
     ]
    ],
@@ -420,7 +756,14 @@
    "nodes": [
     "n-a-cloak",
     "n-lab-carrier",
-    "n-lab-tails"
+    "n-lab-tails",
+    "n-pass-higher-risk"
+   ],
+   "tag": [
+    "Higher-risk",
+    366,
+    108,
+    "end"
    ]
   }
  },
@@ -544,6 +887,55 @@
    "first": "a-cloak",
    "next": "lab-carrier",
    "note": "DRAFT: Higher-risk has no beginner session, so this starts at intermediate. Ask us anything is open to talk it through first."
+  }
+ ],
+ "ideas": [
+  {
+   "id": "i-recovery",
+   "t": "After a scam: first steps",
+   "note": "For people who were scammed or are afraid to try. The Guide sends this group to Level 5 (recovery), and no session covers it yet.",
+   "line": "foundations"
+  },
+  {
+   "id": "i-risk-first",
+   "t": "Am I being watched? A first conversation",
+   "note": "A beginner way into the Higher-risk line, which starts at intermediate today.",
+   "line": "higher-risk"
+  },
+  {
+   "id": "i-mesh",
+   "t": "Community networks and mesh",
+   "note": "Neighborhood Wi-Fi and mesh networks that keep working in an outage."
+  },
+  {
+   "id": "i-social",
+   "t": "Social media and location",
+   "note": "What a post, a tag or a photo gives away."
+  },
+  {
+   "id": "i-health",
+   "t": "Health and wearable data",
+   "note": "What a watch, a period app or a clinic portal holds about you."
+  },
+  {
+   "id": "i-money",
+   "t": "Money scams and payment apps",
+   "note": "Spotting a rushed payment ask before it costs you."
+  },
+  {
+   "id": "i-rights",
+   "t": "Your rights and who to call",
+   "note": "What the law says, and where to take a problem."
+  },
+  {
+   "id": "i-org",
+   "t": "A small-organization checklist",
+   "note": "The ten things a small group should settle once."
+  },
+  {
+   "id": "i-breach",
+   "t": "After a breach",
+   "note": "What to do in the first hour and the first week."
   }
  ]
 }

@@ -80,22 +80,39 @@ def metro_data():
     ML=R('map-layout.json')
     links=[k for k in ML['crossings'] if k[0] in stops and k[1] in stops]   # editorial (data/map-layout.json): classes that also fit another line, with the reason
     inx={x for k in links for x in k[:2]}; lvk={'beginner':1,'intermediate':2,'advanced':3}
-    nodes={}
+    nodes={}; ow={r['name']:r['url'] for r in ext}
     for nid,nd in ML['nodes'].items():
         ss=nd['sessions']; one=nd['t'].startswith('@')
+        if not ss:
+            nodes[nid]={'t':nd['t'],'s':nd['s'],'sessions':[],'pos':nd['pos'],'lab':nd['lab'],'line':nd['line'],'kind':'habit','note':nd['note'],'habits':nd['habits'],'dims':nd['dims'],'lv':0}
+            continue
         nodes[nid]={'t':tit['names'].get(ss[0],courses[ss[0]]['title']) if one else nd['t'],'s':SH.get(ss[0],tit['names'].get(ss[0],'')) if one else nd['s'],'sessions':ss,'pos':nd['pos'],'lab':nd['lab'],'line':nd['line'],
           'lv':max(lvn.get(lv['courses'][i].get('level'),1) for i in ss)}
         if any(i in inx for i in ss): nodes[nid]['also']=1
+        nodes[nid]['habits']=nd.get('habits',[]); nodes[nid]['dims']=nd.get('dims',[])
+        if nd.get('journey'): nodes[nid]['journey']=nd['journey']
     for L in lines:
-        if L['id'] in ML['lines']: L.update({k:ML['lines'][L['id']][k] for k in ('pts','badge','nodes')})
+        if L['id'] in ML['lines']: L.update({k:ML['lines'][L['id']][k] for k in ('pts','badge','nodes','tag') if k in ML['lines'][L['id']]})
     lib=json.load(open('data/library.json')); smap={}
     for sh in lib['shelves']:
         for bk in sh['books']:
             for key,sid in ML['stories'].items():
                 if bk['title'].startswith(key): smap.setdefault(sid,[]).append({'t':bk['title'],'href':'library.html#'+re.sub(r'[^a-z0-9]+','-',bk['title'].lower()).strip('-')})
+    def story(t):
+        for sh in lib['shelves']:
+            for bk in sh['books']:
+                if bk['title'].startswith(t): return {'t':bk['title'],'href':'library.html#'+re.sub(r'[^a-z0-9]+','-',bk['title'].lower()).strip('-')}
+        print('JOURNEY STORY NOT FOUND',t)
+    for nid,nd in nodes.items():
+        j=nd.get('journey')
+        if j:
+            j['notice']=story(j['notice']) if j.get('notice') else None; j['deeper']=[{'t':x,'href':ow[x]} for x in j['deeper'] if x in ow]
+        elif nd['sessions']:
+            i0=nd['sessions'][0]; leave=(smp['courses'].get(i0) or EXTRA.get(i0) or ['',''])[1]
+            nd['journey']={'notice':(smap.get(i0) or [None])[0],'try':'Come to this session.','keep':('You leave with: '+leave[0].lower()+leave[1:]) if leave else '','deeper':[]}
     miss=[k for k in ML['stories'] if not any(b['title'].startswith(k) for sh in lib['shelves'] for b in sh['books'])]
     if miss: print('STORY NOT FOUND',miss)
-    res={'starts':ML['starts'],'layout':ML['layout'],'nodes':nodes,'joins':ML['joins'],'tray':ML['tray'],'stories':smap,'lines':lines,'stops':stops,'links':links,'cols':max(len(l['stops']) for l in lines),'rows':row,'rowLabels':True,'lv':True,'lvNames':['','Beginner','Intermediate','Advanced'],'label':'Map of the curriculum: each line is a pathway, each stop a stage or class'}
+    res={'ideas':ML['ideas'],'starts':ML['starts'],'layout':ML['layout'],'nodes':nodes,'joins':ML['joins'],'tray':ML['tray'],'stories':smap,'lines':lines,'stops':stops,'links':links,'cols':max(len(l['stops']) for l in lines),'rows':row,'rowLabels':True,'lv':True,'lvNames':['','Beginner','Intermediate','Advanced'],'label':'Map of the curriculum: each line is a pathway, each stop a stage or class'}
     return {**res,'lines':lines,'stops':stops,'links':links,'cols':max(len(l['stops']) for l in lines),'rows':row,'rowLabels':True,'lv':True,'lvNames':['','Beginner','Intermediate','Advanced'],'label':'Map of the curriculum: each line is a pathway, each stop a stage or class','empty':'Pick a stop to see the class, then open it in the list below.'}
 
 pathbtns=''.join(f'<button type="button" class="btn alt" data-f="path" data-v="{p}" aria-pressed="false">{e(n)}</button>' for p,n,_ in sections)
