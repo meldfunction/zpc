@@ -41,4 +41,6 @@ body=f'''<main id="content" data-pager="off" data-view="scroll">
 {"".join(shelf(x) for x in d["shelves"] if x["id"]=="tales")}
 <section class="next cta"><h2>Know a story that belongs here?</h2><p>Tell us what it is and where to read it.</p><p><a class="btn" href="mailto:hello@zenprivacycollective.org?subject=Library%20suggestion">Suggest a source</a></p></section>
 </main>'''
+head=head.replace('</head>','<link rel="stylesheet" href="css/views.css">\n</head>',1) if 'css/views.css' not in head else head
+foot=foot.replace('</body>','<script src="listviews.js" defer></script>\n</body>',1) if 'listviews.js' not in foot else foot
 open('library.html','w').write(head+body+foot); print('library.html written')

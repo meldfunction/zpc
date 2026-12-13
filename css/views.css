@@ -65,3 +65,13 @@ main.vc .course .party-add{justify-self:start}
 .mm-tray{margin-top:.8rem;padding-top:.7rem}
 .vt-table .c-level{width:22%;white-space:nowrap}.vt-table .c-name{width:60%}.vt-table .c-hrs{width:8%}.vt-table .c-add{width:10%}
 .c-level .lvl{vertical-align:middle}
+/* list views for Tech shed and Library */
+main.lvt .shed-cat,main.lvt .shed-group>.shed-note,main.lvt .bookshelf{display:none}
+main.lvt .shed-group{margin-top:0}
+main.lvt .shed-group>h2{display:none}
+main.lvc .vtable,main.lvc .lv-q{display:none}
+.lv-q{font:inherit;padding:.45rem .8rem;border:2px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);min-width:12rem;flex:1 1 12rem;max-width:22rem}
+.lv-q:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.vt-table.lv .c-name{width:30%}.vt-table.lv .c-lvg{width:22%}.vt-table.lv .c-lvm{width:48%}
+.lv-meta{color:var(--muted)}
+@media (max-width:40rem){.vt-table.lv .c-lvg{display:none}.vt-table.lv .c-name{width:42%}.vt-table.lv .c-lvm{width:58%}}
