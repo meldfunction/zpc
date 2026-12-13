@@ -60,3 +60,10 @@
 .mm-tray h3{margin:0 0 .1rem;font-size:1.15rem}
 .mm-tray-list{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.7rem}
 .mm-tray-list .btn{min-height:40px;padding:.3rem 1rem;font-size:15px}
+/* v3.1: the grid scales to its card (no sideways scroll), key on the map, one label rule */
+.mm-svg.mm-grid{width:100%;height:auto;max-width:1160px}
+.mm-grid .mm-lb.big{font-size:17px}
+.mm-kb{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.mm-svg .mm-kt{font-size:15px;font-weight:600}
+.mm-hint{margin:0 0 .6rem}.mm-hint[hidden]{display:none}
+.mm-grid .mm-st:hover .mm-dot{stroke-width:5.5}

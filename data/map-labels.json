@@ -3,7 +3,7 @@
  "short": {
   "phone-clinic": "Lock your phone", "password-party": "Password manager", "laptop-clinic": "Laptop tune-up", "s1-hygiene": "Your digital basics",
   "security-keys": "Passkeys", "s2-comms": "Private messaging", "lab-secure-email": "Private email", "lab-network": "Wi-Fi and VPN", "s4-opsec": "Tougher setup",
-  "a-scam-parents": "Scam-proof parents", "a-teens-phones": "Phones and teens", "a-holiday-gadgets": "Smart toys and gifts", "lab-smart-home": "Smart devices", "a-kids-chatbots": "Kids and chatbots",
+  "a-scam-parents": "Scam-proof parents", "a-teens-phones": "Phones and teens", "a-holiday-gadgets": "Toys and gifts", "lab-smart-home": "Smart devices", "a-kids-chatbots": "Kids and chatbots",
   "a-ai-literacy": "What to tell a chatbot", "a-cloned-voice": "Fake voices and faces", "a-break-chatbot": "Break a chatbot", "s3-local-ai": "AI on your machine", "a-local-ai-afternoon": "Local AI afternoon", "a-ai-agents": "When AI is tricked",
   "a-group-chats": "Group chats", "a-shared-drives": "Shared files", "a-year-end": "Year-end checkup", "s5-org": "Group privacy rules", "a-governance": "Who decides on data", "a-ai-tool-check": "Check an AI tool",
   "a-cloak": "Hide face and voice", "lab-carrier": "Your phone number", "lab-tails": "Private USB computer",

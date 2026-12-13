@@ -19,8 +19,8 @@
     320
    ],
    "lab": [
-    16,
-    -14,
+    26,
+    -22,
     "start"
    ],
    "line": "foundations"
@@ -38,7 +38,7 @@
     200
    ],
    "lab": [
-    16,
+    26,
     5,
     "start"
    ],
@@ -53,11 +53,11 @@
    ],
    "pos": [
     380,
-    80
+    140
    ],
    "lab": [
-    16,
-    5,
+    26,
+    -34,
     "start"
    ],
    "line": "foundations"
@@ -73,8 +73,8 @@
     320
    ],
    "lab": [
-    16,
-    -14,
+    20,
+    36,
     "start"
    ],
    "line": "family"
@@ -90,9 +90,9 @@
     320
    ],
    "lab": [
-    -16,
-    34,
-    "end"
+    26,
+    36,
+    "start"
    ],
    "line": "family"
   },
@@ -103,12 +103,12 @@
     "a-holiday-gadgets"
    ],
    "pos": [
-    580,
+    620,
     320
    ],
    "lab": [
     0,
-    34,
+    36,
     "middle"
    ],
    "line": "family"
@@ -120,12 +120,12 @@
     "lab-smart-home"
    ],
    "pos": [
-    780,
+    800,
     320
    ],
    "lab": [
     0,
-    -26,
+    36,
     "middle"
    ],
    "line": "family"
@@ -142,7 +142,7 @@
    ],
    "lab": [
     0,
-    -26,
+    36,
     "middle"
    ],
    "line": "family"
@@ -159,7 +159,7 @@
     320
    ],
    "lab": [
-    -20,
+    -26,
     40,
     "end"
    ],
@@ -178,7 +178,7 @@
     450
    ],
    "lab": [
-    -20,
+    -26,
     5,
     "end"
    ],
@@ -196,7 +196,7 @@
    ],
    "lab": [
     0,
-    -26,
+    -30,
     "middle"
    ],
    "line": "ai"
@@ -215,7 +215,7 @@
    ],
    "lab": [
     0,
-    32,
+    36,
     "middle"
    ],
    "line": "groups"
@@ -233,7 +233,7 @@
    ],
    "lab": [
     0,
-    32,
+    36,
     "middle"
    ],
    "line": "groups"
@@ -250,7 +250,7 @@
    ],
    "lab": [
     0,
-    32,
+    36,
     "middle"
    ],
    "line": "groups"
@@ -262,13 +262,13 @@
     "a-cloak"
    ],
    "pos": [
-    620,
+    380,
     140
    ],
    "lab": [
-    0,
-    -26,
-    "middle"
+    26,
+    34,
+    "start"
    ],
    "line": "higher-risk"
   },
@@ -279,12 +279,12 @@
     "lab-carrier"
    ],
    "pos": [
-    800,
+    680,
     140
    ],
    "lab": [
     0,
-    -26,
+    36,
     "middle"
    ],
    "line": "higher-risk"
@@ -301,7 +301,7 @@
    ],
    "lab": [
     0,
-    -26,
+    36,
     "middle"
    ],
    "line": "higher-risk"
@@ -316,7 +316,7 @@
     ],
     [
      380,
-     60
+     100
     ]
    ],
    "badge": [
@@ -405,7 +405,7 @@
   "higher-risk": {
    "pts": [
     [
-     570,
+     380,
      140
     ],
     [
@@ -414,7 +414,7 @@
     ]
    ],
    "badge": [
-    550,
+    340,
     140
    ],
    "nodes": [
@@ -463,7 +463,7 @@
   ],
   [
    "s4-opsec",
-   "lab-carrier",
+   "a-cloak",
    "A tougher setup is the doorway to the higher-risk line."
   ]
  ],
