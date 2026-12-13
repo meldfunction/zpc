@@ -4,8 +4,70 @@
 <link>https://zenprivacycollective.org/#news</link>
 <description>Privacy and security headlines from newsrooms and watchdogs, sorted by what they mean for you. Each item links to the original story.</description>
 <language>en-us</language>
-<lastBuildDate>Sat, 12 Dec 2026 04:11:44 +0000</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 02:52:33 +0000</lastBuildDate>
 <atom:link href="https://zenprivacycollective.org/news.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>EVE Online data breach exposes players' real-world identities</title>
+<link>https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/</guid>
+<pubDate>Sat, 12 Dec 2026 17:50:56 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities.</description>
+<category>Breaches &amp; leaks</category>
+</item>
+<item>
+<title>UK’s nuclear agency forced to suspend operations after cybersecurity breach</title>
+<link>https://www.theguardian.com/technology/2026/dec/12/uk-nuclear-research-agency-cybersecurity-breach</link>
+<guid isPermaLink="true">https://www.theguardian.com/technology/2026/dec/12/uk-nuclear-research-agency-cybersecurity-breach</guid>
+<pubDate>Sat, 12 Dec 2026 16:29:55 +0000</pubDate>
+<dc:creator>Guardian Data Protection</dc:creator>
+<description>UK Atomic Energy Authority confirmed incident on Friday, but it is yet to disclose cause or potential perpetrator The UK’s nuclear research agency has confirmed a cybersecurity breach, the latest in a spate of cyber-attacks on government…</description>
+<category>Breaches &amp; leaks</category>
+</item>
+<item>
+<title>AI-powered cyberattacks can be disrupted by Tetris, Breakout</title>
+<link>https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/</guid>
+<pubDate>Sat, 12 Dec 2026 15:16:54 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks.</description>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>Mobile Apps Are on the Front Line of Financial Cybercrime</title>
+<link>https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/mobile-apps-are-on-the-front-line-of-financial-cybercrime/</guid>
+<pubDate>Sat, 12 Dec 2026 14:10:19 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>AI is helping cybercriminals reverse-engineer mobile apps at scale to uncover credentials, API endpoints, and opportunities for fraud. Digital.ai examines the growing threat to financial services applications and why security protections…</description>
+<category>AI &amp; agents</category>
+<category>Scams &amp; phishing</category>
+</item>
+<item>
+<title>AI Security Risks Have Created a ‘Closing Window of Peril’</title>
+<link>https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/</link>
+<guid isPermaLink="true">https://www.wired.com/story/kernel-panic-jen-easterly-ai-encryption-security/</guid>
+<pubDate>Sat, 12 Dec 2026 13:00:00 +0000</pubDate>
+<dc:creator>Wired Security</dc:creator>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>Just Like Us: Baboons Love to Play Games on Touchscreens, Scientists Discover</title>
+<link>https://www.404media.co/just-like-us-baboons-love-to-play-games-on-touchscreens-scientists-discover/</link>
+<guid isPermaLink="true">https://www.404media.co/just-like-us-baboons-love-to-play-games-on-touchscreens-scientists-discover/</guid>
+<pubDate>Sat, 12 Dec 2026 12:00:00 +0000</pubDate>
+<dc:creator>404 Media</dc:creator>
+<description>Scientists observed a pair of baboons that consistently chose harder challenges on a touchscreen, hinting that they enjoy the challenge of learning itself.</description>
+</item>
+<item>
+<title>Premier Inn, Gumtree and Jet2 among companies hit by latest cyber-attacks</title>
+<link>https://www.theguardian.com/technology/2026/dec/12/premier-inn-gumtree-jet2-cyber-attacks</link>
+<guid isPermaLink="true">https://www.theguardian.com/technology/2026/dec/12/premier-inn-gumtree-jet2-cyber-attacks</guid>
+<pubDate>Sat, 12 Dec 2026 11:22:22 +0000</pubDate>
+<dc:creator>Guardian Data Protection</dc:creator>
+<description>Fresh reports of data breaches come shortly after Ryanair said customer data had been compromised A spate of data breaches has hit companies including Wizz Air, Jet2, Premier Inn and Gumtree, which have been the latest to report…</description>
+<category>Breaches &amp; leaks</category>
+</item>
 <item>
 <title>Friday Squid Blogging: Giant Squid Photo from Antarctic Ocean</title>
 <link>https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-giant-squid-photo-from-antarctic-ocean.html</link>
@@ -482,65 +544,5 @@
 <category>AI &amp; agents</category>
 <category>Law &amp; policy</category>
 <category>Encryption &amp; accounts</category>
-</item>
-<item>
-<title>PSA: 404 Media Hoodies &amp; DOOM Code Shirts Back in Stock</title>
-<link>https://www.404media.co/psa-404-media-hoodies-doom-code-shirts-back-in-stock/</link>
-<guid isPermaLink="true">https://www.404media.co/psa-404-media-hoodies-doom-code-shirts-back-in-stock/</guid>
-<pubDate>Thu, 10 Dec 2026 16:44:08 +0000</pubDate>
-<dc:creator>404 Media</dc:creator>
-<description>Get yer merch here!</description>
-</item>
-<item>
-<title>Data Center Country</title>
-<link>https://www.404media.co/data-center-country/</link>
-<guid isPermaLink="true">https://www.404media.co/data-center-country/</guid>
-<pubDate>Thu, 10 Dec 2026 16:06:36 +0000</pubDate>
-<dc:creator>404 Media</dc:creator>
-<description>Today we present a tour through West Virginia's data center country.</description>
-</item>
-<item>
-<title>Scientists Investigate Meaning of ;) and :3 In Study with Hundreds of People</title>
-<link>https://www.404media.co/emoticon-study-kaomojis/</link>
-<guid isPermaLink="true">https://www.404media.co/emoticon-study-kaomojis/</guid>
-<pubDate>Thu, 10 Dec 2026 15:30:37 +0000</pubDate>
-<dc:creator>404 Media</dc:creator>
-<description>Hundreds of participants with different native languages rated the meanings of popular emoticons, revealing the near-universal appeal of one of the internet’s oldest forms of expression.</description>
-</item>
-<item>
-<title>Lattice loader uses Deno to deliver RATs to Windows PCs</title>
-<link>https://www.malwarebytes.com/blog/threat-intel/2026/12/lattice-loader-uses-deno-to-deliver-rats-to-windows-pcs</link>
-<guid isPermaLink="true">https://www.malwarebytes.com/blog/threat-intel/2026/12/lattice-loader-uses-deno-to-deliver-rats-to-windows-pcs</guid>
-<pubDate>Thu, 10 Dec 2026 15:27:55 +0000</pubDate>
-<dc:creator>Malwarebytes</dc:creator>
-<description>We traced how Lattice uses an executable built with Deno to deliver a remote access Trojan that can let attackers control a Windows PC.</description>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>West Virginia Is Building America's Data-Center Dystopia</title>
-<link>https://www.404media.co/west-virginia-is-building-americas-data-center-dystopia/</link>
-<guid isPermaLink="true">https://www.404media.co/west-virginia-is-building-americas-data-center-dystopia/</guid>
-<pubDate>Thu, 10 Dec 2026 15:02:22 +0000</pubDate>
-<dc:creator>404 Media</dc:creator>
-<description>A half-century ago, the coal industry left West Virginia for dead. Big-tech is drooling at the chance to do it all over again, this time with data centers and microgrids. A recent state law is making it easy.</description>
-<category>Law &amp; policy</category>
-</item>
-<item>
-<title>Looking for seasonal work? Steer clear of job scams</title>
-<link>https://consumer.ftc.gov/consumer-alerts/2026/12/looking-seasonal-work-steer-clear-job-scams</link>
-<guid isPermaLink="true">https://consumer.ftc.gov/consumer-alerts/2026/12/looking-seasonal-work-steer-clear-job-scams</guid>
-<pubDate>Thu, 10 Dec 2026 14:45:00 +0000</pubDate>
-<dc:creator>FTC Consumer Alerts</dc:creator>
-<description>By BCP Staff With the holidays coming up, there are more opportunities for seasonal work. You may see temporary work postings on job websites and social media, but unfortunately, some of those are scams. Here’s how these scams work, along…</description>
-<category>Scams &amp; phishing</category>
-</item>
-<item>
-<title>Nestlé confirms data breach after two hacking groups claim responsibility</title>
-<link>https://therecord.media/nestle-data-breach-two-groups-claim-hack</link>
-<guid isPermaLink="true">https://therecord.media/nestle-data-breach-two-groups-claim-hack</guid>
-<pubDate>Thu, 10 Dec 2026 14:21:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>Two cybercrime groups claimed data breaches of food and beverage giant Nestlé. The Swiss company confirmed a data breach but did not offer more specifics.</description>
-<category>Breaches &amp; leaks</category>
 </item>
 </channel></rss>
