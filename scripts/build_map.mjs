@@ -56,7 +56,7 @@ const html = `<!DOCTYPE html>
 .tag{display:inline-block;font-size:.8rem;border:1px solid var(--ink);border-radius:999px;padding:0 .5rem;margin:.1rem .2rem .1rem 0;opacity:.85}
 .empty{border:2px dashed var(--ink);border-radius:8px;padding:1rem;margin:1rem 0}
 .realmap{height:min(72vh,560px);border:3px solid var(--ink);border-radius:10px;margin:1rem 0;overflow:hidden}
-.embed header.pz,.embed footer.pz,.embed main>*:not(#realmap):not(#outlinemap):not(#mapnote2){display:none!important}.embed main{padding:0!important;max-width:none!important;margin:0!important}.embed .realmap{height:100vh!important;border:0!important;border-radius:0!important;margin:0!important}.embed body{background:transparent}
+.embed header.pz,.embed footer.pz,.embed main>*:not(#realmap):not(#outlinemap):not(#mapnote2):not(.streetp){display:none!important}.embed .streetp{position:fixed;left:.6rem;bottom:.6rem;margin:0;z-index:5}.embed main{padding:0!important;max-width:none!important;margin:0!important}.embed .realmap{height:100vh!important;border:0!important;border-radius:0!important;margin:0!important}.embed body{background:transparent}
 .pin{width:26px;height:26px;border-radius:50%;border:3px solid #1F2A33;padding:0;cursor:pointer;box-shadow:2px 2px 0 #1F2A33}
 .pin.starting{background:#F6BC3B}.pin.next{background:#F28CA8}.pin.soon{background:#8FC3E0}
 .gpin{width:12px;height:12px;border-radius:50%;border:2px solid #1F2A33;background:#fff;padding:0;cursor:pointer}
@@ -85,7 +85,7 @@ const html = `<!DOCTYPE html>
 
 <div id="outlinemap" class="outlinemap" hidden></div>
 <p id="mapnote2" class="small" hidden>Your browser blocked the detailed map (WebGL), often by fingerprint protection or a privacy extension. This is a simple outline instead. It is not a survey, and the list below has everything.</p>
-<p><button id="streets" type="button" class="btn" hidden>Show the street map</button></p>
+<p class="streetp"><button id="streets" type="button" class="btn" hidden>Show the street map</button></p>
 <div id="realmap" class="realmap" role="region" aria-label="Map of the cities and groups" hidden></div>
 <p class="small">Map pictures come from OpenFreeMap, a free service with no account or key, and the map software (MapLibre) is hosted on this site. The simple outline above makes no outside requests. If you press “Show the street map”, your browser then asks OpenFreeMap for the map pictures, and we do not control what they keep. The list below works either way.</p>
 
