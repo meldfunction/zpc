@@ -1,5 +1,5 @@
 {
- "_readme": "Layout and links for the curriculum map. Proposed 12 Dec 2026: stage names, crossings and story matches are drafts for BK to confirm. pos/pts are grid coordinates in a 1160x700 frame (45 and 90 degree lines only). Edit here, then run python3 scripts/build_curriculum.py and python3 scripts/postprocess_site.py.",
+ "_readme": "Layout and links for the curriculum map. Proposed 12 Dec 2026: stage names, crossings and story matches are drafts for BK to confirm. pos/pts are grid coordinates in a 1160x700 frame (45 and 90 degree lines only). Edit here, then run python3 scripts/build_curriculum.py and python3 scripts/postprocess_site.py. starts: six 'I...' starting points (first and next class); drafts for BK, merged from the Guide's five and the map's topic lines. The Guide's Tinkerer and Tech-immersed are not shown here; they map to Understand and defend.",
  "layout": {
   "w": 1160,
   "h": 700
@@ -495,5 +495,55 @@
   "Jeremy from Marketing": "a-year-end",
   "A food bank, a look-alike email": "a-group-chats",
   "A laptop that came back changed": "lab-tails"
- }
+ },
+ "starts": [
+  {
+   "id": "s-default",
+   "t": "I use what came with it",
+   "line": "foundations",
+   "first": "phone-clinic",
+   "next": "password-party",
+   "note": "Guide: Out of the box. Lock the phone first, then the passwords."
+  },
+  {
+   "id": "s-burned",
+   "t": "I got scammed, or I am afraid to",
+   "line": "foundations",
+   "first": "office-hours",
+   "next": "phone-clinic",
+   "note": "Guide: Worried or burned. Talk it through first, then lock the phone. DRAFT: the Guide sends this group to Level 5 (recovery); no recovery session exists yet."
+  },
+  {
+   "id": "s-others",
+   "t": "I look after parents, teens or kids",
+   "line": "family",
+   "first": "a-scam-parents",
+   "next": "a-teens-phones",
+   "note": "Guide: Looking after others."
+  },
+  {
+   "id": "s-ai",
+   "t": "Fake voices or chatbots worry me",
+   "line": "ai",
+   "first": "a-ai-literacy",
+   "next": "a-cloned-voice",
+   "note": "New: from the Curriculum map."
+  },
+  {
+   "id": "s-group",
+   "t": "I organize or run a group",
+   "line": "groups",
+   "first": "a-group-chats",
+   "next": "a-shared-drives",
+   "note": "New: from the Curriculum map."
+  },
+  {
+   "id": "s-risk",
+   "t": "Someone may be watching or targeting me",
+   "line": "higher-risk",
+   "first": "a-cloak",
+   "next": "lab-carrier",
+   "note": "DRAFT: Higher-risk has no beginner session, so this starts at intermediate. Ask us anything is open to talk it through first."
+  }
+ ]
 }

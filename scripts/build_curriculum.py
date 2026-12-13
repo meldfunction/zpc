@@ -95,7 +95,7 @@ def metro_data():
                 if bk['title'].startswith(key): smap.setdefault(sid,[]).append({'t':bk['title'],'href':'library.html#'+re.sub(r'[^a-z0-9]+','-',bk['title'].lower()).strip('-')})
     miss=[k for k in ML['stories'] if not any(b['title'].startswith(k) for sh in lib['shelves'] for b in sh['books'])]
     if miss: print('STORY NOT FOUND',miss)
-    res={'layout':ML['layout'],'nodes':nodes,'joins':ML['joins'],'tray':ML['tray'],'stories':smap,'lines':lines,'stops':stops,'links':links,'cols':max(len(l['stops']) for l in lines),'rows':row,'rowLabels':True,'lv':True,'lvNames':['','Beginner','Intermediate','Advanced'],'label':'Map of the curriculum: each line is a pathway, each stop a stage or class'}
+    res={'starts':ML['starts'],'layout':ML['layout'],'nodes':nodes,'joins':ML['joins'],'tray':ML['tray'],'stories':smap,'lines':lines,'stops':stops,'links':links,'cols':max(len(l['stops']) for l in lines),'rows':row,'rowLabels':True,'lv':True,'lvNames':['','Beginner','Intermediate','Advanced'],'label':'Map of the curriculum: each line is a pathway, each stop a stage or class'}
     return {**res,'lines':lines,'stops':stops,'links':links,'cols':max(len(l['stops']) for l in lines),'rows':row,'rowLabels':True,'lv':True,'lvNames':['','Beginner','Intermediate','Advanced'],'label':'Map of the curriculum: each line is a pathway, each stop a stage or class','empty':'Pick a stop to see the class, then open it in the list below.'}
 
 pathbtns=''.join(f'<button type="button" class="btn alt" data-f="path" data-v="{p}" aria-pressed="false">{e(n)}</button>' for p,n,_ in sections)

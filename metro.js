@@ -22,8 +22,13 @@
     Object.keys(nodes).forEach(function (k) { var o = nodes[k], key = o.pos.join(","); (at[key] = at[key] || []).push(k); });
     Object.keys(at).forEach(function (key) { var g = at[key]; if (g.length < 2) return; g.forEach(function (k) { nodes[k].mates = g.filter(function (j) { return j !== k; }); g.forEach(function (j) { nodes[j].lines.forEach(function (L) { if (nodes[k].lines.indexOf(L) < 0) nodes[k].lines.push(L); }); }); }); });
     function info(id) { return stops[id] || nodes[id]; }
-    var BP = layout ? 760 : 640, focusLine = null, hover = null, sel = null, rove = layout ? Object.keys(nodes)[0] : order[0], small = false;
+    var BP = layout ? 760 : 640, route = null, focusLine = null, hover = null, sel = null, rove = layout ? Object.keys(nodes)[0] : order[0], small = false;
 
+    var startBox = null;
+    if (data.starts && data.starts.length) {
+      startBox = h("div", "mm-starts", root); h("p", "mm-sq", startBox, "Where are you starting? Pick the sentence that sounds like you."); var sl = h("div", "mm-sl", startBox);
+      data.starts.forEach(function (q) { var b = h("button", "mm-sb", sl, q.t); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.setAttribute("data-s", q.id); b.addEventListener("click", function () { route = route === q ? null : q; focusLine = null; sel = null; if (route && small && data.rowLabels) { focusLine = route.line; sel = route.first; } sync(); }); });
+    }
     var tools = h("div", "mm-tools", root), chips = h("div", "mm-chips", tools); chips.setAttribute("role", "group"); chips.setAttribute("aria-label", "Choose a line");
     var head = h("div", "mm-head", root); head.hidden = true;
     var body = h("div", "mm-body", root), stage = h("div", "mm-stage", body), panel = h("div", "mm-panel", body); panel.setAttribute("aria-live", "polite");
@@ -42,11 +47,11 @@
     lines.forEach(function (L) {
       var b = h("button", "mm-chip", chips); b.type = "button"; b.setAttribute("aria-pressed", "false");
       var d = h("i", "", b, String(L.n)); d.style.background = COL[L.color] || COL.grey; h("span", "", b, L.name); chipEls[L.id] = b;
-      b.addEventListener("click", function () { focusLine = focusLine === L.id ? (small && data.rowLabels ? L.id : null) : L.id; sel = null; sync(true); });
+      b.addEventListener("click", function () { route = null; focusLine = focusLine === L.id ? (small && data.rowLabels ? L.id : null) : L.id; sel = null; sync(true); });
     });
-    allChip.addEventListener("click", function () { focusLine = null; sel = null; sync(); });
+    allChip.addEventListener("click", function () { route = null; focusLine = null; sel = null; sync(); });
 
-    function activeSet() { if (focusLine) return [focusLine]; if (hover) return info(hover).lines.map(function (L) { return L.id; }); return null; }
+    function activeSet() { if (focusLine) return [focusLine]; if (route && !hover) return [route.line]; if (hover) return info(hover).lines.map(function (L) { return L.id; }); return null; }
     function sync(move) {
       small = root.clientWidth < BP; if (small && !focusLine && data.rowLabels) focusLine = lines[0].id;
       if (focusLine && data.rowLabels && (!sel || !stops[sel] || stops[sel].lines.every(function (L) { return L.id !== focusLine; }))) sel = byId[focusLine].stops[0];
@@ -54,6 +59,7 @@
       allChip.hidden = small && data.rowLabels; allChip.setAttribute("aria-pressed", focusLine ? "false" : "true");
       lines.forEach(function (L) { chipEls[L.id].setAttribute("aria-pressed", focusLine === L.id ? "true" : "false"); });
       if (tray) tray.hidden = !!focusLine;
+      if (startBox) [].forEach.call(startBox.querySelectorAll(".mm-sb"), function (b) { b.setAttribute("aria-pressed", route && route.id === b.getAttribute("data-s") ? "true" : "false"); });
       head.textContent = ""; head.hidden = !focusLine;
       if (focusLine) {
         var L = byId[focusLine], b = h("i", "mm-badge", head, String(L.n)); b.style.background = COL[L.color] || COL.grey;
@@ -109,12 +115,13 @@
       });
       Object.keys(nodes).forEach(function (id) {
         var o = nodes[id], P = { x: o.pos[0], y: o.pos[1] }, on = !act || o.lines.some(function (L) { return act.indexOf(L.id) >= 0; });
-        var g = el("g", { class: "mm-st" + (on ? "" : " off") + (sel === id ? " sel" : ""), tabindex: id === rove ? "0" : "-1", role: "button", "data-id": id, "aria-label": o.t + (o.lv ? ", " + data.lvNames[o.lv] : "") + ", " + o.sessions.length + (o.sessions.length === 1 ? " class" : " classes") + ", on " + o.lines.map(function (L) { return L.name; }).join(" and ") }, svg);
+        var rt = route && (o.sessions.indexOf(route.first) >= 0 ? "1" : o.sessions.indexOf(route.next) >= 0 ? "2" : ""), g = el("g", { class: "mm-st" + (on ? "" : " off") + (sel === id ? " sel" : "") + (rt ? " route" : ""), tabindex: id === rove ? "0" : "-1", role: "button", "data-id": id, "aria-label": (rt ? (rt === "1" ? "First stop. " : "Next stop. ") : "") + o.t + (o.lv ? ", " + data.lvNames[o.lv] : "") + ", " + o.sessions.length + (o.sessions.length === 1 ? " class" : " classes") + ", on " + o.lines.map(function (L) { return L.name; }).join(" and ") }, svg);
         var r = o.lv === 1 ? 8 : o.lv === 3 ? 12 : 10, second = o.mates && at[o.pos.join(",")].indexOf(id) > 0;
         if (o.mates && !second) el("circle", { cx: P.x, cy: P.y, r: r + 7, class: "mm-ring" }, g);
         el("circle", { cx: P.x, cy: P.y, r: r, class: "mm-dot" }, g);
         if (o.lv === 3) el("circle", { cx: P.x, cy: P.y, r: 4, class: "mm-core" }, g);
         if (o.also) el("circle", { cx: P.x, cy: P.y, r: r + 5, class: "mm-also" }, g);
+        if (rt) { el("circle", { cx: P.x, cy: P.y - 0, r: r + 10, class: "mm-rt" }, g); el("circle", { cx: P.x + r + 8, cy: P.y - r - 8, r: 11, class: "mm-rn" }, g); var rn = el("text", { x: P.x + r + 8, y: P.y - r - 3, "text-anchor": "middle", class: "mm-rnt" }, g); rn.textContent = rt; }
         var lb = o.lab, t = el("text", { x: P.x + lb[0], y: P.y + lb[1], "text-anchor": lb[2], class: "mm-lb big" }, g); t.textContent = o.s;
         var tt = el("title", {}, g); tt.textContent = o.t;
         g.addEventListener("mouseenter", function () { hover = id; refreshHL(); });
@@ -213,6 +220,13 @@
     }
     function showPanel() {
       panel.textContent = "";
+      if (!sel && route) {
+        h("h3", "", panel, "Start here if: " + (/^I /.test(route.t) ? route.t : route.t.charAt(0).toLowerCase() + route.t.slice(1)));
+        [["First", route.first], ["Then", route.next]].forEach(function (q, i) { var p = h("p", "mm-rp", panel); h("b", "", p, q[0] + ": "); var b = h("button", "mm-cls", p, stops[q[1]].t); b.type = "button"; h("span", "small", p, " " + [data.lvNames[stops[q[1]].lv], stops[q[1]].m].filter(Boolean).join(", ")); b.addEventListener("click", function () { focusLine = stops[q[1]].lines[0].id; sel = q[1]; sync(true); }); });
+        if (route.note) h("p", "small", panel, route.note);
+        var fb = h("button", "btn", panel, "Follow this line"); fb.type = "button"; fb.addEventListener("click", function () { focusLine = route.line; sel = null; sync(true); });
+        return;
+      }
       if (!sel) { h("p", "mm-empty", panel, data.empty || "Pick a stop to see what it is."); return; }
       var o = info(sel), names = o.lines.map(function (L) { return L.name; }).join(", ");
       h("h3", "", panel, o.t);
