@@ -67,3 +67,14 @@
 .mm-svg .mm-kt{font-size:15px;font-weight:600}
 .mm-hint{margin:0 0 .6rem}.mm-hint[hidden]{display:none}
 .mm-grid .mm-st:hover .mm-dot{stroke-width:5.5}
+/* v3.2: the grid sits in a frame; it starts zoomed out and can be zoomed and dragged */
+.mm-stage{overflow:visible;background:none;padding:0}
+.mm-frame{position:relative;overflow:hidden;border:2px solid var(--line);border-radius:14px;background:var(--surface);cursor:default}
+.mm-frame.zoomed{cursor:grab}.mm-frame.dragging{cursor:grabbing}
+.mm-frame .mm-svg{display:block;touch-action:pan-y;user-select:none}
+.mm-zoom{position:absolute;left:.7rem;bottom:.7rem;display:inline-flex;gap:2px;padding:3px;border:2px solid var(--line);border-radius:999px;background:var(--paper)}
+.mm-zb{font:inherit;font-weight:800;font-size:17px;min-width:42px;min-height:40px;padding:0 .7rem;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.mm-zb:hover{background:var(--surface)}
+.mm-zb:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.mm-cap{margin:.5rem 0 0;color:var(--muted)}
+.mm-stage:has(.mm-svg:not(.mm-grid)){overflow-x:auto;background:var(--surface);padding:.4rem;border-radius:12px}

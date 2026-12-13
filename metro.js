@@ -69,7 +69,30 @@
 
     function drawGrid() {
       stage.textContent = "";
-      var svg = el("svg", { viewBox: "0 0 " + layout.w + " " + layout.h, role: "group", "aria-label": data.label || "Map of pathways", focusable: "false", class: "mm-svg mm-grid" }, stage);
+      var frame = h("div", "mm-frame", stage), svg = el("svg", { viewBox: "0 0 " + layout.w + " " + layout.h, role: "group", "aria-label": data.label || "Map of pathways", focusable: "false", class: "mm-svg mm-grid" }, frame);
+      var vb = { x: 0, y: 0, w: layout.w, h: layout.h }, moved = false;
+      function setVB() { svg.setAttribute("viewBox", vb.x + " " + vb.y + " " + vb.w + " " + vb.h); frame.classList.toggle("zoomed", vb.w < layout.w - 1); }
+      function clampVB() { vb.x = Math.max(0, Math.min(layout.w - vb.w, vb.x)); vb.y = Math.max(0, Math.min(layout.h - vb.h, vb.y)); }
+      function zoom(f, cx, cy) { var nw = Math.max(layout.w / 4, Math.min(layout.w, vb.w / f)), k = nw / vb.w; if (cx == null) { cx = vb.x + vb.w / 2; cy = vb.y + vb.h / 2; } vb.x = cx - (cx - vb.x) * k; vb.y = cy - (cy - vb.y) * k; vb.w = nw; vb.h = nw * layout.h / layout.w; clampVB(); setVB(); }
+      function fit() { vb.x = 0; vb.y = 0; vb.w = layout.w; vb.h = layout.h; setVB(); }
+      function toSvg(e) { var r = svg.getBoundingClientRect(); return [vb.x + (e.clientX - r.left) / r.width * vb.w, vb.y + (e.clientY - r.top) / r.height * vb.h]; }
+      var ctl = h("div", "mm-zoom", frame); ctl.setAttribute("role", "group"); ctl.setAttribute("aria-label", "Zoom the map");
+      [["Zoom out", "−", function () { zoom(1 / 1.4); }], ["Show the whole map", "Fit", fit], ["Zoom in", "+", function () { zoom(1.4); }]].forEach(function (q) { var b = h("button", "mm-zb", ctl, q[1]); b.type = "button"; b.setAttribute("aria-label", q[0]); b.title = q[0]; b.addEventListener("click", q[2]); });
+      var drag = null;
+      svg.addEventListener("pointerdown", function (e) { if (e.button !== 0 && e.pointerType === "mouse") return; drag = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y, on: false }; });
+      svg.addEventListener("pointermove", function (e) {
+        if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.on) { if (Math.abs(dx) + Math.abs(dy) < 6 || vb.w >= layout.w - 1) return; drag.on = true; moved = true; try { svg.setPointerCapture(e.pointerId); } catch (x) {} frame.classList.add("dragging"); }
+        var r = svg.getBoundingClientRect(); vb.x = drag.vx - dx / r.width * vb.w; vb.y = drag.vy - dy / r.height * vb.h; clampVB(); setVB();
+      });
+      function endDrag() { drag = null; frame.classList.remove("dragging"); }
+      svg.addEventListener("pointerup", endDrag); svg.addEventListener("pointercancel", endDrag);
+      frame.addEventListener("click", function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+      frame.addEventListener("wheel", function (e) { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); var p = toSvg(e); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, p[0], p[1]); }, { passive: false });
+      svg.addEventListener("dblclick", function (e) { var p = toSvg(e); zoom(1.6, p[0], p[1]); });
+      frame.addEventListener("keydown", function (e) { if (e.key === "+" || e.key === "=") { zoom(1.4); e.preventDefault(); } else if (e.key === "-" || e.key === "_") { zoom(1 / 1.4); e.preventDefault(); } else if (e.key === "0") { fit(); e.preventDefault(); } });
+      frame.addEventListener("focusin", function (e) { var g = e.target.closest && e.target.closest(".mm-st"); if (!g || vb.w >= layout.w - 1) return; var n = nodes[g.getAttribute("data-id")]; if (!n) return; if (n.pos[0] < vb.x + 60 || n.pos[0] > vb.x + vb.w - 60 || n.pos[1] < vb.y + 40 || n.pos[1] > vb.y + vb.h - 40) { vb.x = n.pos[0] - vb.w / 2; vb.y = n.pos[1] - vb.h / 2; clampVB(); setVB(); } });
+      h("p", "mm-cap small", stage, "Starts zoomed out so you can see every line. Press + to zoom in and drag to move. Fit shows it all again.");
       var act = activeSet();
       var kx = 620, ky = 6, kg = el("g", { class: "mm-kg" }, svg); el("rect", { x: kx, y: ky, width: 520, height: 80, rx: 12, class: "mm-kb" }, kg);
       [[8, "Beginner"], [10, "Intermediate"], [12, "Advanced"]].forEach(function (q, i) { var cx = kx + 30 + i * 170; el("circle", { cx: cx, cy: ky + 24, r: q[0], class: "mm-dot" }, kg); if (i === 2) el("circle", { cx: cx, cy: ky + 24, r: 4, class: "mm-core" }, kg); var t = el("text", { x: cx + 22, y: ky + 29, class: "mm-kt" }, kg); t.textContent = q[1]; });
