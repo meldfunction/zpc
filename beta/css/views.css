@@ -109,3 +109,7 @@ main.lvs .hero .art,main.lvs .hero::before,main.lvs .hero::after{display:none}
 main.lvs .hero .lede{font-size:17px;margin:.3rem 0;max-width:46rem}
 main.lvs .hero .small{margin:.2rem 0;font-size:14px}
 .lp-k{margin:0 3.5rem .2rem 0;opacity:.75}
+/* bookcase view: hero and toolbar share the shelves' wider row so the left edges line up */
+@media (min-width:62rem){main.lvs .hero,main.lvs .vbar{width:min(1120px,calc(100vw - 2rem));position:relative;left:50%;transform:translateX(-50%);box-sizing:border-box}}
+.lshelves{padding:0}
+@media (max-width:48rem){.lshelves{width:auto;left:0;transform:none}.lsp{width:34px;min-width:34px}.lpanel{width:100vw}}
