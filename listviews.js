@@ -19,9 +19,22 @@
     var row = h("tr", "vr", null), td = h("td", "c-name", row), b = h("button", "vx", td); b.type = "button"; b.setAttribute("aria-expanded", "false"); h("span", "chev", b); h("span", "vn", b, name);
     h("td", "c-lvg", row, grp); var ab = h("td", "c-lvm", row); h("span", "", ab, cut(about, 120)); if (meta) h("span", "small lv-meta", ab, " " + meta);
     var sub = h("tr", "vs", null); sub.hidden = true; var st = h("td", "", sub); st.colSpan = 3; var body = h("div", "vsb", st);
-    b.addEventListener("click", function () { var open = sub.hidden; sub.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false"); row.classList.toggle("open", open); if (open && !body.firstChild) body.innerHTML = it.innerHTML; });
+    b.addEventListener("click", function () { var open = sub.hidden; sub.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false"); row.classList.toggle("open", open); if (open && !body.firstChild) { body.innerHTML = it.innerHTML; split(body); } });
     var r = { row: row, sub: sub, hay: (name + " " + grp + " " + about + " " + meta).toLowerCase() }; rows.push(r); tbody.appendChild(row); tbody.appendChild(sub);
   });
+  function split(body) {
+    var kids = [].slice.call(body.children), head = [], left = [], right = [];
+    kids.forEach(function (k) {
+      if (k.tagName === "H4" || k.classList.contains("dims")) head.push(k);
+      else if (k.tagName === "P" && k.firstElementChild && k.firstElementChild.tagName === "B" && k.firstChild === k.firstElementChild) right.push(k);
+      else left.push(k);
+    });
+    if (!right.length || !left.length) return;
+    body.classList.add("two"); body.textContent = "";
+    head.forEach(function (k) { body.appendChild(k); });
+    var l = h("div", "vl", body), r = h("div", "vr2", body);
+    left.forEach(function (k) { l.appendChild(k); }); right.forEach(function (k) { r.appendChild(k); });
+  }
   function cut(s, n) { return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s; }
   function sync() { var v = q.value.trim().toLowerCase(), n = 0; rows.forEach(function (r) { var on = !v || r.hay.indexOf(v) >= 0; r.row.hidden = !on; if (!on) r.sub.hidden = true; if (on) n++; }); count.textContent = n + (n === 1 ? " item" : " items") + " shown"; }
   q.addEventListener("input", sync);

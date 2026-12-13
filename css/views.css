@@ -75,3 +75,12 @@ main.lvc .vtable,main.lvc .lv-q{display:none}
 .vt-table.lv .c-name{width:30%}.vt-table.lv .c-lvg{width:22%}.vt-table.lv .c-lvm{width:48%}
 .lv-meta{color:var(--muted)}
 @media (max-width:40rem){.vt-table.lv .c-lvg{display:none}.vt-table.lv .c-name{width:42%}.vt-table.lv .c-lvm{width:58%}}
+/* open row in the list views: story left, sources and practice right, so the full width is used */
+.lv .vsb h4{display:none}
+.vsb.two{max-width:none}
+.vsb p{max-width:none}
+.vsb.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 36px;align-items:start}
+.vsb.two .dims{grid-column:1/-1}
+.vsb.two .vr2{border-left:2px solid var(--line);padding-left:24px}
+.vsb.two .vl p:first-child,.vsb.two .vr2 p:first-child{margin-top:0}
+@media (max-width:52rem){.vsb.two{grid-template-columns:minmax(0,1fr)}.vsb.two .vr2{border-left:0;padding-left:0}}
