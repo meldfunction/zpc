@@ -39,8 +39,40 @@
   function sync() { var v = q.value.trim().toLowerCase(), n = 0; rows.forEach(function (r) { var on = !v || r.hay.indexOf(v) >= 0; r.row.hidden = !on; if (!on) r.sub.hidden = true; if (on) n++; }); count.textContent = n + (n === 1 ? " item" : " items") + " shown"; }
   q.addEventListener("input", sync);
   first.parentNode.insertBefore(bar, first); first.parentNode.insertBefore(wrap, first);
-  function view(v) { var t = v === "table"; main.classList.toggle("lvt", t); main.classList.toggle("lvc", !t); bT.setAttribute("aria-pressed", t ? "true" : "false"); bC.setAttribute("aria-pressed", t ? "false" : "true"); }
+  var shelf = document.querySelector(".bookshelf") ? true : false, bS = null, shelves = null, panel = null, lastSpine = null;
+  if (shelf) {
+    bS = h("button", "vb", null, "Shelves"); bS.type = "button"; seg.insertBefore(bS, bT);
+    shelves = h("div", "lshelves"); var groups = {}, order = [], colors = ["c-rose", "c-sky", "c-lamp", "c-leaf"];
+    items.forEach(function (it, i) {
+      var cat = it.closest(".shed-cat"); if (!cat) return; var big = cat.querySelectorAll(".shed-item").length >= 4, id = big ? cat.id : "more", gt = big ? cat.querySelector("h3").textContent : "Reading and ideas";
+      if (!groups[id]) { groups[id] = { t: gt, el: h("div", "lgroup"), row: null }; h("p", "lg-t", groups[id].el, gt); groups[id].row = h("div", "lg-row", groups[id].el); h("div", "plank", groups[id].el); order.push(id); shelves.appendChild(groups[id].el); }
+      var name = (it.querySelector("h4") || {}).textContent || "Story", b = h("button", "lsp " + colors[i % 4], groups[id].row); b.type = "button"; b.style.setProperty("--h", (108 + (name.length * 7) % 40) + "px");
+      var ct = cat.querySelector("h3").textContent; b.title = name + " (" + ct + ")"; b.setAttribute("aria-label", name + ", " + ct); h("span", "", b, name);
+      b.addEventListener("click", function () { openPanel(it, b); });
+    });
+    panel = h("aside", "lpanel"); panel.hidden = true; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-modal", "false");
+    var pc = h("button", "lp-x", panel, "Close"); pc.type = "button"; var pt = h("h3", "lp-t", panel), pb = h("div", "lp-b", panel); pt.id = "lp-title"; panel.setAttribute("aria-labelledby", "lp-title");
+    function closePanel() { panel.hidden = true; if (lastSpine) lastSpine.focus(); }
+    pc.addEventListener("click", closePanel); document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) closePanel(); });
+    function openPanel(it, b) {
+      lastSpine = b || lastSpine; pb.innerHTML = it.innerHTML; pt.textContent = (it.querySelector("h4") || {}).textContent || "Story"; var kc = it.closest(".shed-cat"); if (kc) { var ke = h("p", "lp-k small", null, kc.querySelector("h3").textContent); panel.insertBefore(ke, pb); var old = panel.querySelectorAll(".lp-k"); if (old.length > 1) old[0].remove(); } var h4 = pb.querySelector("h4"); if (h4) h4.remove();
+      shelves.querySelectorAll(".lsp.on").forEach(function (x) { x.classList.remove("on"); }); if (b) b.classList.add("on");
+      panel.hidden = false; panel.scrollTop = 0; pc.focus();
+    }
+    window.__openShelf = openPanel;
+    first.parentNode.insertBefore(shelves, first); first.parentNode.insertBefore(panel, first);
+    bS.addEventListener("click", function () { view("shelves"); });
+  }
+  function view(v) {
+    var t = v === "table", c = v === "cards", sh = v === "shelves";
+    main.classList.toggle("lvt", t); main.classList.toggle("lvc", c); main.classList.toggle("lvs", sh);
+    bT.setAttribute("aria-pressed", t ? "true" : "false"); bC.setAttribute("aria-pressed", c ? "true" : "false"); if (bS) bS.setAttribute("aria-pressed", sh ? "true" : "false");
+    if (panel && !sh) panel.hidden = true;
+  }
   bT.addEventListener("click", function () { view("table"); }); bC.addEventListener("click", function () { view("cards"); });
-  function fromHash() { var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id); if (el && el.classList && el.classList.contains("shed-item")) { view("cards"); el.scrollIntoView(); } }
-  addEventListener("hashchange", fromHash); view("table"); sync(); fromHash();
+  function fromHash() {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+    if (el && el.classList && el.classList.contains("shed-item")) { if (shelf) { view("shelves"); var k = items.indexOf(el); var b = shelves.querySelectorAll(".lsp")[k]; window.__openShelf(el, b); } else { view("cards"); el.scrollIntoView(); } }
+  }
+  addEventListener("hashchange", fromHash); view(shelf ? "shelves" : "table"); sync(); fromHash();
 })();
