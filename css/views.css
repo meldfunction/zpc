@@ -40,3 +40,28 @@ main.vc .course[data-path=family]{border-top-color:var(--c-rose)}main.vc .course
 main.vc .course .ch{display:grid;gap:.5rem}
 main.vc .course .party-add{justify-self:start}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* v2 (12 Dec 2026): a shorter page. Three table columns, filters on a few compact rows, party planner and outside links folded away. */
+.vt-table .c-name{width:64%}.vt-table .c-level{width:18%}.vt-table .c-hrs{width:9%}.vt-table .c-add{width:9%}
+.vt-table td,.vt-table thead th{padding-left:.5rem;padding-right:.5rem}
+.vt-table .c-hrs{white-space:nowrap}
+.vx .pb{margin:0;flex:none}
+@media (max-width:52rem){.vt-table .c-name{width:60%}.vt-table .c-level{width:22%}.vt-table .c-hrs{width:10%;display:table-cell}.vt-table .c-add{width:8%}}
+@media (max-width:34rem){.vt-table .c-hrs{display:none}.vt-table .c-name{width:62%}.vt-table .c-level{width:22%}}
+.filters{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;align-items:center;margin:.4rem 0 .8rem}
+.filters .f{margin:0;font-weight:800;font-size:15px}
+.filters .flt{display:flex;flex-wrap:wrap;gap:.4rem;margin:0}
+.filters .flt .btn{width:auto;min-height:40px;padding:.25rem .9rem;font-size:15px}
+@media (max-width:40rem){.filters{grid-template-columns:1fr;gap:.2rem}.filters .f{margin-top:.5rem}}
+.tools{margin:.6rem 0 .4rem}
+.fold{margin:1.4rem 0;border-top:2px solid var(--line);padding-top:.4rem}
+.fold>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1rem;cursor:pointer;list-style:none;padding:.5rem 0}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h2{margin:0;font-size:1.35rem}
+.fold>summary::after{content:"Open";margin-left:auto;font-weight:700;font-size:15px;border:2px solid var(--line);border-radius:999px;padding:.15rem .9rem}
+.fold[open]>summary::after{content:"Close"}
+.fold>summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.fold-note{color:var(--muted);font-size:15px}
+.mm-panel:has(.mm-empty){min-height:0;padding:.55rem 1.1rem}
+.mm-tray{margin-top:.8rem;padding-top:.7rem}
+.vt-table .c-level{width:22%;white-space:nowrap}.vt-table .c-name{width:60%}.vt-table .c-hrs{width:8%}.vt-table .c-add{width:10%}
+.c-level .lvl{vertical-align:middle}

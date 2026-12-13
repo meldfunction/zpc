@@ -27,7 +27,6 @@
     var tools = h("div", "mm-tools", root), chips = h("div", "mm-chips", tools); chips.setAttribute("role", "group"); chips.setAttribute("aria-label", "Choose a line");
     var head = h("div", "mm-head", root); head.hidden = true;
     var body = h("div", "mm-body", root), stage = h("div", "mm-stage", body), panel = h("div", "mm-panel", body); panel.setAttribute("aria-live", "polite");
-    var hint = h("p", "mm-hint small", null, "Press a stop on the map to see its classes, or press a line name above to follow just that line."); root.insertBefore(hint, head);
     var tray = null;
     if (data.tray && data.tray.length) {
       tray = h("div", "mm-tray", root); h("h3", "", tray, "Drop-in help"); h("p", "small", tray, "Single sessions. Come to one, no path needed.");
@@ -35,6 +34,7 @@
       data.tray.forEach(function (s) { var b = h("button", "btn alt", tl, stops[s].s || stops[s].t); b.type = "button"; b.addEventListener("click", function () { focusLine = null; sel = s; sync(); panel.scrollIntoView({ block: "nearest" }); }); });
     }
     var legend = h("p", "mm-key small", root);
+    if (layout) legend.hidden = true;
     legend.textContent = (data.lv ? (layout ? "Each stop is a stage. A small ring is beginner, a larger ring is intermediate, and the largest ring with a centre is advanced. Press a stop to see its classes. " : "A small stop is a beginner session, a larger ring is intermediate, and the largest ring with a centre is advanced. ") : "A tall stop is where lines meet. ") + (layout ? "A double outline is where two lines meet. A dashed ring marks a class that also fits another line." : data.links && data.links.length ? "A double line joins a session that also fits another line." : "");
 
     var allChip = h("button", "mm-chip all", chips); allChip.type = "button"; allChip.textContent = "All lines";
@@ -54,7 +54,6 @@
       allChip.hidden = small && data.rowLabels; allChip.setAttribute("aria-pressed", focusLine ? "false" : "true");
       lines.forEach(function (L) { chipEls[L.id].setAttribute("aria-pressed", focusLine === L.id ? "true" : "false"); });
       if (tray) tray.hidden = !!focusLine;
-      hint.hidden = !!focusLine;
       head.textContent = ""; head.hidden = !focusLine;
       if (focusLine) {
         var L = byId[focusLine], b = h("i", "mm-badge", head, String(L.n)); b.style.background = COL[L.color] || COL.grey;

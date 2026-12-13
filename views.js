@@ -17,7 +17,7 @@
   var wrap = h("div", "vtable"); first.parentNode.insertBefore(wrap, first);
   var tbl = h("table", "vt", wrap), cap = h("caption", "sr-only", tbl, "Sessions"), thead = h("thead", "", tbl), tr = h("tr", "", thead), tbody = h("tbody", "", tbl);
   var sortKey = "path", sortDir = 1, rows = [];
-  var HEAD = [["name", "Session"], ["path", "Pathway"], ["level", "Level"], ["hrs", "Length"], ["size", "Group size"], ["kind", "Format"], ["", ""]];
+  var HEAD = [["name", "Session"], ["level", "Level"], ["hrs", "Hours"], ["", ""]];
   HEAD.forEach(function (c) {
     var th = h("th", "c-" + (c[0] || "add"), tr); th.scope = "col";
     if (!c[0]) { h("span", "sr-only", th, "Add to learning party"); return; }
@@ -29,16 +29,15 @@
     var r = { card: c, id: id, i: i, name: c.getAttribute("data-name"), path: path, pn: ORDER.indexOf(path) + 1, level: lvl, hrs: num(chips[1]), hrsT: chips[1] || "", size: chips[2] || "", kind: chips[3] || "" };
     var row = h("tr", "vr", null); row.id = "row-" + id; row.setAttribute("data-path", path);
     var td = h("td", "c-name", row), t = h("button", "vx", td); t.type = "button"; t.setAttribute("aria-expanded", "false"); t.setAttribute("aria-controls", "sub-" + id); t.setAttribute("aria-label", "Open " + r.name);
-    h("span", "chev", t); h("span", "vn", t, r.name);
-    var pt = h("td", "c-path", row), bd = h("i", "pb", pt, String(r.pn)); bd.setAttribute("data-c", COLS[path] || "grey"); h("span", "", pt, PATHN[path] || "");
+    h("span", "chev", t); var bd = h("i", "pb", t, String(r.pn)); bd.setAttribute("data-c", COLS[path] || "grey"); bd.title = PATHN[path] || ""; h("span", "vn", t, r.name);
     var lt = h("td", "c-level", row), lv = h("span", "lvl", lt); lv.setAttribute("role", "img"); lv.setAttribute("aria-label", "Level: " + lvl); for (var k = 0; k < 3; k++) h("b", k < (LV[lvl] || 1) ? "on" : "", lv); h("span", "lt", lt, lvl.charAt(0).toUpperCase() + lvl.slice(1));
-    h("td", "c-hrs", row, r.hrsT); h("td", "c-size", row, r.size); h("td", "c-kind", row, r.kind);
+    h("td", "c-hrs", row, r.hrsT.replace(" hours", " h").replace(" hour", " h"));
     var ad = h("td", "c-add", row), ab = h("button", "party-add t", ad); ab.type = "button"; ab.setAttribute("aria-pressed", "false"); ab.addEventListener("click", function () { c.querySelector(".party-add").click(); });
-    var sub = h("tr", "vs", null); sub.id = "sub-" + id; sub.hidden = true; var st = h("td", "", sub); st.colSpan = 7; var body = h("div", "vsb", st);
+    var sub = h("tr", "vs", null); sub.id = "sub-" + id; sub.hidden = true; var st = h("td", "", sub); st.colSpan = 4; var body = h("div", "vsb", st);
     t.addEventListener("click", function () { toggle(r); });
     r.row = row; r.sub = sub; r.body = body; r.btn = t; r.add = ab; rows.push(r);
   });
-  function toggle(r, on) { var open = on == null ? r.sub.hidden : on; r.sub.hidden = !open; r.btn.setAttribute("aria-expanded", open ? "true" : "false"); r.row.classList.toggle("open", open); if (open && !r.body.firstChild) { var cb = r.card.querySelector(".cb"); r.body.innerHTML = cb ? cb.innerHTML : ""; } }
+  function toggle(r, on) { var open = on == null ? r.sub.hidden : on; r.sub.hidden = !open; r.btn.setAttribute("aria-expanded", open ? "true" : "false"); r.row.classList.toggle("open", open); if (open && !r.body.firstChild) { var cb = r.card.querySelector(".cb"); r.body.innerHTML = (cb ? cb.innerHTML : ""); var meta = document.createElement("p"); meta.className = "small"; meta.textContent = [PATHN[r.path], r.kind, r.size].filter(Boolean).join(" · "); r.body.insertBefore(meta, r.body.firstChild); } }
   function sort() {
     var k = sortKey, d = sortDir;
     rows.sort(function (a, b) { var x = k === "level" ? (LV[a.level] || 0) : k === "path" ? a.pn : k === "hrs" ? a.hrs : (a[k] || ""), y = k === "level" ? (LV[b.level] || 0) : k === "path" ? b.pn : k === "hrs" ? b.hrs : (b[k] || ""); return (x < y ? -1 : x > y ? 1 : a.i - b.i) * d; });
@@ -63,5 +62,9 @@
   if (ca) ca.addEventListener("click", function () { rows.forEach(function (r) { toggle(r, false); }); });
   function fromHash() { var id = decodeURIComponent(location.hash.slice(1)), r = rows.filter(function (x) { return x.id === id; })[0]; if (r && main.classList.contains("vt")) { r.card.hidden = false; sync(); toggle(r, true); r.row.scrollIntoView({ block: "center" }); } }
   addEventListener("hashchange", fromHash);
+  var pd = document.getElementById("party"), pl = document.getElementById("party-list"), pn = document.getElementById("party-note");
+  if (pd && pl && pn) { var upd = function () { var n = pl.children.length; pn.textContent = n ? n + (n === 1 ? " class picked" : " classes picked") + ". Open to send." : "Optional. Pick classes for your group."; }; new MutationObserver(upd).observe(pl, { childList: true }); upd(); }
+  function openFold() { var e = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (e && e.tagName === "DETAILS") e.open = true; }
+  addEventListener("hashchange", openFold); openFold();
   view("table"); sort(); fromHash();
 })();

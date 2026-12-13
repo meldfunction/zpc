@@ -131,19 +131,20 @@ main=f'''<main id="content" data-pager="off" data-view="list">
 <p class="small">Planning for a group? Press "Add to learning party" on any class, then <a href="#party">plan your party</a>.</p>
 <div class="gh"><h2 id="pick-h">Pick a session</h2><p>Open a row to see what it covers and what you leave with. Press Add to start a learning party.</p></div>
 {body}
-<section class="party" id="party" aria-labelledby="party-h">
-<h2 id="party-h">Plan a learning party</h2>
+<details class="party fold" id="party">
+<summary><h2 id="party-h">Plan a learning party</h2><span class="fold-note" id="party-note">Optional. Pick classes for your group.</span></summary>
 <p>A learning party is a class, or a short series, picked for your group: a family, a co-op, a team, a congregation, a classroom. Choose your own classes below, or start from a ready-made path.</p>
 <div class="actions presets"><button type="button" class="btn alt" data-tree="foundations">Everyday foundations</button><button type="button" class="btn alt" data-tree="family">Families and home</button><button type="button" class="btn alt" data-tree="groups">Groups and co-ops</button><button type="button" class="btn alt" data-tree="ai">AI and your data</button></div>
 <div class="party-box"><p id="party-empty">Nothing picked yet. Press "Add to learning party" on any class, or start from a path.</p><ol id="party-list" class="party-list"></ol>
 <label class="f" for="pg">Your group, and how many people</label><input type="text" id="pg" maxlength="100" autocomplete="off" placeholder="For example, Maple Street tenants, about 15 people">
 {book_html}<p><a class="btn{send_cls}" id="party-send" href="mailto:hello@zenprivacycollective.org?subject=Learning%20party">Ask us about this party</a> <button type="button" class="btn alt" id="party-clear">Clear</button></p>
 <p class="small">Nothing is saved or sent from this page. The button opens an email draft for you to read and send. Organizations can book parties as <a href="consulting.html#party">training</a>.</p></div>
-</section>
-<section id="elsewhere" aria-labelledby="else-h"><h2 id="else-h">Learn right now</h2>
+</details>
+<details class="fold" id="elsewhere">
+<summary><h2 id="else-h">Learn right now</h2><span class="fold-note">Free places to start today, run by other people.</span></summary>
 <p>Don't want to wait for a live class? These are good places to start today. They are run by other people, so check each site's own privacy practices, and a link here is not a partnership.</p>
 <ul class="elsewhere">{ext_html}</ul>
-<p id="enone" class="small" hidden>Nothing outside matches that search.</p></section>
+<p id="enone" class="small" hidden>Nothing outside matches that search.</p></details>
 <p id="cnone" class="small" hidden>No class matches that. <a href="your-city.html">Tell us what to teach</a>.</p>
 <div class="actions"><a class="btn" href="ask.html">Ask for a seat</a><a class="btn alt" href="learn.html#quiz">Take the quiz</a><a class="btn alt" href="your-city.html">Tell us what to teach</a></div>
 <script src="curriculum.js" defer></script>
