@@ -86,6 +86,7 @@ def main():
         if '<body>' in s and p!='flyer.html': s=s.replace('<body>','<body data-tone="'+str(sum(map(ord,p))%5)+'">',1)
         if '<body data-tone' in s: s=re.sub(r'<body data-tone="(\d)"( data-scheme="[a-z]+")?',lambda m:'<body data-tone="'+m.group(1)+'" data-scheme="'+scheme(p)+'"',s,count=1)
         if p!='flyer.html' and 'css/zen.css' not in s and 'css/steam.css' in s: s=s.replace('<link rel="stylesheet" href="css/steam.css">','<link rel="stylesheet" href="css/steam.css">\n<link rel="stylesheet" href="css/zen.css">',1)
+        if p!='flyer.html' and 'css/oldtop.css' not in s and 'css/zen.css' in s: s=s.replace('<link rel="stylesheet" href="css/zen.css">','<link rel="stylesheet" href="css/zen.css">\n<link rel="stylesheet" href="css/oldtop.css">',1)
         if p!='flyer.html' and 'css/steam.css' not in s and 'css/accents.css' in s: s=s.replace('<link rel="stylesheet" href="css/accents.css">','<link rel="stylesheet" href="css/accents.css">\n<link rel="stylesheet" href="css/steam.css">',1)
         if p not in SKIP_SHELL and p!='tech-confessional.html' and 'pager.js' not in s: s=s.replace('</body>','<script src="pager.js" defer></script>\n</body>',1)
         if p in VIEW and 'data-view=' not in s: s=s.replace('<main id="content">','<main id="content" data-pager="off" data-view="'+VIEW[p]+'">',1)
