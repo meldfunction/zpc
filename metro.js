@@ -111,6 +111,7 @@
       [[8, "Beginner"], [10, "Intermediate"], [12, "Advanced"]].forEach(function (q, i) { var cx = kx + 30 + i * 170; el("circle", { cx: cx, cy: ky + 24, r: q[0], class: "mm-dot" }, kg); if (i === 2) el("circle", { cx: cx, cy: ky + 24, r: 4, class: "mm-core" }, kg); var t = el("text", { x: cx + 22, y: ky + 29, class: "mm-kt" }, kg); t.textContent = q[1]; });
       el("circle", { cx: kx + 30, cy: ky + 58, r: 8, class: "mm-ring" }, kg); el("circle", { cx: kx + 30, cy: ky + 58, r: 3, class: "mm-dot" }, kg); var k1 = el("text", { x: kx + 52, y: ky + 63, class: "mm-kt" }, kg); k1.textContent = "Two lines meet";
       el("circle", { cx: kx + 200, cy: ky + 58, r: 10, class: "mm-dot" }, kg); el("circle", { cx: kx + 200, cy: ky + 58, r: 15, class: "mm-also" }, kg); var k2 = el("text", { x: kx + 226, y: ky + 63, class: "mm-kt" }, kg); k2.textContent = "Also fits another line";
+      if (!data.lv) kg.setAttribute("display", "none");
       (data.joins || []).forEach(function (j) { var a = nodes[j[0]].pos, b = nodes[j[1]].pos, d = "M" + a[0] + "," + a[1] + " L" + b[0] + "," + b[1]; el("path", { d: d, class: "mm-link out" }, svg); el("path", { d: d, class: "mm-link in" }, svg); });
       lines.forEach(function (L) {
         if (!L.pts) return;
@@ -264,6 +265,11 @@
       }
       var o = info(sel), names = o.lines.map(function (L) { return L.name; }).join(", ");
       h("h3", "", panel, o.t);
+      if (nodes[sel] && !stops[sel] && o.kind === "step") {
+        h("p", "mm-meta small", panel, [o.meta, o.lines.filter(function (L) { return L.id !== "steps"; }).map(function (L) { return L.name; }).join(", ")].filter(Boolean).join(" · ")); h("p", "", panel, o.note);
+        o.lines.forEach(function (L) { if (L.note && L.id !== "steps") { var p = h("p", "small", panel); h("b", "", p, L.name + ": "); p.appendChild(document.createTextNode(L.note)); } });
+        if (o.href) { var sa = h("a", "btn", panel, o.cta || "Read more"); sa.href = o.href; } return;
+      }
       if (nodes[sel] && !stops[sel] && o.kind === "habit") {
         h("p", "mm-meta small", panel, "The last stop of " + o.lines[0].name + " · a habit, not a class"); h("p", "", panel, o.note); chipsBlock(o); return;
       }

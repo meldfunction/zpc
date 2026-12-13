@@ -37,7 +37,21 @@ def metro_data():
     stops={}
     for i,(n,what,tryit,links) in enumerate(LEV):
         stops['l%d'%(i+1)]={'t':f'Step {i+1}: {n}','s':n,'x':i,'y':0,'m':'Step %d of 7'%(i+1),'d':what+' Try: '+tryit,'href':'#level-%d'%(i+1),'cta':'Read this step'}
-    return {'lines':lines,'stops':stops,'links':[],'cols':7,'rows':1,'w':5,'rowLabels':False,'lv':False,'label':'Map of the seven steps and five common starting points','empty':'Pick a step to see what it is, and which starting points pass through it.'}
+    # grid view: the seven steps are one trunk line; each starting point is a coloured loop that leaves its start step and rejoins at its next step
+    SHORT=['Notice','Have less','Choose tools','Tend together','In a pinch','Defend','Question']
+    X=lambda i:100+160*i; nodes={}
+    for i in range(7):
+        nodes['n-l%d'%(i+1)]={'t':'Step %d: %s'%(i+1,LEV[i][0]),'s':'%d %s'%(i+1,SHORT[i]),'sessions':[],'kind':'step','pos':[X(i),300],'lab':[22,34,'start'],'line':'steps','lv':0,
+          'note':LEV[i][1]+' Try: '+LEV[i][2],'href':'#level-%d'%(i+1),'cta':'Read this step','meta':'Step %d of 7'%(i+1)}
+    lanes={0:(252,0),1:(205,-14),2:(350,0),3:(395,0),4:(252,0)}
+    for k,(nm,quote,a,bb) in enumerate(START):
+        sa,sb=int(re.search(r'\d',a).group())-1,int(re.search(r'\d',bb).group())-1
+        lane,sdx=lanes[k]; up=lane<300; d=24; sg=-1 if up else 1; x1,x2=X(sa)+sdx,X(sb); dirn=1 if x2>x1 else -1
+        ly=lane; pts=[[x1,300],[x1,ly-sg*d],[x1+dirn*d,ly],[x2-dirn*d,ly],[x2,ly-sg*d],[x2,300]]
+        lines[k].update({'pts':pts,'badge':[x1,ly-sg*d+sg*0 if False else ly],'nodes':['n-l%d'%(sa+1),'n-l%d'%(sb+1)]})
+    lines.append({'id':'steps','name':'Seven steps','color':'grey','stops':['l%d'%i for i in range(1,8)],'nodes':['n-l%d'%i for i in range(1,8)],'pts':[[100,300],[1060,300]],'badge':[56,300],'note':'The steps run in depth, from noticing to questioning. Every starting point joins them.'})
+    for i in range(7): stops['l%d'%(i+1)].setdefault('lv',0)
+    return {'layout':{'w':1160,'h':470},'nodes':nodes,'joins':[],'lvNames':['','','',''],'lines':lines,'stops':stops,'links':[],'cols':7,'rows':1,'w':5,'rowLabels':False,'lv':False,'label':'Map of the seven steps and five common starting points','empty':'Pick a step to see what it is, and which starting points pass through it.'}
 
 def lev(i,l):
     n,what,tryit,links=l
