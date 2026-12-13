@@ -1,0 +1,27 @@
+/* Ask for a seat: 10-city poll table. Row = city; chevron opens sub-rows (courses, days, times, access). 12 Dec 2026 */
+.poll{width:100%;border-collapse:separate;border-spacing:0;margin:.8rem 0 1rem;border:2px solid var(--fixed-ink);border-radius:10px;overflow:hidden;background:var(--surface)}
+.poll caption{text-align:left;font-weight:800;padding:.2rem 0 .5rem;caption-side:top}
+.poll thead th{background:var(--fixed-ink);color:var(--fixed-paper);font-size:14px;text-align:left;padding:.5rem .7rem}
+.poll td{padding:.55rem .7rem;border-top:1px solid var(--line);vertical-align:middle}
+.poll tr.city:hover td{background:color-mix(in srgb,var(--z) 12%,transparent)}
+.poll tr.city.on td{background:color-mix(in srgb,var(--z2) 18%,transparent)}
+.poll td.v{width:3.2rem}.poll td.x{width:3.2rem;text-align:right}
+.poll .cn{font-weight:800}.poll .st{display:block;font-size:14px;color:var(--muted)}
+.poll input[type=checkbox]{width:1.35rem;height:1.35rem;accent-color:var(--fixed-ink)}
+.poll .chev{font:inherit;background:none;border:2px solid var(--fixed-ink);border-radius:8px;width:2.4rem;height:2.4rem;cursor:pointer;color:var(--ink);display:inline-grid;place-items:center}
+.poll .chev::before{content:"";width:.6rem;height:.6rem;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.poll .chev[aria-expanded=true]::before{transform:rotate(-135deg) translate(-2px,-2px)}
+.poll .chev:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.poll tr.sub[hidden]{display:none}
+.poll tr.sub td{background:color-mix(in srgb,var(--z) 8%,var(--surface));padding:.2rem .7rem .7rem}
+.poll .sr{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.3rem .8rem;padding:.55rem 0;border-top:1px dashed var(--line)}
+.poll .sr:first-child{border-top:0}
+.poll .sr>b{font-size:15px}
+.poll .opts{display:flex;flex-wrap:wrap;gap:.3rem .9rem}
+.poll .opts label{display:inline-flex;gap:.4rem;align-items:center;font-weight:400;margin:0;font-size:16px}
+.poll .opts input{width:1.1rem;height:1.1rem}
+.poll .sr input[type=text]{max-width:22rem}
+.poll-tools{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;margin:.2rem 0 1rem}
+.poll-tools .btn{min-height:40px;padding:.4rem 1rem;font-size:15px}
+@media (max-width:40rem){.poll .sr{grid-template-columns:1fr}.poll td{padding:.5rem}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

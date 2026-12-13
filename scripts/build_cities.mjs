@@ -93,7 +93,7 @@ const head = (title, desc) => `<!DOCTYPE html>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="pz"><div class="in">
-  <a class="brand" href="./"><b>ZPC</b><span>Zen Privacy<br>Collective</span></a>
+  <a class="brand" href="./"><b>ZPC</b><span>Zen Privacy Collective</span></a>
   <nav aria-label="Site"><a href="./">Home</a><a href="donate.html">Support</a><a href="funders.html">For funders</a><a href="wishes.html">Our wishes</a><a href="map.html">Find groups</a><a href="ask.html">Ask for a seat</a><a href="volunteer.html">Volunteer</a></nav>
 </div></header>
 <main id="content">
@@ -147,7 +147,7 @@ ${intro.paras.map(p => `<p>${esc(p)}</p>`).join("\n")}\n<p class="small">${esc(I
 
   if (c.slug === "richmond") {
     const PL = read("data/places-richmond.json");
-    out.push(`<h2>Rooms we have in mind in Richmond</h2>\n<p class="small">Afterglow Coffee Cooperative has offered a room if Richmond opens. The other two are places we have in mind, and none is booked. We will post the room and the dates together, once people vote and funding covers it.</p>\n<div class="cards">\n${PL.places.map(p => `<div class="card"><h3>${esc(p.name)}</h3><p class="small">${esc(p.where)}</p><p><strong>${esc(p.status)}</strong></p><p>${esc(p.what)}</p></div>`).join("\n")}\n</div>\n<p class="small">From public pages, checked ${esc(PL.checked)}. If you run one of these places or know a better one, <a href="your-city.html">tell us</a>.</p>`);
+    out.push(`<h2>Rooms we have in mind in Richmond</h2>\n<p class="small">Afterglow Coffee Cooperative has offered a room if Richmond opens. The other two are places we have in mind, and none is booked. We will post the room and the dates together, once people vote and funding covers it.</p>\n<div class="cards">\n${PL.places.map(p => `<div class="card"><h3>${esc(p.name)}</h3><p class="small">${esc(p.where)}</p><p><strong>${esc(p.status)}</strong></p><p>${esc(p.what)}</p></div>`).join("\n")}\n</div>\n<p class="small">From public pages, checked ${esc(PL.checked)}. If you run one of these places or know a better one, <a href="ask.html#pollform">tell us</a>.</p>`);
   }
   if (c.slug === "richmond") out.push(`<p><strong>Seat math:</strong> a night costs about ${usd(per)}. Twenty seats at the suggested $20 bring in $400, and the gap is covered by gifts. <a href="donate.html">Give</a>.</p>\n`);
   out.push(`<h2>Where this is going</h2>\n<p class="small">A picture of what we're working toward. It's a hope, not a promise.</p>\n<ul>\n${[...v.vision, ...V.shared].map(x => `<li>${esc(x)}</li>`).join("\n")}\n</ul>\n`);

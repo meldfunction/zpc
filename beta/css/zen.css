@@ -49,7 +49,7 @@ body[data-scheme] main h2:first-child{margin-top:0}
 body[data-scheme] h1::after{height:3px;width:56px;margin-top:.7em;background:var(--z);border-radius:2px}
 header.pz,footer.pz{background-size:100% 3px}
 body[data-scheme] main .lede{border-left:0;padding-left:0;font-size:1.2rem;line-height:1.6}
-body[data-scheme] .cards .card,body[data-scheme] .stat,body[data-scheme] .tile,body[data-scheme] .side,body[data-scheme] .facts div{box-shadow:none!important;border:1px solid var(--line)!important;border-radius:10px;background:transparent}
+body[data-scheme] .cards:not(.principles) .card,body[data-scheme] .stat,body[data-scheme] .tile,body[data-scheme] .side,body[data-scheme] .facts div{box-shadow:none!important;border:1px solid var(--line)!important;border-radius:10px;background:transparent}
 body[data-scheme] .cards:not(.principles) .card{border-top:1px solid var(--line)!important}
 body[data-scheme] .cards:not(.principles) .card h3{background:none!important;padding:0;margin:0 0 .4rem;display:block;color:var(--ink)!important;font-size:1.1rem;border-left:3px solid var(--z);padding-left:.6rem}
 body[data-scheme] .cards:not(.principles) .card:nth-child(2n) h3{border-left-color:var(--z2);background:none!important}
@@ -175,3 +175,46 @@ body[data-scheme] .evl .plate::before,body[data-scheme] .evl .plate::after,body[
 .d-mental{background:color-mix(in srgb,var(--rose) 30%,transparent)}.d-livelihood{background:color-mix(in srgb,var(--lamp) 35%,transparent)}.d-culture{background:color-mix(in srgb,var(--leaf) 35%,transparent)}
 .shed-item:target{outline:3px solid var(--z2);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.spine{transition:none}}
+
+/* Brand (12 Dec 2026, v2): a larger enso with soft tilted ZPC letters laid over it, no box. CSS only, so every page's header picks it up. */
+header.pz .brand{position:relative;gap:14px}
+header.pz .brand svg,header.pz .brand b{width:56px;height:56px;flex:none}
+header.pz .brand::after{content:"ZPC"/"";position:absolute;left:28px;top:50%;transform:translate(-50%,-50%) rotate(-6deg);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-weight:900;font-stretch:75%;font-size:17px;line-height:1;letter-spacing:.01em;text-shadow:0 0 3px var(--paper),0 0 6px var(--paper),0 0 9px var(--paper);pointer-events:none}
+header.pz .brand span{font-family:Archivo,system-ui,sans-serif;font-weight:800;font-stretch:80%;font-size:16px;line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+
+/* Vibrant cards (12 Dec 2026): a bold colour band and top edge per card, rotating the five site colours. Keeps the calm layout, brings back the colour. */
+body[data-scheme] .cards:not(.principles) .card{--cc:var(--c-lamp);border:2px solid var(--line)!important;border-top:8px solid var(--cc)!important;border-radius:10px}
+body[data-scheme] .cards:not(.principles) .card:nth-child(6n+2){--cc:var(--c-rose)}
+body[data-scheme] .cards:not(.principles) .card:nth-child(6n+3){--cc:var(--c-sky)}
+body[data-scheme] .cards:not(.principles) .card:nth-child(6n+4){--cc:var(--c-leaf)}
+body[data-scheme] .cards:not(.principles) .card:nth-child(6n+5){--cc:var(--c-violet)}
+body[data-scheme] .cards:not(.principles) .card h3,body[data-scheme] .cards:not(.principles) .card:nth-child(2n) h3{background:var(--cc)!important;color:var(--fixed-ink)!important;border-left:0;border-radius:6px;padding:.3rem .7rem;margin:0 0 .6rem;display:block;font-size:1.15rem}
+
+/* Guide: one centred column so the page is symmetrical (12 Dec 2026) */
+.glevel{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;max-width:44rem;margin-inline:auto}
+.glevel>div{max-width:38rem}
+
+/* Events: twelve-month calendar (12 Dec 2026) */
+.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0}
+@media (max-width:62rem){.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:40rem){.cal{grid-template-columns:minmax(0,1fr)}}
+.mcard{border:2px solid var(--line);border-radius:10px;padding:.7rem .8rem .9rem;background:var(--surface)}
+.mcard h3{margin:0 0 .4rem;font-size:1.15rem}.mcard h3 span{font-weight:400;color:var(--muted)}
+.mo{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;margin:0 0 .5rem}
+.mo th{background:none;color:var(--muted);font-family:inherit;font-size:12px;padding:2px 0;text-align:center}
+.mo td{text-align:center;padding:3px 0;border:0;border-radius:6px}
+.mo td.ev{font-weight:800;color:var(--fixed-ink);background:var(--c-lamp)}
+.mo td.ev.rose{background:var(--c-rose)}.mo td.ev.sky{background:var(--c-sky)}.mo td.ev.leaf{background:var(--c-leaf)}.mo td.ev.violet{background:var(--c-violet)}
+.mnames{list-style:none;margin:0;padding:0;display:grid;gap:.25rem}
+.mnames .dn{display:inline-block;min-width:2.6rem;font-weight:800;font-size:14px}
+.mnames a{font-weight:700}
+.mnone{margin:0}
+
+/* Readable pressed buttons, calmer filters, section dividers (12 Dec 2026) */
+body[data-scheme] .btn.alt[aria-pressed="true"]{background:var(--lamp);color:var(--fixed-ink);border-color:var(--fixed-ink)}
+body[data-scheme] .flt .btn.alt:not([aria-pressed="true"]){border-color:var(--line)}
+body[data-scheme] .flt .btn.alt:not([aria-pressed="true"]):hover{border-color:var(--z2)}
+.gh,.metro{position:relative;margin:2.6rem 0 1.1rem;padding-top:1.1rem;border-top:2px solid var(--line)}
+.gh::before,.metro::before{content:"";position:absolute;top:-2px;left:0;width:84px;height:6px;border-radius:3px;background:var(--z)}
+.gh h2,.metro>h2{margin:0 0 .3rem;padding:0;border:0;background:none}
+.gh p,.metro>p{margin:0 0 .9rem;color:var(--muted);max-width:44rem}

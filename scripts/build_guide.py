@@ -26,6 +26,33 @@ FAM=[('Attention','The pause, notifications, scrolling, calm tech','1 to 3'),('C
  ('Family and care','Kids, older relatives, partners, consent for people in your photos','2 to 4'),('Body and health','Wearables, bio tracking, sleep','2 to 4'),('AI and authorship','What to tell it, fakes, reliance','2 to 5'),
  ('Money and identity','Cards, banking, digital ID, what links accounts','2 to 4'),('Community and place','Shared shed, mesh networks, libraries','3 to 5'),('Recover and resilience','In a pinch, breach, outage','3 to 5'),
  ('Make and repair','Repair, tinkering, low-end tech','2 to 5'),('Civic voice and standards','What we ask of tech makers, buyers and libraries','3 to 5'),('Philosophy','Questioning the techgeist, contemplative traditions, refusal','depth, not difficulty')]
+
+import sys; sys.path.insert(0,'scripts')
+import metro_html
+def metro_data():
+    cols=['sky','rose','leaf','violet','lamp']; dys=[-12,-6,0,6,12]; lines=[]; used=set()
+    for k,(nm,quote,a,b) in enumerate(START):
+        sa,sb=int(re.search(r'\d',a).group()),int(re.search(r'\d',b).group())
+        lines.append({'id':'s%d'%k,'name':nm,'color':cols[k],'dy':dys[k],'stops':['l%d'%sa,'l%d'%sb],'note':f'Start at step {sa}, then step {sb}. {quote.strip(chr(34))}'.strip()})
+    stops={}
+    for i,(n,what,tryit,links) in enumerate(LEV):
+        stops['l%d'%(i+1)]={'t':f'Step {i+1}: {n}','s':n,'x':i,'y':0,'m':'Step %d of 7'%(i+1),'d':what+' Try: '+tryit,'href':'#level-%d'%(i+1),'cta':'Read this step'}
+    # grid view: the seven steps are one trunk line; each starting point is a coloured loop that leaves its start step and rejoins at its next step
+    SHORT=['Notice','Have less','Choose tools','Tend together','In a pinch','Defend','Question']
+    X=lambda i:100+160*i; nodes={}
+    for i in range(7):
+        nodes['n-l%d'%(i+1)]={'t':'Step %d: %s'%(i+1,LEV[i][0]),'s':'%d %s'%(i+1,SHORT[i]),'sessions':[],'kind':'step','pos':[X(i),300],'lab':[22,34,'start'],'line':'steps','lv':0,
+          'note':LEV[i][1]+' Try: '+LEV[i][2],'href':'#level-%d'%(i+1),'cta':'Read this step','meta':'Step %d of 7'%(i+1)}
+    lanes={0:(252,0),1:(205,-14),2:(350,0),3:(395,0),4:(252,0)}
+    for k,(nm,quote,a,bb) in enumerate(START):
+        sa,sb=int(re.search(r'\d',a).group())-1,int(re.search(r'\d',bb).group())-1
+        lane,sdx=lanes[k]; up=lane<300; d=24; sg=-1 if up else 1; x1,x2=X(sa)+sdx,X(sb); dirn=1 if x2>x1 else -1
+        ly=lane; pts=[[x1,300],[x1,ly-sg*d],[x1+dirn*d,ly],[x2-dirn*d,ly],[x2,ly-sg*d],[x2,300]]
+        lines[k].update({'pts':pts,'badge':[x1,ly-sg*d+sg*0 if False else ly],'nodes':['n-l%d'%(sa+1),'n-l%d'%(sb+1)]})
+    lines.append({'id':'steps','name':'Seven steps','color':'grey','stops':['l%d'%i for i in range(1,8)],'nodes':['n-l%d'%i for i in range(1,8)],'pts':[[100,300],[1060,300]],'badge':[56,300],'note':'The steps run in depth, from noticing to questioning. Every starting point joins them.'})
+    for i in range(7): stops['l%d'%(i+1)].setdefault('lv',0)
+    return {'layout':{'w':1160,'h':470},'nodes':nodes,'joins':[],'lvNames':['','','',''],'lines':lines,'stops':stops,'links':[],'cols':7,'rows':1,'w':5,'rowLabels':False,'lv':False,'label':'Map of the seven steps and five common starting points','empty':'Pick a step to see what it is, and which starting points pass through it.'}
+
 def lev(i,l):
     n,what,tryit,links=l
     ls=' &middot; '.join(f'<a href="{u}">{e(t)}</a>' for t,u in links)
@@ -45,6 +72,7 @@ body=f'''<main id="content" data-pager="off" data-view="scroll">
 <h2 id="starting">Where are you starting?</h2>
 <table class="gtable"><caption class="small">Five common starting points</caption><thead><tr><th scope="col">You are</th><th scope="col">In your words</th><th scope="col">Start at</th><th scope="col">Then</th></tr></thead><tbody>{rows}</tbody></table>
 
+{metro_html.section('map-h','Your route','Each line is a common starting point. Find yours, then follow it. Lines can meet at a step, and you can change line whenever you like.',metro_data())}
 <h2 id="levels">Seven steps</h2>
 {''.join(lev(i,l) for i,l in enumerate(LEV))}
 
@@ -53,7 +81,8 @@ body=f'''<main id="content" data-pager="off" data-view="scroll">
 <table class="gtable"><thead><tr><th scope="col">Family</th><th scope="col">Examples</th><th scope="col">Complexity</th></tr></thead><tbody>{fam}</tbody></table>
 
 <section class="next cta"><h2>Not sure where you are?</h2><p>Take the five-minute quiz, or vote for a city so a practice group can open near you.</p>
-<div class="actions"><a class="btn" href="learn.html#quiz">Take the quiz</a><a class="btn alt" href="your-city.html">Vote for your city</a><a class="btn alt" href="tech-shed.html">Visit the tech shed</a><a class="btn alt" href="library.html">Read the library</a></div></section>
+<div class="actions"><a class="btn" href="learn.html#quiz">Take the quiz</a><a class="btn alt" href="ask.html#pollform">Vote for your city</a><a class="btn alt" href="tech-shed.html">Visit the tech shed</a><a class="btn alt" href="library.html">Read the library</a></div></section>
 </main>'''
+head,foot=metro_html.wire(head,foot)
 open('guide.html','w').write(head+body+foot)
 print('guide.html written')
