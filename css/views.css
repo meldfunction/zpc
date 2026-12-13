@@ -84,3 +84,28 @@ main.lvc .vtable,main.lvc .lv-q{display:none}
 .vsb.two .vr2{border-left:2px solid var(--line);padding-left:24px}
 .vsb.two .vl p:first-child,.vsb.two .vr2 p:first-child{margin-top:0}
 @media (max-width:52rem){.vsb.two{grid-template-columns:minmax(0,1fr)}.vsb.two .vr2{border-left:0;padding-left:0}}
+/* Library: bookcase landing view */
+main.lvs .shed-cat,main.lvs .shed-group>.shed-note,main.lvs .bookshelf,main.lvs .vtable,main.lvs .lv-q,main.lvs .vcount{display:none}
+main.lvt .lshelves,main.lvc .lshelves{display:none}
+.lshelves{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:flex-end;margin:.4rem 0 1rem;width:min(1120px,calc(100vw - 2rem));position:relative;left:50%;transform:translateX(-50%);padding:0 .5rem;box-sizing:border-box}
+.lgroup{display:flex;flex-direction:column;max-width:100%}
+.lg-t{margin:0 0 .3rem;font-weight:800;font-size:15px;color:var(--ink);opacity:.85}
+.lg-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;padding:0 .3rem}
+.lsp{display:flex;align-items:flex-start;justify-content:center;width:30px;min-width:30px;height:var(--h);padding:.5rem .15rem;border:2px solid var(--fixed-ink,#121c24);border-bottom:0;border-radius:6px 6px 0 0;color:#1f2a33;cursor:pointer;font:inherit;transition:transform .15s}
+.lsp span{writing-mode:vertical-rl;font-weight:800;font-size:12.5px;line-height:1.15;max-height:100%;overflow:hidden;text-overflow:ellipsis}
+.lsp:hover,.lsp:focus-visible,.lsp.on{transform:translateY(-12px)}
+.lsp:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.lpanel{position:fixed;top:0;right:0;bottom:0;width:min(34rem,100vw);overflow:auto;z-index:50;background:var(--surface);border-left:4px solid var(--edge);box-shadow:-10px 0 0 rgba(0,0,0,.25);padding:1rem 1.4rem 2rem}
+.lpanel[hidden]{display:none}
+.lp-x{position:sticky;top:0;float:right;font:inherit;font-weight:800;padding:.35rem 1rem;border:3px solid var(--edge);border-radius:999px;background:var(--lamp);color:var(--fixed-ink)}
+.lp-t{margin:.2rem 3.5rem .6rem 0;font-size:1.3rem;line-height:1.2}
+.lp-b p{max-width:none}
+@media (prefers-reduced-motion:reduce){.lsp{transition:none}}
+
+/* compact hero in the bookcase view so the books show on landing */
+main.lvs .hero{padding:14px 22px;margin:.6rem 0 .6rem}
+main.lvs .hero h1{font-size:clamp(28px,4vw,40px);margin:0 0 .2rem}
+main.lvs .hero .art,main.lvs .hero::before,main.lvs .hero::after{display:none}
+main.lvs .hero .lede{font-size:17px;margin:.3rem 0;max-width:46rem}
+main.lvs .hero .small{margin:.2rem 0;font-size:14px}
+.lp-k{margin:0 3.5rem .2rem 0;opacity:.75}
