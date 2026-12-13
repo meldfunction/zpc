@@ -218,3 +218,12 @@ body[data-scheme] .flt .btn.alt:not([aria-pressed="true"]):hover{border-color:va
 .gh::before,.metro::before{content:"";position:absolute;top:-2px;left:0;width:84px;height:6px;border-radius:3px;background:var(--z)}
 .gh h2,.metro>h2{margin:0 0 .3rem;padding:0;border:0;background:none}
 .gh p,.metro>p{margin:0 0 .9rem;color:var(--muted);max-width:44rem}
+
+/* long single-column lists sit side by side; an odd last item spans the row so none hangs alone */
+.elsewhere{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.elsewhere .res:last-child:nth-child(odd){grid-column:1/-1}
+.aiclasses{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:1rem 0}
+.aiclasses li{margin:0;max-width:none;background:var(--surface);border:3px solid var(--edge);border-radius:10px;padding:12px 16px}
+#next>ul{list-style:none;margin:.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#next>ul>li{margin:0;max-width:none;background:var(--surface);border:3px solid var(--edge);border-radius:10px;padding:10px 14px}
+@media (max-width:48rem){.elsewhere,.aiclasses,#next>ul{grid-template-columns:minmax(0,1fr)}}
