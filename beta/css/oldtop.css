@@ -12,3 +12,13 @@ header.pz nav a:hover,header.pz nav a:focus-visible,header.pz nav a[aria-current
 .callout .right{font-weight:800;margin:0}
 .callout .right b{background:#121212;color:#d6f23a;padding:0 .3em;border-radius:4px}
 header.pz nav a:hover,header.pz nav a:focus-visible,header.pz nav a[aria-current],header.pz nav a[aria-current="page"]{background:var(--c-lamp);color:var(--fixed-ink);border-color:var(--fixed-ink)}
+
+/* Phones: the bottom tab bar stays one even row of four (Home, Curriculum, Ask for a seat, Support).
+   Partners joins Volunteer, Find groups and For funders in the footer; boxed desktop buttons become flat tabs. */
+@media (max-width:40rem){
+  header.pz nav{gap:0}
+  header.pz nav a{border:0;border-left:1px solid var(--line);padding:6px 2px;font-size:13px;letter-spacing:-.01em}
+  header.pz nav a:first-child{border-left:0}
+  header.pz nav a[href="partners.html"]{display:none}
+  header.pz nav a:hover,header.pz nav a:focus-visible,header.pz nav a[aria-current],header.pz nav a[aria-current="page"]{border-color:var(--line)}
+}
