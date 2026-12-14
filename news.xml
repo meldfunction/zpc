@@ -4,8 +4,26 @@
 <link>https://zenprivacycollective.org/#news</link>
 <description>Privacy and security headlines from newsrooms and watchdogs, sorted by what they mean for you. Each item links to the original story.</description>
 <language>en-us</language>
-<lastBuildDate>Sun, 13 Dec 2026 02:52:33 +0000</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 02:29:13 +0000</lastBuildDate>
 <atom:link href="https://zenprivacycollective.org/news.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Cloudflare to stop its 1.1.1.1 DNS service in Belgium on January 2</title>
+<link>https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/cloudflare-to-stop-its-1111-dns-service-in-belgium-on-january-2/</guid>
+<pubDate>Sun, 13 Dec 2026 15:26:13 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Cloudflare will withdraw its 1.1.1.1 public DNS resolver from Belgium on January 2, 2027, following a court order requiring it to block access to copyright-infringing websites.</description>
+<category>Law &amp; policy</category>
+</item>
+<item>
+<title>Researchers found that video games like Tetris can hinder AI cyberattacks</title>
+<link>https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/</link>
+<guid isPermaLink="true">https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/</guid>
+<pubDate>Sun, 13 Dec 2026 15:00:00 +0000</pubDate>
+<dc:creator>TechCrunch Security</dc:creator>
+<description>Researchers identified an unusual tool that could help combat the growing threat of AI-powered cyberattacks.</description>
+<category>AI &amp; agents</category>
+</item>
 <item>
 <title>EVE Online data breach exposes players' real-world identities</title>
 <link>https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/</link>
@@ -21,7 +39,7 @@
 <guid isPermaLink="true">https://www.theguardian.com/technology/2026/dec/12/uk-nuclear-research-agency-cybersecurity-breach</guid>
 <pubDate>Sat, 12 Dec 2026 16:29:55 +0000</pubDate>
 <dc:creator>Guardian Data Protection</dc:creator>
-<description>UK Atomic Energy Authority confirmed incident on Friday, but it is yet to disclose cause or potential perpetrator The UK’s nuclear research agency has confirmed a cybersecurity breach, the latest in a spate of cyber-attacks on government…</description>
+<description>UK Atomic Energy Authority confirmed incident on Friday, but it has not disclosed cause or potential perpetrator The UK’s nuclear research agency has confirmed a cybersecurity breach, the latest in a spate of cyber-attacks on government…</description>
 <category>Breaches &amp; leaks</category>
 </item>
 <item>
@@ -522,27 +540,6 @@
 <dc:creator>BleepingComputer</dc:creator>
 <description>Fortinet is warning customers that hackers are exploiting a critical authentication bypass vulnerability (CVE-2026-147577) in FortiManager and FortiAnalyzer.</description>
 <category>Malware &amp; ransomware</category>
-<category>Encryption &amp; accounts</category>
-</item>
-<item>
-<title>Raskin demands answers from FBI director over hacks that compromised sensitive data</title>
-<link>https://therecord.media/raskin-demands-answers-from-fbi-patel-over-data-breaches</link>
-<guid isPermaLink="true">https://therecord.media/raskin-demands-answers-from-fbi-patel-over-data-breaches</guid>
-<pubDate>Thu, 10 Dec 2026 17:09:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>In a letter addressed to Patel on Wednesday, Rep. Jamie Raskin of Maryland asked him to appear before the committee by the end of the year.</description>
-<category>Breaches &amp; leaks</category>
-<category>Surveillance</category>
-</item>
-<item>
-<title>Anthropic reins in Claude as Microsoft urges Congress to head off AI doomsday</title>
-<link>https://www.malwarebytes.com/blog/ai/2026/12/anthropic-reins-in-claude-as-microsoft-urges-congress-to-head-off-ai-doomsday</link>
-<guid isPermaLink="true">https://www.malwarebytes.com/blog/ai/2026/12/anthropic-reins-in-claude-as-microsoft-urges-congress-to-head-off-ai-doomsday</guid>
-<pubDate>Thu, 10 Dec 2026 17:04:55 +0000</pubDate>
-<dc:creator>Malwarebytes</dc:creator>
-<description>With weaknesses in cryptography already in use, Anthropic tightens Claude’s encryption rules as Microsoft calls for AI safety laws.</description>
-<category>AI &amp; agents</category>
-<category>Law &amp; policy</category>
 <category>Encryption &amp; accounts</category>
 </item>
 </channel></rss>
