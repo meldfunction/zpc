@@ -4,8 +4,208 @@
 <link>https://zenprivacycollective.org/#news</link>
 <description>Privacy and security headlines from newsrooms and watchdogs, sorted by what they mean for you. Each item links to the original story.</description>
 <language>en-us</language>
-<lastBuildDate>Wed, 16 Dec 2026 05:02:01 +0000</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 20:17:13 +0000</lastBuildDate>
 <atom:link href="https://zenprivacycollective.org/news.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks</title>
+<link>https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/</guid>
+<pubDate>Wed, 16 Dec 2026 19:04:36 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices.</description>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>States sue AI giants to halt development of new models</title>
+<link>https://therecord.media/states-sue-ai-giants-to-halt-development-of-new-models</link>
+<guid isPermaLink="true">https://therecord.media/states-sue-ai-giants-to-halt-development-of-new-models</guid>
+<pubDate>Wed, 16 Dec 2026 18:54:00 +0000</pubDate>
+<dc:creator>The Record</dc:creator>
+<description>The 110-page lawsuit filed in Rhode Island district court by the attorneys general of Rhode Island, New Mexico, Kentucky and New Mexico accuses companies like OpenAI and Anthropic of failing to heed the warnings of their own executives…</description>
+<category>AI &amp; agents</category>
+<category>Law &amp; policy</category>
+</item>
+<item>
+<title>24-year-old Oracle24Shell database flaw lets remote hackers run commands</title>
+<link>https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/</guid>
+<pubDate>Wed, 16 Dec 2026 18:15:05 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>A critical pre-authentication remote code execution (RCE) vulnerability hidden for 24 years in Oracle Database's default configuration could allow attackers to execute commands with system privileges.</description>
+<category>Malware &amp; ransomware</category>
+<category>Encryption &amp; accounts</category>
+</item>
+<item>
+<title>City of Omaha and surrounding county government offices closed after cyberattack</title>
+<link>https://therecord.media/omaha-and-county-offices-closed-cyberattack</link>
+<guid isPermaLink="true">https://therecord.media/omaha-and-county-offices-closed-cyberattack</guid>
+<pubDate>Wed, 16 Dec 2026 17:24:00 +0000</pubDate>
+<dc:creator>The Record</dc:creator>
+<description>On Tuesday night, officials with Douglas County and the city of Omaha — the county seat — said its Health Department, General Assistance and Veterans Service offices will be closed on Wednesday due to the cyberattack.</description>
+</item>
+<item>
+<title>RandReaper UEFI data wiper poses as Windows CHKDSK while erasing drives</title>
+<link>https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/randreaper-uefi-data-wiper-poses-as-windows-chkdsk-while-erasing-drives/</guid>
+<pubDate>Wed, 16 Dec 2026 16:46:07 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>A Rust-based UEFI wiper named 'RandReaper' was deployed in a destructive attack against an Israeli company, designed to erase data on fixed and removable drives while disguising the activity as a legitimate Windows CHKDSK operation.</description>
+</item>
+<item>
+<title>Take a picture, it lasts longer</title>
+<link>https://www.404media.co/take-a-picture-it-lasts-longer/</link>
+<guid isPermaLink="true">https://www.404media.co/take-a-picture-it-lasts-longer/</guid>
+<pubDate>Wed, 16 Dec 2026 16:20:19 +0000</pubDate>
+<dc:creator>404 Media</dc:creator>
+<description>A big announcement from Kodak, this week's pod, cool news out of Toronto and more.</description>
+</item>
+<item>
+<title>North Korean hackers stole a record $7.4B in cryptocurrency in 2026</title>
+<link>https://techcrunch.com/2026/12/16/north-korean-hackers-stole-a-record-7-4-billion-in-cryptocurrency-in-2026/</link>
+<guid isPermaLink="true">https://techcrunch.com/2026/12/16/north-korean-hackers-stole-a-record-7-4-billion-in-cryptocurrency-in-2026/</guid>
+<pubDate>Wed, 16 Dec 2026 16:03:47 +0000</pubDate>
+<dc:creator>TechCrunch Security</dc:creator>
+<description>That can fund a lot of nuclear weapons.</description>
+<category>Breaches &amp; leaks</category>
+</item>
+<item>
+<title>CISA warns of critical VMware vCenter Server flaw exploited in attacks</title>
+<link>https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/</guid>
+<pubDate>Wed, 16 Dec 2026 15:28:51 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>The U.S. Cybersecurity and Infrastructure Security Agency (CISA) is warning that attackers are exploiting two critical vulnerabilities in VMware vCenter Server and ONLYOFFICE Workspace to gain unauthenticated access and execute arbitrary…</description>
+<category>Malware &amp; ransomware</category>
+<category>Encryption &amp; accounts</category>
+</item>
+<item>
+<title>Unpatched iPhone flaw “Hotd0g” lets apps spy on other apps</title>
+<link>https://www.malwarebytes.com/blog/bugs/2026/12/unpatched-iphone-flaw-hotd0g-lets-apps-spy-on-other-apps</link>
+<guid isPermaLink="true">https://www.malwarebytes.com/blog/bugs/2026/12/unpatched-iphone-flaw-hotd0g-lets-apps-spy-on-other-apps</guid>
+<pubDate>Wed, 16 Dec 2026 15:20:08 +0000</pubDate>
+<dc:creator>Malwarebytes</dc:creator>
+<description>A researcher has published a way for malicious iPhone and iPad apps to access other apps’ private data. Apple has not yet confirmed a fix.</description>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>The Real Challenge Isn’t the Deadline; It’s Knowing Your Exposure</title>
+<link>https://www.bleepingcomputer.com/news/security/the-real-challenge-isnt-the-deadline-its-knowing-your-exposure/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/the-real-challenge-isnt-the-deadline-its-knowing-your-exposure/</guid>
+<pubDate>Wed, 16 Dec 2026 15:00:10 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>As CISA's Known Exploited Vulnerabilities catalog grows, security teams face increasing pressure to quickly determine their actual exposure. RapidFort explains how runtime visibility, continuous vulnerability intelligence, and container…</description>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>‘No One Can Hack Microfilm:’ Kodak Resurrects 500-Year Analog Archival Format Amid AI Threat</title>
+<link>https://www.404media.co/no-one-can-hack-microfilm-kodak-resurrects-500-year-analog-archival-format-amid-ai-threat/</link>
+<guid isPermaLink="true">https://www.404media.co/no-one-can-hack-microfilm-kodak-resurrects-500-year-analog-archival-format-amid-ai-threat/</guid>
+<pubDate>Wed, 16 Dec 2026 14:45:02 +0000</pubDate>
+<dc:creator>404 Media</dc:creator>
+<description>New scanning techniques and machines are making microfilm archives more accessible.</description>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>Czech PM blames years of security failures for Interior Ministry cyberattack</title>
+<link>https://therecord.media/czech-republic-cyberattack-babis</link>
+<guid isPermaLink="true">https://therecord.media/czech-republic-cyberattack-babis</guid>
+<pubDate>Wed, 16 Dec 2026 14:45:00 +0000</pubDate>
+<dc:creator>The Record</dc:creator>
+<description>Czech Prime Minister Andrej Babiš said a cyberattack last week on the country's Interior Ministry was a “systemic failure” that could have inflicted major damage.</description>
+</item>
+<item>
+<title>FTC alleges Klarna made misleading claims about buyer protection</title>
+<link>https://consumer.ftc.gov/consumer-alerts/2026/12/ftc-alleges-klarna-made-misleading-claims-about-buyer-protection</link>
+<guid isPermaLink="true">https://consumer.ftc.gov/consumer-alerts/2026/12/ftc-alleges-klarna-made-misleading-claims-about-buyer-protection</guid>
+<pubDate>Wed, 16 Dec 2026 14:24:00 +0000</pubDate>
+<dc:creator>FTC Consumer Alerts</dc:creator>
+<description>By BCP Staff If a company tells you that your purchase is protected you’re going to think your purchase is protected. But what if something goes wrong with your purchase and the promise was false? That’s at the center of the FTC’s recent…</description>
+<category>Law &amp; policy</category>
+</item>
+<item>
+<title>Scottish health board warned twice before hackers stole two decades of patient data</title>
+<link>https://therecord.media/nhs-cyberattack-scotland-ransomware</link>
+<guid isPermaLink="true">https://therecord.media/nhs-cyberattack-scotland-ransomware</guid>
+<pubDate>Wed, 16 Dec 2026 13:30:00 +0000</pubDate>
+<dc:creator>The Record</dc:creator>
+<description>Britain’s data protection regulator fined a Scottish health board over a ransomware attack in 2024 that compromised personal information on hundreds of thousands of people — including children’s mental health records, genetic test results…</description>
+<category>Breaches &amp; leaks</category>
+<category>Malware &amp; ransomware</category>
+<category>Kids &amp; families</category>
+<category>Law &amp; policy</category>
+</item>
+<item>
+<title>Webinar: How browser-based attacks bypass traditional security defenses</title>
+<link>https://www.bleepingcomputer.com/news/security/webinar-how-browser-based-attacks-bypass-traditional-security-defenses/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/webinar-how-browser-based-attacks-bypass-traditional-security-defenses/</guid>
+<pubDate>Wed, 16 Dec 2026 13:01:09 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Join BleepingComputer and Nord Security for a live webinar exploring how browser-based attacks bypass traditional EDR and SSE defenses, and how organizations can better protect their users, sessions, and credentials.</description>
+<category>Workers &amp; organizing</category>
+</item>
+<item>
+<title>Hacking the Law</title>
+<link>https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html</link>
+<guid isPermaLink="true">https://www.schneier.com/blog/archives/2026/12/hacking-the-law.html</guid>
+<pubDate>Wed, 16 Dec 2026 12:03:36 +0000</pubDate>
+<dc:creator>Schneier on Security</dc:creator>
+<description>In 2021 I first wrote about AIs finding loopholes—vulnerabilities and exploits—in the tax code, and in law in general. Someone just compiled a LEAN proof to find loopholes in the US tax code, and then in the tax law of 202 countries. This…</description>
+<category>Malware &amp; ransomware</category>
+<category>Law &amp; policy</category>
+</item>
+<item>
+<title>Chrome update fixes 236 security flaws, 22 of them critical</title>
+<link>https://www.malwarebytes.com/blog/bugs/2026/12/chrome-update-fixes-236-security-flaws-22-of-them-critical</link>
+<guid isPermaLink="true">https://www.malwarebytes.com/blog/bugs/2026/12/chrome-update-fixes-236-security-flaws-22-of-them-critical</guid>
+<pubDate>Wed, 16 Dec 2026 11:53:19 +0000</pubDate>
+<dc:creator>Malwarebytes</dc:creator>
+<description>Chrome’s December 15 update fixes 236 security flaws, some of which could let attackers run malicious code on your computer when you visit a malicious website.</description>
+</item>
+<item>
+<title>Microsoft confirms self-spreading worm is exploiting NemesIIS flaw</title>
+<link>https://therecord.media/nemesiis-autohunt</link>
+<guid isPermaLink="true">https://therecord.media/nemesiis-autohunt</guid>
+<pubDate>Wed, 16 Dec 2026 11:02:00 +0000</pubDate>
+<dc:creator>The Record</dc:creator>
+<description>Unidentified hackers have developed a computer worm that exploits the critical Microsoft vulnerability NemesIIS, allowing the malware to spread automatically between vulnerable web servers, Microsoft said Tuesday.</description>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>Microsoft fixes Windows Hello issues caused by December updates</title>
+<link>https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-hello-issues-caused-by-december-updates/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-windows-hello-issues-caused-by-december-updates/</guid>
+<pubDate>Wed, 16 Dec 2026 10:54:04 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Microsoft has resolved a known issue that caused Windows Hello sign-in problems after installing the December 2026 Windows security updates.</description>
+</item>
+<item>
+<title>Allstate blames service disruptions on AI-driven cyberattacks</title>
+<link>https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/</guid>
+<pubDate>Wed, 16 Dec 2026 09:34:00 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Allstate Corporation, one of the largest property and casualty insurers in the United States, blamed service disruptions that began in mid-November on "artificial intelligence-driven cyberattacks."</description>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>CISA: Ransomware gangs now exploiting VMware auth bypass flaw</title>
+<link>https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/cisa-vmware-auth-bypass-flaw-now-exploited-in-ransomware-attacks/</guid>
+<pubDate>Wed, 16 Dec 2026 08:29:14 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Ransomware gangs are now actively exploiting a VMware Tools authentication bypass flaw, the US Cybersecurity and Infrastructure Security Agency (CISA) warned on Tuesday.</description>
+<category>Malware &amp; ransomware</category>
+<category>Encryption &amp; accounts</category>
+</item>
+<item>
+<title>Insurance giant MetLife discloses breach of groups benefits portals</title>
+<link>https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/insurance-giant-metlife-discloses-breach-of-groups-benefits-portals/</guid>
+<pubDate>Wed, 16 Dec 2026 07:19:18 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>MetLife, one of the world's largest financial services companies, confirmed Tuesday that it was forced to take some of its systems offline after a breach of its US group benefits portals.</description>
+<category>Breaches &amp; leaks</category>
+</item>
 <item>
 <title>AI Attack Tools are Making Margin Calls on Tech Debt</title>
 <link>https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/</link>
@@ -93,8 +293,8 @@
 </item>
 <item>
 <title>Phishing kit hijacks 2,800 Microsoft 365 accounts in automated attacks</title>
-<link>https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/</guid>
+<link>https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/</guid>
 <pubDate>Tue, 15 Dec 2026 16:18:25 +0000</pubDate>
 <dc:creator>BleepingComputer</dc:creator>
 <description>A phishing kit called Hostile Harbor has been used to automate more than 2,800 Microsoft 365 account takeovers across 265 organizations, establishing persistent access in just 18 seconds.</description>
@@ -359,204 +559,5 @@
 <dc:creator>FTC Consumer Alerts</dc:creator>
 <description>By BCP Staff Small businesses play an important role in our communities — providing goods and services, employment, and opportunities to people across the country. The FTC takes protecting small businesses seriously. Take, for example, the…</description>
 <category>Law &amp; policy</category>
-</item>
-<item>
-<title>A Child Safety Bill Would Make Using Encryption a Liability for Companies</title>
-<link>https://www.wired.com/story/a-child-safety-bill-would-make-using-encryption-a-liability-for-companies/</link>
-<guid isPermaLink="true">https://www.wired.com/story/a-child-safety-bill-would-make-using-encryption-a-liability-for-companies/</guid>
-<pubDate>Mon, 14 Dec 2026 17:55:49 +0000</pubDate>
-<dc:creator>Wired Security</dc:creator>
-<category>Kids &amp; families</category>
-<category>Law &amp; policy</category>
-<category>Encryption &amp; accounts</category>
-</item>
-<item>
-<title>Microsoft is investigating a new outage affecting Microsoft 365 services, including Teams</title>
-<link>https://techcrunch.com/2026/12/14/microsoft-is-investigating-a-new-outage-affecting-microsoft-365-services-including-teams/</link>
-<guid isPermaLink="true">https://techcrunch.com/2026/12/14/microsoft-is-investigating-a-new-outage-affecting-microsoft-365-services-including-teams/</guid>
-<pubDate>Mon, 14 Dec 2026 17:49:03 +0000</pubDate>
-<dc:creator>TechCrunch Security</dc:creator>
-<description>Microsoft says most reports are coming from Europe as it works to restore access to Teams, SharePoint, OneDrive, and other services.</description>
-</item>
-<item>
-<title>John Scott-Railton Testifies Before the European Parliament</title>
-<link>https://citizenlab.ca/john-scott-railton-testifies-before-the-european-parliament/</link>
-<guid isPermaLink="true">https://citizenlab.ca/john-scott-railton-testifies-before-the-european-parliament/</guid>
-<pubDate>Mon, 14 Dec 2026 17:12:05 +0000</pubDate>
-<dc:creator>Citizen Lab</dc:creator>
-<description>Senior researcher John Scott-Railton testified before the European Parliament Special Committee on the European Democracy Shield on December 7. In his testimony, he points to three gaps that are contributing to the spyware crisis that…</description>
-<category>Spyware &amp; stalkerware</category>
-</item>
-<item>
-<title>Upcoming Speaking Engagements</title>
-<link>https://www.schneier.com/blog/archives/2026/12/upcoming-speaking-engagements-63.html</link>
-<guid isPermaLink="true">https://www.schneier.com/blog/archives/2026/12/upcoming-speaking-engagements-63.html</guid>
-<pubDate>Mon, 14 Dec 2026 17:10:06 +0000</pubDate>
-<dc:creator>Schneier on Security</dc:creator>
-<description>This is a current list of where and when I am scheduled to speak: I’m speaking at Capricon 47 in Chicago, Illinois, USA. The convention runs January 28-31, 2027, and my talk is on Friday the 29th. The list is maintained on this page .</description>
-</item>
-<item>
-<title>International law enforcement maneuver takes down Akira ransomware gang</title>
-<link>https://therecord.media/akira-ransomware-takedown</link>
-<guid isPermaLink="true">https://therecord.media/akira-ransomware-takedown</guid>
-<pubDate>Mon, 14 Dec 2026 17:09:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>A three-year operation by multiple countries disrupted the Akira ransomware gang, one of the most effective cybercrime groups since emerging in 2023.</description>
-<category>Malware &amp; ransomware</category>
-<category>Law &amp; policy</category>
-</item>
-<item>
-<title>EFF Launches Tool to Help People Take Control of AI</title>
-<link>https://www.eff.org/press/releases/eff-launches-tool-help-people-take-control-ai</link>
-<guid isPermaLink="true">https://www.eff.org/press/releases/eff-launches-tool-help-people-take-control-ai</guid>
-<pubDate>Mon, 14 Dec 2026 17:00:31 +0000</pubDate>
-<dc:creator>EFF</dc:creator>
-<description>New Browser Extension Provides the Power of Choice Over AI Search Summaries SAN FRANCISCO – The Electronic Frontier Foundation (EFF) today introduced “ Just the Links ,” a free, simple browser extension that gives people control over…</description>
-<category>AI &amp; agents</category>
-</item>
-<item>
-<title>Just the Links: Giving You Control Over AI Overviews</title>
-<link>https://www.eff.org/deeplinks/2026/12/just-links-giving-you-control-over-ai-overviews</link>
-<guid isPermaLink="true">https://www.eff.org/deeplinks/2026/12/just-links-giving-you-control-over-ai-overviews</guid>
-<pubDate>Mon, 14 Dec 2026 17:00:00 +0000</pubDate>
-<dc:creator>EFF</dc:creator>
-<description>You deserve to use search on your own terms. Today, EFF is launching Just the Links - a free browser extension that puts you in control of your search results by blocking AI Overviews on Google and Bing. Install Now Take back control of…</description>
-<category>AI &amp; agents</category>
-</item>
-<item>
-<title>Meta wanted an 'army of contractors' on book eating duty</title>
-<link>https://www.404media.co/meta-project-vellum/</link>
-<guid isPermaLink="true">https://www.404media.co/meta-project-vellum/</guid>
-<pubDate>Mon, 14 Dec 2026 16:56:47 +0000</pubDate>
-<dc:creator>404 Media</dc:creator>
-<description>“Training on books from piracy sites: Not okay,” a presentation slide called "Why Book Scanning?” reads. “Buying a book, cutting off the spine, scanning pages: Fine.”</description>
-</item>
-<item>
-<title>A fresh wave of AI-led hacks hit dozens of US government websites</title>
-<link>https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/</link>
-<guid isPermaLink="true">https://techcrunch.com/2026/12/14/a-fresh-wave-of-ai-led-hacks-hit-dozens-of-u-s-government-websites/</guid>
-<pubDate>Mon, 14 Dec 2026 16:38:52 +0000</pubDate>
-<dc:creator>TechCrunch Security</dc:creator>
-<description>A newly discovered security flaw in Microsoft-made web servers allows hackers to break into vulnerable government domains and websites with ease. Researchers say there are hundreds of exposed systems.</description>
-<category>AI &amp; agents</category>
-<category>Breaches &amp; leaks</category>
-</item>
-<item>
-<title>Akira ransomware disrupted in global takedown of 300 servers, domains</title>
-<link>https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/</guid>
-<pubDate>Mon, 14 Dec 2026 16:36:17 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>An international law enforcement operation targeting the Akira ransomware gang has led to the arrest of a suspected member in Romania, the seizure or disruption of more than 300 servers and domains, and the seizure of more than €3 million…</description>
-<category>Malware &amp; ransomware</category>
-<category>Law &amp; policy</category>
-</item>
-<item>
-<title>This Is How Meta Planned to Buy and Destroy Millions of Books to Train AI</title>
-<link>https://www.404media.co/this-is-how-meta-planned-to-buy-and-destroy-millions-of-books-to-train-ai/</link>
-<guid isPermaLink="true">https://www.404media.co/this-is-how-meta-planned-to-buy-and-destroy-millions-of-books-to-train-ai/</guid>
-<pubDate>Mon, 14 Dec 2026 15:51:10 +0000</pubDate>
-<dc:creator>404 Media</dc:creator>
-<description>The company considered buying small book chains or private libraries and hiring an “army of contractors” to scan and destroy books in order to meet its insatiable demand for data, internal presentations show.</description>
-<category>AI &amp; agents</category>
-</item>
-<item>
-<title>Avoiding work-from-home scams this holiday season</title>
-<link>https://consumer.ftc.gov/consumer-alerts/2026/12/avoiding-work-home-scams-holiday-season</link>
-<guid isPermaLink="true">https://consumer.ftc.gov/consumer-alerts/2026/12/avoiding-work-home-scams-holiday-season</guid>
-<pubDate>Mon, 14 Dec 2026 15:38:00 +0000</pubDate>
-<dc:creator>FTC Consumer Alerts</dc:creator>
-<description>By BCP Staff Bringing in more money can help any time of year, but especially during and right after the holidays. It might be tempting to respond to a random text, email, messenger app, or social media message offering you a remote gig…</description>
-<category>Scams &amp; phishing</category>
-</item>
-<item>
-<title>Backup is now a security control: Building the 2027 MSP stack</title>
-<link>https://www.bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/backup-is-now-a-security-control-building-the-2027-msp-stack/</guid>
-<pubDate>Mon, 14 Dec 2026 15:01:11 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Ransomware attackers are targeting backup infrastructure to destroy recovery options before encrypting systems. Kaseya explains why MSPs must treat backups as a core security control and how integrating prevention, detection, and recovery…</description>
-<category>Malware &amp; ransomware</category>
-<category>Encryption &amp; accounts</category>
-</item>
-<item>
-<title>Gift card outages leave some families unable to pay for groceries</title>
-<link>https://www.malwarebytes.com/blog/news/2026/12/gift-card-outages-leave-some-families-unable-to-pay-for-groceries</link>
-<guid isPermaLink="true">https://www.malwarebytes.com/blog/news/2026/12/gift-card-outages-leave-some-families-unable-to-pay-for-groceries</guid>
-<pubDate>Mon, 14 Dec 2026 14:55:24 +0000</pubDate>
-<dc:creator>Malwarebytes</dc:creator>
-<description>Three gift card providers in Europe reported security incidents. One outage even shut down Red Cross grocery cards for days.</description>
-</item>
-<item>
-<title>Moscow film school suspends instructor after hackers expose sexual harassment allegations</title>
-<link>https://therecord.media/moscow-film-school-suspens-instructor-hack-sexual-harassment</link>
-<guid isPermaLink="true">https://therecord.media/moscow-film-school-suspens-instructor-hack-sexual-harassment</guid>
-<pubDate>Mon, 14 Dec 2026 14:45:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>The incident unfolded on Saturday evening when unidentified hackers replaced the university’s homepage with a list of demands, accusing the instructor of using his position to pursue sexual relationships with first-year female students…</description>
-<category>Kids &amp; families</category>
-</item>
-<item>
-<title>Goodbye Marathon, the Most Beautiful and Tragic Game I Ever Played</title>
-<link>https://www.404media.co/goodbye-marathon-the-most-beautiful-and-tragic-game-i-ever-played-symbiosis-update/</link>
-<guid isPermaLink="true">https://www.404media.co/goodbye-marathon-the-most-beautiful-and-tragic-game-i-ever-played-symbiosis-update/</guid>
-<pubDate>Mon, 14 Dec 2026 14:35:55 +0000</pubDate>
-<dc:creator>404 Media</dc:creator>
-<description>Marathon's new update transforms the game into what its studio hopes will appeal to more people. The thrill and the tension are gone. Marathon, for me, is dead.</description>
-</item>
-<item>
-<title>EU sanctions Iranian cyber unit over fridge sabotage attacks in France</title>
-<link>https://therecord.media/iran-cyberattacks-france-eu</link>
-<guid isPermaLink="true">https://therecord.media/iran-cyberattacks-france-eu</guid>
-<pubDate>Mon, 14 Dec 2026 14:30:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>The European Union sanctioned a military cyber unit of Iran’s Islamic Revolutionary Guard Corps and three of its officers over attacks that disrupted refrigeration systems at about 700 French supermarkets.</description>
-<category>Workers &amp; organizing</category>
-</item>
-<item>
-<title>Social Security Administration cuts links to state systems</title>
-<link>https://therecord.media/social-security-cuts-links-to-state-systems-unemployment</link>
-<guid isPermaLink="true">https://therecord.media/social-security-cuts-links-to-state-systems-unemployment</guid>
-<pubDate>Mon, 14 Dec 2026 14:24:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>The SSA said it was “temporarily suspending connections with state unemployment insurance systems to ensure that no cyber incident can penetrate beyond its origination.”</description>
-</item>
-<item>
-<title>Microsoft 365 flaw let hackers spoof 100+ brands in phishing emails</title>
-<link>https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/</guid>
-<pubDate>Mon, 14 Dec 2026 14:04:56 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Attackers sent more than 10 million phishing emails impersonating well-known brands that passed Microsoft 365 email authentication checks by exploiting a flaw in the service dubbed SoftSeal.</description>
-<category>Scams &amp; phishing</category>
-<category>Malware &amp; ransomware</category>
-<category>Encryption &amp; accounts</category>
-</item>
-<item>
-<title>Microsoft: Windows Server 2016 reaches end of support next month</title>
-<link>https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month/</guid>
-<pubDate>Mon, 14 Dec 2026 12:53:26 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Microsoft has reminded admins that Windows Server 2016 will stop receiving security updates next month, when it reaches end of support.</description>
-</item>
-<item>
-<title>Ledger flaw could let attackers spend your bitcoin remotely</title>
-<link>https://www.malwarebytes.com/blog/bugs/2026/12/ledger-flaw-could-let-attackers-spend-your-bitcoin-remotely</link>
-<guid isPermaLink="true">https://www.malwarebytes.com/blog/bugs/2026/12/ledger-flaw-could-let-attackers-spend-your-bitcoin-remotely</guid>
-<pubDate>Mon, 14 Dec 2026 12:28:52 +0000</pubDate>
-<dc:creator>Malwarebytes</dc:creator>
-<description>Ledger says some bitcoin owners need to move their funds, even if they’ve already updated the app. Here’s who’s affected.</description>
-</item>
-<item>
-<title>AI Solves J.O. Mauborgone’s 1915 Cipher</title>
-<link>https://www.schneier.com/blog/archives/2026/12/ai-solves-j-o-mauborgones-1915-cipher.html</link>
-<guid isPermaLink="true">https://www.schneier.com/blog/archives/2026/12/ai-solves-j-o-mauborgones-1915-cipher.html</guid>
-<pubDate>Mon, 14 Dec 2026 12:05:32 +0000</pubDate>
-<dc:creator>Schneier on Security</dc:creator>
-<description>Another historical cipher is solved using AI. The cipher: A challenge cipher of 499 letters in 100 groups, sent from Manila on 21 October 1915 by First Lieutenant J. O. Mauborgne, 8th Infantry, to the Director of the Army Signal School at…</description>
-<category>AI &amp; agents</category>
-<category>Kids &amp; families</category>
-<category>Encryption &amp; accounts</category>
 </item>
 </channel></rss>
