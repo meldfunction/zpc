@@ -4,8 +4,214 @@
 <link>https://zenprivacycollective.org/#news</link>
 <description>Privacy and security headlines from newsrooms and watchdogs, sorted by what they mean for you. Each item links to the original story.</description>
 <language>en-us</language>
-<lastBuildDate>Fri, 18 Dec 2026 16:46:26 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 15:54:59 +0000</lastBuildDate>
 <atom:link href="https://zenprivacycollective.org/news.xml" rel="self" type="application/rss+xml"/>
+<item>
+<title>GitHub 'fixes' in OpenAI Codex, Claude Code bug reports push malware</title>
+<link>https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/</guid>
+<pubDate>Sat, 19 Dec 2026 15:26:32 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Threat actors are replying to GitHub bug reports with tailored fake fixes that trick users into running a PowerShell command that installs malware. The comments have appeared on issues in OpenAI's Codex and Anthropic's Claude Code…</description>
+<category>AI &amp; agents</category>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>Konami breach impacts up to 2.24 million accounts dating back to 2003</title>
+<link>https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/</guid>
+<pubDate>Sat, 19 Dec 2026 15:17:34 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Japanese gaming giant Konami disclosed that hackers accessed systems storing account data dating back to 200onat its online store, Konami Style.</description>
+<category>Breaches &amp; leaks</category>
+</item>
+<item>
+<title>Celebrities Aren’t the Worst Part of the Border Control Data Exposures</title>
+<link>https://www.wired.com/story/kernel-panic-border-control-data-exposures-fallout/</link>
+<guid isPermaLink="true">https://www.wired.com/story/kernel-panic-border-control-data-exposures-fallout/</guid>
+<pubDate>Sat, 19 Dec 2026 13:00:00 +0000</pubDate>
+<dc:creator>Wired Security</dc:creator>
+</item>
+<item>
+<title>Dog and Human Behavior Come From the Same Genes, Scientists Discover</title>
+<link>https://www.404media.co/dog-and-human-behavior-come-from-the-same-genes-scientists-discover/</link>
+<guid isPermaLink="true">https://www.404media.co/dog-and-human-behavior-come-from-the-same-genes-scientists-discover/</guid>
+<pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate>
+<dc:creator>404 Media</dc:creator>
+<description>Scientists observed the behavior of more than 1,000 retrievers, and then sequenced their genomes. The results reveal correlations between genes governing human and dog personality traits.</description>
+</item>
+<item>
+<title>Cybersecurity leaders are not alright</title>
+<link>https://techcrunch.com/2026/12/18/cybersecurity-leaders-are-not-alright/</link>
+<guid isPermaLink="true">https://techcrunch.com/2026/12/18/cybersecurity-leaders-are-not-alright/</guid>
+<pubDate>Sat, 19 Dec 2026 02:45:00 +0000</pubDate>
+<dc:creator>TechCrunch Security</dc:creator>
+<description>A massive uptick in AI-driven cyberattacks has CISOs on notice, alarmed, and freaked out about their ability to defend against cybercriminal and government attackers. Some believe the worst is yet to come.</description>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse</title>
+<link>https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/</link>
+<guid isPermaLink="true">https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/</guid>
+<pubDate>Fri, 18 Dec 2026 23:43:27 +0000</pubDate>
+<dc:creator>TechCrunch Security</dc:creator>
+<description>Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him.</description>
+<category>AI &amp; agents</category>
+</item>
+<item>
+<title>Quest Diagnostics breach exposes health data of 2.45 million patients</title>
+<link>https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/</guid>
+<pubDate>Fri, 18 Dec 2026 22:41:27 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Clinical laboratory giant Quest Diagnostics has confirmed that a data breach disclosed in October has exposed the personal and medical information of approximately 2.45 million individuals.</description>
+<category>Breaches &amp; leaks</category>
+<category>Workers &amp; organizing</category>
+</item>
+<item>
+<title>Friday Squid Blogging: Two Hours of Squid</title>
+<link>https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-two-hours-of-squid.html</link>
+<guid isPermaLink="true">https://www.schneier.com/blog/archives/2026/12/friday-squid-blogging-two-hours-of-squid.html</guid>
+<pubDate>Fri, 18 Dec 2026 22:04:32 +0000</pubDate>
+<dc:creator>Schneier on Security</dc:creator>
+<description>The Monterey Bay Aquarium has a two-hour video from their squid tank. Perfect background video for whatever you’re doing. One comment: “42:59 Slight traffic accident results in ink explosion and zoomies.” As usual, you can also use this…</description>
+</item>
+<item>
+<title>Wes Moore’s office emulates Trump to mess with local media</title>
+<link>http://freedom.press/issues/wes-moores-office-emulates-trump-to-mess-with-local-media/</link>
+<guid isPermaLink="true">http://freedom.press/issues/wes-moores-office-emulates-trump-to-mess-with-local-media/</guid>
+<pubDate>Fri, 18 Dec 2026 21:47:00 +0000</pubDate>
+<dc:creator>Freedom of the Press</dc:creator>
+<description>Earlier this month, a reporter from Spotlight on Maryland asked Gov. Wes Moore’s office for information about a $152,000 armored SUV the state bought for Moore. “Such a good reminder you’re a hack and not a real reporter,” Moore’s press…</description>
+</item>
+<item>
+<title>The Citizen Lab at 25: Impact Report</title>
+<link>https://citizenlab.ca/cl-25-impact-report/</link>
+<guid isPermaLink="true">https://citizenlab.ca/cl-25-impact-report/</guid>
+<pubDate>Fri, 18 Dec 2026 21:14:37 +0000</pubDate>
+<dc:creator>Citizen Lab</dc:creator>
+<description>This report highlights key milestones that have defined the Citizen Lab’s journey since 2001. It tells the story of a rapidly changing digital world and how rigorous, evidence-based research can help bring hidden forces into public view.</description>
+</item>
+<item>
+<title>FreshBooks takes accounting platform offline after security threat</title>
+<link>https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/</guid>
+<pubDate>Fri, 18 Dec 2026 21:11:31 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours.</description>
+</item>
+<item>
+<title>State Department takes systems offline amid cybersecurity investigation</title>
+<link>https://arstechnica.com/gadgets/2026/12/state-department-takes-systems-offline-amid-cybersecurity-investigation/</link>
+<guid isPermaLink="true">https://arstechnica.com/gadgets/2026/12/state-department-takes-systems-offline-amid-cybersecurity-investigation/</guid>
+<pubDate>Fri, 18 Dec 2026 20:48:59 +0000</pubDate>
+<dc:creator>Ars Technica Security</dc:creator>
+<description>The shutdown comes amid active exploitation of a critical Windows flaw.</description>
+<category>Malware &amp; ransomware</category>
+</item>
+<item>
+<title>Polish energy giants hit by cyberattacks disrupting gas station sales</title>
+<link>https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/</guid>
+<pubDate>Fri, 18 Dec 2026 20:12:09 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data.</description>
+<category>Breaches &amp; leaks</category>
+</item>
+<item>
+<title>The Copyright Office Belongs in a Library, Not in the President’s Hands</title>
+<link>https://www.eff.org/deeplinks/2026/12/copyright-office-belongs-library-not-presidents-hands</link>
+<guid isPermaLink="true">https://www.eff.org/deeplinks/2026/12/copyright-office-belongs-library-not-presidents-hands</guid>
+<pubDate>Fri, 18 Dec 2026 20:11:08 +0000</pubDate>
+<dc:creator>EFF</dc:creator>
+<description>Congress has handed the president control over the U.S. Copyright Office, a change that big entertainment and publishing companies have been pushing for more than a decade, and that EFF has opposed just as long . The change was included in…</description>
+<category>Law &amp; policy</category>
+</item>
+<item>
+<title>Flock To Delete Records That Show What Cops Use Flock For</title>
+<link>https://www.404media.co/flock-to-delete-records-that-show-what-cops-use-flock-for/</link>
+<guid isPermaLink="true">https://www.404media.co/flock-to-delete-records-that-show-what-cops-use-flock-for/</guid>
+<pubDate>Fri, 18 Dec 2026 19:57:34 +0000</pubDate>
+<dc:creator>404 Media</dc:creator>
+<description>The move is to comply with individual state law, but the deletion will impact all records held by Flock which show communities what cops are using the ALPR cameras for.</description>
+<category>Surveillance</category>
+<category>Law &amp; policy</category>
+</item>
+<item>
+<title>Side-channel attack could leak 1Password vault data to any site</title>
+<link>https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/</link>
+<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/</guid>
+<pubDate>Fri, 18 Dec 2026 19:54:51 +0000</pubDate>
+<dc:creator>BleepingComputer</dc:creator>
+<description>A vulnerability in the 1Password browser extension, in its default configuration, could leak email addresses, users' names, and credit card data to any website users visit with their password vault is unlocked.</description>
+<category>Breaches &amp; leaks</category>
+<category>Malware &amp; ransomware</category>
+<category>Encryption &amp; accounts</category>
+</item>
+<item>
+<title>Italy passes social media bill for young teens, joining wave of countries banning access</title>
+<link>https://therecord.media/italy-social-media-ban-children</link>
+<guid isPermaLink="true">https://therecord.media/italy-social-media-ban-children</guid>
+<pubDate>Fri, 18 Dec 2026 18:32:00 +0000</pubDate>
+<dc:creator>The Record</dc:creator>
+<description>Italy's proposed law for social media use by children sets the bar at 13 years or younger. It would join Turkey, Australia, Indonesia and Malaysia in enacting a ban.</description>
+<category>Kids &amp; families</category>
+<category>Law &amp; policy</category>
+</item>
+<item>
+<title>A coordinated campaign against the press</title>
+<link>http://freedom.press/issues/a-coordinated-campaign-against-the-press/</link>
+<guid isPermaLink="true">http://freedom.press/issues/a-coordinated-campaign-against-the-press/</guid>
+<pubDate>Fri, 18 Dec 2026 18:00:00 +0000</pubDate>
+<dc:creator>Freedom of the Press</dc:creator>
+<description>A new report from the U.S. Press Freedom Tracker , a project of Freedom of the Press Foundation (FPF), recaps a year of attacks against the press by the Trump administration as it fights to control the news. Plus, it’s time for Congress to…</description>
+<category>Data brokers &amp; tracking</category>
+<category>Law &amp; policy</category>
+<category>Workers &amp; organizing</category>
+</item>
+<item>
+<title>Behind the Blog: Internet Road Rage</title>
+<link>https://www.404media.co/behind-the-blog-internet-road-rage/</link>
+<guid isPermaLink="true">https://www.404media.co/behind-the-blog-internet-road-rage/</guid>
+<pubDate>Fri, 18 Dec 2026 17:50:58 +0000</pubDate>
+<dc:creator>404 Media</dc:creator>
+<description>Who gets invited to the White House, and who gets raided by the FBI?</description>
+<category>Surveillance</category>
+</item>
+<item>
+<title>A new era of meaner, stealthier payment card skimming attacks is dawning</title>
+<link>https://arstechnica.com/security/2026/12/credit-card-skimmer-attacks-on-e-commerce-sites-are-back-in-a-big-way/</link>
+<guid isPermaLink="true">https://arstechnica.com/security/2026/12/credit-card-skimmer-attacks-on-e-commerce-sites-are-back-in-a-big-way/</guid>
+<pubDate>Fri, 18 Dec 2026 17:23:52 +0000</pubDate>
+<dc:creator>Ars Technica Security</dc:creator>
+<description>A raft of reports document that more than 100 sites have been infected in recent weeks.</description>
+</item>
+<item>
+<title>A not-so-secret key exposed every Govee smart device on the planet</title>
+<link>https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet</link>
+<guid isPermaLink="true">https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet</guid>
+<pubDate>Fri, 18 Dec 2026 17:10:47 +0000</pubDate>
+<dc:creator>Malwarebytes</dc:creator>
+<description>From smart lights to kettles and water timers, 37.6 million Govee devices were vulnerable to remote takeover.</description>
+<category>Breaches &amp; leaks</category>
+</item>
+<item>
+<title>AdvancedMD takes healthcare software used by 65,000 providers offline over a ‘security concern’</title>
+<link>https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern/</link>
+<guid isPermaLink="true">https://techcrunch.com/2026/12/18/advancedmd-takes-healthcare-software-used-by-65000-providers-offline-over-a-security-concern/</guid>
+<pubDate>Fri, 18 Dec 2026 17:04:15 +0000</pubDate>
+<dc:creator>TechCrunch Security</dc:creator>
+<description>The outage, now in its second day, has disrupted access to patient records, electronic prescribing, telehealth, scheduling, and billing.</description>
+</item>
+<item>
+<title>Reclaiming Control: We’ve Launched a Zine!</title>
+<link>https://www.eff.org/deeplinks/2026/12/reclaiming-control-weve-launched-zine</link>
+<guid isPermaLink="true">https://www.eff.org/deeplinks/2026/12/reclaiming-control-weve-launched-zine</guid>
+<pubDate>Fri, 18 Dec 2026 16:46:21 +0000</pubDate>
+<dc:creator>EFF</dc:creator>
+<description>We’ve launched a zine ! That might sound like an anachronism at a time when all our essential services are being moved online—but this is exactly why we’re doing it. The zine was first presented earlier this year in collaboration with…</description>
+<category>Workers &amp; organizing</category>
+</item>
 <item>
 <title>British tax agency was hacked and never told 8.5 million people their data was stolen</title>
 <link>https://therecord.media/british-tax-agency-hacked-and-never-told-victims</link>
@@ -348,15 +554,6 @@
 <category>Malware &amp; ransomware</category>
 </item>
 <item>
-<title>Cybersecurity leaders are not alright</title>
-<link>https://techcrunch.com/2026/12/17/cybersecurity-leaders-are-not-alright/</link>
-<guid isPermaLink="true">https://techcrunch.com/2026/12/17/cybersecurity-leaders-are-not-alright/</guid>
-<pubDate>Thu, 17 Dec 2026 13:45:00 +0000</pubDate>
-<dc:creator>TechCrunch Security</dc:creator>
-<description>A massive uptick in AI-driven cyberattacks has CISOs on notice, alarmed, and freaked out about their ability to defend against cybercriminal and government attackers. Some believe the worst is yet to come.</description>
-<category>AI &amp; agents</category>
-</item>
-<item>
 <title>TikTok fined $2 bilion in Europe over addictive design</title>
 <link>https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/</link>
 <guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/eu-fines-tiktok-record-2-billion-over-addictive-design/</guid>
@@ -364,217 +561,5 @@
 <dc:creator>BleepingComputer</dc:creator>
 <description>The European Commission has fined TikTok a record €1.91 billion (approximately $2 billion) for breaching the EU's Digital Services Act (DSA) by failing to address how its addictive design affects users' well-being.</description>
 <category>Breaches &amp; leaks</category>
-</item>
-<item>
-<title>Dozens of data brokers broke California’s privacy law</title>
-<link>https://themarkup.org/privacy/2026/12/17/dozens-of-data-brokers-broke-californias-privacy-law</link>
-<guid isPermaLink="true">https://themarkup.org/privacy/2026/12/17/dozens-of-data-brokers-broke-californias-privacy-law</guid>
-<pubDate>Thu, 17 Dec 2026 13:00:00 +0000</pubDate>
-<dc:creator>The Markup</dc:creator>
-<description>You told data brokers to delete your personal information. We found out which ones complied.</description>
-<category>Data brokers &amp; tracking</category>
-<category>Law &amp; policy</category>
-</item>
-<item>
-<title>How we tested California's data deletion request tool to see how data brokers responded</title>
-<link>https://themarkup.org/show-your-work/2026/12/17/how-we-tested-californias-data-deletion-request-tool-to-see-how-data-brokers-responded</link>
-<guid isPermaLink="true">https://themarkup.org/show-your-work/2026/12/17/how-we-tested-californias-data-deletion-request-tool-to-see-how-data-brokers-responded</guid>
-<pubDate>Thu, 17 Dec 2026 13:00:00 +0000</pubDate>
-<dc:creator>The Markup</dc:creator>
-<description>CalMatters led a group of volunteers in an effort to test the state's data deletion request tool and gauge how data brokers responded. We found that not all data brokers took action with those requests.</description>
-<category>Data brokers &amp; tracking</category>
-</item>
-<item>
-<title>Germany commandeers Android malware to alert victims to device infections</title>
-<link>https://therecord.media/germany-android-malware-infection</link>
-<guid isPermaLink="true">https://therecord.media/germany-android-malware-infection</guid>
-<pubDate>Thu, 17 Dec 2026 13:00:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>Germany’s cybersecurity agency has commandeered the command-and-control infrastructure for a strain of malware that comes pre-installed on cheap Android tablets to send a pop-up warning owners that their devices are infected.</description>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>Warning: Scammers plan a wave of fake bank calls this Christmas</title>
-<link>https://www.malwarebytes.com/blog/scams/2026/12/scammers-are-planning-a-wave-of-fake-bank-calls-this-christmas</link>
-<guid isPermaLink="true">https://www.malwarebytes.com/blog/scams/2026/12/scammers-are-planning-a-wave-of-fake-bank-calls-this-christmas</guid>
-<pubDate>Thu, 17 Dec 2026 12:40:14 +0000</pubDate>
-<dc:creator>Malwarebytes</dc:creator>
-<description>Even if caller ID shows your bank’s name and real phone number, it could be a scam. Experts are warning of a wave of fake bank calls this Christmas.</description>
-<category>Scams &amp; phishing</category>
-</item>
-<item>
-<title>Microsoft: Users may need to reinstall Windows to fix update failures</title>
-<link>https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-update-failures-may-require-a-windows-reinstall/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-update-failures-may-require-a-windows-reinstall/</guid>
-<pubDate>Thu, 17 Dec 2026 12:21:42 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Microsoft says users may need to reinstall Windows to resolve a known issue that causes failures when installing the December 2026 security update.</description>
-</item>
-<item>
-<title>A Zero-Click Spyware Attack Could Use Friend Requests to Hack Your WeChat</title>
-<link>https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/</link>
-<guid isPermaLink="true">https://www.wired.com/story/a-malicious-friend-request-could-hack-wechat-accounts-with-zero-clicks/</guid>
-<pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
-<dc:creator>Wired Security</dc:creator>
-<category>Spyware &amp; stalkerware</category>
-</item>
-<item>
-<title>WhatsApp scammers exploit stolen Hostelworld booking details</title>
-<link>https://www.malwarebytes.com/blog/data-breaches/2026/12/whatsapp-scammers-exploit-stolen-hostelworld-booking-details</link>
-<guid isPermaLink="true">https://www.malwarebytes.com/blog/data-breaches/2026/12/whatsapp-scammers-exploit-stolen-hostelworld-booking-details</guid>
-<pubDate>Thu, 17 Dec 2026 11:51:00 +0000</pubDate>
-<dc:creator>Malwarebytes</dc:creator>
-<description>Following a data breach at Hostelworld, affected customers report receiving scam WhatsApp messages containing their booking details.</description>
-<category>Scams &amp; phishing</category>
-<category>Breaches &amp; leaks</category>
-<category>Malware &amp; ransomware</category>
-<category>Encryption &amp; accounts</category>
-</item>
-<item>
-<title>Your private conversation could end up on someone else’s Apple Watch</title>
-<link>https://www.malwarebytes.com/blog/privacy/2026/12/your-private-conversation-could-end-up-on-someone-elses-apple-watch</link>
-<guid isPermaLink="true">https://www.malwarebytes.com/blog/privacy/2026/12/your-private-conversation-could-end-up-on-someone-elses-apple-watch</guid>
-<pubDate>Thu, 17 Dec 2026 11:21:02 +0000</pubDate>
-<dc:creator>Malwarebytes</dc:creator>
-<description>Two AI-powered listening features are on pause after beta tests showed they could capture and summarize strangers’ private conversations.</description>
-<category>AI &amp; agents</category>
-</item>
-<item>
-<title>Microsoft: Windows IIS2Bleed flaw now exploited in attacks</title>
-<link>https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/</guid>
-<pubDate>Thu, 17 Dec 2026 11:19:46 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Microsoft warned customers on Wednesday that attackers are now exploiting a high-severity flaw recently patched in the Windows HTTP.sys kernel driver.</description>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>New GhostBroker Android malware uses 133 exploits to root devices</title>
-<link>https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/</guid>
-<pubDate>Thu, 17 Dec 2026 10:00:00 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>A new Android malware called GhostBroker, distributed through a fraudulent investment platform, is packing more than 100 exploits to root devices.</description>
-<category>Scams &amp; phishing</category>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>Inside the AI deepfake tool that turns your photos into nudes</title>
-<link>https://www.malwarebytes.com/blog/threat-intel/2026/12/inside-the-ai-deepfake-tool-that-turns-your-photos-into-nudes</link>
-<guid isPermaLink="true">https://www.malwarebytes.com/blog/threat-intel/2026/12/inside-the-ai-deepfake-tool-that-turns-your-photos-into-nudes</guid>
-<pubDate>Thu, 17 Dec 2026 09:25:03 +0000</pubDate>
-<dc:creator>Malwarebytes</dc:creator>
-<description>Scammers and extortionists are using AI tools on the dark web to create fake nudes and pornographic videos from a single photo.</description>
-<category>AI &amp; agents</category>
-<category>Scams &amp; phishing</category>
-</item>
-<item>
-<title>California’s Incarcerated Youth Need Access to Technology as Law Requires</title>
-<link>https://www.eff.org/press/releases/californias-incarcerated-youth-need-access-technology-law-requires</link>
-<guid isPermaLink="true">https://www.eff.org/press/releases/californias-incarcerated-youth-need-access-technology-law-requires</guid>
-<pubDate>Thu, 17 Dec 2026 08:00:00 +0000</pubDate>
-<dc:creator>EFF</dc:creator>
-<description>New Report Raises Serious Concerns About Juvenile Detention Facilities’ Compliance with AB 2448 SAN FRANCISCO — California county probation facilities appear to be falling short of their obligations under state law to provide incarcerated…</description>
-<category>Kids &amp; families</category>
-<category>Law &amp; policy</category>
-</item>
-<item>
-<title>US Justice Department confirms cyberattack amid AI hacking wave</title>
-<link>https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/us-justice-department-confirms-cyberattack-amid-ai-hacking-wave/</guid>
-<pubDate>Thu, 17 Dec 2026 01:34:34 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>The U.S. Department of Justice (DOJ) is investigating a data breach after hackers compromised its emergency communications system in an AI-powered cyberattack exploiting the critical NemesIIS vulnerability.</description>
-<category>AI &amp; agents</category>
-<category>Breaches &amp; leaks</category>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>Luxury watchmaker OMEGA discloses data breach impacting customers</title>
-<link>https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/luxury-watchmaker-omega-discloses-data-breach-impacting-customers/</guid>
-<pubDate>Wed, 16 Dec 2026 22:32:21 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Luxury Swiss watchmaker OMEGA disclosed that hackers exploited a vulnerability in a third-party component to access customers' personal data.</description>
-<category>Breaches &amp; leaks</category>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>Scammers are still pretending to be Chairman Andrew Ferguson</title>
-<link>https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-are-still-pretending-be-chairman-andrew-ferguson</link>
-<guid isPermaLink="true">https://consumer.ftc.gov/consumer-alerts/2026/12/scammers-are-still-pretending-be-chairman-andrew-ferguson</guid>
-<pubDate>Wed, 16 Dec 2026 22:31:00 +0000</pubDate>
-<dc:creator>FTC Consumer Alerts</dc:creator>
-<description>By BCP Staff Scammers pretending to be FTC Chairman Andrew Ferguson have found a new twist: they now ask you to put your money in a shoebox and mail it to him to protect it. That’s a lie — and it’s a scam. FTC Chairman Ferguson will never…</description>
-<category>Scams &amp; phishing</category>
-<category>Law &amp; policy</category>
-</item>
-<item>
-<title>Hostelworld data breach exposes guest bookings, contact details</title>
-<link>https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/hostelworld-data-breach-exposes-guest-bookings-contact-details/</guid>
-<pubDate>Wed, 16 Dec 2026 21:37:40 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Online booking platform Hostelworld is notifying customers about a data breach in which attackers exploited a vulnerability in its IT systems to access guest booking information.</description>
-<category>Breaches &amp; leaks</category>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>Resy dining reservation service taken offline after security incident</title>
-<link>https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/</guid>
-<pubDate>Wed, 16 Dec 2026 20:46:03 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Resy has confirmed it's investigating suspicious activity on its systems that knocked its restaurant booking service offline for more than seven hours on Wednesday.</description>
-</item>
-<item>
-<title>Hackers exploit critical FortiWeb flaw to create rogue admin accounts</title>
-<link>https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/</guid>
-<pubDate>Wed, 16 Dec 2026 20:42:34 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Hackers are exploiting a critical Fortinet FortiWeb authentication bypass vulnerability to create backdoor administrator accounts, steal device configurations, and gain access to internal applications.</description>
-<category>Malware &amp; ransomware</category>
-<category>Encryption &amp; accounts</category>
-</item>
-<item>
-<title>Cryptography Research Ban from OpenAI and Anthropic Doesn’t Make Us Safer</title>
-<link>https://www.eff.org/deeplinks/2026/12/cryptography-research-ban-openai-and-anthropic-doesnt-make-us-safer</link>
-<guid isPermaLink="true">https://www.eff.org/deeplinks/2026/12/cryptography-research-ban-openai-and-anthropic-doesnt-make-us-safer</guid>
-<pubDate>Wed, 16 Dec 2026 20:20:49 +0000</pubDate>
-<dc:creator>EFF</dc:creator>
-<description>Recently news broke about cryptographic weaknesses , discovered independently by OpenAI and Anthropic. The details of the weaknesses are still a secret, but those who secure the internet ( including EFF and Let’s Encrypt ) have been…</description>
-<category>AI &amp; agents</category>
-<category>Law &amp; policy</category>
-<category>Encryption &amp; accounts</category>
-</item>
-<item>
-<title>Cisco warns of max severity ASA, FTD firewall flaw exploited in attacks</title>
-<link>https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/</guid>
-<pubDate>Wed, 16 Dec 2026 19:04:36 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>Cisco is warning of a maximum-severity remote code execution vulnerability in its Secure Firewall ASA and FTD software that is being actively exploited and could allow hackers to take complete control of affected devices.</description>
-<category>Malware &amp; ransomware</category>
-</item>
-<item>
-<title>States sue AI giants to halt development of new models</title>
-<link>https://therecord.media/states-sue-ai-giants-to-halt-development-of-new-models</link>
-<guid isPermaLink="true">https://therecord.media/states-sue-ai-giants-to-halt-development-of-new-models</guid>
-<pubDate>Wed, 16 Dec 2026 18:54:00 +0000</pubDate>
-<dc:creator>The Record</dc:creator>
-<description>The 110-page lawsuit filed in Rhode Island district court by the attorneys general of Rhode Island, New Mexico, Kentucky and New Mexico accuses companies like OpenAI and Anthropic of failing to heed the warnings of their own executives…</description>
-<category>AI &amp; agents</category>
-<category>Law &amp; policy</category>
-</item>
-<item>
-<title>24-year-old Oracle24Shell database flaw lets remote hackers run commands</title>
-<link>https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/</link>
-<guid isPermaLink="true">https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/</guid>
-<pubDate>Wed, 16 Dec 2026 18:15:05 +0000</pubDate>
-<dc:creator>BleepingComputer</dc:creator>
-<description>A critical pre-authentication remote code execution (RCE) vulnerability hidden for 24 years in Oracle Database's default configuration could allow attackers to execute commands with system privileges.</description>
-<category>Malware &amp; ransomware</category>
-<category>Encryption &amp; accounts</category>
 </item>
 </channel></rss>
